@@ -288,17 +288,17 @@ intellisense.annotate(jQuery, {
     /// <summary>An empty function.</summary>
   },
   'now': function() {
-    /// <summary>Return a number representing the current time.</summary>
+    /// <summary>Return a number reHRSysing the current time.</summary>
     /// <returns type="Number" />
   },
   'param': function() {
     /// <signature>
-    ///   <summary>Create a serialized representation of an array or object, suitable for use in a URL query string or Ajax request.</summary>
+    ///   <summary>Create a serialized reHRSysation of an array or object, suitable for use in a URL query string or Ajax request.</summary>
     ///   <param name="obj" type="Object">An array or object to serialize.</param>
     ///   <returns type="String" />
     /// </signature>
     /// <signature>
-    ///   <summary>Create a serialized representation of an array or object, suitable for use in a URL query string or Ajax request.</summary>
+    ///   <summary>Create a serialized reHRSysation of an array or object, suitable for use in a URL query string or Ajax request.</summary>
     ///   <param name="obj" type="Object">An array or object to serialize.</param>
     ///   <param name="traditional" type="Boolean">A Boolean indicating whether to perform a traditional "shallow" serialization.</param>
     ///   <returns type="String" />
@@ -394,7 +394,7 @@ intellisense.annotate(jQuery, {
     /// <returns type="jQuery" />
   },
   'support': function() {
-    /// <summary>A collection of properties that represent the presence of different browser features or bugs. Primarily intended for jQuery's internal use; specific properties may be removed when they are no longer needed internally to improve page startup performance.</summary>
+    /// <summary>A collection of properties that reHRSys the presence of different browser features or bugs. Primarily intended for jQuery's internal use; specific properties may be removed when they are no longer needed internally to improve page startup performance.</summary>
     /// <returns type="Object" />
   },
   'trim': function() {
@@ -420,7 +420,7 @@ intellisense.annotate(jQuery, {
   },
   'when': function() {
     /// <signature>
-    ///   <summary>Provides a way to execute callback functions based on one or more objects, usually Deferred objects that represent asynchronous events.</summary>
+    ///   <summary>Provides a way to execute callback functions based on one or more objects, usually Deferred objects that reHRSys asynchronous events.</summary>
     ///   <param name="deferreds" type="Deferred">One or more Deferred objects, or plain JavaScript objects.</param>
     ///   <returns type="Promise" />
     /// </signature>
@@ -719,7 +719,7 @@ intellisense.annotate(jQuery.fn, {
   'add': function() {
     /// <signature>
     ///   <summary>Add elements to the set of matched elements.</summary>
-    ///   <param name="selector" type="String">A string representing a selector expression to find additional elements to add to the set of matched elements.</param>
+    ///   <param name="selector" type="String">A string reHRSysing a selector expression to find additional elements to add to the set of matched elements.</param>
     ///   <returns type="jQuery" />
     /// </signature>
     /// <signature>
@@ -739,7 +739,7 @@ intellisense.annotate(jQuery.fn, {
     /// </signature>
     /// <signature>
     ///   <summary>Add elements to the set of matched elements.</summary>
-    ///   <param name="selector" type="String">A string representing a selector expression to find additional elements to add to the set of matched elements.</param>
+    ///   <param name="selector" type="String">A string reHRSysing a selector expression to find additional elements to add to the set of matched elements.</param>
     ///   <param name="context" type="Element">The point in the document at which the selector should begin matching; similar to the context argument of the $(selector, context) method.</param>
     ///   <returns type="jQuery" />
     /// </signature>
@@ -842,7 +842,7 @@ intellisense.annotate(jQuery.fn, {
     /// </signature>
   },
   'animated': function() {
-    /// <summary>Select all elements that are in the progress of an animation at the time the selector is run.</summary>
+    /// <summary>اختيار الكل elements that are in the progress of an animation at the time the selector is run.</summary>
   },
   'append': function() {
     /// <signature>
@@ -1093,7 +1093,7 @@ intellisense.annotate(jQuery.fn, {
   },
   'contains': function() {
     /// <signature>
-    ///   <summary>Select all elements that contain the specified text.</summary>
+    ///   <summary>اختيار الكل elements that contain the specified text.</summary>
     ///   <param name="text" type="String">A string of text to look for. It's case sensitive.</param>
     /// </signature>
   },
@@ -1232,7 +1232,7 @@ intellisense.annotate(jQuery.fn, {
     /// </signature>
   },
   'empty': function() {
-    /// <summary>Select all elements that have no children (including text nodes).</summary>
+    /// <summary>اختيار الكل elements that have no children (including text nodes).</summary>
   },
   'enabled': function() {
     /// <summary>Selects all elements that are enabled.</summary>
@@ -1444,7 +1444,7 @@ intellisense.annotate(jQuery.fn, {
   },
   'gt': function() {
     /// <signature>
-    ///   <summary>Select all elements at an index greater than index within the matched set.</summary>
+    ///   <summary>اختيار الكل elements at an index greater than index within the matched set.</summary>
     ///   <param name="index" type="Number">Zero-based index.</param>
     /// </signature>
   },
@@ -1473,7 +1473,7 @@ intellisense.annotate(jQuery.fn, {
   'height': function() {
     /// <signature>
     ///   <summary>Set the CSS height of every matched element.</summary>
-    ///   <param name="value" type="Number">An integer representing the number of pixels, or an integer with an optional unit of measure appended (as a string).</param>
+    ///   <param name="value" type="Number">An integer reHRSysing the number of pixels, or an integer with an optional unit of measure appended (as a string).</param>
     ///   <returns type="jQuery" />
     /// </signature>
     /// <signature>
@@ -1537,7 +1537,7 @@ intellisense.annotate(jQuery.fn, {
   'index': function() {
     /// <signature>
     ///   <summary>Search for a given element from among the matched elements.</summary>
-    ///   <param name="selector" type="String">A selector representing a jQuery collection in which to look for an element.</param>
+    ///   <param name="selector" type="String">A selector reHRSysing a jQuery collection in which to look for an element.</param>
     ///   <returns type="Number" />
     /// </signature>
     /// <signature>
@@ -1718,7 +1718,7 @@ intellisense.annotate(jQuery.fn, {
   },
   'lt': function() {
     /// <signature>
-    ///   <summary>Select all elements at an index less than index within the matched set.</summary>
+    ///   <summary>اختيار الكل elements at an index less than index within the matched set.</summary>
     ///   <param name="index" type="Number">Zero-based index.</param>
     /// </signature>
   },
@@ -1929,7 +1929,7 @@ intellisense.annotate(jQuery.fn, {
     /// </signature>
     /// <signature>
     ///   <summary>Remove an event handler.</summary>
-    ///   <param name="events" type="PlainObject">An object where the string keys represent one or more space-separated event types and optional namespaces, and the values represent handler functions previously attached for the event(s).</param>
+    ///   <param name="events" type="PlainObject">An object where the string keys reHRSys one or more space-separated event types and optional namespaces, and the values reHRSys handler functions previously attached for the event(s).</param>
     ///   <param name="selector" type="String">A selector which should match the one originally passed to .on() when attaching event handlers.</param>
     ///   <returns type="jQuery" />
     /// </signature>
@@ -1961,7 +1961,7 @@ intellisense.annotate(jQuery.fn, {
     /// </signature>
     /// <signature>
     ///   <summary>Attach an event handler function for one or more events to the selected elements.</summary>
-    ///   <param name="events" type="PlainObject">An object in which the string keys represent one or more space-separated event types and optional namespaces, and the values represent a handler function to be called for the event(s).</param>
+    ///   <param name="events" type="PlainObject">An object in which the string keys reHRSys one or more space-separated event types and optional namespaces, and the values reHRSys a handler function to be called for the event(s).</param>
     ///   <param name="selector" type="String">A selector string to filter the descendants of the selected elements that will call the handler. If the selector is null or omitted, the handler is always called when it reaches the selected element.</param>
     ///   <param name="data" type="Anything">Data to be passed to the handler in event.data when an event occurs.</param>
     ///   <returns type="jQuery" />
@@ -1985,7 +1985,7 @@ intellisense.annotate(jQuery.fn, {
     /// </signature>
     /// <signature>
     ///   <summary>Attach a handler to an event for the elements. The handler is executed at most once per element.</summary>
-    ///   <param name="events" type="PlainObject">An object in which the string keys represent one or more space-separated event types and optional namespaces, and the values represent a handler function to be called for the event(s).</param>
+    ///   <param name="events" type="PlainObject">An object in which the string keys reHRSys one or more space-separated event types and optional namespaces, and the values reHRSys a handler function to be called for the event(s).</param>
     ///   <param name="selector" type="String">A selector string to filter the descendants of the selected elements that will call the handler. If the selector is null or omitted, the handler is always called when it reaches the selected element.</param>
     ///   <param name="data" type="Anything">Data to be passed to the handler in event.data when an event occurs.</param>
     ///   <returns type="jQuery" />
@@ -1999,7 +1999,7 @@ intellisense.annotate(jQuery.fn, {
   },
   'outerHeight': function() {
     /// <signature>
-    ///   <summary>Get the current computed height for the first element in the set of matched elements, including padding, border, and optionally margin. Returns an integer (without "px") representation of the value or null if called on an empty set of elements.</summary>
+    ///   <summary>Get the current computed height for the first element in the set of matched elements, including padding, border, and optionally margin. Returns an integer (without "px") reHRSysation of the value or null if called on an empty set of elements.</summary>
     ///   <param name="includeMargin" type="Boolean">A Boolean indicating whether to include the element's margin in the calculation.</param>
     ///   <returns type="Integer" />
     /// </signature>
@@ -2289,7 +2289,7 @@ intellisense.annotate(jQuery.fn, {
     /// <summary>Selects all elements that are selected.</summary>
   },
   'selector': function() {
-    /// <summary>A selector representing selector originally passed to jQuery().</summary>
+    /// <summary>A selector reHRSysing selector originally passed to jQuery().</summary>
     /// <returns type="String" />
   },
   'serialize': function() {
@@ -2596,7 +2596,7 @@ intellisense.annotate(jQuery.fn, {
   'width': function() {
     /// <signature>
     ///   <summary>Set the CSS width of each element in the set of matched elements.</summary>
-    ///   <param name="value" type="Number">An integer representing the number of pixels, or an integer along with an optional unit of measure appended (as a string).</param>
+    ///   <param name="value" type="Number">An integer reHRSysing the number of pixels, or an integer along with an optional unit of measure appended (as a string).</param>
     ///   <returns type="jQuery" />
     /// </signature>
     /// <signature>

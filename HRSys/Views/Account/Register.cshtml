@@ -1,41 +1,138 @@
 ﻿@model HRSys.Models.RegisterViewModel
 @{
-    ViewBag.Title = "Register";
+    ViewBag.Title = "تسجيل داخلي";
+}
+@{
+    IEnumerable<HRSys.Models.Employee> Employee = ViewData["Employee"] as IEnumerable<HRSys.Models.Employee>;
+    IEnumerable<HRSys.Models.AspNetUser> Users = ViewData["Users"] as IEnumerable<HRSys.Models.AspNetUser>;
+    
 }
 
-<h2>@ViewBag.Title.</h2>
+<div id="loading" style="display: none;">
+    <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+</div>
 
-@using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
-{
-    @Html.AntiForgeryToken()
-    <h4>Create a new account.</h4>
-    <hr />
-    @Html.ValidationSummary("", new { @class = "text-danger" })
-    <div class="form-group">
-        @Html.LabelFor(m => m.Email, new { @class = "col-md-2 control-label" })
-        <div class="col-md-10">
-            @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
-        </div>
-    </div>
-    <div class="form-group">
-        @Html.LabelFor(m => m.Password, new { @class = "col-md-2 control-label" })
-        <div class="col-md-10">
-            @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
-        </div>
-    </div>
-    <div class="form-group">
-        @Html.LabelFor(m => m.ConfirmPassword, new { @class = "col-md-2 control-label" })
-        <div class="col-md-10">
-            @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control" })
-        </div>
-    </div>
-    <div class="form-group">
-        <div class="col-md-offset-2 col-md-10">
-            <input type="submit" class="btn btn-default" value="Register" />
-        </div>
-    </div>
-}
+<div class="col-12">
+    <div class="card mg-b-20">
+        <div class="card-body">
 
-@section Scripts {
-    @Scripts.Render("~/bundles/jqueryval")
-}
+                @using (Ajax.BeginForm("RegisterLocal", "Account", new AjaxOptions { HttpMethod = "POST", InsertionMode = InsertionMode.Replace, UpdateTargetId = "DivUserList", OnBegin= "Start_Loader()", OnSuccess = "OnSuccess(FN='UserForm');End_Loader();", OnComplete= "End_Loader()", OnFailure = "not8();End_Loader();" }, new { id = "UserForm" }))
+                {
+                @Html.AntiForgeryToken()
+                <h4>تسجيل مستخدم</h4>
+                <hr />
+                @Html.ValidationSummary("", new { @class = "text-danger" })
+                <div class="form-group">
+                    @Html.LabelFor(m => m.UserName, new { @class = "col-md-2 control-label" })
+                    <div class="col-md-10">
+                        @Html.TextBoxFor(m => m.UserName, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Password, new { @class = "col-md-2 control-label" })
+                    <div class="col-md-10">
+                        @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.ConfirmPassword, new { @class = "col-md-2 control-label" })
+                    <div class="col-md-10">
+                        @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="form-group">
+
+                    <div class="col-md-10">
+                        <p class="mg-b-10">رقم وظيفي</p><select class="form-control select2" name="EmployeeID" id="EmployeeID">
+                            <option label="اختار موظف"></option>
+                            @foreach (var item in Employee)
+                            {
+                                <option value="@item.EmployeeID" >
+                                    @item.Employee_Name -@item.Employee_Number
+                                </option>
+                            }
+
+                        </select>
+
+
+                    </div>
+
+                </div>
+
+                <br />
+                <div class="container">
+                    <div class="row">
+                 
+                        @if (ViewBag.Roles != null)
+                        {
+                            {
+                                int i = 0;
+
+                                foreach (var item in ViewBag.Roles)
+                                {
+
+                                    <label class="ckbox">
+                                     
+                                        <input  type="checkbox" name="RoleList[@i].IsChecked" value="true" />
+                                        <span class="text-primary pull-right ">@item.NameAr</span>
+                                       
+                                    </label>
+                                     <input type = "hidden" value = "false" name = "RoleList[@i].IsChecked" />
+
+
+                                                                      <input type = "hidden" name = "RoleList[@i].RoleID" readonly value= "@item.Id" />
+
+
+                                                                           <input type = "hidden" name = "RoleList[@i].Name" readonly value= "@item.Name" />
+
+                                                                    
+                                                        i++;
+                                }
+                            }
+                        }
+
+                    </div>
+
+                    <div class="mg-t-30 pull-left">
+                        <button class="btn btn-success pd-x-20" type="submit">حفظ</button>
+
+                        <input type="reset" value="اخلاء" class="btn btn-main-primary pd-x-20" id="btnClear" />
+                    </div>
+                </div>
+            }
+        </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+<br />
+<hr />
+<div id="DivUserList">
+    @Html.Partial("Index", Users)
+</div>
+
+
+  <div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog">
+    
+      <!-- Modal content-->
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+        </div>
+        <div class="modal-body">
+  <div id="DivRoles"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+      
+    </div>
+  </div>

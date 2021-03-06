@@ -1,0 +1,143 @@
+﻿<div class="sticky">
+    <div class="horizontal-main hor-menu clearfix">
+        <div class="horizontal-mainwrapper container clearfix">
+            <!--Nav-->
+
+            <nav class="horizontalMenu clearfix">
+                <ul class="horizontalMenu-list">
+                    <li aria-haspopup="true"><a href="@Url.Action("Index", "Home")" class="sub-icon active"><i class="hor-icon" data-eva="monitor-outline"></i> الرسم البياني</a>	
+                        <ul class="sub-menu">
+                            <li aria-haspopup="true"><a href="@Url.Action("Index", "Home")" class="sub-icon active"><i class="hor-icon" data-eva="monitor-outline"></i>الرسم البياني العام</a>
+<li aria-haspopup="true"><a href="@Url.Action("EmpDashboard", "Home")" class="sub-icon active"><i class="hor-icon" data-eva="monitor-outline"></i>  مؤاشري</a>
+</ul>
+</li>
+                    @if (Request.IsAuthenticated && User.IsInRole("AddComplement") || User.IsInRole("ConfirmComplement") || User.IsInRole("ReportComplement"))
+                    {
+                        <li aria-haspopup="true">
+                            <a href="#" class="sub-icon"><i class="hor-icon" data-eva="layout-outline"></i> التكميل <i class="fe fe-chevron-down horizontal-icon"></i></a>
+                            <ul class="sub-menu">
+                                @if (Request.IsAuthenticated && User.IsInRole("AddComplement"))
+                                {
+                                    <li aria-haspopup="true"><a href="@Url.Action("Index", "Complements")">اضافة تكميل</a></li>
+                                }
+                                @if (Request.IsAuthenticated && User.IsInRole("ConfirmComplement"))
+                                {
+                                    <li><a class="slide-item" href="@Url.Action("Confirmcomplement", "Complements")">اعتماد تكميل</a></li>
+                                }
+                                @if (Request.IsAuthenticated && User.IsInRole("ReportComplement"))
+                                {
+                                    <li><a class="slide-item" href="@Url.Action("Report", "Complements")">تقرير التكميل</a></li>
+                                }
+                            </ul>
+                        </li>
+                    }
+
+                    <li aria-haspopup="true">
+                        <a href="#" class="sub-icon"><i class="far fa-address-card"></i> الموظفين  <i class="fe fe-chevron-down horizontal-icon"></i></a>
+                        <ul class="sub-menu">
+
+                            <li aria-haspopup="true"><a href="@Url.Action("Index", "EMPINFOes")"> الموظفين</a>
+                            <li aria-haspopup="true"><a href="@Url.Action("Index", "EMPINFOes")">موقع موظف</a>
+                         
+</ul>
+                    </li>
+
+
+                    <li aria-haspopup="true">
+                        <a href="#" class="sub-icon"><i class="fas fa-assistive-listening-systems"></i> الاستئذانات  </a>
+                        <ul class="sub-menu">
+                            <li aria-haspopup="true"><a href="@Url.Action("Inbox", "Requests")">طلبات مقدمة </a><label class="badge bg-success nav-link-badge" id="CountRequest">0</label>
+                            <li aria-haspopup="true"><a href="@Url.Action("Create", "Requests")">طلب جديد</a>
+                            <li aria-haspopup="true"><a href="@Url.Action("Index", "Requests")">طلباتي </a>
+
+</ul>
+                    </li>
+@*@if (Request.IsAuthenticated && User.IsInRole("Admin"))
+{
+    <li aria-haspopup="true">
+        <a href="#" class="sub-icon"><i class="hor-icon" data-eva="stop-circle-outline"></i> حركات الموظفين <i class="fe fe-chevron-down horizontal-icon"></i></a>
+        <ul class="sub-menu">
+            <li aria-haspopup="true"><a href="@Url.Action("Index", "AttendDatas")">حركات مفردة</a></li>
+
+        </ul>
+    </li>
+}*@
+                    <li aria-haspopup="true">
+                        <a href="#" class="sub-icon"><i class="hor-icon" data-eva="file-text-outline"></i>تقارير<i class="fe fe-chevron-down horizontal-icon"></i></a>
+                        <ul class="sub-menu">
+                            <li aria-haspopup="true"><a href="@Url.Action("DetailReport", "Reports")" onclick="Start_Loader()">تقريري</a></li>
+                            <li aria-haspopup="true"><a href="@Url.Action("Index", "Reports")" onclick="Start_Loader()">تقرير الاجماليات</a></li>
+
+                        </ul>
+                    </li>
+
+
+
+                            @if (Request.IsAuthenticated && User.IsInRole("Admin") || User.IsInRole("AdminSub"))
+                            {
+                                <li aria-haspopup="true">
+                                    <a href="#" class="sub-icon"><i class="hor-icon" data-eva="stop-circle-outline"></i> حركات الموظفين <i class="fe fe-chevron-down horizontal-icon"></i></a>
+                                    <ul class="sub-menu">
+                                        <li aria-haspopup="true"><a href="@Url.Action("Index", "AttendDatas")">حركات مفردة</a></li>
+
+                                    </ul>
+                                </li>
+                                <li aria-haspopup="true">
+                                    <a href="#" class="sub-icon"><i class="hor-icon" data-eva="book-outline"></i> دوامات <i class="fe fe-chevron-down horizontal-icon"></i></a>
+                                    <ul class="sub-menu">
+                                        <li aria-haspopup="true"><a href="@Url.Action("create", "shifts")"> اضافة دوام</a>
+
+                                    </ul>
+                                </li>
+                                <li aria-haspopup="true">
+                                    <a href="#" class="sub-icon"><i class="header-icons" data-eva="search-outline"></i> صلاحيات <i class="fe fe-chevron-down horizontal-icon"></i></a>
+                                    <ul class="sub-menu">
+                                        <li aria-haspopup="true"><a href="@Url.Action("Index", "Groups")"> مجموعة الصلاحيات</a>
+
+                                    </ul>
+                                </li>
+                            }
+
+@if (Request.IsAuthenticated && User.IsInRole("Admin"))
+{
+                                <li aria-haspopup="true">
+                                    <a href="#" class="sub-icon"><i class="fas fa-archive"></i> اعدادات النظام <i class="fe fe-chevron-down horizontal-icon"></i></a>
+                                    <ul class="sub-menu">
+
+                                        <li aria-haspopup="true">
+                                            @*<a href="@Url.Action("Register", "Account")"> المستخدمين</a>*@
+                                            <a href="@Url.Action("Create", "Machines")"> الأجهزة</a>
+
+                                            <a href="@Url.Action("Index", "Departments")"> الادارة</a>
+                                            <a href="@Url.Action("Index", "Branches")"> الفروع</a>
+                                            <a href="@Url.Action("Index", "Governorates")"> المحافظة</a>
+                                            <a href="@Url.Action("Index", "Areas")"> المنطقة</a>
+
+
+                                        </li>
+
+                                    </ul>
+                                </li>
+                                @*<li aria-haspopup="true">
+                                    <a href="#" class="sub-icon"><i class="fas fa-user"></i> المستخدمين <i class="fe fe-chevron-down horizontal-icon"></i></a>
+                                    <ul class="sub-menu">
+
+                                        <li aria-haspopup="true">
+                                            <a href="@Url.Action("Register", "Account")"> المستخدمين</a>
+
+
+
+
+
+                                        </li>
+
+                                    </ul>
+                                </li>*@
+
+                            }
+                        </ul>
+</nav>
+            <!--Nav-->
+        </div>
+    </div>
+</div>

@@ -2,62 +2,96 @@
 @model LoginViewModel
 @{
     ViewBag.Title = "Log in";
+    Layout = null;
+}
+<link rel="icon" href="~/img/icon.png" sizes="50x50" type="image/png">
+<link rel="icon" href="~/img/favicon.ico" sizes="50x50" type="image/png">
+
+<link rel="apple-touch-icon" sizes="57x57" href="~/img/favicon/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="~/img/favicon/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="~/img/favicon/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="~/img/favicon/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="~/img/favicon/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="~/img/favicon/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="~/img/favicon/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="~/img/favicon/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="~/img/favicon/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="~/img/favicon/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="~/img/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="~/img/favicon/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="~/img/favicon/favicon-16x16.png">
+<link rel="manifest" href="~/img/favicon/manifest.json">
+<link rel="mask-icon" href="~/docs/4.4/assets/img/favicons/safari-pinned-tab.svg" color="#563d7c">
+<link rel="shortcut icon" href="~/docs/4.4/assets/img/favicons/favicon.ico">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="img/favicon/ms-icon-144x144.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="~/js/bootstrap-4.4.1-dist/css/bootstrap.min.css">
+
+<link href="~/css/style.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#ffffff">
+<script src="~/js/jquery.min.js"></script>
+<script src="~/js/popper.min.js"></script>
+<script src="~/js/bootstrap-4.4.1-dist/js/bootstrap.min.js"></script>
+<link href="~/Content/Loader.css" rel="stylesheet" />
+<!-- Title -->
+<title>HR</title>
+<body>
+@using (Html.BeginForm("Login", "Account", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{  @Html.AntiForgeryToken()
+    <div class="wrapper container-fluid ">
+
+        <!-- login-container begin -->
+        <div class="login-container container">
+            <!-- login-page begin -->
+            <div class="login-page row  ">
+                <div class="login-form col-lg-8 col-md-8 col-sm-12  ">
+                    <table width="100%" border="1">
+                        <tbody>
+                            <tr>
+                                <td> <img src="~/img/Layer 3.png" alt=""  />اسم المستخدم </td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" name="UserName" class="form-control" placeholder="اسم المسخدم" required></td>
+                            </tr>
+                            <tr>
+                                <td><img src="~/img/Layer 5.png" alt="" />كلمة السر  </td>
+                            </tr>
+                            <tr>
+                                <td><input type="password" name="Password" class="form-control" placeholder="كلمة السر" required></td>
+                            </tr>
+                            <tr>
+                                <td align="center"><button type="submit" class="btn">تسجيل الدخول</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="login-logo col-lg-4 col-md-4 col-sm-12  ">
+                    <div class="mrg"><img src="~/img/نظام الحضور والانصراف.png" alt="" /></div>
+                </div>
+
+                <div class="clear"></div>
+            </div><!-- login-page end -->
+        </div><!-- login-container end -->
+        <div class="clear"></div>
+        <!-- footer begin -->
+        <div class="footer">
+
+            <p>
+                جميع الحقوق محقوظة لHR للحضور والإنصراف 2020
+                <br />
+                الإدارة العامة للاتصالات وتقنية المعلومات
+
+            </p>
+            <img src="~/img/2030.png" alt="" />
+        </div><!-- footer begin -->
+    </div>
+
 }
 
-<h2>@ViewBag.Title.</h2>
-<div class="row">
-    <div class="col-md-8">
-        <section id="loginForm">
-            @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
-            {
-                @Html.AntiForgeryToken()
-                <h4>Use a local account to log in.</h4>
-                <hr />
-                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Email, new { @class = "col-md-2 control-label" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
-                    </div>
-                </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Password, new { @class = "col-md-2 control-label" })
-                    <div class="col-md-10">
-                        @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
-                    </div>
-                </div>
-                <div class="form-group">
-                    <div class="col-md-offset-2 col-md-10">
-                        <div class="checkbox">
-                            @Html.CheckBoxFor(m => m.RememberMe)
-                            @Html.LabelFor(m => m.RememberMe)
-                        </div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <div class="col-md-offset-2 col-md-10">
-                        <input type="submit" value="Log in" class="btn btn-default" />
-                    </div>
-                </div>
-                <p>
-                    @Html.ActionLink("Register as a new user", "Register")
-                </p>
-                @* Enable this once you have account confirmation enabled for password reset functionality
-                    <p>
-                        @Html.ActionLink("Forgot your password?", "ForgotPassword")
-                    </p>*@
-            }
-        </section>
-    </div>
-    <div class="col-md-4">
-        <section id="socialLoginForm">
-            @Html.Partial("_ExternalLoginsListPartial", new ExternalLoginListViewModel { ReturnUrl = ViewBag.ReturnUrl })
-        </section>
-    </div>
-</div>
-
-@section Scripts {
-    @Scripts.Render("~/bundles/jqueryval")
-}
+  
+     
+</body>
