@@ -153,11 +153,12 @@
 
 
                         <div class="parsley-input col-md-6" id="fnWrapper">
+                        
 
+                            @Html.LabelFor(model => model.BLOODTYPEID, htmlAttributes: new { @class = "" })
 
-                            @Html.LabelFor(model =>  model.BLOODTYPEID, htmlAttributes: new { @class = "" })
-
-                            @Html.EditorFor(model =>  model.BLOODTYPEID, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.DropDownList("BLOODTYPEID", null, htmlAttributes: new { @class = "form-control" })
+        
                             @Html.ValidationMessageFor(model =>  model.BLOODTYPEID, "", new { @class = "text-danger" })
 
                         </div>
@@ -405,9 +406,8 @@
                                     @Html.DisplayFor(modelItem => item.Nationality.Nationality_Name)
                                 </td>
                                 <td>
-                                    @Html.ActionLink("Edit", "Edit", new { id = item.EMPID }) |
-                                    @Html.ActionLink("Details", "Details", new { id = item.EMPID }) |
-                                    @Html.ActionLink("Delete", "Delete", new { id = item.EMPID })
+                                    @Html.ActionLink("Edit", "Edit", new { id = item.EMPID }) 
+                             
                                 </td>
                             </tr>
                         }
