@@ -25,6 +25,11 @@ namespace HRSys.Models
             throw new UnintentionalCodeFirstException();
         }
     
+        public virtual DbSet<C__MigrationHistory> C__MigrationHistory { get; set; }
+        public virtual DbSet<AspNetRole> AspNetRoles { get; set; }
+        public virtual DbSet<AspNetUserClaim> AspNetUserClaims { get; set; }
+        public virtual DbSet<AspNetUserLogin> AspNetUserLogins { get; set; }
+        public virtual DbSet<AspNetUser> AspNetUsers { get; set; }
         public virtual DbSet<BANK_ACCOUNT> BANK_ACCOUNT { get; set; }
         public virtual DbSet<BANK_ACCOUNT_TYPES> BANK_ACCOUNT_TYPES { get; set; }
         public virtual DbSet<BANK_BRANCHS> BANK_BRANCHS { get; set; }

@@ -7,13 +7,17 @@ using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using HRSys.Models;
+using Microsoft.AspNet.Identity;
+using Microsoft.AspNet.Identity.Owin;
+using System.Threading.Tasks;
 
 namespace HRSys.Controllers
 {
     public class EMPINFOesController : Controller
     {
         private saudicor_HREntities db = new saudicor_HREntities();
-
+        private ApplicationSignInManager _signInManager;
+        private ApplicationUserManager _userManager;
         // GET: EMPINFOes
         public ActionResult Index()
         {
@@ -61,7 +65,31 @@ namespace HRSys.Controllers
             if (ModelState.IsValid)
             {
                 db.EMPINFOes.Add(eMPINFO);
+
                 db.SaveChanges();
+
+                if (ModelState.IsValid)
+                {
+                    var user = new ApplicationUser { UserName = eMPINFO.EMPLOYEE_NO, Email = eMPINFO.EMPLOYEE_NO+"@Dt.com" };
+                    var result =  UserManager.Create(user, eMPINFO.EMPLOYEE_NO);
+                    if (result.Succeeded)
+                    {
+                         SignInManager.SignInAsync(user, isPersistent: false, rememberBrowser: false);
+                        eMPINFO.UserId = user.Id;
+                        db.SaveChanges();
+                        // For more information on how to enable account confirmation and password reset please visit http://go.microsoft.com/fwlink/?LinkID=320771
+                        // Send an email with this link
+                        // string code = await UserManager.GenerateEmailConfirmationTokenAsync(user.Id);
+                        // var callbackUrl = Url.Action("ConfirmEmail", "Account", new { userId = user.Id, code = code }, protocol: Request.Url.Scheme);
+                        // await UserManager.SendEmailAsync(user.Id, "Confirm your account", "Please confirm your account by clicking <a href=\"" + callbackUrl + "\">here</a>");
+
+                        // return RedirectToAction("Index", "Home");
+                    }
+                    //AddErrors(result);
+                }
+
+
+
                 return RedirectToAction("Index");
             }
 
@@ -71,7 +99,29 @@ namespace HRSys.Controllers
             ViewBag.BLOODTYPEID = new SelectList(db.BLOODTYPEs, "BLOODTYPEID", "BLOODTYPE1");
             return View(eMPINFO);
         }
-
+        public ApplicationUserManager UserManager
+        {
+            get
+            {
+                return _userManager ?? HttpContext.GetOwinContext().GetUserManager<ApplicationUserManager>();
+            }
+            private set
+            {
+                _userManager = value;
+            }
+        }
+        public ApplicationSignInManager SignInManager
+        {
+            get
+            {
+                return _signInManager ?? HttpContext.GetOwinContext().Get<ApplicationSignInManager>();
+            }
+            private set
+            {
+                _signInManager = value;
+            }
+        }
+    
         // GET: EMPINFOes/Edit/5
         public ActionResult Edit(int? id)
         {

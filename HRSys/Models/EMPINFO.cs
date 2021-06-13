@@ -17,6 +17,7 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public EMPINFO()
         {
+            this.AspNetUsers = new HashSet<AspNetUser>();
             this.BANK_ACCOUNT = new HashSet<BANK_ACCOUNT>();
             this.EMP_BANK_ACCOUNT = new HashSet<EMP_BANK_ACCOUNT>();
             this.EMP_CERTIFICATE = new HashSet<EMP_CERTIFICATE>();
@@ -34,7 +35,7 @@ namespace HRSys.Models
         public string EMAILADDRESS { get; set; }
         public Nullable<System.DateTime> BIRTHDATE { get; set; }
         public Nullable<System.DateTime> CRDATE { get; set; }
-        public Nullable<int> UserId { get; set; }
+        public string UserId { get; set; }
         public Nullable<int> BLOODTYPEID { get; set; }
         public string PHOTO { get; set; }
         public string MINISTRYCARDNO { get; set; }
@@ -50,6 +51,8 @@ namespace HRSys.Models
         public string Relative_Person_Two_Tel { get; set; }
         public Nullable<int> GENDER_ID { get; set; }
     
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<AspNetUser> AspNetUsers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<BANK_ACCOUNT> BANK_ACCOUNT { get; set; }
         public virtual BLOODTYPE BLOODTYPE { get; set; }
