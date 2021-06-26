@@ -31,16 +31,18 @@ namespace HRSys.Models
         public Nullable<int> EMPID { get; set; }
         public Nullable<int> ACNO { get; set; }
         public Nullable<System.DateTime> CR_DATE { get; set; }
-        public Nullable<int> CR_USERID { get; set; }
+        public string CR_USERID { get; set; }
         public Nullable<System.DateTime> UPDATE_DATE { get; set; }
         public Nullable<int> UPDATE_USER { get; set; }
         public Nullable<bool> IS_USED { get; set; }
         public Nullable<int> EMPLOYMENT_STATUS_ID { get; set; }
         public Nullable<int> JOB_DESCRIPTION_ID { get; set; }
         public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
+        public Nullable<int> DEPT_ID { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CONFIRMED_SALARIES> CONFIRMED_SALARIES { get; set; }
+        public virtual DEPARTMENT DEPARTMENT { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMP_COURSE> EMP_COURSE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

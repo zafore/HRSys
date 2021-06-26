@@ -1,4 +1,4 @@
-﻿
+﻿@using Microsoft.AspNet.Identity
 
 <!DOCTYPE html>
 <!--
@@ -18,10 +18,10 @@ License: You must have a valid license purchased only from themeforest(the above
 <head>
     <base href="">
     <meta charset="utf-8" />
-    <title>Metronic Live preview | Keenthemes</title>
-    <meta name="description" content="Metronic admin dashboard live demo. Check out all the features of the admin panel. A large number of settings, additional services and widgets." />
+    <title>Desert technologies</title>
+    <meta name="description" content="Desert technologies HR System" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <link rel="canonical" href="https://keenthemes.com/metronic" />
+    @*<link rel="canonical" href="https://keenthemes.com/metronic" />*@
     <!--begin::Fonts-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
     <!--end::Fonts-->
@@ -39,11 +39,12 @@ License: You must have a valid license purchased only from themeforest(the above
     <link href="~/assets/css/themes/layout/brand/dark.css" rel="stylesheet" type="text/css" />
     <link href="~/assets/css/themes/layout/aside/dark.css" rel="stylesheet" type="text/css" />
     <!--end::Layout Themes-->
-    <link rel="shortcut icon" href="~/assets/media/logos/favicon.ico" />
+    <link rel="shortcut icon" href="~/Imgs/logoNew.png" />
     <!-- Data table css -->
     <link href="~/assets/plugins/datatable/css/dataTables.bootstrap4.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/assets/plugins/datatable/css/buttons.bootstrap4.min.css">
     <link href="~/assets/plugins/datatable/responsive.bootstrap4.min.css" rel="stylesheet" />
+
 </head>
 <!--end::Head-->
 <!--begin::Body-->
@@ -52,8 +53,10 @@ License: You must have a valid license purchased only from themeforest(the above
     <!--begin::Header Mobile-->
     <div id="kt_header_mobile" class="header-mobile align-items-center header-mobile-fixed">
         <!--begin::Logo-->
-        <a href="index.html">
-            <img alt="Logo" src="~/assets/media/logos/logo-light.png" />
+        <a href="#">
+          
+
+            <img alt="Logo" src="~/Imgs/logoNew.png" />
         </a>
         <!--end::Logo-->
         <!--begin::Toolbar-->
@@ -95,8 +98,8 @@ License: You must have a valid license purchased only from themeforest(the above
                 <!--begin::Brand-->
                 <div class="brand flex-column-auto" id="kt_brand">
                     <!--begin::Logo-->
-                    <a href="index.html" class="brand-logo">
-                        <img alt="Logo" src="~/assets/media/logos/logo-light.png" />
+                    <a href="#" class="brand-logo">
+                        <img alt="Logo" src="~/Imgs/logoNew.png" width="80%" />
                     </a>
                     <!--end::Logo-->
                     <!--begin::Toggle-->
@@ -123,7 +126,7 @@ License: You must have a valid license purchased only from themeforest(the above
                         <!--begin::Menu Nav-->
                         <ul class="menu-nav">
                             <li class="menu-item menu-item-active" aria-haspopup="true">
-                                <a href="index.html" class="menu-link">
+                                <a href="#" class="menu-link">
                                     <span class="svg-icon menu-icon">
                                         <!--begin::Svg Icon | path:assets/media/svg/icons/Design/Layers.svg-->
                                         <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -172,9 +175,9 @@ License: You must have a valid license purchased only from themeforest(the above
                                                     <span></span>
                                                 </i>
                                                 <span class="menu-text">Employees </span>
-                                                <span class="menu-label">
+                                                @*<span class="menu-label">
                                                     <span class="label label-rounded label-primary">6</span>
-                                                </span>
+                                                </span>*@
                                                 <i class="menu-arrow"></i>
                                             </a>
                                             <div class="menu-submenu">
@@ -189,45 +192,14 @@ License: You must have a valid license purchased only from themeforest(the above
                                                         </a>
                                                     </li>
                                                     <li class="menu-item" aria-haspopup="true">
-                                                        <a href="custom/apps/user/list-datatable.html" class="menu-link">
+                                                        <a href="@Url.Action("SearhEmp", "EMPINFOes")" class="menu-link">
                                                             <i class="menu-bullet menu-bullet-dot">
                                                                 <span></span>
                                                             </i>
-                                                            <span class="menu-text">List - Datatable</span>
+                                                            <span class="menu-text">Search Employees</span>
                                                         </a>
                                                     </li>
-                                                    <li class="menu-item" aria-haspopup="true">
-                                                        <a href="custom/apps/user/list-columns-1.html" class="menu-link">
-                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                <span></span>
-                                                            </i>
-                                                            <span class="menu-text">List - Columns 1</span>
-                                                        </a>
-                                                    </li>
-                                                    <li class="menu-item" aria-haspopup="true">
-                                                        <a href="custom/apps/user/list-columns-2.html" class="menu-link">
-                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                <span></span>
-                                                            </i>
-                                                            <span class="menu-text">List - Columns 2</span>
-                                                        </a>
-                                                    </li>
-                                                    <li class="menu-item" aria-haspopup="true">
-                                                        <a href="custom/apps/user/add-user.html" class="menu-link">
-                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                <span></span>
-                                                            </i>
-                                                            <span class="menu-text">Add User</span>
-                                                        </a>
-                                                    </li>
-                                                    <li class="menu-item" aria-haspopup="true">
-                                                        <a href="custom/apps/user/edit-user.html" class="menu-link">
-                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                <span></span>
-                                                            </i>
-                                                            <span class="menu-text">Edit User</span>
-                                                        </a>
-                                                    </li>
+                                    
                                                 </ul>
                                             </div>
                                         </li>
@@ -236,40 +208,30 @@ License: You must have a valid license purchased only from themeforest(the above
                                                 <i class="menu-bullet menu-bullet-line">
                                                     <span></span>
                                                 </i>
-                                                <span class="menu-text">Profile</span>
+                                                <span class="menu-text">Settings</span>
                                                 <i class="menu-arrow"></i>
                                             </a>
                                             <div class="menu-submenu">
                                                 <i class="menu-arrow"></i>
-                                                <ul class="menu-subnav">
-                                                    <li class="menu-item menu-item-submenu" aria-haspopup="true" data-menu-toggle="hover">
-                                                        <a href="javascript:;" class="menu-link menu-toggle">
-                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                <span></span>
-                                                            </i>
-                                                            <span class="menu-text">Profile 1</span>
-                                                            <i class="menu-arrow"></i>
-                                                        </a>
-                                                        <div class="menu-submenu">
-                                                            <i class="menu-arrow"></i>
+          
                                                             <ul class="menu-subnav">
                                                                 <li class="menu-item" aria-haspopup="true">
-                                                                    <a href="custom/apps/profile/profile-1/overview.html" class="menu-link">
+                                                                    <a href="@Url.Action("Index", "LEVEL_PRIVILEGES")" class="menu-link">
                                                                         <i class="menu-bullet menu-bullet-line">
                                                                             <span></span>
                                                                         </i>
-                                                                        <span class="menu-text">Overview</span>
+                                                                        <span class="menu-text">Privileges</span>
                                                                     </a>
                                                                 </li>
                                                                 <li class="menu-item" aria-haspopup="true">
-                                                                    <a href="custom/apps/profile/profile-1/personal-information.html" class="menu-link">
+                                                                    <a href="@Url.Action("Index", "DEDUCTION_MAST")" class="menu-link">
                                                                         <i class="menu-bullet menu-bullet-line">
                                                                             <span></span>
                                                                         </i>
-                                                                        <span class="menu-text">Personal Information</span>
+                                                                        <span class="menu-text">Deduction</span>
                                                                     </a>
                                                                 </li>
-                                                                <li class="menu-item" aria-haspopup="true">
+                                                                @*<li class="menu-item" aria-haspopup="true">
                                                                     <a href="custom/apps/profile/profile-1/account-information.html" class="menu-link">
                                                                         <i class="menu-bullet menu-bullet-line">
                                                                             <span></span>
@@ -292,92 +254,16 @@ License: You must have a valid license purchased only from themeforest(the above
                                                                         </i>
                                                                         <span class="menu-text">Email Settings</span>
                                                                     </a>
-                                                                </li>
+                                                                </li>*@
                                                             </ul>
                                                         </div>
-                                                    </li>
-                                                    <li class="menu-item" aria-haspopup="true">
-                                                        <a href="custom/apps/profile/profile-2.html" class="menu-link">
-                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                <span></span>
-                                                            </i>
-                                                            <span class="menu-text">Profile 2</span>
-                                                        </a>
-                                                    </li>
-                                                    <li class="menu-item" aria-haspopup="true">
-                                                        <a href="custom/apps/profile/profile-3.html" class="menu-link">
-                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                <span></span>
-                                                            </i>
-                                                            <span class="menu-text">Profile 3</span>
-                                                        </a>
-                                                    </li>
-                                                    <li class="menu-item" aria-haspopup="true">
-                                                        <a href="custom/apps/profile/profile-4.html" class="menu-link">
-                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                <span></span>
-                                                            </i>
-                                                            <span class="menu-text">Profile 4</span>
-                                                        </a>
-                                                    </li>
+                                                 
+                                   
                                                 </ul>
                                             </div>
                                         </li>
-                                        <li class="menu-item menu-item-submenu" aria-haspopup="true" data-menu-toggle="hover">
-                                            <a href="javascript:;" class="menu-link menu-toggle">
-                                                <i class="menu-bullet menu-bullet-line">
-                                                    <span></span>
-                                                </i>
-                                                <span class="menu-text">Contacts</span>
-                                                <i class="menu-arrow"></i>
-                                            </a>
-                                            <div class="menu-submenu">
-                                                <i class="menu-arrow"></i>
-                                                <ul class="menu-subnav">
-                                                    <li class="menu-item" aria-haspopup="true">
-                                                        <a href="custom/apps/contacts/list-columns.html" class="menu-link">
-                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                <span></span>
-                                                            </i>
-                                                            <span class="menu-text">List - Columns</span>
-                                                        </a>
-                                                    </li>
-                                                    <li class="menu-item" aria-haspopup="true">
-                                                        <a href="custom/apps/contacts/list-datatable.html" class="menu-link">
-                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                <span></span>
-                                                            </i>
-                                                            <span class="menu-text">List - Datatable</span>
-                                                        </a>
-                                                    </li>
-                                                    <li class="menu-item" aria-haspopup="true">
-                                                        <a href="custom/apps/contacts/view-contact.html" class="menu-link">
-                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                <span></span>
-                                                            </i>
-                                                            <span class="menu-text">View Contact</span>
-                                                        </a>
-                                                    </li>
-                                                    <li class="menu-item" aria-haspopup="true">
-                                                        <a href="custom/apps/contacts/add-contact.html" class="menu-link">
-                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                <span></span>
-                                                            </i>
-                                                            <span class="menu-text">Add Contact</span>
-                                                        </a>
-                                                    </li>
-                                                    <li class="menu-item" aria-haspopup="true">
-                                                        <a href="custom/apps/contacts/edit-contact.html" class="menu-link">
-                                                            <i class="menu-bullet menu-bullet-dot">
-                                                                <span></span>
-                                                            </i>
-                                                            <span class="menu-text">Edit Contact</span>
-                                                        </a>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </li>
-                                        <li class="menu-item menu-item-submenu" aria-haspopup="true" data-menu-toggle="hover">
+                                   </ul>     
+                                        @*<li class="menu-item menu-item-submenu" aria-haspopup="true" data-menu-toggle="hover">
                                             <a href="javascript:;" class="menu-link menu-toggle">
                                                 <i class="menu-bullet menu-bullet-line">
                                                     <span></span>
@@ -836,7 +722,7 @@ License: You must have a valid license purchased only from themeforest(the above
                                                 </span>
                                             </a>
                                         </li>
-                                    </ul>
+                                    </ul>*@
                                 </div>
                             </li>
                             <li class="menu-item menu-item-submenu" aria-haspopup="true" data-menu-toggle="hover">
@@ -3350,7 +3236,7 @@ License: You must have a valid license purchased only from themeforest(the above
                         <!--begin::Header Menu Wrapper-->
                         <div class="header-menu-wrapper header-menu-wrapper-left" id="kt_header_menu_wrapper">
                             <!--begin::Header Menu-->
-                            <div id="kt_header_menu" class="header-menu header-menu-mobile header-menu-layout-default">
+                            @*<div id="kt_header_menu" class="header-menu header-menu-mobile header-menu-layout-default">
                                 <!--begin::Header Nav-->
                                 <ul class="menu-nav">
                                     <li class="menu-item menu-item-open menu-item-here menu-item-submenu menu-item-rel menu-item-open menu-item-here menu-item-active" data-menu-toggle="click" aria-haspopup="true">
@@ -3361,7 +3247,7 @@ License: You must have a valid license purchased only from themeforest(the above
                                         <div class="menu-submenu menu-submenu-classic menu-submenu-left">
                                             <ul class="menu-subnav">
                                                 <li class="menu-item menu-item-active" aria-haspopup="true">
-                                                    <a href="index.html" class="menu-link">
+                                                    <a href="#" class="menu-link">
                                                         <span class="svg-icon menu-icon">
                                                             <!--begin::Svg Icon | path:assets/media/svg/icons/Clothes/Briefcase.svg-->
                                                             <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -3983,7 +3869,7 @@ License: You must have a valid license purchased only from themeforest(the above
                                     </li>
                                 </ul>
                                 <!--end::Header Nav-->
-                            </div>
+                            </div>*@
                             <!--end::Header Menu-->
                         </div>
                         <!--end::Header Menu Wrapper-->
@@ -4268,11 +4154,11 @@ License: You must have a valid license purchased only from themeforest(the above
                             <!--begin::Languages-->
                             <div class="dropdown">
                                 <!--begin::Toggle-->
-                                <div class="topbar-item" data-toggle="dropdown" data-offset="10px,0px">
+                                @*<div class="topbar-item" data-toggle="dropdown" data-offset="10px,0px">
                                     <div class="btn btn-icon btn-clean btn-dropdown btn-lg mr-1">
                                         <img class="h-20px w-20px rounded-sm" src="~/assets/media/svg/flags/226-united-states.svg" alt="" />
                                     </div>
-                                </div>
+                                </div>*@
                                 <!--end::Toggle-->
                                 <!--begin::Dropdown-->
                                 <div class="dropdown-menu p-0 m-0 dropdown-menu-anim-up dropdown-menu-sm dropdown-menu-right">
@@ -4337,8 +4223,9 @@ License: You must have a valid license purchased only from themeforest(the above
                             <!--begin::User-->
                             <div class="topbar-item">
                                 <div class="btn btn-icon btn-icon-mobile w-auto btn-clean d-flex align-items-center btn-lg px-2" id="kt_quick_user_toggle">
-                                    <span class="text-muted font-weight-bold font-size-base d-none d-md-inline mr-1">Hi,</span>
-                                    <span class="text-dark-50 font-weight-bolder font-size-base d-none d-md-inline mr-3">Sean</span>
+                                    @*<span class="text-muted font-weight-bold font-size-base d-none d-md-inline mr-1">Hi,</span>*@
+                                    <span class="text-dark-50 font-weight-bolder font-size-base d-none d-md-inline mr-3">@User.GetFullName()
+                                      </span>
                                     <span class="symbol symbol-lg-35 symbol-25 symbol-light-success">
                                         <span class="symbol-label font-size-h5 font-weight-bold">S</span>
                                     </span>
@@ -4357,7 +4244,7 @@ License: You must have a valid license purchased only from themeforest(the above
                     <div class="subheader py-2 py-lg-4 subheader-solid" id="kt_subheader">
                         <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
                             <!--begin::Info-->
-                            <div class="d-flex align-items-center flex-wrap mr-2">
+                            @*<div class="d-flex align-items-center flex-wrap mr-2">
                                 <!--begin::Page Title-->
                                 <h5 class="text-dark font-weight-bold mt-2 mb-2 mr-5">Dashboard</h5>
                                 <!--end::Page Title-->
@@ -4366,7 +4253,7 @@ License: You must have a valid license purchased only from themeforest(the above
                                 <span class="text-muted font-weight-bold mr-4">#XRS-45670</span>
                                 <a href="#" class="btn btn-light-warning font-weight-bolder btn-sm">Add New</a>
                                 <!--end::Actions-->
-                            </div>
+                            </div>*@
                             <!--end::Info-->
                             <!--begin::Toolbar-->
                             <div class="d-flex align-items-center">
@@ -4543,8 +4430,8 @@ License: You must have a valid license purchased only from themeforest(the above
                     <i class="symbol-badge bg-success"></i>
                 </div>
                 <div class="d-flex flex-column">
-                    <a href="#" class="font-weight-bold font-size-h5 text-dark-75 text-hover-primary">James Jones</a>
-                    <div class="text-muted mt-1">Application Developer</div>
+                    <a href="#" class="font-weight-bold font-size-h5 text-dark-75 text-hover-primary">@User.GetFullName()</a>
+                    <div class="text-muted mt-1"></div>
                     <div class="navi mt-2">
                         <a href="#" class="navi-item">
                             <span class="navi-link p-0 pb-2">
@@ -5802,7 +5689,7 @@ License: You must have a valid license purchased only from themeforest(the above
                     </div>
                     <div class="overlay-layer">
                         <a href="../../demo1/dist" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">Default</a>
-                        <a href="https://preview.keenthemes.com/metronic/demo1/rtl/index.html" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
+                        <a href="https://preview.keenthemes.com/metronic/demo1/rtl/#" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
                     </div>
                 </div>
                 <h5 class="font-weight-bold mb-4 text-center">Demo 2</h5>
@@ -5812,7 +5699,7 @@ License: You must have a valid license purchased only from themeforest(the above
                     </div>
                     <div class="overlay-layer">
                         <a href="../../demo2/dist" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">Default</a>
-                        <a href="https://preview.keenthemes.com/metronic/demo2/rtl/index.html" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
+                        <a href="https://preview.keenthemes.com/metronic/demo2/rtl/#" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
                     </div>
                 </div>
                 <h5 class="font-weight-bold mb-4 text-center">Demo 3</h5>
@@ -5822,7 +5709,7 @@ License: You must have a valid license purchased only from themeforest(the above
                     </div>
                     <div class="overlay-layer">
                         <a href="../../demo3/dist" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">Default</a>
-                        <a href="https://preview.keenthemes.com/metronic/demo3/rtl/index.html" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
+                        <a href="https://preview.keenthemes.com/metronic/demo3/rtl/#" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
                     </div>
                 </div>
                 <h5 class="font-weight-bold mb-4 text-center">Demo 4</h5>
@@ -5832,7 +5719,7 @@ License: You must have a valid license purchased only from themeforest(the above
                     </div>
                     <div class="overlay-layer">
                         <a href="../../demo4/dist" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">Default</a>
-                        <a href="https://preview.keenthemes.com/metronic/demo4/rtl/index.html" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
+                        <a href="https://preview.keenthemes.com/metronic/demo4/rtl/#" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
                     </div>
                 </div>
                 <h5 class="font-weight-bold mb-4 text-center">Demo 5</h5>
@@ -5842,7 +5729,7 @@ License: You must have a valid license purchased only from themeforest(the above
                     </div>
                     <div class="overlay-layer">
                         <a href="../../demo5/dist" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">Default</a>
-                        <a href="https://preview.keenthemes.com/metronic/demo5/rtl/index.html" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
+                        <a href="https://preview.keenthemes.com/metronic/demo5/rtl/#" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
                     </div>
                 </div>
                 <h5 class="font-weight-bold mb-4 text-center">Demo 6</h5>
@@ -5852,7 +5739,7 @@ License: You must have a valid license purchased only from themeforest(the above
                     </div>
                     <div class="overlay-layer">
                         <a href="../../demo6/dist" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">Default</a>
-                        <a href="https://preview.keenthemes.com/metronic/demo6/rtl/index.html" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
+                        <a href="https://preview.keenthemes.com/metronic/demo6/rtl/#" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
                     </div>
                 </div>
                 <h5 class="font-weight-bold mb-4 text-center">Demo 7</h5>
@@ -5862,7 +5749,7 @@ License: You must have a valid license purchased only from themeforest(the above
                     </div>
                     <div class="overlay-layer">
                         <a href="../../demo7/dist" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">Default</a>
-                        <a href="https://preview.keenthemes.com/metronic/demo7/rtl/index.html" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
+                        <a href="https://preview.keenthemes.com/metronic/demo7/rtl/#" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
                     </div>
                 </div>
                 <h5 class="font-weight-bold mb-4 text-center">Demo 8</h5>
@@ -5872,7 +5759,7 @@ License: You must have a valid license purchased only from themeforest(the above
                     </div>
                     <div class="overlay-layer">
                         <a href="../../demo8/dist" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">Default</a>
-                        <a href="https://preview.keenthemes.com/metronic/demo8/rtl/index.html" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
+                        <a href="https://preview.keenthemes.com/metronic/demo8/rtl/#" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
                     </div>
                 </div>
                 <h5 class="font-weight-bold mb-4 text-center">Demo 9</h5>
@@ -5882,7 +5769,7 @@ License: You must have a valid license purchased only from themeforest(the above
                     </div>
                     <div class="overlay-layer">
                         <a href="../../demo9/dist" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">Default</a>
-                        <a href="https://preview.keenthemes.com/metronic/demo9/rtl/index.html" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
+                        <a href="https://preview.keenthemes.com/metronic/demo9/rtl/#" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
                     </div>
                 </div>
                 <h5 class="font-weight-bold mb-4 text-center">Demo 10</h5>
@@ -5892,7 +5779,7 @@ License: You must have a valid license purchased only from themeforest(the above
                     </div>
                     <div class="overlay-layer">
                         <a href="../../demo10/dist" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">Default</a>
-                        <a href="https://preview.keenthemes.com/metronic/demo10/rtl/index.html" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
+                        <a href="https://preview.keenthemes.com/metronic/demo10/rtl/#" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
                     </div>
                 </div>
                 <h5 class="font-weight-bold mb-4 text-center">Demo 11</h5>
@@ -5902,7 +5789,7 @@ License: You must have a valid license purchased only from themeforest(the above
                     </div>
                     <div class="overlay-layer">
                         <a href="../../demo11/dist" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">Default</a>
-                        <a href="https://preview.keenthemes.com/metronic/demo11/rtl/index.html" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
+                        <a href="https://preview.keenthemes.com/metronic/demo11/rtl/#" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
                     </div>
                 </div>
                 <h5 class="font-weight-bold mb-4 text-center">Demo 12</h5>
@@ -5912,7 +5799,7 @@ License: You must have a valid license purchased only from themeforest(the above
                     </div>
                     <div class="overlay-layer">
                         <a href="../../demo12/dist" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">Default</a>
-                        <a href="https://preview.keenthemes.com/metronic/demo12/rtl/index.html" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
+                        <a href="https://preview.keenthemes.com/metronic/demo12/rtl/#" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
                     </div>
                 </div>
                 <h5 class="font-weight-bold mb-4 text-center">Demo 13</h5>
@@ -5922,7 +5809,7 @@ License: You must have a valid license purchased only from themeforest(the above
                     </div>
                     <div class="overlay-layer">
                         <a href="../../demo13/dist" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">Default</a>
-                        <a href="https://preview.keenthemes.com/metronic/demo13/rtl/index.html" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
+                        <a href="https://preview.keenthemes.com/metronic/demo13/rtl/#" class="btn btn-white btn-text-primary btn-hover-primary font-weight-boldest text-center min-w-75px shadow" target="_blank">RTL Version</a>
                     </div>
                 </div>
                 <h5 class="font-weight-bold mb-4 text-center">Demo 14</h5>
@@ -6122,6 +6009,8 @@ License: You must have a valid license purchased only from themeforest(the above
     <script src="~/assets/plugins/datatable/js/vfs_fonts.js"></script>
     <script src="~/assets/plugins/datatable/js/buttons.html5.min.js"></script>
     <script src="~/assets/plugins/datatable/js/buttons.print.min.js"></script>
+    
+    <script src="~/Scripts/moment.min.js"></script>
 </body>
 <!--end::Body-->
 </html>

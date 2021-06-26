@@ -1,4 +1,4 @@
-﻿using Present.Models;
+﻿//using Present.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -34,8 +34,8 @@ namespace Present.BLL
     }
     public class EmpReport
     {
-        public Pr_Report_Details_Result Report_Details { get; set; }
-        public  List<Pr_Report_Details_Result> Report_DetailsList { get; set; }
+        //public Pr_Report_Details_Result Report_Details { get; set; }
+        //public  List<Pr_Report_Details_Result> Report_DetailsList { get; set; }
          public TotalDetails Report_Total { get; set; }
         public EmpInfo EmpInfo { get; set; }
     }

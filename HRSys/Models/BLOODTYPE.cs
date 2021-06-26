@@ -14,16 +14,7 @@ namespace HRSys.Models
     
     public partial class BLOODTYPE
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public BLOODTYPE()
-        {
-            this.EMPINFOes = new HashSet<EMPINFO>();
-        }
-    
         public int BLOODTYPEID { get; set; }
         public string BLOODTYPE1 { get; set; }
-    
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<EMPINFO> EMPINFOes { get; set; }
     }
 }

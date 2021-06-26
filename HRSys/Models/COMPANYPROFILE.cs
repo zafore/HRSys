@@ -24,7 +24,6 @@ namespace HRSys.Models
             this.CONFIRMED_SALARIES = new HashSet<CONFIRMED_SALARIES>();
             this.COURSE_DETAILS = new HashSet<COURSE_DETAILS>();
             this.CURRENCies = new HashSet<CURRENCY>();
-            this.DEDUCTION_MAST = new HashSet<DEDUCTION_MAST>();
             this.DIVISIONs = new HashSet<DIVISION>();
             this.EMP_CERTIFICATE = new HashSet<EMP_CERTIFICATE>();
             this.GRADE_LEVEL = new HashSet<GRADE_LEVEL>();
@@ -62,8 +61,6 @@ namespace HRSys.Models
         public virtual ICollection<COURSE_DETAILS> COURSE_DETAILS { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CURRENCY> CURRENCies { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<DEDUCTION_MAST> DEDUCTION_MAST { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<DIVISION> DIVISIONs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

@@ -17,7 +17,6 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public GRADE_LEVEL()
         {
-            this.DEDUCTION_AMOUNT = new HashSet<DEDUCTION_AMOUNT>();
             this.EMPLOYEMENTs = new HashSet<EMPLOYEMENT>();
             this.EMPLOYEMENTs1 = new HashSet<EMPLOYEMENT>();
             this.EMPLOYMENT_HISTORY = new HashSet<EMPLOYMENT_HISTORY>();
@@ -37,8 +36,6 @@ namespace HRSys.Models
         public Nullable<System.DateTime> AC_UPDATE_DATE { get; set; }
     
         public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<DEDUCTION_AMOUNT> DEDUCTION_AMOUNT { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMPLOYEMENT> EMPLOYEMENTs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

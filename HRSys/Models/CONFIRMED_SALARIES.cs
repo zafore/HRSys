@@ -35,7 +35,6 @@ namespace HRSys.Models
     
         public virtual BANK_ACCOUNT BANK_ACCOUNT { get; set; }
         public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }
-        public virtual DEDUCTION_AMOUNT DEDUCTION_AMOUNT { get; set; }
         public virtual EMP_LOANS EMP_LOANS { get; set; }
         public virtual EMPLOYEMENT EMPLOYEMENT { get; set; }
     }

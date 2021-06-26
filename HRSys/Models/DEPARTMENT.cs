@@ -17,6 +17,7 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public DEPARTMENT()
         {
+            this.EMPLOYEMENTs = new HashSet<EMPLOYEMENT>();
             this.JOB_DESCRIPTION = new HashSet<JOB_DESCRIPTION>();
             this.UNITS = new HashSet<UNIT>();
         }
@@ -29,6 +30,8 @@ namespace HRSys.Models
         public Nullable<System.DateTime> DEPT_CRE_DATE { get; set; }
     
         public virtual DIVISION DIVISION { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<EMPLOYEMENT> EMPLOYEMENTs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<JOB_DESCRIPTION> JOB_DESCRIPTION { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

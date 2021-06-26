@@ -57,7 +57,6 @@ namespace HRSys.Models
         public virtual ICollection<DIVISION> DIVISIONs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMP_BANK_ACCOUNT> EMP_BANK_ACCOUNT { get; set; }
-        public virtual EMPINFO EMPINFO { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMPLOYMENT_HISTORY> EMPLOYMENT_HISTORY { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

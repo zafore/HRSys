@@ -12,6 +12,8 @@ namespace HRSys.Models
     using System;
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
+    using System.Data.Entity.Core.Objects;
+    using System.Linq;
     
     public partial class saudicor_HREntities : DbContext
     {
@@ -41,13 +43,13 @@ namespace HRSys.Models
         public virtual DbSet<COURSE_DETAILS> COURSE_DETAILS { get; set; }
         public virtual DbSet<COURSE_NAME> COURSE_NAME { get; set; }
         public virtual DbSet<CURRENCY> CURRENCies { get; set; }
-        public virtual DbSet<DEDUCTION_AMOUNT> DEDUCTION_AMOUNT { get; set; }
         public virtual DbSet<DEDUCTION_MAST> DEDUCTION_MAST { get; set; }
         public virtual DbSet<DEPARTMENT> DEPARTMENTs { get; set; }
         public virtual DbSet<DIVISION> DIVISIONs { get; set; }
         public virtual DbSet<EMP_BANK_ACCOUNT> EMP_BANK_ACCOUNT { get; set; }
         public virtual DbSet<EMP_CERTIFICATE> EMP_CERTIFICATE { get; set; }
         public virtual DbSet<EMP_COURSE> EMP_COURSE { get; set; }
+        public virtual DbSet<Emp_DEDUCTION> Emp_DEDUCTION { get; set; }
         public virtual DbSet<EMP_LOANS> EMP_LOANS { get; set; }
         public virtual DbSet<EMP_RESIGNATION> EMP_RESIGNATION { get; set; }
         public virtual DbSet<EMP_SALARY_PROCESS> EMP_SALARY_PROCESS { get; set; }
@@ -70,8 +72,177 @@ namespace HRSys.Models
         public virtual DbSet<TRAINER> TRAINERS { get; set; }
         public virtual DbSet<UNIT> UNITS { get; set; }
         public virtual DbSet<USERACCOUNT> USERACCOUNTs { get; set; }
+        public virtual DbSet<Emp_Privilege_Master> Emp_Privilege_Master { get; set; }
+        public virtual DbSet<Emp_Privilege_Temp> Emp_Privilege_Temp { get; set; }
         public virtual DbSet<GENDER> GENDERs { get; set; }
         public virtual DbSet<MINISTRYCARDTYPE> MINISTRYCARDTYPEs { get; set; }
         public virtual DbSet<Nationality> Nationalities { get; set; }
+        public virtual DbSet<Temp> Temps { get; set; }
+    
+        public virtual int sp_upgraddiagrams()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_upgraddiagrams");
+        }
+    
+        [DbFunction("saudicor_HREntities", "Fn_Emp_Info")]
+        public virtual IQueryable<Fn_Emp_Info_Result> Fn_Emp_Info()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fn_Emp_Info_Result>("[saudicor_HREntities].[Fn_Emp_Info]()");
+        }
+    
+        public virtual ObjectResult<Pr_Search_Emp_Result> Pr_Search_Emp(string name, string mINISTRYCARDNO, string eMPLOYEE_NO, Nullable<int> dEPT_ID, Nullable<int> jOB_DESCRIPTION_ID, Nullable<int> nationality_Id, Nullable<System.DateTime> fMINISTRYCARDNO_Expire, Nullable<System.DateTime> tMINISTRYCARDNO_Expire, Nullable<int> mINISTRYCARDTYPE_Id, string userId, Nullable<System.DateTime> fEMPLOYMENT_DATE, Nullable<System.DateTime> tEMPLOYMENT_DATE, Nullable<int> eMPID, Nullable<int> gENDER_ID)
+        {
+            var nameParameter = name != null ?
+                new ObjectParameter("Name", name) :
+                new ObjectParameter("Name", typeof(string));
+    
+            var mINISTRYCARDNOParameter = mINISTRYCARDNO != null ?
+                new ObjectParameter("MINISTRYCARDNO", mINISTRYCARDNO) :
+                new ObjectParameter("MINISTRYCARDNO", typeof(string));
+    
+            var eMPLOYEE_NOParameter = eMPLOYEE_NO != null ?
+                new ObjectParameter("EMPLOYEE_NO", eMPLOYEE_NO) :
+                new ObjectParameter("EMPLOYEE_NO", typeof(string));
+    
+            var dEPT_IDParameter = dEPT_ID.HasValue ?
+                new ObjectParameter("DEPT_ID", dEPT_ID) :
+                new ObjectParameter("DEPT_ID", typeof(int));
+    
+            var jOB_DESCRIPTION_IDParameter = jOB_DESCRIPTION_ID.HasValue ?
+                new ObjectParameter("JOB_DESCRIPTION_ID", jOB_DESCRIPTION_ID) :
+                new ObjectParameter("JOB_DESCRIPTION_ID", typeof(int));
+    
+            var nationality_IdParameter = nationality_Id.HasValue ?
+                new ObjectParameter("Nationality_Id", nationality_Id) :
+                new ObjectParameter("Nationality_Id", typeof(int));
+    
+            var fMINISTRYCARDNO_ExpireParameter = fMINISTRYCARDNO_Expire.HasValue ?
+                new ObjectParameter("FMINISTRYCARDNO_Expire", fMINISTRYCARDNO_Expire) :
+                new ObjectParameter("FMINISTRYCARDNO_Expire", typeof(System.DateTime));
+    
+            var tMINISTRYCARDNO_ExpireParameter = tMINISTRYCARDNO_Expire.HasValue ?
+                new ObjectParameter("TMINISTRYCARDNO_Expire", tMINISTRYCARDNO_Expire) :
+                new ObjectParameter("TMINISTRYCARDNO_Expire", typeof(System.DateTime));
+    
+            var mINISTRYCARDTYPE_IdParameter = mINISTRYCARDTYPE_Id.HasValue ?
+                new ObjectParameter("MINISTRYCARDTYPE_Id", mINISTRYCARDTYPE_Id) :
+                new ObjectParameter("MINISTRYCARDTYPE_Id", typeof(int));
+    
+            var userIdParameter = userId != null ?
+                new ObjectParameter("UserId", userId) :
+                new ObjectParameter("UserId", typeof(string));
+    
+            var fEMPLOYMENT_DATEParameter = fEMPLOYMENT_DATE.HasValue ?
+                new ObjectParameter("FEMPLOYMENT_DATE", fEMPLOYMENT_DATE) :
+                new ObjectParameter("FEMPLOYMENT_DATE", typeof(System.DateTime));
+    
+            var tEMPLOYMENT_DATEParameter = tEMPLOYMENT_DATE.HasValue ?
+                new ObjectParameter("TEMPLOYMENT_DATE", tEMPLOYMENT_DATE) :
+                new ObjectParameter("TEMPLOYMENT_DATE", typeof(System.DateTime));
+    
+            var eMPIDParameter = eMPID.HasValue ?
+                new ObjectParameter("EMPID", eMPID) :
+                new ObjectParameter("EMPID", typeof(int));
+    
+            var gENDER_IDParameter = gENDER_ID.HasValue ?
+                new ObjectParameter("GENDER_ID", gENDER_ID) :
+                new ObjectParameter("GENDER_ID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Search_Emp_Result>("Pr_Search_Emp", nameParameter, mINISTRYCARDNOParameter, eMPLOYEE_NOParameter, dEPT_IDParameter, jOB_DESCRIPTION_IDParameter, nationality_IdParameter, fMINISTRYCARDNO_ExpireParameter, tMINISTRYCARDNO_ExpireParameter, mINISTRYCARDTYPE_IdParameter, userIdParameter, fEMPLOYMENT_DATEParameter, tEMPLOYMENT_DATEParameter, eMPIDParameter, gENDER_IDParameter);
+        }
+    
+        public virtual ObjectResult<Pr_Add_EMPLOYEMENT_Result> Pr_Add_EMPLOYEMENT(Nullable<int> jOB_DESCRIPTION_ID, Nullable<int> dEPT_ID, Nullable<System.DateTime> eMPLOYMENT_DATE, Nullable<int> eMPID, string userId)
+        {
+            var jOB_DESCRIPTION_IDParameter = jOB_DESCRIPTION_ID.HasValue ?
+                new ObjectParameter("JOB_DESCRIPTION_ID", jOB_DESCRIPTION_ID) :
+                new ObjectParameter("JOB_DESCRIPTION_ID", typeof(int));
+    
+            var dEPT_IDParameter = dEPT_ID.HasValue ?
+                new ObjectParameter("DEPT_ID", dEPT_ID) :
+                new ObjectParameter("DEPT_ID", typeof(int));
+    
+            var eMPLOYMENT_DATEParameter = eMPLOYMENT_DATE.HasValue ?
+                new ObjectParameter("EMPLOYMENT_DATE", eMPLOYMENT_DATE) :
+                new ObjectParameter("EMPLOYMENT_DATE", typeof(System.DateTime));
+    
+            var eMPIDParameter = eMPID.HasValue ?
+                new ObjectParameter("EMPID", eMPID) :
+                new ObjectParameter("EMPID", typeof(int));
+    
+            var userIdParameter = userId != null ?
+                new ObjectParameter("UserId", userId) :
+                new ObjectParameter("UserId", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Add_EMPLOYEMENT_Result>("Pr_Add_EMPLOYEMENT", jOB_DESCRIPTION_IDParameter, dEPT_IDParameter, eMPLOYMENT_DATEParameter, eMPIDParameter, userIdParameter);
+        }
+    
+        public virtual ObjectResult<Pr_Get_Employement_Result> Pr_Get_Employement(Nullable<int> eMPID)
+        {
+            var eMPIDParameter = eMPID.HasValue ?
+                new ObjectParameter("EMPID", eMPID) :
+                new ObjectParameter("EMPID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Get_Employement_Result>("Pr_Get_Employement", eMPIDParameter);
+        }
+    
+        public virtual ObjectResult<Pr_Add_Privilege_Master_Result> Pr_Add_Privilege_Master(Nullable<int> pRIVILEGE_ID, Nullable<int> eMPID, Nullable<decimal> privilege_AMOUNT, string userId)
+        {
+            var pRIVILEGE_IDParameter = pRIVILEGE_ID.HasValue ?
+                new ObjectParameter("PRIVILEGE_ID", pRIVILEGE_ID) :
+                new ObjectParameter("PRIVILEGE_ID", typeof(int));
+    
+            var eMPIDParameter = eMPID.HasValue ?
+                new ObjectParameter("EMPID", eMPID) :
+                new ObjectParameter("EMPID", typeof(int));
+    
+            var privilege_AMOUNTParameter = privilege_AMOUNT.HasValue ?
+                new ObjectParameter("Privilege_AMOUNT", privilege_AMOUNT) :
+                new ObjectParameter("Privilege_AMOUNT", typeof(decimal));
+    
+            var userIdParameter = userId != null ?
+                new ObjectParameter("UserId", userId) :
+                new ObjectParameter("UserId", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Add_Privilege_Master_Result>("Pr_Add_Privilege_Master", pRIVILEGE_IDParameter, eMPIDParameter, privilege_AMOUNTParameter, userIdParameter);
+        }
+    
+        public virtual ObjectResult<Pr_Get_Emp_Privilege_Master_Result> Pr_Get_Emp_Privilege_Master(Nullable<int> eMPID)
+        {
+            var eMPIDParameter = eMPID.HasValue ?
+                new ObjectParameter("EMPID", eMPID) :
+                new ObjectParameter("EMPID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Get_Emp_Privilege_Master_Result>("Pr_Get_Emp_Privilege_Master", eMPIDParameter);
+        }
+    
+        public virtual ObjectResult<Pr_Add_Emp_DEDUCTION_Result> Pr_Add_Emp_DEDUCTION(Nullable<int> eMPID, Nullable<int> dEDUCTION_MAST_Id, string cR_USERID, Nullable<decimal> dED_AMOUNT)
+        {
+            var eMPIDParameter = eMPID.HasValue ?
+                new ObjectParameter("EMPID", eMPID) :
+                new ObjectParameter("EMPID", typeof(int));
+    
+            var dEDUCTION_MAST_IdParameter = dEDUCTION_MAST_Id.HasValue ?
+                new ObjectParameter("DEDUCTION_MAST_Id", dEDUCTION_MAST_Id) :
+                new ObjectParameter("DEDUCTION_MAST_Id", typeof(int));
+    
+            var cR_USERIDParameter = cR_USERID != null ?
+                new ObjectParameter("CR_USERID", cR_USERID) :
+                new ObjectParameter("CR_USERID", typeof(string));
+    
+            var dED_AMOUNTParameter = dED_AMOUNT.HasValue ?
+                new ObjectParameter("DED_AMOUNT", dED_AMOUNT) :
+                new ObjectParameter("DED_AMOUNT", typeof(decimal));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Add_Emp_DEDUCTION_Result>("Pr_Add_Emp_DEDUCTION", eMPIDParameter, dEDUCTION_MAST_IdParameter, cR_USERIDParameter, dED_AMOUNTParameter);
+        }
+    
+        public virtual ObjectResult<Pr_Get_Emp_DEDUCTION_Result> Pr_Get_Emp_DEDUCTION(Nullable<int> eMPID)
+        {
+            var eMPIDParameter = eMPID.HasValue ?
+                new ObjectParameter("EMPID", eMPID) :
+                new ObjectParameter("EMPID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Get_Emp_DEDUCTION_Result>("Pr_Get_Emp_DEDUCTION", eMPIDParameter);
+        }
     }
 }

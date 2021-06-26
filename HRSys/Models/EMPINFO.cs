@@ -17,13 +17,14 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public EMPINFO()
         {
-            this.AspNetUsers = new HashSet<AspNetUser>();
             this.BANK_ACCOUNT = new HashSet<BANK_ACCOUNT>();
             this.EMP_BANK_ACCOUNT = new HashSet<EMP_BANK_ACCOUNT>();
             this.EMP_CERTIFICATE = new HashSet<EMP_CERTIFICATE>();
+            this.Emp_DEDUCTION = new HashSet<Emp_DEDUCTION>();
+            this.Emp_Privilege_Master = new HashSet<Emp_Privilege_Master>();
+            this.Emp_Privilege_Temp = new HashSet<Emp_Privilege_Temp>();
             this.EMPLOYEMENTs = new HashSet<EMPLOYEMENT>();
             this.EMPLOYMENT_HISTORY = new HashSet<EMPLOYMENT_HISTORY>();
-            this.USERACCOUNTs = new HashSet<USERACCOUNT>();
         }
     
         public int EMPID { get; set; }
@@ -50,16 +51,22 @@ namespace HRSys.Models
         public string Relative_Person_One_Tel { get; set; }
         public string Relative_Person_Two_Tel { get; set; }
         public Nullable<int> GENDER_ID { get; set; }
+        public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
+        public string Cr_UserId { get; set; }
+        public Nullable<System.DateTime> Cr_Date { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<AspNetUser> AspNetUsers { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<BANK_ACCOUNT> BANK_ACCOUNT { get; set; }
-        public virtual BLOODTYPE BLOODTYPE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMP_BANK_ACCOUNT> EMP_BANK_ACCOUNT { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMP_CERTIFICATE> EMP_CERTIFICATE { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Emp_DEDUCTION> Emp_DEDUCTION { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Emp_Privilege_Master> Emp_Privilege_Master { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Emp_Privilege_Temp> Emp_Privilege_Temp { get; set; }
         public virtual GENDER GENDER { get; set; }
         public virtual MINISTRYCARDTYPE MINISTRYCARDTYPE { get; set; }
         public virtual Nationality Nationality { get; set; }
@@ -67,7 +74,5 @@ namespace HRSys.Models
         public virtual ICollection<EMPLOYEMENT> EMPLOYEMENTs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMPLOYMENT_HISTORY> EMPLOYMENT_HISTORY { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<USERACCOUNT> USERACCOUNTs { get; set; }
     }
 }

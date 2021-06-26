@@ -65,7 +65,7 @@
           <Property Name="LockoutEnabled" Type="bit" Nullable="false" />
           <Property Name="AccessFailedCount" Type="int" Nullable="false" />
           <Property Name="UserName" Type="nvarchar" MaxLength="256" Nullable="false" />
-          <Property Name="EMPID" Type="int" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="BANK_ACCOUNT">
           <Key>
@@ -205,38 +205,16 @@
           <Property Name="Cr_Date" Type="date" />
           <Property Name="Cr_UserId" Type="int" />
         </EntityType>
-        <EntityType Name="DEDUCTION_AMOUNT">
-          <Key>
-            <PropertyRef Name="DEDUCTION_AMOUNT_ID" />
-          </Key>
-          <Property Name="DEDUCTION_AMOUNT_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="ACNO" Type="int" />
-          <Property Name="DED_CODE" Type="int" />
-          <Property Name="IS_USED" Type="bit" />
-          <Property Name="CR_DATE" Type="date" />
-          <Property Name="CR_USERID" Type="int" />
-          <Property Name="UPDATE_DATE" Type="date" />
-          <Property Name="UPDATE_USERID" Type="int" />
-          <Property Name="COMPID" Type="int" />
-          <Property Name="DED_AMOUNT" Type="decimal" Precision="18" Scale="2" />
-          <Property Name="MONTHLE" Type="bit" />
-        </EntityType>
         <EntityType Name="DEDUCTION_MAST">
           <Key>
-            <PropertyRef Name="DED_CODE" />
+            <PropertyRef Name="DEDUCTION_MAST_Id" />
           </Key>
-          <Property Name="DED_COMP_CODE" Type="int" Nullable="false" />
-          <Property Name="DED_CODE" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="DED_NAME" Type="varchar" MaxLength="50" />
-          <Property Name="DED_DESC" Type="varchar" MaxLength="50" />
-          <Property Name="DED_STATUS_ID" Type="int" />
-          <Property Name="DED_CRE_UID" Type="int" />
-          <Property Name="DED_CRE_DATE" Type="date" />
-          <Property Name="DED_UPD_UID" Type="int" />
-          <Property Name="DED_UPD_DATE" Type="date" />
-          <Property Name="EMP_PERCENTAGE" Type="int" />
-          <Property Name="COMP_PERCENTAGE" Type="int" />
-          <Property Name="CompId" Type="int" />
+          <Property Name="DEDUCTION_MAST_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DEDUCTION_MAST_NAME" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DEDUCTION_MAST_DESC" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="DEDUCTION_MAST_STATUS_ID" Type="bit" Nullable="false" />
+          <Property Name="Cr_UserId" Type="nvarchar" MaxLength="128" />
+          <Property Name="Cr_Date" Type="datetime" />
         </EntityType>
         <EntityType Name="DEPARTMENT">
           <Key>
@@ -305,6 +283,18 @@
           <Property Name="UPDATE_USERID" Type="int" />
           <Property Name="COURSE_DEGREE" Type="varchar" MaxLength="50" />
           <Property Name="ATTACH_FILE" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Emp_DEDUCTION">
+          <Key>
+            <PropertyRef Name="DEDUCTION_AMOUNT_ID" />
+          </Key>
+          <Property Name="DEDUCTION_AMOUNT_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EMPID" Type="int" Nullable="false" />
+          <Property Name="DEDUCTION_MAST_Id" Type="int" Nullable="false" />
+          <Property Name="IS_USED" Type="bit" Nullable="false" />
+          <Property Name="CR_DATE" Type="datetime" Nullable="false" />
+          <Property Name="CR_USERID" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="DED_AMOUNT" Type="money" Nullable="false" />
         </EntityType>
         <EntityType Name="EMP_LOANS">
           <Key>
@@ -376,6 +366,9 @@
           <Property Name="Relative_Person_One_Tel" Type="varchar" MaxLength="50" />
           <Property Name="Relative_Person_Two_Tel" Type="varchar" MaxLength="50" />
           <Property Name="GENDER_ID" Type="int" />
+          <Property Name="EMPLOYMENT_DATE" Type="date" />
+          <Property Name="Cr_UserId" Type="nvarchar" MaxLength="128" />
+          <Property Name="Cr_Date" Type="datetime" />
         </EntityType>
         <EntityType Name="EMPLOYEMENT">
           <Key>
@@ -384,14 +377,15 @@
           <Property Name="EMPLOYEMENT_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="EMPID" Type="int" />
           <Property Name="ACNO" Type="int" />
-          <Property Name="CR_DATE" Type="date" />
-          <Property Name="CR_USERID" Type="int" />
+          <Property Name="CR_DATE" Type="datetime" />
+          <Property Name="CR_USERID" Type="nvarchar" MaxLength="128" />
           <Property Name="UPDATE_DATE" Type="date" />
           <Property Name="UPDATE_USER" Type="int" />
           <Property Name="IS_USED" Type="bit" />
           <Property Name="EMPLOYMENT_STATUS_ID" Type="int" />
           <Property Name="JOB_DESCRIPTION_ID" Type="int" />
           <Property Name="EMPLOYMENT_DATE" Type="date" />
+          <Property Name="DEPT_ID" Type="int" />
         </EntityType>
         <EntityType Name="EMPLOYMENT_HISTORY">
           <Key>
@@ -599,6 +593,34 @@
           <Property Name="EMPID" Type="int" />
           <Property Name="ISOP" Type="bit" />
         </EntityType>
+        <EntityType Name="Emp_Privilege_Master">
+          <Key>
+            <PropertyRef Name="Emp_Privilege_Id" />
+          </Key>
+          <Property Name="Emp_Privilege_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PRIVILEGE_ID" Type="int" Nullable="false" />
+          <Property Name="EMPID" Type="int" Nullable="false" />
+          <Property Name="Privilege_AMOUNT" Type="money" Nullable="false" />
+          <Property Name="Cr_Date" Type="datetime" Nullable="false" />
+          <Property Name="Emp_Privilege_InUse" Type="bit" Nullable="false" />
+          <Property Name="Cr_UserId" Type="nvarchar" MaxLength="128" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Emp_Privilege_Temp">
+          <Key>
+            <PropertyRef Name="Emp_Privilege_Temp_Id" />
+          </Key>
+          <Property Name="Emp_Privilege_Temp_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PRIVILEGE_ID" Type="int" Nullable="false" />
+          <Property Name="EMPID" Type="int" Nullable="false" />
+          <Property Name="Privilege_Temp_AMOUNT" Type="money" Nullable="false" />
+          <Property Name="Cr_Date" Type="datetime" Nullable="false" />
+          <Property Name="Cr_UserId" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="Emp_Privilege_InUse" Type="bit" Nullable="false" />
+          <Property Name="Emp_Privilege_Finshed" Type="bit" Nullable="false" />
+          <Property Name="For_Month" Type="int" Nullable="false" />
+          <Property Name="For_year" Type="int" Nullable="false" />
+          <Property Name="Emp_Privilege_Temp_Note" Type="text" />
+        </EntityType>
         <EntityType Name="GENDER">
           <Key>
             <PropertyRef Name="GENDER_ID" />
@@ -621,18 +643,16 @@
           <Property Name="Nationality_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Nationality_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
-        <Association Name="FK_AspNetUsers_EMPINFO">
-          <End Role="EMPINFO" Type="Self.EMPINFO" Multiplicity="0..1" />
-          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="EMPINFO">
-              <PropertyRef Name="EMPID" />
-            </Principal>
-            <Dependent Role="AspNetUsers">
-              <PropertyRef Name="EMPID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
+        <EntityType Name="Temp">
+          <Key>
+            <PropertyRef Name="Temp_Id" />
+          </Key>
+          <Property Name="Temp_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TempSn" Type="nvarchar(max)" />
+          <Property Name="EmpNo" Type="nvarchar(max)" />
+          <Property Name="Name" Type="nvarchar(max)" />
+          <Property Name="Nationality" Type="nvarchar(max)" />
+        </EntityType>
         <Association Name="FK_BANK_ACCOUNT_BANK_ACCOUNT_TYPES">
           <End Role="BANK_ACCOUNT_TYPES" Type="Self.BANK_ACCOUNT_TYPES" Multiplicity="0..1" />
           <End Role="BANK_ACCOUNT" Type="Self.BANK_ACCOUNT" Multiplicity="*" />
@@ -774,18 +794,6 @@
             </Principal>
             <Dependent Role="CONFIRMED_SALARIES">
               <PropertyRef Name="COMPANY_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_CONFIRMED_SALARIES_DEDUCTION_AMOUNT">
-          <End Role="DEDUCTION_AMOUNT" Type="Self.DEDUCTION_AMOUNT" Multiplicity="0..1" />
-          <End Role="CONFIRMED_SALARIES" Type="Self.CONFIRMED_SALARIES" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="DEDUCTION_AMOUNT">
-              <PropertyRef Name="DEDUCTION_AMOUNT_ID" />
-            </Principal>
-            <Dependent Role="CONFIRMED_SALARIES">
-              <PropertyRef Name="DEDUCTION_AMOUNT_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -941,30 +949,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_DEDUCTION_AMOUNT_GRADE_LEVEL">
-          <End Role="GRADE_LEVEL" Type="Self.GRADE_LEVEL" Multiplicity="0..1" />
-          <End Role="DEDUCTION_AMOUNT" Type="Self.DEDUCTION_AMOUNT" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="GRADE_LEVEL">
-              <PropertyRef Name="ACNO" />
-            </Principal>
-            <Dependent Role="DEDUCTION_AMOUNT">
-              <PropertyRef Name="ACNO" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_DEDUCTION_MAST_COMPANYPROFILE">
-          <End Role="COMPANYPROFILE" Type="Self.COMPANYPROFILE" Multiplicity="0..1" />
-          <End Role="DEDUCTION_MAST" Type="Self.DEDUCTION_MAST" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="COMPANYPROFILE">
-              <PropertyRef Name="COMPID" />
-            </Principal>
-            <Dependent Role="DEDUCTION_MAST">
-              <PropertyRef Name="CompId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_DEPARTMENT_DIVISION">
           <End Role="DIVISION" Type="Self.DIVISION" Multiplicity="1" />
           <End Role="DEPARTMENT" Type="Self.DEPARTMENT" Multiplicity="*" />
@@ -1073,6 +1057,42 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Emp_DEDUCTION_AspNetUsers">
+          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1" />
+          <End Role="Emp_DEDUCTION" Type="Self.Emp_DEDUCTION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Emp_DEDUCTION">
+              <PropertyRef Name="CR_USERID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Emp_DEDUCTION_DEDUCTION_MAST">
+          <End Role="DEDUCTION_MAST" Type="Self.DEDUCTION_MAST" Multiplicity="1" />
+          <End Role="Emp_DEDUCTION" Type="Self.Emp_DEDUCTION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DEDUCTION_MAST">
+              <PropertyRef Name="DEDUCTION_MAST_Id" />
+            </Principal>
+            <Dependent Role="Emp_DEDUCTION">
+              <PropertyRef Name="DEDUCTION_MAST_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Emp_DEDUCTION_EMPINFO">
+          <End Role="EMPINFO" Type="Self.EMPINFO" Multiplicity="1" />
+          <End Role="Emp_DEDUCTION" Type="Self.Emp_DEDUCTION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EMPINFO">
+              <PropertyRef Name="EMPID" />
+            </Principal>
+            <Dependent Role="Emp_DEDUCTION">
+              <PropertyRef Name="EMPID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_EMP_LOANS_EMPLOYEMENT">
           <End Role="EMPLOYEMENT" Type="Self.EMPLOYEMENT" Multiplicity="1" />
           <End Role="EMP_LOANS" Type="Self.EMP_LOANS" Multiplicity="*" />
@@ -1106,6 +1126,90 @@
             </Principal>
             <Dependent Role="EMP_LOANS">
               <PropertyRef Name="LOANS_TYPE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Emp_Privilege_Master_AspNetUsers">
+          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1" />
+          <End Role="Emp_Privilege_Master" Type="Self.Emp_Privilege_Master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Master">
+              <PropertyRef Name="Cr_UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Emp_Privilege_Master_Emp_Privilege_Master">
+          <End Role="Emp_Privilege_Master" Type="Self.Emp_Privilege_Master" Multiplicity="1" />
+          <End Role="Emp_Privilege_Master1" Type="Self.Emp_Privilege_Master" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Emp_Privilege_Master">
+              <PropertyRef Name="Emp_Privilege_Id" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Master1">
+              <PropertyRef Name="Emp_Privilege_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Emp_Privilege_Master_EMPINFO">
+          <End Role="EMPINFO" Type="Self.EMPINFO" Multiplicity="1" />
+          <End Role="Emp_Privilege_Master" Type="Self.Emp_Privilege_Master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EMPINFO">
+              <PropertyRef Name="EMPID" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Master">
+              <PropertyRef Name="EMPID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Emp_Privilege_Master_LEVEL_PRIVILEGES">
+          <End Role="LEVEL_PRIVILEGES" Type="Self.LEVEL_PRIVILEGES" Multiplicity="1" />
+          <End Role="Emp_Privilege_Master" Type="Self.Emp_Privilege_Master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LEVEL_PRIVILEGES">
+              <PropertyRef Name="PRIVILEGE_ID" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Master">
+              <PropertyRef Name="PRIVILEGE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Emp_Privilege_Temp_AspNetUsers">
+          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1" />
+          <End Role="Emp_Privilege_Temp" Type="Self.Emp_Privilege_Temp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Temp">
+              <PropertyRef Name="Cr_UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Emp_Privilege_Temp_EMPINFO">
+          <End Role="EMPINFO" Type="Self.EMPINFO" Multiplicity="1" />
+          <End Role="Emp_Privilege_Temp" Type="Self.Emp_Privilege_Temp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EMPINFO">
+              <PropertyRef Name="EMPID" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Temp">
+              <PropertyRef Name="EMPID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Emp_Privilege_Temp_LEVEL_PRIVILEGES">
+          <End Role="LEVEL_PRIVILEGES" Type="Self.LEVEL_PRIVILEGES" Multiplicity="1" />
+          <End Role="Emp_Privilege_Temp" Type="Self.Emp_Privilege_Temp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LEVEL_PRIVILEGES">
+              <PropertyRef Name="PRIVILEGE_ID" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Temp">
+              <PropertyRef Name="PRIVILEGE_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1145,18 +1249,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_EMPINFO_BLOODTYPE">
-          <End Role="BLOODTYPE" Type="Self.BLOODTYPE" Multiplicity="0..1" />
-          <End Role="EMPINFO" Type="Self.EMPINFO" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="BLOODTYPE">
-              <PropertyRef Name="BLOODTYPEID" />
-            </Principal>
-            <Dependent Role="EMPINFO">
-              <PropertyRef Name="BLOODTYPEID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_EMPINFO_GENDER">
           <End Role="GENDER" Type="Self.GENDER" Multiplicity="0..1" />
           <End Role="EMPINFO" Type="Self.EMPINFO" Multiplicity="*" />
@@ -1190,6 +1282,18 @@
             </Principal>
             <Dependent Role="EMPINFO">
               <PropertyRef Name="Nationality_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EMPLOYEMENT_DEPARTMENT">
+          <End Role="DEPARTMENT" Type="Self.DEPARTMENT" Multiplicity="0..1" />
+          <End Role="EMPLOYEMENT" Type="Self.EMPLOYEMENT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DEPARTMENT">
+              <PropertyRef Name="DEPT_ID" />
+            </Principal>
+            <Dependent Role="EMPLOYEMENT">
+              <PropertyRef Name="DEPT_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1529,18 +1633,103 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_USERACCOUNT_EMPINFO">
-          <End Role="EMPINFO" Type="Self.EMPINFO" Multiplicity="0..1" />
-          <End Role="USERACCOUNT" Type="Self.USERACCOUNT" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="EMPINFO">
-              <PropertyRef Name="EMPID" />
-            </Principal>
-            <Dependent Role="USERACCOUNT">
-              <PropertyRef Name="EMPID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
+        <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
+        <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Fn_Emp_Info" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="EMPID" Type="int" Nullable="false" />
+                <Property Name="FIRSTNAME" Type="varchar" MaxLength="50" />
+                <Property Name="MIDDLENAME" Type="varchar" MaxLength="50" />
+                <Property Name="LASTNAME" Type="varchar" MaxLength="50" />
+                <Property Name="ADDRESS" Type="varchar" MaxLength="50" />
+                <Property Name="TELEPHONE" Type="varchar" MaxLength="50" />
+                <Property Name="EMAILADDRESS" Type="varchar" MaxLength="50" />
+                <Property Name="BIRTHDATE" Type="date" />
+                <Property Name="CRDATE" Type="date" />
+                <Property Name="UserId" Type="nvarchar" MaxLength="128" />
+                <Property Name="BLOODTYPEID" Type="int" />
+                <Property Name="PHOTO" Type="varchar" MaxLength="50" />
+                <Property Name="MINISTRYCARDNO" Type="varchar" MaxLength="50" />
+                <Property Name="MINISTRYCARDTYPE_Id" Type="int" />
+                <Property Name="EMPLOYEE_NO" Type="varchar" MaxLength="50" />
+                <Property Name="CompId" Type="int" />
+                <Property Name="MINISTRYCARDNO_Expire" Type="date" />
+                <Property Name="MINISTRYCARDNO_From" Type="varchar" MaxLength="50" />
+                <Property Name="Nationality_Id" Type="int" />
+                <Property Name="Relative_Person_One_Name" Type="varchar" MaxLength="50" />
+                <Property Name="Relative_Person_Two_Name" Type="varchar" MaxLength="50" />
+                <Property Name="Relative_Person_One_Tel" Type="varchar" MaxLength="50" />
+                <Property Name="Relative_Person_Two_Tel" Type="varchar" MaxLength="50" />
+                <Property Name="GENDER_ID" Type="int" />
+                <Property Name="EMPLOYEMENT_ID" Type="int" />
+                <Property Name="ACNO" Type="int" />
+                <Property Name="IS_USED" Type="bit" />
+                <Property Name="EMPLOYMENT_STATUS_ID" Type="int" />
+                <Property Name="JOB_DESCRIPTION_ID" Type="int" />
+                <Property Name="EMPLOYMENT_DATE" Type="date" />
+                <Property Name="DEPT_ID" Type="int" />
+                <Property Name="DIVISIONID" Type="int" />
+                <Property Name="DEPT_NAME" Type="varchar" MaxLength="50" />
+                <Property Name="BLOODTYPE" Type="varchar" MaxLength="50" />
+                <Property Name="GENDER_Name_ar" Type="nvarchar" MaxLength="50" />
+                <Property Name="GENDER_Name" Type="nvarchar" MaxLength="50" />
+                <Property Name="EMPSTATUSNAME" Type="varchar" MaxLength="50" />
+                <Property Name="Nationality_Name" Type="nvarchar" MaxLength="50" />
+                <Property Name="MINISTRYCARDTYPE_Name" Type="nvarchar" MaxLength="50" />
+                <Property Name="JOB_TITLE" Type="varchar" MaxLength="50" />
+                <Property Name="JOB_DESCRIPTION" Type="varchar" MaxLength="50" />
+                <Property Name="HEAD_OF_OFFICE" Type="bit" />
+                <Property Name="age" Type="numeric" Precision="18" Scale="0" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
+        <Function Name="Pr_Add_Emp_DEDUCTION" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
+          <Parameter Name="EMPID" Type="int" Mode="In" />
+          <Parameter Name="DEDUCTION_MAST_Id" Type="int" Mode="In" />
+          <Parameter Name="CR_USERID" Type="nvarchar" Mode="In" />
+          <Parameter Name="DED_AMOUNT" Type="money" Mode="In" />
+        </Function>
+        <Function Name="Pr_Add_EMPLOYEMENT" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
+          <Parameter Name="JOB_DESCRIPTION_ID" Type="int" Mode="In" />
+          <Parameter Name="DEPT_ID" Type="int" Mode="In" />
+          <Parameter Name="EMPLOYMENT_DATE" Type="date" Mode="In" />
+          <Parameter Name="EMPID" Type="int" Mode="In" />
+          <Parameter Name="UserId" Type="nvarchar(max)" Mode="In" />
+        </Function>
+        <Function Name="Pr_Add_Privilege_Master" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
+          <Parameter Name="PRIVILEGE_ID" Type="int" Mode="In" />
+          <Parameter Name="EMPID" Type="int" Mode="In" />
+          <Parameter Name="Privilege_AMOUNT" Type="money" Mode="In" />
+          <Parameter Name="UserId" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Pr_Get_Emp_DEDUCTION" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
+          <Parameter Name="EMPID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pr_Get_Emp_Privilege_Master" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
+          <Parameter Name="EMPID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pr_Get_Employement" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
+          <Parameter Name="EMPID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pr_Search_Emp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
+          <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="MINISTRYCARDNO" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="EMPLOYEE_NO" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="DEPT_ID" Type="int" Mode="In" />
+          <Parameter Name="JOB_DESCRIPTION_ID" Type="int" Mode="In" />
+          <Parameter Name="Nationality_Id" Type="int" Mode="In" />
+          <Parameter Name="FMINISTRYCARDNO_Expire" Type="date" Mode="In" />
+          <Parameter Name="TMINISTRYCARDNO_Expire" Type="date" Mode="In" />
+          <Parameter Name="MINISTRYCARDTYPE_Id" Type="int" Mode="In" />
+          <Parameter Name="UserId" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="FEMPLOYMENT_DATE" Type="date" Mode="In" />
+          <Parameter Name="TEMPLOYMENT_DATE" Type="date" Mode="In" />
+          <Parameter Name="EMPID" Type="int" Mode="In" />
+          <Parameter Name="GENDER_ID" Type="int" Mode="In" />
+        </Function>
         <EntityContainer Name="saudicor_HRModelStoreContainer">
           <EntitySet Name="__MigrationHistory" EntityType="Self.__MigrationHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AspNetRoles" EntityType="Self.AspNetRoles" Schema="dbo" store:Type="Tables" />
@@ -1559,13 +1748,13 @@
           <EntitySet Name="COURSE_DETAILS" EntityType="Self.COURSE_DETAILS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="COURSE_NAME" EntityType="Self.COURSE_NAME" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CURRENCY" EntityType="Self.CURRENCY" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="DEDUCTION_AMOUNT" EntityType="Self.DEDUCTION_AMOUNT" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DEDUCTION_MAST" EntityType="Self.DEDUCTION_MAST" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DEPARTMENT" EntityType="Self.DEPARTMENT" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DIVISION" EntityType="Self.DIVISION" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="EMP_BANK_ACCOUNT" EntityType="Self.EMP_BANK_ACCOUNT" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="EMP_CERTIFICATE" EntityType="Self.EMP_CERTIFICATE" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="EMP_COURSE" EntityType="Self.EMP_COURSE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Emp_DEDUCTION" EntityType="Self.Emp_DEDUCTION" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="EMP_LOANS" EntityType="Self.EMP_LOANS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="EMP_RESIGNATION" EntityType="Self.EMP_RESIGNATION" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="EMP_SALARY_PROCESS" EntityType="Self.EMP_SALARY_PROCESS" Schema="dbo" store:Type="Tables" />
@@ -1588,13 +1777,12 @@
           <EntitySet Name="TRAINERS" EntityType="Self.TRAINERS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UNITS" EntityType="Self.UNITS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="USERACCOUNT" EntityType="Self.USERACCOUNT" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Emp_Privilege_Master" EntityType="Self.Emp_Privilege_Master" Schema="saudicor_admin" store:Type="Tables" />
+          <EntitySet Name="Emp_Privilege_Temp" EntityType="Self.Emp_Privilege_Temp" Schema="saudicor_admin" store:Type="Tables" />
           <EntitySet Name="GENDER" EntityType="Self.GENDER" Schema="saudicor_admin" store:Type="Tables" />
           <EntitySet Name="MINISTRYCARDTYPE" EntityType="Self.MINISTRYCARDTYPE" Schema="saudicor_admin" store:Type="Tables" />
           <EntitySet Name="Nationality" EntityType="Self.Nationality" Schema="saudicor_admin" store:Type="Tables" />
-          <AssociationSet Name="FK_AspNetUsers_EMPINFO" Association="Self.FK_AspNetUsers_EMPINFO">
-            <End Role="EMPINFO" EntitySet="EMPINFO" />
-            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
-          </AssociationSet>
+          <EntitySet Name="Temp" EntityType="Self.Temp" Schema="saudicor_admin" store:Type="Tables" />
           <AssociationSet Name="FK_BANK_ACCOUNT_BANK_ACCOUNT_TYPES" Association="Self.FK_BANK_ACCOUNT_BANK_ACCOUNT_TYPES">
             <End Role="BANK_ACCOUNT_TYPES" EntitySet="BANK_ACCOUNT_TYPES" />
             <End Role="BANK_ACCOUNT" EntitySet="BANK_ACCOUNT" />
@@ -1641,10 +1829,6 @@
           </AssociationSet>
           <AssociationSet Name="FK_CONFIRMED_SALARIES_COMPANYPROFILE" Association="Self.FK_CONFIRMED_SALARIES_COMPANYPROFILE">
             <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILE" />
-            <End Role="CONFIRMED_SALARIES" EntitySet="CONFIRMED_SALARIES" />
-          </AssociationSet>
-          <AssociationSet Name="FK_CONFIRMED_SALARIES_DEDUCTION_AMOUNT" Association="Self.FK_CONFIRMED_SALARIES_DEDUCTION_AMOUNT">
-            <End Role="DEDUCTION_AMOUNT" EntitySet="DEDUCTION_AMOUNT" />
             <End Role="CONFIRMED_SALARIES" EntitySet="CONFIRMED_SALARIES" />
           </AssociationSet>
           <AssociationSet Name="FK_CONFIRMED_SALARIES_EMP_LOANS" Association="Self.FK_CONFIRMED_SALARIES_EMP_LOANS">
@@ -1695,14 +1879,6 @@
             <End Role="AspNetUsers" EntitySet="AspNetUsers" />
             <End Role="AspNetUserRoles" EntitySet="AspNetUserRoles" />
           </AssociationSet>
-          <AssociationSet Name="FK_DEDUCTION_AMOUNT_GRADE_LEVEL" Association="Self.FK_DEDUCTION_AMOUNT_GRADE_LEVEL">
-            <End Role="GRADE_LEVEL" EntitySet="GRADE_LEVEL" />
-            <End Role="DEDUCTION_AMOUNT" EntitySet="DEDUCTION_AMOUNT" />
-          </AssociationSet>
-          <AssociationSet Name="FK_DEDUCTION_MAST_COMPANYPROFILE" Association="Self.FK_DEDUCTION_MAST_COMPANYPROFILE">
-            <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILE" />
-            <End Role="DEDUCTION_MAST" EntitySet="DEDUCTION_MAST" />
-          </AssociationSet>
           <AssociationSet Name="FK_DEPARTMENT_DIVISION" Association="Self.FK_DEPARTMENT_DIVISION">
             <End Role="DIVISION" EntitySet="DIVISION" />
             <End Role="DEPARTMENT" EntitySet="DEPARTMENT" />
@@ -1739,6 +1915,18 @@
             <End Role="EMPLOYEMENT" EntitySet="EMPLOYEMENT" />
             <End Role="EMP_COURSE" EntitySet="EMP_COURSE" />
           </AssociationSet>
+          <AssociationSet Name="FK_Emp_DEDUCTION_AspNetUsers" Association="Self.FK_Emp_DEDUCTION_AspNetUsers">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="Emp_DEDUCTION" EntitySet="Emp_DEDUCTION" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Emp_DEDUCTION_DEDUCTION_MAST" Association="Self.FK_Emp_DEDUCTION_DEDUCTION_MAST">
+            <End Role="DEDUCTION_MAST" EntitySet="DEDUCTION_MAST" />
+            <End Role="Emp_DEDUCTION" EntitySet="Emp_DEDUCTION" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Emp_DEDUCTION_EMPINFO" Association="Self.FK_Emp_DEDUCTION_EMPINFO">
+            <End Role="EMPINFO" EntitySet="EMPINFO" />
+            <End Role="Emp_DEDUCTION" EntitySet="Emp_DEDUCTION" />
+          </AssociationSet>
           <AssociationSet Name="FK_EMP_LOANS_EMPLOYEMENT" Association="Self.FK_EMP_LOANS_EMPLOYEMENT">
             <End Role="EMPLOYEMENT" EntitySet="EMPLOYEMENT" />
             <End Role="EMP_LOANS" EntitySet="EMP_LOANS" />
@@ -1750,6 +1938,34 @@
           <AssociationSet Name="FK_EMP_LOANS_LOANS_TYPE" Association="Self.FK_EMP_LOANS_LOANS_TYPE">
             <End Role="LOANS_TYPE" EntitySet="LOANS_TYPE" />
             <End Role="EMP_LOANS" EntitySet="EMP_LOANS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Master_AspNetUsers" Association="Self.FK_Emp_Privilege_Master_AspNetUsers">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="Emp_Privilege_Master" EntitySet="Emp_Privilege_Master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Master_Emp_Privilege_Master" Association="Self.FK_Emp_Privilege_Master_Emp_Privilege_Master">
+            <End Role="Emp_Privilege_Master" EntitySet="Emp_Privilege_Master" />
+            <End Role="Emp_Privilege_Master1" EntitySet="Emp_Privilege_Master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Master_EMPINFO" Association="Self.FK_Emp_Privilege_Master_EMPINFO">
+            <End Role="EMPINFO" EntitySet="EMPINFO" />
+            <End Role="Emp_Privilege_Master" EntitySet="Emp_Privilege_Master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Master_LEVEL_PRIVILEGES" Association="Self.FK_Emp_Privilege_Master_LEVEL_PRIVILEGES">
+            <End Role="LEVEL_PRIVILEGES" EntitySet="LEVEL_PRIVILEGES" />
+            <End Role="Emp_Privilege_Master" EntitySet="Emp_Privilege_Master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Temp_AspNetUsers" Association="Self.FK_Emp_Privilege_Temp_AspNetUsers">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="Emp_Privilege_Temp" EntitySet="Emp_Privilege_Temp" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Temp_EMPINFO" Association="Self.FK_Emp_Privilege_Temp_EMPINFO">
+            <End Role="EMPINFO" EntitySet="EMPINFO" />
+            <End Role="Emp_Privilege_Temp" EntitySet="Emp_Privilege_Temp" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Temp_LEVEL_PRIVILEGES" Association="Self.FK_Emp_Privilege_Temp_LEVEL_PRIVILEGES">
+            <End Role="LEVEL_PRIVILEGES" EntitySet="LEVEL_PRIVILEGES" />
+            <End Role="Emp_Privilege_Temp" EntitySet="Emp_Privilege_Temp" />
           </AssociationSet>
           <AssociationSet Name="FK_EMP_RESIGNATION_EMPLOYEMENT" Association="Self.FK_EMP_RESIGNATION_EMPLOYEMENT">
             <End Role="EMPLOYEMENT" EntitySet="EMPLOYEMENT" />
@@ -1763,10 +1979,6 @@
             <End Role="SALARY_PROCESS" EntitySet="SALARY_PROCESS" />
             <End Role="EMP_SALARY_PROCESS" EntitySet="EMP_SALARY_PROCESS" />
           </AssociationSet>
-          <AssociationSet Name="FK_EMPINFO_BLOODTYPE" Association="Self.FK_EMPINFO_BLOODTYPE">
-            <End Role="BLOODTYPE" EntitySet="BLOODTYPE" />
-            <End Role="EMPINFO" EntitySet="EMPINFO" />
-          </AssociationSet>
           <AssociationSet Name="FK_EMPINFO_GENDER" Association="Self.FK_EMPINFO_GENDER">
             <End Role="GENDER" EntitySet="GENDER" />
             <End Role="EMPINFO" EntitySet="EMPINFO" />
@@ -1778,6 +1990,10 @@
           <AssociationSet Name="FK_EMPINFO_Nationality" Association="Self.FK_EMPINFO_Nationality">
             <End Role="Nationality" EntitySet="Nationality" />
             <End Role="EMPINFO" EntitySet="EMPINFO" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EMPLOYEMENT_DEPARTMENT" Association="Self.FK_EMPLOYEMENT_DEPARTMENT">
+            <End Role="DEPARTMENT" EntitySet="DEPARTMENT" />
+            <End Role="EMPLOYEMENT" EntitySet="EMPLOYEMENT" />
           </AssociationSet>
           <AssociationSet Name="FK_EMPLOYEMENT_EMPINFO" Association="Self.FK_EMPLOYEMENT_EMPINFO">
             <End Role="EMPINFO" EntitySet="EMPINFO" />
@@ -1891,16 +2107,58 @@
             <End Role="DEPARTMENT" EntitySet="DEPARTMENT" />
             <End Role="UNITS" EntitySet="UNITS" />
           </AssociationSet>
-          <AssociationSet Name="FK_USERACCOUNT_EMPINFO" Association="Self.FK_USERACCOUNT_EMPINFO">
-            <End Role="EMPINFO" EntitySet="EMPINFO" />
-            <End Role="USERACCOUNT" EntitySet="USERACCOUNT" />
-          </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="saudicor_HRModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityContainer Name="saudicor_HREntities" annotation:LazyLoadingEnabled="true">
+          <FunctionImport Name="sp_upgraddiagrams" />
+          <FunctionImport Name="Fn_Emp_Info" IsComposable="true" ReturnType="Collection(saudicor_HRModel.Fn_Emp_Info_Result)" />
+          <FunctionImport Name="Pr_Search_Emp" ReturnType="Collection(saudicor_HRModel.Pr_Search_Emp_Result)">
+            <Parameter Name="Name" Mode="In" Type="String" />
+            <Parameter Name="MINISTRYCARDNO" Mode="In" Type="String" />
+            <Parameter Name="EMPLOYEE_NO" Mode="In" Type="String" />
+            <Parameter Name="DEPT_ID" Mode="In" Type="Int32" />
+            <Parameter Name="JOB_DESCRIPTION_ID" Mode="In" Type="Int32" />
+            <Parameter Name="Nationality_Id" Mode="In" Type="Int32" />
+            <Parameter Name="FMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="TMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="MINISTRYCARDTYPE_Id" Mode="In" Type="Int32" />
+            <Parameter Name="UserId" Mode="In" Type="String" />
+            <Parameter Name="FEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="TEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+            <Parameter Name="GENDER_ID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Add_EMPLOYEMENT" ReturnType="Collection(saudicor_HRModel.Pr_Add_EMPLOYEMENT_Result)">
+            <Parameter Name="JOB_DESCRIPTION_ID" Mode="In" Type="Int32" />
+            <Parameter Name="DEPT_ID" Mode="In" Type="Int32" />
+            <Parameter Name="EMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+            <Parameter Name="UserId" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Get_Employement" ReturnType="Collection(saudicor_HRModel.Pr_Get_Employement_Result)">
+          <Parameter Name="EMPID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Add_Privilege_Master" ReturnType="Collection(saudicor_HRModel.Pr_Add_Privilege_Master_Result)">
+            <Parameter Name="PRIVILEGE_ID" Mode="In" Type="Int32" />
+            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+            <Parameter Name="Privilege_AMOUNT" Mode="In" Type="Decimal" />
+            <Parameter Name="UserId" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Get_Emp_Privilege_Master" ReturnType="Collection(saudicor_HRModel.Pr_Get_Emp_Privilege_Master_Result)">
+          <Parameter Name="EMPID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Add_Emp_DEDUCTION" ReturnType="Collection(saudicor_HRModel.Pr_Add_Emp_DEDUCTION_Result)">
+            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+            <Parameter Name="DEDUCTION_MAST_Id" Mode="In" Type="Int32" />
+            <Parameter Name="CR_USERID" Mode="In" Type="String" />
+            <Parameter Name="DED_AMOUNT" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Get_Emp_DEDUCTION" ReturnType="Collection(saudicor_HRModel.Pr_Get_Emp_DEDUCTION_Result)">
+          <Parameter Name="EMPID" Mode="In" Type="Int32" />
+          </FunctionImport>
           <EntitySet Name="C__MigrationHistory" EntityType="saudicor_HRModel.C__MigrationHistory" />
           <EntitySet Name="AspNetRoles" EntityType="saudicor_HRModel.AspNetRole" />
           <EntitySet Name="AspNetUserClaims" EntityType="saudicor_HRModel.AspNetUserClaim" />
@@ -1917,13 +2175,13 @@
           <EntitySet Name="COURSE_DETAILS" EntityType="saudicor_HRModel.COURSE_DETAILS" />
           <EntitySet Name="COURSE_NAME" EntityType="saudicor_HRModel.COURSE_NAME" />
           <EntitySet Name="CURRENCies" EntityType="saudicor_HRModel.CURRENCY" />
-          <EntitySet Name="DEDUCTION_AMOUNT" EntityType="saudicor_HRModel.DEDUCTION_AMOUNT" />
           <EntitySet Name="DEDUCTION_MAST" EntityType="saudicor_HRModel.DEDUCTION_MAST" />
           <EntitySet Name="DEPARTMENTs" EntityType="saudicor_HRModel.DEPARTMENT" />
           <EntitySet Name="DIVISIONs" EntityType="saudicor_HRModel.DIVISION" />
           <EntitySet Name="EMP_BANK_ACCOUNT" EntityType="saudicor_HRModel.EMP_BANK_ACCOUNT" />
           <EntitySet Name="EMP_CERTIFICATE" EntityType="saudicor_HRModel.EMP_CERTIFICATE" />
           <EntitySet Name="EMP_COURSE" EntityType="saudicor_HRModel.EMP_COURSE" />
+          <EntitySet Name="Emp_DEDUCTION" EntityType="saudicor_HRModel.Emp_DEDUCTION" />
           <EntitySet Name="EMP_LOANS" EntityType="saudicor_HRModel.EMP_LOANS" />
           <EntitySet Name="EMP_RESIGNATION" EntityType="saudicor_HRModel.EMP_RESIGNATION" />
           <EntitySet Name="EMP_SALARY_PROCESS" EntityType="saudicor_HRModel.EMP_SALARY_PROCESS" />
@@ -1946,9 +2204,12 @@
           <EntitySet Name="TRAINERS" EntityType="saudicor_HRModel.TRAINER" />
           <EntitySet Name="UNITS" EntityType="saudicor_HRModel.UNIT" />
           <EntitySet Name="USERACCOUNTs" EntityType="saudicor_HRModel.USERACCOUNT" />
+          <EntitySet Name="Emp_Privilege_Master" EntityType="saudicor_HRModel.Emp_Privilege_Master" />
+          <EntitySet Name="Emp_Privilege_Temp" EntityType="saudicor_HRModel.Emp_Privilege_Temp" />
           <EntitySet Name="GENDERs" EntityType="saudicor_HRModel.GENDER" />
           <EntitySet Name="MINISTRYCARDTYPEs" EntityType="saudicor_HRModel.MINISTRYCARDTYPE" />
           <EntitySet Name="Nationalities" EntityType="saudicor_HRModel.Nationality" />
+          <EntitySet Name="Temps" EntityType="saudicor_HRModel.Temp" />
           <AssociationSet Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" Association="saudicor_HRModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
             <End Role="AspNetUser" EntitySet="AspNetUsers" />
             <End Role="AspNetUserClaim" EntitySet="AspNetUserClaims" />
@@ -1957,9 +2218,17 @@
             <End Role="AspNetUser" EntitySet="AspNetUsers" />
             <End Role="AspNetUserLogin" EntitySet="AspNetUserLogins" />
           </AssociationSet>
-          <AssociationSet Name="FK_AspNetUsers_EMPINFO" Association="saudicor_HRModel.FK_AspNetUsers_EMPINFO">
-            <End Role="EMPINFO" EntitySet="EMPINFOes" />
+          <AssociationSet Name="FK_Emp_DEDUCTION_AspNetUsers" Association="saudicor_HRModel.FK_Emp_DEDUCTION_AspNetUsers">
             <End Role="AspNetUser" EntitySet="AspNetUsers" />
+            <End Role="Emp_DEDUCTION" EntitySet="Emp_DEDUCTION" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Master_AspNetUsers" Association="saudicor_HRModel.FK_Emp_Privilege_Master_AspNetUsers">
+            <End Role="AspNetUser" EntitySet="AspNetUsers" />
+            <End Role="Emp_Privilege_Master" EntitySet="Emp_Privilege_Master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Temp_AspNetUsers" Association="saudicor_HRModel.FK_Emp_Privilege_Temp_AspNetUsers">
+            <End Role="AspNetUser" EntitySet="AspNetUsers" />
+            <End Role="Emp_Privilege_Temp" EntitySet="Emp_Privilege_Temp" />
           </AssociationSet>
           <AssociationSet Name="FK_BANK_ACCOUNT_BANK_ACCOUNT_TYPES" Association="saudicor_HRModel.FK_BANK_ACCOUNT_BANK_ACCOUNT_TYPES">
             <End Role="BANK_ACCOUNT_TYPES" EntitySet="BANK_ACCOUNT_TYPES" />
@@ -2005,10 +2274,6 @@
             <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILEs" />
             <End Role="BANK" EntitySet="BANKS" />
           </AssociationSet>
-          <AssociationSet Name="FK_EMPINFO_BLOODTYPE" Association="saudicor_HRModel.FK_EMPINFO_BLOODTYPE">
-            <End Role="BLOODTYPE" EntitySet="BLOODTYPEs" />
-            <End Role="EMPINFO" EntitySet="EMPINFOes" />
-          </AssociationSet>
           <AssociationSet Name="FK_CERTIFICATE_TYPE_COMPANYPROFILE" Association="saudicor_HRModel.FK_CERTIFICATE_TYPE_COMPANYPROFILE">
             <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILEs" />
             <End Role="CERTIFICATE_TYPE" EntitySet="CERTIFICATE_TYPE" />
@@ -2024,10 +2289,6 @@
           <AssociationSet Name="FK_CURRENCY_COMPANYPROFILE" Association="saudicor_HRModel.FK_CURRENCY_COMPANYPROFILE">
             <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILEs" />
             <End Role="CURRENCY" EntitySet="CURRENCies" />
-          </AssociationSet>
-          <AssociationSet Name="FK_DEDUCTION_MAST_COMPANYPROFILE" Association="saudicor_HRModel.FK_DEDUCTION_MAST_COMPANYPROFILE">
-            <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILEs" />
-            <End Role="DEDUCTION_MAST" EntitySet="DEDUCTION_MAST" />
           </AssociationSet>
           <AssociationSet Name="FK_DIVISION_COMPANYPROFILE" Association="saudicor_HRModel.FK_DIVISION_COMPANYPROFILE">
             <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILEs" />
@@ -2053,10 +2314,6 @@
             <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILEs" />
             <End Role="PRIVILEGE_AMOUNT" EntitySet="PRIVILEGE_AMOUNT" />
           </AssociationSet>
-          <AssociationSet Name="FK_CONFIRMED_SALARIES_DEDUCTION_AMOUNT" Association="saudicor_HRModel.FK_CONFIRMED_SALARIES_DEDUCTION_AMOUNT">
-            <End Role="DEDUCTION_AMOUNT" EntitySet="DEDUCTION_AMOUNT" />
-            <End Role="CONFIRMED_SALARIES" EntitySet="CONFIRMED_SALARIES" />
-          </AssociationSet>
           <AssociationSet Name="FK_CONFIRMED_SALARIES_EMP_LOANS" Association="saudicor_HRModel.FK_CONFIRMED_SALARIES_EMP_LOANS">
             <End Role="EMP_LOANS" EntitySet="EMP_LOANS" />
             <End Role="CONFIRMED_SALARIES" EntitySet="CONFIRMED_SALARIES" />
@@ -2081,13 +2338,17 @@
             <End Role="USERACCOUNT" EntitySet="USERACCOUNTs" />
             <End Role="COURSE_DETAILS" EntitySet="COURSE_DETAILS" />
           </AssociationSet>
-          <AssociationSet Name="FK_DEDUCTION_AMOUNT_GRADE_LEVEL" Association="saudicor_HRModel.FK_DEDUCTION_AMOUNT_GRADE_LEVEL">
-            <End Role="GRADE_LEVEL" EntitySet="GRADE_LEVEL" />
-            <End Role="DEDUCTION_AMOUNT" EntitySet="DEDUCTION_AMOUNT" />
+          <AssociationSet Name="FK_Emp_DEDUCTION_DEDUCTION_MAST" Association="saudicor_HRModel.FK_Emp_DEDUCTION_DEDUCTION_MAST">
+            <End Role="DEDUCTION_MAST" EntitySet="DEDUCTION_MAST" />
+            <End Role="Emp_DEDUCTION" EntitySet="Emp_DEDUCTION" />
           </AssociationSet>
           <AssociationSet Name="FK_DEPARTMENT_DIVISION" Association="saudicor_HRModel.FK_DEPARTMENT_DIVISION">
             <End Role="DIVISION" EntitySet="DIVISIONs" />
             <End Role="DEPARTMENT" EntitySet="DEPARTMENTs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EMPLOYEMENT_DEPARTMENT" Association="saudicor_HRModel.FK_EMPLOYEMENT_DEPARTMENT">
+            <End Role="DEPARTMENT" EntitySet="DEPARTMENTs" />
+            <End Role="EMPLOYEMENT" EntitySet="EMPLOYEMENTs" />
           </AssociationSet>
           <AssociationSet Name="FK_JOB_DESCRIPTION_DEPARTMENT" Association="saudicor_HRModel.FK_JOB_DESCRIPTION_DEPARTMENT">
             <End Role="DEPARTMENT" EntitySet="DEPARTMENTs" />
@@ -2121,6 +2382,10 @@
             <End Role="EMPLOYEMENT" EntitySet="EMPLOYEMENTs" />
             <End Role="EMP_COURSE" EntitySet="EMP_COURSE" />
           </AssociationSet>
+          <AssociationSet Name="FK_Emp_DEDUCTION_EMPINFO" Association="saudicor_HRModel.FK_Emp_DEDUCTION_EMPINFO">
+            <End Role="EMPINFO" EntitySet="EMPINFOes" />
+            <End Role="Emp_DEDUCTION" EntitySet="Emp_DEDUCTION" />
+          </AssociationSet>
           <AssociationSet Name="FK_EMP_LOANS_EMPLOYEMENT" Association="saudicor_HRModel.FK_EMP_LOANS_EMPLOYEMENT">
             <End Role="EMPLOYEMENT" EntitySet="EMPLOYEMENTs" />
             <End Role="EMP_LOANS" EntitySet="EMP_LOANS" />
@@ -2145,6 +2410,14 @@
             <End Role="SALARY_PROCESS" EntitySet="SALARY_PROCESS" />
             <End Role="EMP_SALARY_PROCESS" EntitySet="EMP_SALARY_PROCESS" />
           </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Master_EMPINFO" Association="saudicor_HRModel.FK_Emp_Privilege_Master_EMPINFO">
+            <End Role="EMPINFO" EntitySet="EMPINFOes" />
+            <End Role="Emp_Privilege_Master" EntitySet="Emp_Privilege_Master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Temp_EMPINFO" Association="saudicor_HRModel.FK_Emp_Privilege_Temp_EMPINFO">
+            <End Role="EMPINFO" EntitySet="EMPINFOes" />
+            <End Role="Emp_Privilege_Temp" EntitySet="Emp_Privilege_Temp" />
+          </AssociationSet>
           <AssociationSet Name="FK_EMPINFO_GENDER" Association="saudicor_HRModel.FK_EMPINFO_GENDER">
             <End Role="GENDER" EntitySet="GENDERs" />
             <End Role="EMPINFO" EntitySet="EMPINFOes" />
@@ -2164,10 +2437,6 @@
           <AssociationSet Name="FK_EMPLOYMENT_HISTORY_EMPINFO" Association="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_EMPINFO">
             <End Role="EMPINFO" EntitySet="EMPINFOes" />
             <End Role="EMPLOYMENT_HISTORY" EntitySet="EMPLOYMENT_HISTORY" />
-          </AssociationSet>
-          <AssociationSet Name="FK_USERACCOUNT_EMPINFO" Association="saudicor_HRModel.FK_USERACCOUNT_EMPINFO">
-            <End Role="EMPINFO" EntitySet="EMPINFOes" />
-            <End Role="USERACCOUNT" EntitySet="USERACCOUNTs" />
           </AssociationSet>
           <AssociationSet Name="FK_EMPLOYEMENT_GRADE_LEVEL" Association="saudicor_HRModel.FK_EMPLOYEMENT_GRADE_LEVEL">
             <End Role="GRADE_LEVEL" EntitySet="GRADE_LEVEL" />
@@ -2229,6 +2498,14 @@
             <End Role="USERACCOUNT" EntitySet="USERACCOUNTs" />
             <End Role="LEAVE_PROCESS" EntitySet="LEAVE_PROCESS" />
           </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Master_LEVEL_PRIVILEGES" Association="saudicor_HRModel.FK_Emp_Privilege_Master_LEVEL_PRIVILEGES">
+            <End Role="LEVEL_PRIVILEGES" EntitySet="LEVEL_PRIVILEGES" />
+            <End Role="Emp_Privilege_Master" EntitySet="Emp_Privilege_Master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Temp_LEVEL_PRIVILEGES" Association="saudicor_HRModel.FK_Emp_Privilege_Temp_LEVEL_PRIVILEGES">
+            <End Role="LEVEL_PRIVILEGES" EntitySet="LEVEL_PRIVILEGES" />
+            <End Role="Emp_Privilege_Temp" EntitySet="Emp_Privilege_Temp" />
+          </AssociationSet>
           <AssociationSet Name="FK_PRIVILEGE_AMOUNT_LEVEL_PRIVILEGES" Association="saudicor_HRModel.FK_PRIVILEGE_AMOUNT_LEVEL_PRIVILEGES">
             <End Role="LEVEL_PRIVILEGES" EntitySet="LEVEL_PRIVILEGES" />
             <End Role="PRIVILEGE_AMOUNT" EntitySet="PRIVILEGE_AMOUNT" />
@@ -2245,11 +2522,223 @@
             <End Role="USERACCOUNT" EntitySet="USERACCOUNTs" />
             <End Role="TRAINER" EntitySet="TRAINERS" />
           </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Master_Emp_Privilege_Master" Association="saudicor_HRModel.FK_Emp_Privilege_Master_Emp_Privilege_Master">
+            <End Role="Emp_Privilege_Master" EntitySet="Emp_Privilege_Master" />
+            <End Role="Emp_Privilege_Master1" EntitySet="Emp_Privilege_Master" />
+          </AssociationSet>
           <AssociationSet Name="AspNetUserRoles" Association="saudicor_HRModel.AspNetUserRoles">
             <End Role="AspNetRole" EntitySet="AspNetRoles" />
             <End Role="AspNetUser" EntitySet="AspNetUsers" />
           </AssociationSet>
         </EntityContainer>
+        <ComplexType Name="Fn_Emp_Info_Result">
+          <Property Type="Int32" Name="EMPID" Nullable="false" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="ADDRESS" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="TELEPHONE" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMAILADDRESS" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="BIRTHDATE" Nullable="true" Precision="10" />
+          <Property Type="DateTime" Name="CRDATE" Nullable="true" Precision="10" />
+          <Property Type="String" Name="UserId" Nullable="true" MaxLength="128" />
+          <Property Type="Int32" Name="BLOODTYPEID" Nullable="true" />
+          <Property Type="String" Name="PHOTO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="MINISTRYCARDTYPE_Id" Nullable="true" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="CompId" Nullable="true" />
+          <Property Type="DateTime" Name="MINISTRYCARDNO_Expire" Nullable="true" Precision="10" />
+          <Property Type="String" Name="MINISTRYCARDNO_From" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Nationality_Id" Nullable="true" />
+          <Property Type="String" Name="Relative_Person_One_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Relative_Person_Two_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Relative_Person_One_Tel" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Relative_Person_Two_Tel" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="GENDER_ID" Nullable="true" />
+          <Property Type="Int32" Name="EMPLOYEMENT_ID" Nullable="true" />
+          <Property Type="Int32" Name="ACNO" Nullable="true" />
+          <Property Type="Boolean" Name="IS_USED" Nullable="true" />
+          <Property Type="Int32" Name="EMPLOYMENT_STATUS_ID" Nullable="true" />
+          <Property Type="Int32" Name="JOB_DESCRIPTION_ID" Nullable="true" />
+          <Property Type="DateTime" Name="EMPLOYMENT_DATE" Nullable="true" Precision="10" />
+          <Property Type="Int32" Name="DEPT_ID" Nullable="true" />
+          <Property Type="Int32" Name="DIVISIONID" Nullable="true" />
+          <Property Type="String" Name="DEPT_NAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="BLOODTYPE" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="GENDER_Name_ar" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="GENDER_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMPSTATUSNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Nationality_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MINISTRYCARDTYPE_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="JOB_TITLE" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="JOB_DESCRIPTION" Nullable="true" MaxLength="50" />
+          <Property Type="Boolean" Name="HEAD_OF_OFFICE" Nullable="true" />
+          <Property Type="Decimal" Name="age" Nullable="true" Precision="18" Scale="0" />
+        </ComplexType>
+        <ComplexType Name="Pr_Search_Emp_Result">
+          <Property Type="Int32" Name="EMPID" Nullable="false" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="ADDRESS" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="TELEPHONE" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMAILADDRESS" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="BIRTHDATE" Nullable="true" />
+          <Property Type="DateTime" Name="CRDATE" Nullable="true" />
+          <Property Type="String" Name="UserId" Nullable="true" MaxLength="128" />
+          <Property Type="Int32" Name="BLOODTYPEID" Nullable="true" />
+          <Property Type="String" Name="PHOTO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="MINISTRYCARDTYPE_Id" Nullable="true" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="CompId" Nullable="true" />
+          <Property Type="DateTime" Name="MINISTRYCARDNO_Expire" Nullable="true" />
+          <Property Type="String" Name="MINISTRYCARDNO_From" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Nationality_Id" Nullable="true" />
+          <Property Type="String" Name="Relative_Person_One_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Relative_Person_Two_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Relative_Person_One_Tel" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Relative_Person_Two_Tel" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="GENDER_ID" Nullable="true" />
+          <Property Type="Int32" Name="EMPLOYEMENT_ID" Nullable="true" />
+          <Property Type="Int32" Name="ACNO" Nullable="true" />
+          <Property Type="Boolean" Name="IS_USED" Nullable="true" />
+          <Property Type="Int32" Name="EMPLOYMENT_STATUS_ID" Nullable="true" />
+          <Property Type="Int32" Name="JOB_DESCRIPTION_ID" Nullable="true" />
+          <Property Type="DateTime" Name="EMPLOYMENT_DATE" Nullable="true" />
+          <Property Type="Int32" Name="DEPT_ID" Nullable="true" />
+          <Property Type="Int32" Name="DIVISIONID" Nullable="true" />
+          <Property Type="String" Name="DEPT_NAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="BLOODTYPE" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="GENDER_Name_ar" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="GENDER_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMPSTATUSNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Nationality_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MINISTRYCARDTYPE_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="JOB_TITLE" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="JOB_DESCRIPTION" Nullable="true" MaxLength="50" />
+          <Property Type="Boolean" Name="HEAD_OF_OFFICE" Nullable="true" />
+          <Property Type="Decimal" Name="age" Nullable="true" Precision="18" Scale="0" />
+        </ComplexType>
+        <ComplexType Name="Pr_Add_EMPLOYEMENT_Result">
+          <Property Type="Int32" Name="EMPLOYEMENT_ID" Nullable="false" />
+          <Property Type="Int32" Name="EMPID" Nullable="true" />
+          <Property Type="Int32" Name="ACNO" Nullable="true" />
+          <Property Type="DateTime" Name="CR_DATE" Nullable="true" Precision="23" />
+          <Property Type="String" Name="CR_USERID" Nullable="true" MaxLength="128" />
+          <Property Type="DateTime" Name="UPDATE_DATE" Nullable="true" />
+          <Property Type="Int32" Name="UPDATE_USER" Nullable="true" />
+          <Property Type="Boolean" Name="IS_USED" Nullable="true" />
+          <Property Type="Int32" Name="EMPLOYMENT_STATUS_ID" Nullable="true" />
+          <Property Type="Int32" Name="JOB_DESCRIPTION_ID" Nullable="true" />
+          <Property Type="DateTime" Name="EMPLOYMENT_DATE" Nullable="true" />
+          <Property Type="Int32" Name="DEPT_ID" Nullable="true" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="JOB_TITLE" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="JOB_DESCRIPTION" Nullable="true" MaxLength="50" />
+          <Property Type="Boolean" Name="HEAD_OF_OFFICE" Nullable="true" />
+          <Property Type="String" Name="DEPT_NAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMPSTATUSNAME" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="Pr_Get_Employement_Result">
+          <Property Type="Int32" Name="EMPLOYEMENT_ID" Nullable="false" />
+          <Property Type="Int32" Name="EMPID" Nullable="true" />
+          <Property Type="Int32" Name="ACNO" Nullable="true" />
+          <Property Type="DateTime" Name="CR_DATE" Nullable="true" Precision="23" />
+          <Property Type="String" Name="CR_USERID" Nullable="true" MaxLength="128" />
+          <Property Type="DateTime" Name="UPDATE_DATE" Nullable="true" />
+          <Property Type="Int32" Name="UPDATE_USER" Nullable="true" />
+          <Property Type="Boolean" Name="IS_USED" Nullable="true" />
+          <Property Type="Int32" Name="EMPLOYMENT_STATUS_ID" Nullable="true" />
+          <Property Type="Int32" Name="JOB_DESCRIPTION_ID" Nullable="true" />
+          <Property Type="DateTime" Name="EMPLOYMENT_DATE" Nullable="true" />
+          <Property Type="Int32" Name="DEPT_ID" Nullable="true" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="JOB_TITLE" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="JOB_DESCRIPTION" Nullable="true" MaxLength="50" />
+          <Property Type="Boolean" Name="HEAD_OF_OFFICE" Nullable="true" />
+          <Property Type="String" Name="DEPT_NAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMPSTATUSNAME" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="Pr_Add_Privilege_Master_Result">
+          <Property Type="Int32" Name="Emp_Privilege_Id" Nullable="false" />
+          <Property Type="Int32" Name="PRIVILEGE_ID" Nullable="false" />
+          <Property Type="Decimal" Name="Privilege_AMOUNT" Nullable="false" Precision="19" />
+          <Property Type="DateTime" Name="Cr_Date" Nullable="false" Precision="23" />
+          <Property Type="Boolean" Name="Emp_Privilege_InUse" Nullable="false" />
+          <Property Type="String" Name="Cr_UserId" Nullable="false" MaxLength="128" />
+          <Property Type="String" Name="UserName" Nullable="true" MaxLength="256" />
+          <Property Type="String" Name="FullName" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="PRIVILEGE_NAME" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="EMPID" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Pr_Get_Emp_Privilege_Master_Result">
+          <Property Type="Int32" Name="Emp_Privilege_Id" Nullable="false" />
+          <Property Type="Int32" Name="PRIVILEGE_ID" Nullable="false" />
+          <Property Type="Decimal" Name="Privilege_AMOUNT" Nullable="false" Precision="19" />
+          <Property Type="DateTime" Name="Cr_Date" Nullable="false" Precision="23" />
+          <Property Type="Boolean" Name="Emp_Privilege_InUse" Nullable="false" />
+          <Property Type="String" Name="Cr_UserId" Nullable="false" MaxLength="128" />
+          <Property Type="String" Name="UserName" Nullable="true" MaxLength="256" />
+          <Property Type="String" Name="FullName" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="PRIVILEGE_NAME" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="EMPID" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Pr_Add_Emp_DEDUCTION_Result">
+          <Property Type="Int32" Name="DEDUCTION_AMOUNT_ID" Nullable="false" />
+          <Property Type="Int32" Name="EMPID" Nullable="false" />
+          <Property Type="Int32" Name="DEDUCTION_MAST_Id" Nullable="false" />
+          <Property Type="Boolean" Name="IS_USED" Nullable="false" />
+          <Property Type="DateTime" Name="CR_DATE" Nullable="false" Precision="23" />
+          <Property Type="String" Name="CR_USERID" Nullable="false" MaxLength="128" />
+          <Property Type="Decimal" Name="DED_AMOUNT" Nullable="false" Precision="19" />
+          <Property Type="String" Name="FullName" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="UserName" Nullable="true" MaxLength="256" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="DEDUCTION_MAST_NAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="DEDUCTION_MAST_DESC" Nullable="true" MaxLength="50" />
+          <Property Type="Boolean" Name="DEDUCTION_MAST_STATUS_ID" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Get_Emp_DEDUCTION_Result">
+          <Property Type="Int32" Name="DEDUCTION_AMOUNT_ID" Nullable="false" />
+          <Property Type="Int32" Name="EMPID" Nullable="false" />
+          <Property Type="Int32" Name="DEDUCTION_MAST_Id" Nullable="false" />
+          <Property Type="Boolean" Name="IS_USED" Nullable="false" />
+          <Property Type="DateTime" Name="CR_DATE" Nullable="false" Precision="23" />
+          <Property Type="String" Name="CR_USERID" Nullable="false" MaxLength="128" />
+          <Property Type="Decimal" Name="DED_AMOUNT" Nullable="false" Precision="19" />
+          <Property Type="String" Name="FullName" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="UserName" Nullable="true" MaxLength="256" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="DEDUCTION_MAST_NAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="DEDUCTION_MAST_DESC" Nullable="true" MaxLength="50" />
+          <Property Type="Boolean" Name="DEDUCTION_MAST_STATUS_ID" Nullable="true" />
+        </ComplexType>
         <EntityType Name="C__MigrationHistory">
           <Key>
             <PropertyRef Name="MigrationId" />
@@ -2305,10 +2794,12 @@
           <Property Name="LockoutEnabled" Type="Boolean" Nullable="false" />
           <Property Name="AccessFailedCount" Type="Int32" Nullable="false" />
           <Property Name="UserName" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="true" />
-          <Property Name="EMPID" Type="Int32" />
+          <Property Name="FullName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="AspNetUserClaims" Relationship="saudicor_HRModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" FromRole="AspNetUser" ToRole="AspNetUserClaim" />
           <NavigationProperty Name="AspNetUserLogins" Relationship="saudicor_HRModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" FromRole="AspNetUser" ToRole="AspNetUserLogin" />
-          <NavigationProperty Name="EMPINFO" Relationship="saudicor_HRModel.FK_AspNetUsers_EMPINFO" FromRole="AspNetUser" ToRole="EMPINFO" />
+          <NavigationProperty Name="Emp_DEDUCTION" Relationship="saudicor_HRModel.FK_Emp_DEDUCTION_AspNetUsers" FromRole="AspNetUser" ToRole="Emp_DEDUCTION" />
+          <NavigationProperty Name="Emp_Privilege_Master" Relationship="saudicor_HRModel.FK_Emp_Privilege_Master_AspNetUsers" FromRole="AspNetUser" ToRole="Emp_Privilege_Master" />
+          <NavigationProperty Name="Emp_Privilege_Temp" Relationship="saudicor_HRModel.FK_Emp_Privilege_Temp_AspNetUsers" FromRole="AspNetUser" ToRole="Emp_Privilege_Temp" />
           <NavigationProperty Name="AspNetRoles" Relationship="saudicor_HRModel.AspNetUserRoles" FromRole="AspNetUser" ToRole="AspNetRole" />
         </EntityType>
         <EntityType Name="BANK_ACCOUNT">
@@ -2373,7 +2864,6 @@
           </Key>
           <Property Name="BLOODTYPEID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="BLOODTYPE1" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="EMPINFOes" Relationship="saudicor_HRModel.FK_EMPINFO_BLOODTYPE" FromRole="BLOODTYPE" ToRole="EMPINFO" />
         </EntityType>
         <EntityType Name="CERTIFICATE_TYPE">
           <Key>
@@ -2409,7 +2899,6 @@
           <NavigationProperty Name="CONFIRMED_SALARIES" Relationship="saudicor_HRModel.FK_CONFIRMED_SALARIES_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="CONFIRMED_SALARIES" />
           <NavigationProperty Name="COURSE_DETAILS" Relationship="saudicor_HRModel.FK_COURSE_DETAILS_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="COURSE_DETAILS" />
           <NavigationProperty Name="CURRENCies" Relationship="saudicor_HRModel.FK_CURRENCY_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="CURRENCY" />
-          <NavigationProperty Name="DEDUCTION_MAST" Relationship="saudicor_HRModel.FK_DEDUCTION_MAST_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="DEDUCTION_MAST" />
           <NavigationProperty Name="DIVISIONs" Relationship="saudicor_HRModel.FK_DIVISION_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="DIVISION" />
           <NavigationProperty Name="EMP_CERTIFICATE" Relationship="saudicor_HRModel.FK_EMP_CERTIFICATE_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="EMP_CERTIFICATE" />
           <NavigationProperty Name="GRADE_LEVEL" Relationship="saudicor_HRModel.FK_GRADE_LEVEL_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="GRADE_LEVEL" />
@@ -2441,7 +2930,6 @@
           <Property Name="COMPANY_ID" Type="Int32" />
           <NavigationProperty Name="BANK_ACCOUNT" Relationship="saudicor_HRModel.FK_CONFIRMED_SALARIES_BANK_ACCOUNT" FromRole="CONFIRMED_SALARIES" ToRole="BANK_ACCOUNT" />
           <NavigationProperty Name="COMPANYPROFILE" Relationship="saudicor_HRModel.FK_CONFIRMED_SALARIES_COMPANYPROFILE" FromRole="CONFIRMED_SALARIES" ToRole="COMPANYPROFILE" />
-          <NavigationProperty Name="DEDUCTION_AMOUNT" Relationship="saudicor_HRModel.FK_CONFIRMED_SALARIES_DEDUCTION_AMOUNT" FromRole="CONFIRMED_SALARIES" ToRole="DEDUCTION_AMOUNT" />
           <NavigationProperty Name="EMP_LOANS" Relationship="saudicor_HRModel.FK_CONFIRMED_SALARIES_EMP_LOANS" FromRole="CONFIRMED_SALARIES" ToRole="EMP_LOANS" />
           <NavigationProperty Name="EMPLOYEMENT" Relationship="saudicor_HRModel.FK_CONFIRMED_SALARIES_EMPLOYEMENT" FromRole="CONFIRMED_SALARIES" ToRole="EMPLOYEMENT" />
         </EntityType>
@@ -2492,41 +2980,17 @@
           <Property Name="Cr_UserId" Type="Int32" />
           <NavigationProperty Name="COMPANYPROFILE" Relationship="saudicor_HRModel.FK_CURRENCY_COMPANYPROFILE" FromRole="CURRENCY" ToRole="COMPANYPROFILE" />
         </EntityType>
-        <EntityType Name="DEDUCTION_AMOUNT">
-          <Key>
-            <PropertyRef Name="DEDUCTION_AMOUNT_ID" />
-          </Key>
-          <Property Name="DEDUCTION_AMOUNT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="ACNO" Type="Int32" />
-          <Property Name="DED_CODE" Type="Int32" />
-          <Property Name="IS_USED" Type="Boolean" />
-          <Property Name="CR_DATE" Type="DateTime" Precision="0" />
-          <Property Name="CR_USERID" Type="Int32" />
-          <Property Name="UPDATE_DATE" Type="DateTime" Precision="0" />
-          <Property Name="UPDATE_USERID" Type="Int32" />
-          <Property Name="COMPID" Type="Int32" />
-          <Property Name="DED_AMOUNT" Type="Decimal" Precision="18" Scale="2" />
-          <Property Name="MONTHLE" Type="Boolean" />
-          <NavigationProperty Name="CONFIRMED_SALARIES" Relationship="saudicor_HRModel.FK_CONFIRMED_SALARIES_DEDUCTION_AMOUNT" FromRole="DEDUCTION_AMOUNT" ToRole="CONFIRMED_SALARIES" />
-          <NavigationProperty Name="GRADE_LEVEL" Relationship="saudicor_HRModel.FK_DEDUCTION_AMOUNT_GRADE_LEVEL" FromRole="DEDUCTION_AMOUNT" ToRole="GRADE_LEVEL" />
-        </EntityType>
         <EntityType Name="DEDUCTION_MAST">
           <Key>
-            <PropertyRef Name="DED_CODE" />
+            <PropertyRef Name="DEDUCTION_MAST_Id" />
           </Key>
-          <Property Name="DED_COMP_CODE" Type="Int32" Nullable="false" />
-          <Property Name="DED_CODE" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="DED_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DED_DESC" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DED_STATUS_ID" Type="Int32" />
-          <Property Name="DED_CRE_UID" Type="Int32" />
-          <Property Name="DED_CRE_DATE" Type="DateTime" Precision="0" />
-          <Property Name="DED_UPD_UID" Type="Int32" />
-          <Property Name="DED_UPD_DATE" Type="DateTime" Precision="0" />
-          <Property Name="EMP_PERCENTAGE" Type="Int32" />
-          <Property Name="COMP_PERCENTAGE" Type="Int32" />
-          <Property Name="CompId" Type="Int32" />
-          <NavigationProperty Name="COMPANYPROFILE" Relationship="saudicor_HRModel.FK_DEDUCTION_MAST_COMPANYPROFILE" FromRole="DEDUCTION_MAST" ToRole="COMPANYPROFILE" />
+          <Property Name="DEDUCTION_MAST_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DEDUCTION_MAST_NAME" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DEDUCTION_MAST_DESC" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DEDUCTION_MAST_STATUS_ID" Type="Boolean" Nullable="false" />
+          <Property Name="Cr_UserId" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="Cr_Date" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Emp_DEDUCTION" Relationship="saudicor_HRModel.FK_Emp_DEDUCTION_DEDUCTION_MAST" FromRole="DEDUCTION_MAST" ToRole="Emp_DEDUCTION" />
         </EntityType>
         <EntityType Name="DEPARTMENT">
           <Key>
@@ -2539,6 +3003,7 @@
           <Property Name="DEPT_CRE_UID" Type="Int32" />
           <Property Name="DEPT_CRE_DATE" Type="DateTime" Precision="0" />
           <NavigationProperty Name="DIVISION" Relationship="saudicor_HRModel.FK_DEPARTMENT_DIVISION" FromRole="DEPARTMENT" ToRole="DIVISION" />
+          <NavigationProperty Name="EMPLOYEMENTs" Relationship="saudicor_HRModel.FK_EMPLOYEMENT_DEPARTMENT" FromRole="DEPARTMENT" ToRole="EMPLOYEMENT" />
           <NavigationProperty Name="JOB_DESCRIPTION" Relationship="saudicor_HRModel.FK_JOB_DESCRIPTION_DEPARTMENT" FromRole="DEPARTMENT" ToRole="JOB_DESCRIPTION" />
           <NavigationProperty Name="UNITS" Relationship="saudicor_HRModel.FK_UNITS_DEPARTMENT" FromRole="DEPARTMENT" ToRole="UNIT" />
         </EntityType>
@@ -2608,6 +3073,21 @@
           <Property Name="COURSE_DEGREE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="ATTACH_FILE" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="EMPLOYEMENT" Relationship="saudicor_HRModel.FK_EMP_COURSE_EMPLOYEMENT" FromRole="EMP_COURSE" ToRole="EMPLOYEMENT" />
+        </EntityType>
+        <EntityType Name="Emp_DEDUCTION">
+          <Key>
+            <PropertyRef Name="DEDUCTION_AMOUNT_ID" />
+          </Key>
+          <Property Name="DEDUCTION_AMOUNT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EMPID" Type="Int32" Nullable="false" />
+          <Property Name="DEDUCTION_MAST_Id" Type="Int32" Nullable="false" />
+          <Property Name="IS_USED" Type="Boolean" Nullable="false" />
+          <Property Name="CR_DATE" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CR_USERID" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="DED_AMOUNT" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <NavigationProperty Name="AspNetUser" Relationship="saudicor_HRModel.FK_Emp_DEDUCTION_AspNetUsers" FromRole="Emp_DEDUCTION" ToRole="AspNetUser" />
+          <NavigationProperty Name="DEDUCTION_MAST" Relationship="saudicor_HRModel.FK_Emp_DEDUCTION_DEDUCTION_MAST" FromRole="Emp_DEDUCTION" ToRole="DEDUCTION_MAST" />
+          <NavigationProperty Name="EMPINFO" Relationship="saudicor_HRModel.FK_Emp_DEDUCTION_EMPINFO" FromRole="Emp_DEDUCTION" ToRole="EMPINFO" />
         </EntityType>
         <EntityType Name="EMP_LOANS">
           <Key>
@@ -2686,17 +3166,20 @@
           <Property Name="Relative_Person_One_Tel" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Relative_Person_Two_Tel" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="GENDER_ID" Type="Int32" />
-          <NavigationProperty Name="AspNetUsers" Relationship="saudicor_HRModel.FK_AspNetUsers_EMPINFO" FromRole="EMPINFO" ToRole="AspNetUser" />
+          <Property Name="EMPLOYMENT_DATE" Type="DateTime" Precision="0" />
+          <Property Name="Cr_UserId" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="Cr_Date" Type="DateTime" Precision="3" />
           <NavigationProperty Name="BANK_ACCOUNT" Relationship="saudicor_HRModel.FK_BANK_ACCOUNT_EMPINFO" FromRole="EMPINFO" ToRole="BANK_ACCOUNT" />
-          <NavigationProperty Name="BLOODTYPE" Relationship="saudicor_HRModel.FK_EMPINFO_BLOODTYPE" FromRole="EMPINFO" ToRole="BLOODTYPE" />
           <NavigationProperty Name="EMP_BANK_ACCOUNT" Relationship="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_EMPINFO" FromRole="EMPINFO" ToRole="EMP_BANK_ACCOUNT" />
           <NavigationProperty Name="EMP_CERTIFICATE" Relationship="saudicor_HRModel.FK_EMP_CERTIFICATE_EMPINFO" FromRole="EMPINFO" ToRole="EMP_CERTIFICATE" />
+          <NavigationProperty Name="Emp_DEDUCTION" Relationship="saudicor_HRModel.FK_Emp_DEDUCTION_EMPINFO" FromRole="EMPINFO" ToRole="Emp_DEDUCTION" />
+          <NavigationProperty Name="Emp_Privilege_Master" Relationship="saudicor_HRModel.FK_Emp_Privilege_Master_EMPINFO" FromRole="EMPINFO" ToRole="Emp_Privilege_Master" />
+          <NavigationProperty Name="Emp_Privilege_Temp" Relationship="saudicor_HRModel.FK_Emp_Privilege_Temp_EMPINFO" FromRole="EMPINFO" ToRole="Emp_Privilege_Temp" />
           <NavigationProperty Name="GENDER" Relationship="saudicor_HRModel.FK_EMPINFO_GENDER" FromRole="EMPINFO" ToRole="GENDER" />
           <NavigationProperty Name="MINISTRYCARDTYPE" Relationship="saudicor_HRModel.FK_EMPINFO_MINISTRYCARDTYPE" FromRole="EMPINFO" ToRole="MINISTRYCARDTYPE" />
           <NavigationProperty Name="Nationality" Relationship="saudicor_HRModel.FK_EMPINFO_Nationality" FromRole="EMPINFO" ToRole="Nationality" />
           <NavigationProperty Name="EMPLOYEMENTs" Relationship="saudicor_HRModel.FK_EMPLOYEMENT_EMPINFO" FromRole="EMPINFO" ToRole="EMPLOYEMENT" />
           <NavigationProperty Name="EMPLOYMENT_HISTORY" Relationship="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_EMPINFO" FromRole="EMPINFO" ToRole="EMPLOYMENT_HISTORY" />
-          <NavigationProperty Name="USERACCOUNTs" Relationship="saudicor_HRModel.FK_USERACCOUNT_EMPINFO" FromRole="EMPINFO" ToRole="USERACCOUNT" />
         </EntityType>
         <EntityType Name="EMPLOYEMENT">
           <Key>
@@ -2705,15 +3188,17 @@
           <Property Name="EMPLOYEMENT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="EMPID" Type="Int32" />
           <Property Name="ACNO" Type="Int32" />
-          <Property Name="CR_DATE" Type="DateTime" Precision="0" />
-          <Property Name="CR_USERID" Type="Int32" />
+          <Property Name="CR_DATE" Type="DateTime" Precision="3" />
+          <Property Name="CR_USERID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="UPDATE_DATE" Type="DateTime" Precision="0" />
           <Property Name="UPDATE_USER" Type="Int32" />
           <Property Name="IS_USED" Type="Boolean" />
           <Property Name="EMPLOYMENT_STATUS_ID" Type="Int32" />
           <Property Name="JOB_DESCRIPTION_ID" Type="Int32" />
           <Property Name="EMPLOYMENT_DATE" Type="DateTime" Precision="0" />
+          <Property Name="DEPT_ID" Type="Int32" />
           <NavigationProperty Name="CONFIRMED_SALARIES" Relationship="saudicor_HRModel.FK_CONFIRMED_SALARIES_EMPLOYEMENT" FromRole="EMPLOYEMENT" ToRole="CONFIRMED_SALARIES" />
+          <NavigationProperty Name="DEPARTMENT" Relationship="saudicor_HRModel.FK_EMPLOYEMENT_DEPARTMENT" FromRole="EMPLOYEMENT" ToRole="DEPARTMENT" />
           <NavigationProperty Name="EMP_COURSE" Relationship="saudicor_HRModel.FK_EMP_COURSE_EMPLOYEMENT" FromRole="EMPLOYEMENT" ToRole="EMP_COURSE" />
           <NavigationProperty Name="EMP_LOANS" Relationship="saudicor_HRModel.FK_EMP_LOANS_EMPLOYEMENT" FromRole="EMPLOYEMENT" ToRole="EMP_LOANS" />
           <NavigationProperty Name="EMP_LOANS1" Relationship="saudicor_HRModel.FK_EMP_LOANS_EMPLOYEMENT1" FromRole="EMPLOYEMENT" ToRole="EMP_LOANS" />
@@ -2767,7 +3252,6 @@
           <Property Name="AC_UPDATE_USERID" Type="Int32" />
           <Property Name="AC_UPDATE_DATE" Type="DateTime" Precision="0" />
           <NavigationProperty Name="COMPANYPROFILE" Relationship="saudicor_HRModel.FK_GRADE_LEVEL_COMPANYPROFILE" FromRole="GRADE_LEVEL" ToRole="COMPANYPROFILE" />
-          <NavigationProperty Name="DEDUCTION_AMOUNT" Relationship="saudicor_HRModel.FK_DEDUCTION_AMOUNT_GRADE_LEVEL" FromRole="GRADE_LEVEL" ToRole="DEDUCTION_AMOUNT" />
           <NavigationProperty Name="EMPLOYEMENTs" Relationship="saudicor_HRModel.FK_EMPLOYEMENT_GRADE_LEVEL" FromRole="GRADE_LEVEL" ToRole="EMPLOYEMENT" />
           <NavigationProperty Name="EMPLOYEMENTs1" Relationship="saudicor_HRModel.FK_EMPLOYEMENT_GRADE_LEVEL1" FromRole="GRADE_LEVEL" ToRole="EMPLOYEMENT" />
           <NavigationProperty Name="EMPLOYMENT_HISTORY" Relationship="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_GRADE_LEVEL" FromRole="GRADE_LEVEL" ToRole="EMPLOYMENT_HISTORY" />
@@ -2845,6 +3329,8 @@
           <Property Name="PRIVILEGE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="PRIVILEGE_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="COMPID" Type="Int32" />
+          <NavigationProperty Name="Emp_Privilege_Master" Relationship="saudicor_HRModel.FK_Emp_Privilege_Master_LEVEL_PRIVILEGES" FromRole="LEVEL_PRIVILEGES" ToRole="Emp_Privilege_Master" />
+          <NavigationProperty Name="Emp_Privilege_Temp" Relationship="saudicor_HRModel.FK_Emp_Privilege_Temp_LEVEL_PRIVILEGES" FromRole="LEVEL_PRIVILEGES" ToRole="Emp_Privilege_Temp" />
           <NavigationProperty Name="PRIVILEGE_AMOUNT" Relationship="saudicor_HRModel.FK_PRIVILEGE_AMOUNT_LEVEL_PRIVILEGES" FromRole="LEVEL_PRIVILEGES" ToRole="PRIVILEGE_AMOUNT" />
         </EntityType>
         <EntityType Name="LOANS_TYPE">
@@ -2974,7 +3460,6 @@
           <NavigationProperty Name="COURSE_DETAILS1" Relationship="saudicor_HRModel.FK_COURSE_DETAILS_USERACCOUNT1" FromRole="USERACCOUNT" ToRole="COURSE_DETAILS" />
           <NavigationProperty Name="DIVISIONs" Relationship="saudicor_HRModel.FK_DIVISION_USERACCOUNT" FromRole="USERACCOUNT" ToRole="DIVISION" />
           <NavigationProperty Name="EMP_BANK_ACCOUNT" Relationship="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_USERACCOUNT" FromRole="USERACCOUNT" ToRole="EMP_BANK_ACCOUNT" />
-          <NavigationProperty Name="EMPINFO" Relationship="saudicor_HRModel.FK_USERACCOUNT_EMPINFO" FromRole="USERACCOUNT" ToRole="EMPINFO" />
           <NavigationProperty Name="EMPLOYMENT_HISTORY" Relationship="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_USERACCOUNT" FromRole="USERACCOUNT" ToRole="EMPLOYMENT_HISTORY" />
           <NavigationProperty Name="GRADE_LEVEL" Relationship="saudicor_HRModel.FK_GRADE_LEVEL_USERACCOUNT" FromRole="USERACCOUNT" ToRole="GRADE_LEVEL" />
           <NavigationProperty Name="GRADE_LEVEL1" Relationship="saudicor_HRModel.FK_GRADE_LEVEL_USERACCOUNT1" FromRole="USERACCOUNT" ToRole="GRADE_LEVEL" />
@@ -2982,6 +3467,42 @@
           <NavigationProperty Name="LEAVE_PROCESS" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_USERACCOUNT" FromRole="USERACCOUNT" ToRole="LEAVE_PROCESS" />
           <NavigationProperty Name="TRAINERS" Relationship="saudicor_HRModel.FK_TRAINERS_USERACCOUNT" FromRole="USERACCOUNT" ToRole="TRAINER" />
           <NavigationProperty Name="TRAINERS1" Relationship="saudicor_HRModel.FK_TRAINERS_USERACCOUNT1" FromRole="USERACCOUNT" ToRole="TRAINER" />
+        </EntityType>
+        <EntityType Name="Emp_Privilege_Master">
+          <Key>
+            <PropertyRef Name="Emp_Privilege_Id" />
+          </Key>
+          <Property Name="Emp_Privilege_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRIVILEGE_ID" Type="Int32" Nullable="false" />
+          <Property Name="EMPID" Type="Int32" Nullable="false" />
+          <Property Name="Privilege_AMOUNT" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="Cr_Date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Emp_Privilege_InUse" Type="Boolean" Nullable="false" />
+          <Property Name="Cr_UserId" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AspNetUser" Relationship="saudicor_HRModel.FK_Emp_Privilege_Master_AspNetUsers" FromRole="Emp_Privilege_Master" ToRole="AspNetUser" />
+          <NavigationProperty Name="EMPINFO" Relationship="saudicor_HRModel.FK_Emp_Privilege_Master_EMPINFO" FromRole="Emp_Privilege_Master" ToRole="EMPINFO" />
+          <NavigationProperty Name="LEVEL_PRIVILEGES" Relationship="saudicor_HRModel.FK_Emp_Privilege_Master_LEVEL_PRIVILEGES" FromRole="Emp_Privilege_Master" ToRole="LEVEL_PRIVILEGES" />
+          <NavigationProperty Name="Emp_Privilege_Master1" Relationship="saudicor_HRModel.FK_Emp_Privilege_Master_Emp_Privilege_Master" FromRole="Emp_Privilege_Master" ToRole="Emp_Privilege_Master1" />
+          <NavigationProperty Name="Emp_Privilege_Master2" Relationship="saudicor_HRModel.FK_Emp_Privilege_Master_Emp_Privilege_Master" FromRole="Emp_Privilege_Master1" ToRole="Emp_Privilege_Master" />
+        </EntityType>
+        <EntityType Name="Emp_Privilege_Temp">
+          <Key>
+            <PropertyRef Name="Emp_Privilege_Temp_Id" />
+          </Key>
+          <Property Name="Emp_Privilege_Temp_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRIVILEGE_ID" Type="Int32" Nullable="false" />
+          <Property Name="EMPID" Type="Int32" Nullable="false" />
+          <Property Name="Privilege_Temp_AMOUNT" Type="Decimal" Nullable="false" Precision="19" Scale="4" />
+          <Property Name="Cr_Date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Cr_UserId" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="Emp_Privilege_InUse" Type="Boolean" Nullable="false" />
+          <Property Name="Emp_Privilege_Finshed" Type="Boolean" Nullable="false" />
+          <Property Name="For_Month" Type="Int32" Nullable="false" />
+          <Property Name="For_year" Type="Int32" Nullable="false" />
+          <Property Name="Emp_Privilege_Temp_Note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AspNetUser" Relationship="saudicor_HRModel.FK_Emp_Privilege_Temp_AspNetUsers" FromRole="Emp_Privilege_Temp" ToRole="AspNetUser" />
+          <NavigationProperty Name="EMPINFO" Relationship="saudicor_HRModel.FK_Emp_Privilege_Temp_EMPINFO" FromRole="Emp_Privilege_Temp" ToRole="EMPINFO" />
+          <NavigationProperty Name="LEVEL_PRIVILEGES" Relationship="saudicor_HRModel.FK_Emp_Privilege_Temp_LEVEL_PRIVILEGES" FromRole="Emp_Privilege_Temp" ToRole="LEVEL_PRIVILEGES" />
         </EntityType>
         <EntityType Name="GENDER">
           <Key>
@@ -3007,6 +3528,16 @@
           <Property Name="Nationality_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Nationality_Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="EMPINFOes" Relationship="saudicor_HRModel.FK_EMPINFO_Nationality" FromRole="Nationality" ToRole="EMPINFO" />
+        </EntityType>
+        <EntityType Name="Temp">
+          <Key>
+            <PropertyRef Name="Temp_Id" />
+          </Key>
+          <Property Name="Temp_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TempSn" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="EmpNo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Nationality" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
           <End Type="saudicor_HRModel.AspNetUser" Role="AspNetUser" Multiplicity="1">
@@ -3036,15 +3567,39 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_AspNetUsers_EMPINFO">
-          <End Type="saudicor_HRModel.EMPINFO" Role="EMPINFO" Multiplicity="0..1" />
-          <End Type="saudicor_HRModel.AspNetUser" Role="AspNetUser" Multiplicity="*" />
+        <Association Name="FK_Emp_DEDUCTION_AspNetUsers">
+          <End Type="saudicor_HRModel.AspNetUser" Role="AspNetUser" Multiplicity="1" />
+          <End Type="saudicor_HRModel.Emp_DEDUCTION" Role="Emp_DEDUCTION" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="EMPINFO">
-              <PropertyRef Name="EMPID" />
+            <Principal Role="AspNetUser">
+              <PropertyRef Name="Id" />
             </Principal>
-            <Dependent Role="AspNetUser">
-              <PropertyRef Name="EMPID" />
+            <Dependent Role="Emp_DEDUCTION">
+              <PropertyRef Name="CR_USERID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Emp_Privilege_Master_AspNetUsers">
+          <End Type="saudicor_HRModel.AspNetUser" Role="AspNetUser" Multiplicity="1" />
+          <End Type="saudicor_HRModel.Emp_Privilege_Master" Role="Emp_Privilege_Master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Master">
+              <PropertyRef Name="Cr_UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Emp_Privilege_Temp_AspNetUsers">
+          <End Type="saudicor_HRModel.AspNetUser" Role="AspNetUser" Multiplicity="1" />
+          <End Type="saudicor_HRModel.Emp_Privilege_Temp" Role="Emp_Privilege_Temp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUser">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Temp">
+              <PropertyRef Name="Cr_UserId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3180,18 +3735,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_EMPINFO_BLOODTYPE">
-          <End Type="saudicor_HRModel.BLOODTYPE" Role="BLOODTYPE" Multiplicity="0..1" />
-          <End Type="saudicor_HRModel.EMPINFO" Role="EMPINFO" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="BLOODTYPE">
-              <PropertyRef Name="BLOODTYPEID" />
-            </Principal>
-            <Dependent Role="EMPINFO">
-              <PropertyRef Name="BLOODTYPEID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_CERTIFICATE_TYPE_COMPANYPROFILE">
           <End Type="saudicor_HRModel.COMPANYPROFILE" Role="COMPANYPROFILE" Multiplicity="1" />
           <End Type="saudicor_HRModel.CERTIFICATE_TYPE" Role="CERTIFICATE_TYPE" Multiplicity="*" />
@@ -3237,18 +3780,6 @@
             </Principal>
             <Dependent Role="CURRENCY">
               <PropertyRef Name="COMPID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_DEDUCTION_MAST_COMPANYPROFILE">
-          <End Type="saudicor_HRModel.COMPANYPROFILE" Role="COMPANYPROFILE" Multiplicity="0..1" />
-          <End Type="saudicor_HRModel.DEDUCTION_MAST" Role="DEDUCTION_MAST" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="COMPANYPROFILE">
-              <PropertyRef Name="COMPID" />
-            </Principal>
-            <Dependent Role="DEDUCTION_MAST">
-              <PropertyRef Name="CompId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3324,18 +3855,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_CONFIRMED_SALARIES_DEDUCTION_AMOUNT">
-          <End Type="saudicor_HRModel.DEDUCTION_AMOUNT" Role="DEDUCTION_AMOUNT" Multiplicity="0..1" />
-          <End Type="saudicor_HRModel.CONFIRMED_SALARIES" Role="CONFIRMED_SALARIES" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="DEDUCTION_AMOUNT">
-              <PropertyRef Name="DEDUCTION_AMOUNT_ID" />
-            </Principal>
-            <Dependent Role="CONFIRMED_SALARIES">
-              <PropertyRef Name="DEDUCTION_AMOUNT_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_CONFIRMED_SALARIES_EMP_LOANS">
           <End Type="saudicor_HRModel.EMP_LOANS" Role="EMP_LOANS" Multiplicity="0..1" />
           <End Type="saudicor_HRModel.CONFIRMED_SALARIES" Role="CONFIRMED_SALARIES" Multiplicity="*" />
@@ -3408,15 +3927,15 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_DEDUCTION_AMOUNT_GRADE_LEVEL">
-          <End Type="saudicor_HRModel.GRADE_LEVEL" Role="GRADE_LEVEL" Multiplicity="0..1" />
-          <End Type="saudicor_HRModel.DEDUCTION_AMOUNT" Role="DEDUCTION_AMOUNT" Multiplicity="*" />
+        <Association Name="FK_Emp_DEDUCTION_DEDUCTION_MAST">
+          <End Type="saudicor_HRModel.DEDUCTION_MAST" Role="DEDUCTION_MAST" Multiplicity="1" />
+          <End Type="saudicor_HRModel.Emp_DEDUCTION" Role="Emp_DEDUCTION" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="GRADE_LEVEL">
-              <PropertyRef Name="ACNO" />
+            <Principal Role="DEDUCTION_MAST">
+              <PropertyRef Name="DEDUCTION_MAST_Id" />
             </Principal>
-            <Dependent Role="DEDUCTION_AMOUNT">
-              <PropertyRef Name="ACNO" />
+            <Dependent Role="Emp_DEDUCTION">
+              <PropertyRef Name="DEDUCTION_MAST_Id" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3429,6 +3948,18 @@
             </Principal>
             <Dependent Role="DEPARTMENT">
               <PropertyRef Name="DIVISIONID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EMPLOYEMENT_DEPARTMENT">
+          <End Type="saudicor_HRModel.DEPARTMENT" Role="DEPARTMENT" Multiplicity="0..1" />
+          <End Type="saudicor_HRModel.EMPLOYEMENT" Role="EMPLOYEMENT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DEPARTMENT">
+              <PropertyRef Name="DEPT_ID" />
+            </Principal>
+            <Dependent Role="EMPLOYEMENT">
+              <PropertyRef Name="DEPT_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3528,6 +4059,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Emp_DEDUCTION_EMPINFO">
+          <End Type="saudicor_HRModel.EMPINFO" Role="EMPINFO" Multiplicity="1" />
+          <End Type="saudicor_HRModel.Emp_DEDUCTION" Role="Emp_DEDUCTION" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EMPINFO">
+              <PropertyRef Name="EMPID" />
+            </Principal>
+            <Dependent Role="Emp_DEDUCTION">
+              <PropertyRef Name="EMPID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_EMP_LOANS_EMPLOYEMENT">
           <End Type="saudicor_HRModel.EMPLOYEMENT" Role="EMPLOYEMENT" Multiplicity="1" />
           <End Type="saudicor_HRModel.EMP_LOANS" Role="EMP_LOANS" Multiplicity="*" />
@@ -3600,6 +4143,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Emp_Privilege_Master_EMPINFO">
+          <End Type="saudicor_HRModel.EMPINFO" Role="EMPINFO" Multiplicity="1" />
+          <End Type="saudicor_HRModel.Emp_Privilege_Master" Role="Emp_Privilege_Master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EMPINFO">
+              <PropertyRef Name="EMPID" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Master">
+              <PropertyRef Name="EMPID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Emp_Privilege_Temp_EMPINFO">
+          <End Type="saudicor_HRModel.EMPINFO" Role="EMPINFO" Multiplicity="1" />
+          <End Type="saudicor_HRModel.Emp_Privilege_Temp" Role="Emp_Privilege_Temp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EMPINFO">
+              <PropertyRef Name="EMPID" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Temp">
+              <PropertyRef Name="EMPID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_EMPINFO_GENDER">
           <End Type="saudicor_HRModel.GENDER" Role="GENDER" Multiplicity="0..1" />
           <End Type="saudicor_HRModel.EMPINFO" Role="EMPINFO" Multiplicity="*" />
@@ -3656,18 +4223,6 @@
               <PropertyRef Name="EMPID" />
             </Principal>
             <Dependent Role="EMPLOYMENT_HISTORY">
-              <PropertyRef Name="EMPID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_USERACCOUNT_EMPINFO">
-          <End Type="saudicor_HRModel.EMPINFO" Role="EMPINFO" Multiplicity="0..1" />
-          <End Type="saudicor_HRModel.USERACCOUNT" Role="USERACCOUNT" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="EMPINFO">
-              <PropertyRef Name="EMPID" />
-            </Principal>
-            <Dependent Role="USERACCOUNT">
               <PropertyRef Name="EMPID" />
             </Dependent>
           </ReferentialConstraint>
@@ -3852,6 +4407,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Emp_Privilege_Master_LEVEL_PRIVILEGES">
+          <End Type="saudicor_HRModel.LEVEL_PRIVILEGES" Role="LEVEL_PRIVILEGES" Multiplicity="1" />
+          <End Type="saudicor_HRModel.Emp_Privilege_Master" Role="Emp_Privilege_Master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LEVEL_PRIVILEGES">
+              <PropertyRef Name="PRIVILEGE_ID" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Master">
+              <PropertyRef Name="PRIVILEGE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Emp_Privilege_Temp_LEVEL_PRIVILEGES">
+          <End Type="saudicor_HRModel.LEVEL_PRIVILEGES" Role="LEVEL_PRIVILEGES" Multiplicity="1" />
+          <End Type="saudicor_HRModel.Emp_Privilege_Temp" Role="Emp_Privilege_Temp" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LEVEL_PRIVILEGES">
+              <PropertyRef Name="PRIVILEGE_ID" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Temp">
+              <PropertyRef Name="PRIVILEGE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_PRIVILEGE_AMOUNT_LEVEL_PRIVILEGES">
           <End Type="saudicor_HRModel.LEVEL_PRIVILEGES" Role="LEVEL_PRIVILEGES" Multiplicity="0..1" />
           <End Type="saudicor_HRModel.PRIVILEGE_AMOUNT" Role="PRIVILEGE_AMOUNT" Multiplicity="*" />
@@ -3900,6 +4479,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Emp_Privilege_Master_Emp_Privilege_Master">
+          <End Type="saudicor_HRModel.Emp_Privilege_Master" Role="Emp_Privilege_Master" Multiplicity="1" />
+          <End Type="saudicor_HRModel.Emp_Privilege_Master" Role="Emp_Privilege_Master1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Emp_Privilege_Master">
+              <PropertyRef Name="Emp_Privilege_Id" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Master1">
+              <PropertyRef Name="Emp_Privilege_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="AspNetUserRoles">
           <End Type="saudicor_HRModel.AspNetRole" Role="AspNetRole" Multiplicity="*" />
           <End Type="saudicor_HRModel.AspNetUser" Role="AspNetUser" Multiplicity="*" />
@@ -3910,6 +4501,247 @@
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
         <EntityContainerMapping StorageEntityContainer="saudicor_HRModelStoreContainer" CdmEntityContainer="saudicor_HREntities">
+          <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="saudicor_HRModel.Store.sp_upgraddiagrams" />
+          <FunctionImportMapping FunctionImportName="Fn_Emp_Info" FunctionName="saudicor_HRModel.Store.Fn_Emp_Info">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Fn_Emp_Info_Result">
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="TELEPHONE" ColumnName="TELEPHONE" />
+                <ScalarProperty Name="EMAILADDRESS" ColumnName="EMAILADDRESS" />
+                <ScalarProperty Name="BIRTHDATE" ColumnName="BIRTHDATE" />
+                <ScalarProperty Name="CRDATE" ColumnName="CRDATE" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="BLOODTYPEID" ColumnName="BLOODTYPEID" />
+                <ScalarProperty Name="PHOTO" ColumnName="PHOTO" />
+                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
+                <ScalarProperty Name="MINISTRYCARDTYPE_Id" ColumnName="MINISTRYCARDTYPE_Id" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="CompId" ColumnName="CompId" />
+                <ScalarProperty Name="MINISTRYCARDNO_Expire" ColumnName="MINISTRYCARDNO_Expire" />
+                <ScalarProperty Name="MINISTRYCARDNO_From" ColumnName="MINISTRYCARDNO_From" />
+                <ScalarProperty Name="Nationality_Id" ColumnName="Nationality_Id" />
+                <ScalarProperty Name="Relative_Person_One_Name" ColumnName="Relative_Person_One_Name" />
+                <ScalarProperty Name="Relative_Person_Two_Name" ColumnName="Relative_Person_Two_Name" />
+                <ScalarProperty Name="Relative_Person_One_Tel" ColumnName="Relative_Person_One_Tel" />
+                <ScalarProperty Name="Relative_Person_Two_Tel" ColumnName="Relative_Person_Two_Tel" />
+                <ScalarProperty Name="GENDER_ID" ColumnName="GENDER_ID" />
+                <ScalarProperty Name="EMPLOYEMENT_ID" ColumnName="EMPLOYEMENT_ID" />
+                <ScalarProperty Name="ACNO" ColumnName="ACNO" />
+                <ScalarProperty Name="IS_USED" ColumnName="IS_USED" />
+                <ScalarProperty Name="EMPLOYMENT_STATUS_ID" ColumnName="EMPLOYMENT_STATUS_ID" />
+                <ScalarProperty Name="JOB_DESCRIPTION_ID" ColumnName="JOB_DESCRIPTION_ID" />
+                <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
+                <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
+                <ScalarProperty Name="DIVISIONID" ColumnName="DIVISIONID" />
+                <ScalarProperty Name="DEPT_NAME" ColumnName="DEPT_NAME" />
+                <ScalarProperty Name="BLOODTYPE" ColumnName="BLOODTYPE" />
+                <ScalarProperty Name="GENDER_Name_ar" ColumnName="GENDER_Name_ar" />
+                <ScalarProperty Name="GENDER_Name" ColumnName="GENDER_Name" />
+                <ScalarProperty Name="EMPSTATUSNAME" ColumnName="EMPSTATUSNAME" />
+                <ScalarProperty Name="Nationality_Name" ColumnName="Nationality_Name" />
+                <ScalarProperty Name="MINISTRYCARDTYPE_Name" ColumnName="MINISTRYCARDTYPE_Name" />
+                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
+                <ScalarProperty Name="JOB_DESCRIPTION" ColumnName="JOB_DESCRIPTION" />
+                <ScalarProperty Name="HEAD_OF_OFFICE" ColumnName="HEAD_OF_OFFICE" />
+                <ScalarProperty Name="age" ColumnName="age" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Search_Emp" FunctionName="saudicor_HRModel.Store.Pr_Search_Emp">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Search_Emp_Result">
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="TELEPHONE" ColumnName="TELEPHONE" />
+                <ScalarProperty Name="EMAILADDRESS" ColumnName="EMAILADDRESS" />
+                <ScalarProperty Name="BIRTHDATE" ColumnName="BIRTHDATE" />
+                <ScalarProperty Name="CRDATE" ColumnName="CRDATE" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="BLOODTYPEID" ColumnName="BLOODTYPEID" />
+                <ScalarProperty Name="PHOTO" ColumnName="PHOTO" />
+                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
+                <ScalarProperty Name="MINISTRYCARDTYPE_Id" ColumnName="MINISTRYCARDTYPE_Id" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="CompId" ColumnName="CompId" />
+                <ScalarProperty Name="MINISTRYCARDNO_Expire" ColumnName="MINISTRYCARDNO_Expire" />
+                <ScalarProperty Name="MINISTRYCARDNO_From" ColumnName="MINISTRYCARDNO_From" />
+                <ScalarProperty Name="Nationality_Id" ColumnName="Nationality_Id" />
+                <ScalarProperty Name="Relative_Person_One_Name" ColumnName="Relative_Person_One_Name" />
+                <ScalarProperty Name="Relative_Person_Two_Name" ColumnName="Relative_Person_Two_Name" />
+                <ScalarProperty Name="Relative_Person_One_Tel" ColumnName="Relative_Person_One_Tel" />
+                <ScalarProperty Name="Relative_Person_Two_Tel" ColumnName="Relative_Person_Two_Tel" />
+                <ScalarProperty Name="GENDER_ID" ColumnName="GENDER_ID" />
+                <ScalarProperty Name="EMPLOYEMENT_ID" ColumnName="EMPLOYEMENT_ID" />
+                <ScalarProperty Name="ACNO" ColumnName="ACNO" />
+                <ScalarProperty Name="IS_USED" ColumnName="IS_USED" />
+                <ScalarProperty Name="EMPLOYMENT_STATUS_ID" ColumnName="EMPLOYMENT_STATUS_ID" />
+                <ScalarProperty Name="JOB_DESCRIPTION_ID" ColumnName="JOB_DESCRIPTION_ID" />
+                <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
+                <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
+                <ScalarProperty Name="DIVISIONID" ColumnName="DIVISIONID" />
+                <ScalarProperty Name="DEPT_NAME" ColumnName="DEPT_NAME" />
+                <ScalarProperty Name="BLOODTYPE" ColumnName="BLOODTYPE" />
+                <ScalarProperty Name="GENDER_Name_ar" ColumnName="GENDER_Name_ar" />
+                <ScalarProperty Name="GENDER_Name" ColumnName="GENDER_Name" />
+                <ScalarProperty Name="EMPSTATUSNAME" ColumnName="EMPSTATUSNAME" />
+                <ScalarProperty Name="Nationality_Name" ColumnName="Nationality_Name" />
+                <ScalarProperty Name="MINISTRYCARDTYPE_Name" ColumnName="MINISTRYCARDTYPE_Name" />
+                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
+                <ScalarProperty Name="JOB_DESCRIPTION" ColumnName="JOB_DESCRIPTION" />
+                <ScalarProperty Name="HEAD_OF_OFFICE" ColumnName="HEAD_OF_OFFICE" />
+                <ScalarProperty Name="age" ColumnName="age" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Add_EMPLOYEMENT" FunctionName="saudicor_HRModel.Store.Pr_Add_EMPLOYEMENT">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Add_EMPLOYEMENT_Result">
+                <ScalarProperty Name="EMPLOYEMENT_ID" ColumnName="EMPLOYEMENT_ID" />
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="ACNO" ColumnName="ACNO" />
+                <ScalarProperty Name="CR_DATE" ColumnName="CR_DATE" />
+                <ScalarProperty Name="CR_USERID" ColumnName="CR_USERID" />
+                <ScalarProperty Name="UPDATE_DATE" ColumnName="UPDATE_DATE" />
+                <ScalarProperty Name="UPDATE_USER" ColumnName="UPDATE_USER" />
+                <ScalarProperty Name="IS_USED" ColumnName="IS_USED" />
+                <ScalarProperty Name="EMPLOYMENT_STATUS_ID" ColumnName="EMPLOYMENT_STATUS_ID" />
+                <ScalarProperty Name="JOB_DESCRIPTION_ID" ColumnName="JOB_DESCRIPTION_ID" />
+                <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
+                <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
+                <ScalarProperty Name="JOB_DESCRIPTION" ColumnName="JOB_DESCRIPTION" />
+                <ScalarProperty Name="HEAD_OF_OFFICE" ColumnName="HEAD_OF_OFFICE" />
+                <ScalarProperty Name="DEPT_NAME" ColumnName="DEPT_NAME" />
+                <ScalarProperty Name="EMPSTATUSNAME" ColumnName="EMPSTATUSNAME" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Get_Employement" FunctionName="saudicor_HRModel.Store.Pr_Get_Employement">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Get_Employement_Result">
+                <ScalarProperty Name="EMPLOYEMENT_ID" ColumnName="EMPLOYEMENT_ID" />
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="ACNO" ColumnName="ACNO" />
+                <ScalarProperty Name="CR_DATE" ColumnName="CR_DATE" />
+                <ScalarProperty Name="CR_USERID" ColumnName="CR_USERID" />
+                <ScalarProperty Name="UPDATE_DATE" ColumnName="UPDATE_DATE" />
+                <ScalarProperty Name="UPDATE_USER" ColumnName="UPDATE_USER" />
+                <ScalarProperty Name="IS_USED" ColumnName="IS_USED" />
+                <ScalarProperty Name="EMPLOYMENT_STATUS_ID" ColumnName="EMPLOYMENT_STATUS_ID" />
+                <ScalarProperty Name="JOB_DESCRIPTION_ID" ColumnName="JOB_DESCRIPTION_ID" />
+                <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
+                <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
+                <ScalarProperty Name="JOB_DESCRIPTION" ColumnName="JOB_DESCRIPTION" />
+                <ScalarProperty Name="HEAD_OF_OFFICE" ColumnName="HEAD_OF_OFFICE" />
+                <ScalarProperty Name="DEPT_NAME" ColumnName="DEPT_NAME" />
+                <ScalarProperty Name="EMPSTATUSNAME" ColumnName="EMPSTATUSNAME" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Add_Privilege_Master" FunctionName="saudicor_HRModel.Store.Pr_Add_Privilege_Master">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Add_Privilege_Master_Result">
+                <ScalarProperty Name="Emp_Privilege_Id" ColumnName="Emp_Privilege_Id" />
+                <ScalarProperty Name="PRIVILEGE_ID" ColumnName="PRIVILEGE_ID" />
+                <ScalarProperty Name="Privilege_AMOUNT" ColumnName="Privilege_AMOUNT" />
+                <ScalarProperty Name="Cr_Date" ColumnName="Cr_Date" />
+                <ScalarProperty Name="Emp_Privilege_InUse" ColumnName="Emp_Privilege_InUse" />
+                <ScalarProperty Name="Cr_UserId" ColumnName="Cr_UserId" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="PRIVILEGE_NAME" ColumnName="PRIVILEGE_NAME" />
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Get_Emp_Privilege_Master" FunctionName="saudicor_HRModel.Store.Pr_Get_Emp_Privilege_Master">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Get_Emp_Privilege_Master_Result">
+                <ScalarProperty Name="Emp_Privilege_Id" ColumnName="Emp_Privilege_Id" />
+                <ScalarProperty Name="PRIVILEGE_ID" ColumnName="PRIVILEGE_ID" />
+                <ScalarProperty Name="Privilege_AMOUNT" ColumnName="Privilege_AMOUNT" />
+                <ScalarProperty Name="Cr_Date" ColumnName="Cr_Date" />
+                <ScalarProperty Name="Emp_Privilege_InUse" ColumnName="Emp_Privilege_InUse" />
+                <ScalarProperty Name="Cr_UserId" ColumnName="Cr_UserId" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="PRIVILEGE_NAME" ColumnName="PRIVILEGE_NAME" />
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Add_Emp_DEDUCTION" FunctionName="saudicor_HRModel.Store.Pr_Add_Emp_DEDUCTION">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Add_Emp_DEDUCTION_Result">
+                <ScalarProperty Name="DEDUCTION_AMOUNT_ID" ColumnName="DEDUCTION_AMOUNT_ID" />
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="DEDUCTION_MAST_Id" ColumnName="DEDUCTION_MAST_Id" />
+                <ScalarProperty Name="IS_USED" ColumnName="IS_USED" />
+                <ScalarProperty Name="CR_DATE" ColumnName="CR_DATE" />
+                <ScalarProperty Name="CR_USERID" ColumnName="CR_USERID" />
+                <ScalarProperty Name="DED_AMOUNT" ColumnName="DED_AMOUNT" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
+                <ScalarProperty Name="DEDUCTION_MAST_NAME" ColumnName="DEDUCTION_MAST_NAME" />
+                <ScalarProperty Name="DEDUCTION_MAST_DESC" ColumnName="DEDUCTION_MAST_DESC" />
+                <ScalarProperty Name="DEDUCTION_MAST_STATUS_ID" ColumnName="DEDUCTION_MAST_STATUS_ID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Get_Emp_DEDUCTION" FunctionName="saudicor_HRModel.Store.Pr_Get_Emp_DEDUCTION">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Get_Emp_DEDUCTION_Result">
+                <ScalarProperty Name="DEDUCTION_AMOUNT_ID" ColumnName="DEDUCTION_AMOUNT_ID" />
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="DEDUCTION_MAST_Id" ColumnName="DEDUCTION_MAST_Id" />
+                <ScalarProperty Name="IS_USED" ColumnName="IS_USED" />
+                <ScalarProperty Name="CR_DATE" ColumnName="CR_DATE" />
+                <ScalarProperty Name="CR_USERID" ColumnName="CR_USERID" />
+                <ScalarProperty Name="DED_AMOUNT" ColumnName="DED_AMOUNT" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
+                <ScalarProperty Name="DEDUCTION_MAST_NAME" ColumnName="DEDUCTION_MAST_NAME" />
+                <ScalarProperty Name="DEDUCTION_MAST_DESC" ColumnName="DEDUCTION_MAST_DESC" />
+                <ScalarProperty Name="DEDUCTION_MAST_STATUS_ID" ColumnName="DEDUCTION_MAST_STATUS_ID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
           <EntitySetMapping Name="C__MigrationHistory">
             <EntityTypeMapping TypeName="saudicor_HRModel.C__MigrationHistory">
               <MappingFragment StoreEntitySet="__MigrationHistory">
@@ -3950,7 +4782,7 @@
           <EntitySetMapping Name="AspNetUsers">
             <EntityTypeMapping TypeName="saudicor_HRModel.AspNetUser">
               <MappingFragment StoreEntitySet="AspNetUsers">
-                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
                 <ScalarProperty Name="UserName" ColumnName="UserName" />
                 <ScalarProperty Name="AccessFailedCount" ColumnName="AccessFailedCount" />
                 <ScalarProperty Name="LockoutEnabled" ColumnName="LockoutEnabled" />
@@ -4115,38 +4947,15 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="DEDUCTION_AMOUNT">
-            <EntityTypeMapping TypeName="saudicor_HRModel.DEDUCTION_AMOUNT">
-              <MappingFragment StoreEntitySet="DEDUCTION_AMOUNT">
-                <ScalarProperty Name="MONTHLE" ColumnName="MONTHLE" />
-                <ScalarProperty Name="DED_AMOUNT" ColumnName="DED_AMOUNT" />
-                <ScalarProperty Name="COMPID" ColumnName="COMPID" />
-                <ScalarProperty Name="UPDATE_USERID" ColumnName="UPDATE_USERID" />
-                <ScalarProperty Name="UPDATE_DATE" ColumnName="UPDATE_DATE" />
-                <ScalarProperty Name="CR_USERID" ColumnName="CR_USERID" />
-                <ScalarProperty Name="CR_DATE" ColumnName="CR_DATE" />
-                <ScalarProperty Name="IS_USED" ColumnName="IS_USED" />
-                <ScalarProperty Name="DED_CODE" ColumnName="DED_CODE" />
-                <ScalarProperty Name="ACNO" ColumnName="ACNO" />
-                <ScalarProperty Name="DEDUCTION_AMOUNT_ID" ColumnName="DEDUCTION_AMOUNT_ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="DEDUCTION_MAST">
             <EntityTypeMapping TypeName="saudicor_HRModel.DEDUCTION_MAST">
               <MappingFragment StoreEntitySet="DEDUCTION_MAST">
-                <ScalarProperty Name="CompId" ColumnName="CompId" />
-                <ScalarProperty Name="COMP_PERCENTAGE" ColumnName="COMP_PERCENTAGE" />
-                <ScalarProperty Name="EMP_PERCENTAGE" ColumnName="EMP_PERCENTAGE" />
-                <ScalarProperty Name="DED_UPD_DATE" ColumnName="DED_UPD_DATE" />
-                <ScalarProperty Name="DED_UPD_UID" ColumnName="DED_UPD_UID" />
-                <ScalarProperty Name="DED_CRE_DATE" ColumnName="DED_CRE_DATE" />
-                <ScalarProperty Name="DED_CRE_UID" ColumnName="DED_CRE_UID" />
-                <ScalarProperty Name="DED_STATUS_ID" ColumnName="DED_STATUS_ID" />
-                <ScalarProperty Name="DED_DESC" ColumnName="DED_DESC" />
-                <ScalarProperty Name="DED_NAME" ColumnName="DED_NAME" />
-                <ScalarProperty Name="DED_CODE" ColumnName="DED_CODE" />
-                <ScalarProperty Name="DED_COMP_CODE" ColumnName="DED_COMP_CODE" />
+                <ScalarProperty Name="Cr_Date" ColumnName="Cr_Date" />
+                <ScalarProperty Name="Cr_UserId" ColumnName="Cr_UserId" />
+                <ScalarProperty Name="DEDUCTION_MAST_STATUS_ID" ColumnName="DEDUCTION_MAST_STATUS_ID" />
+                <ScalarProperty Name="DEDUCTION_MAST_DESC" ColumnName="DEDUCTION_MAST_DESC" />
+                <ScalarProperty Name="DEDUCTION_MAST_NAME" ColumnName="DEDUCTION_MAST_NAME" />
+                <ScalarProperty Name="DEDUCTION_MAST_Id" ColumnName="DEDUCTION_MAST_Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -4223,6 +5032,19 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Emp_DEDUCTION">
+            <EntityTypeMapping TypeName="saudicor_HRModel.Emp_DEDUCTION">
+              <MappingFragment StoreEntitySet="Emp_DEDUCTION">
+                <ScalarProperty Name="DED_AMOUNT" ColumnName="DED_AMOUNT" />
+                <ScalarProperty Name="CR_USERID" ColumnName="CR_USERID" />
+                <ScalarProperty Name="CR_DATE" ColumnName="CR_DATE" />
+                <ScalarProperty Name="IS_USED" ColumnName="IS_USED" />
+                <ScalarProperty Name="DEDUCTION_MAST_Id" ColumnName="DEDUCTION_MAST_Id" />
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="DEDUCTION_AMOUNT_ID" ColumnName="DEDUCTION_AMOUNT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="EMP_LOANS">
             <EntityTypeMapping TypeName="saudicor_HRModel.EMP_LOANS">
               <MappingFragment StoreEntitySet="EMP_LOANS">
@@ -4271,6 +5093,9 @@
           <EntitySetMapping Name="EMPINFOes">
             <EntityTypeMapping TypeName="saudicor_HRModel.EMPINFO">
               <MappingFragment StoreEntitySet="EMPINFO">
+                <ScalarProperty Name="Cr_Date" ColumnName="Cr_Date" />
+                <ScalarProperty Name="Cr_UserId" ColumnName="Cr_UserId" />
+                <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
                 <ScalarProperty Name="GENDER_ID" ColumnName="GENDER_ID" />
                 <ScalarProperty Name="Relative_Person_Two_Tel" ColumnName="Relative_Person_Two_Tel" />
                 <ScalarProperty Name="Relative_Person_One_Tel" ColumnName="Relative_Person_One_Tel" />
@@ -4301,6 +5126,7 @@
           <EntitySetMapping Name="EMPLOYEMENTs">
             <EntityTypeMapping TypeName="saudicor_HRModel.EMPLOYEMENT">
               <MappingFragment StoreEntitySet="EMPLOYEMENT">
+                <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
                 <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
                 <ScalarProperty Name="JOB_DESCRIPTION_ID" ColumnName="JOB_DESCRIPTION_ID" />
                 <ScalarProperty Name="EMPLOYMENT_STATUS_ID" ColumnName="EMPLOYMENT_STATUS_ID" />
@@ -4538,6 +5364,36 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Emp_Privilege_Master">
+            <EntityTypeMapping TypeName="saudicor_HRModel.Emp_Privilege_Master">
+              <MappingFragment StoreEntitySet="Emp_Privilege_Master">
+                <ScalarProperty Name="Cr_UserId" ColumnName="Cr_UserId" />
+                <ScalarProperty Name="Emp_Privilege_InUse" ColumnName="Emp_Privilege_InUse" />
+                <ScalarProperty Name="Cr_Date" ColumnName="Cr_Date" />
+                <ScalarProperty Name="Privilege_AMOUNT" ColumnName="Privilege_AMOUNT" />
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="PRIVILEGE_ID" ColumnName="PRIVILEGE_ID" />
+                <ScalarProperty Name="Emp_Privilege_Id" ColumnName="Emp_Privilege_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Emp_Privilege_Temp">
+            <EntityTypeMapping TypeName="saudicor_HRModel.Emp_Privilege_Temp">
+              <MappingFragment StoreEntitySet="Emp_Privilege_Temp">
+                <ScalarProperty Name="Emp_Privilege_Temp_Note" ColumnName="Emp_Privilege_Temp_Note" />
+                <ScalarProperty Name="For_year" ColumnName="For_year" />
+                <ScalarProperty Name="For_Month" ColumnName="For_Month" />
+                <ScalarProperty Name="Emp_Privilege_Finshed" ColumnName="Emp_Privilege_Finshed" />
+                <ScalarProperty Name="Emp_Privilege_InUse" ColumnName="Emp_Privilege_InUse" />
+                <ScalarProperty Name="Cr_UserId" ColumnName="Cr_UserId" />
+                <ScalarProperty Name="Cr_Date" ColumnName="Cr_Date" />
+                <ScalarProperty Name="Privilege_Temp_AMOUNT" ColumnName="Privilege_Temp_AMOUNT" />
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="PRIVILEGE_ID" ColumnName="PRIVILEGE_ID" />
+                <ScalarProperty Name="Emp_Privilege_Temp_Id" ColumnName="Emp_Privilege_Temp_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="GENDERs">
             <EntityTypeMapping TypeName="saudicor_HRModel.GENDER">
               <MappingFragment StoreEntitySet="GENDER">
@@ -4560,6 +5416,17 @@
               <MappingFragment StoreEntitySet="Nationality">
                 <ScalarProperty Name="Nationality_Name" ColumnName="Nationality_Name" />
                 <ScalarProperty Name="Nationality_Id" ColumnName="Nationality_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Temps">
+            <EntityTypeMapping TypeName="saudicor_HRModel.Temp">
+              <MappingFragment StoreEntitySet="Temp">
+                <ScalarProperty Name="Nationality" ColumnName="Nationality" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="EmpNo" ColumnName="EmpNo" />
+                <ScalarProperty Name="TempSn" ColumnName="TempSn" />
+                <ScalarProperty Name="Temp_Id" ColumnName="Temp_Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

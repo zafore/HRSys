@@ -9,13 +9,18 @@
 @{
     List <HRSys.Models.EMPINFO>  Employeeslist = ViewData["Employeeslist"] as List<HRSys.Models.EMPINFO>;
 }
-
-@using (Ajax.BeginForm("Create", "model", new AjaxOptions { HttpMethod = "POST", InsertionMode = InsertionMode.Replace, UpdateTargetId = "DivEmpList", OnSuccess = "OnSuccess(FN='EmpForm')", OnFailure = "not8()" }, new { id = "EmpForm" }))
+@using (Html.BeginForm("Create", "EMPINFOes"))
 {
     @Html.AntiForgeryToken()
 
-    <div id="loading" style="display: none;">
-        <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+   
+        //var AddDescriptionUrl
+       
+        <input type="hidden" id="AddDescriptionUrl" value="@Url.Action("AddJobDescription")" />
+
+<div id="loading" style="display: none;">
+
+<img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
     </div>
     <div class="card">
         @*<div class="card-headr">
@@ -65,7 +70,6 @@
                 </div>
 
             </div>
-
             <div class="row mg-b-20">
 
 
@@ -73,17 +77,62 @@
 
                 <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
 
+             <span> Department</span>
+
+                    @Html.DropDownList("DEPT_ID", null,"--select--", htmlAttributes: new { @class = "form-control", @required = "required" })
+                  
+                </div>
+
+                <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                    <span> Emoloyment Date</span>
+
+                    <input type="date" name="EMPLOYMENT_DATE" id="EMPLOYMENT_DATE" class="form-control" required />
+
+                 
+                </div>
+
+
+            </div>
+
+            <div class="row mg-b-20">
+                <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                    Job Description
+                    @Html.DropDownList("JOB_DESCRIPTION_ID", null, "--select--", htmlAttributes: new { @class = "form-control", @required = "required" })
+                        @*<select class="form-control select2" id="kt_select2_11" name="JOB_DESCRIPTION_ID"  >
+                            <option label="Label"></option>
+                      @foreach (var item in ViewBag.kt_select2_11)
+                      {
+                                <option value="@item.JOB_DESCRIPTION_ID">@item.JOB_TITLE</option>
+                      }
+
+                        </select>*@
+                    </div>
+             
+                <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+
                     @Html.LabelFor(model => model.GENDER_ID, htmlAttributes: new { @class = "" })
 
-                    @Html.DropDownList("GENDER_ID", null, htmlAttributes: new { @class = "form-control" })
+                    @Html.DropDownList("GENDER_ID", null, "--Select---", htmlAttributes: new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.GENDER_ID, "", new { @class = "text-danger" })
                 </div>
+            </div>
+            <div class="row mg-b-20">
+
+
+                <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                    @Html.LabelFor(model => model.Nationality_Id, htmlAttributes: new { @class = "" })
+
+                    @Html.DropDownList("Nationality_Id", null,"--Select---", htmlAttributes: new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Nationality_Id, "", new { @class = "text-danger" })
+
+                </div>
+
+
 
                 <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
                     @Html.LabelFor(model => model.BIRTHDATE, htmlAttributes: new { @class = "" })
 
-                    <input type="date" name="BIRTHDATE" id="MINISTRYCARDNO_Expire" class="form-control" required />
-
+                    <input type="date" name="BIRTHDATE" id="BIRTHDATE" class="form-control" required />
                     @Html.ValidationMessageFor(model => model.BIRTHDATE, "", new { @class = "text-danger" })
                 </div>
 
@@ -92,15 +141,18 @@
 
             <div class="row mg-b-20">
 
+                <div class="parsley-input col-md-6" id="fnWrapper">
 
 
-                <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
-                    @Html.LabelFor(model => model.Nationality_Id, htmlAttributes: new { @class = "" })
+                    @Html.LabelFor(model => model.BLOODTYPEID, htmlAttributes: new { @class = "" })
 
-                    @Html.DropDownList("Nationality_Id", null, htmlAttributes: new { @class = "form-control" })
-                    @Html.ValidationMessageFor(model => model.Nationality_Id, "", new { @class = "text-danger" })
+                    @Html.DropDownList("BLOODTYPEID", null, "--Select---", htmlAttributes: new { @class = "form-control" })
+
+                    @Html.ValidationMessageFor(model => model.BLOODTYPEID, "", new { @class = "text-danger" })
 
                 </div>
+
+        
 
 
                 <div class="parsley-input col-md-6" id="fnWrapper">
@@ -110,7 +162,7 @@
 
                     @Html.LabelFor(model => model.MINISTRYCARDTYPE_Id, htmlAttributes: new { @class = "" })
 
-                    @Html.DropDownList("MINISTRYCARDTYPE_Id", null, htmlAttributes: new { @class = "form-control" })
+                    @Html.DropDownList("MINISTRYCARDTYPE_Id", null, "--Select---", htmlAttributes: new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.MINISTRYCARDTYPE_Id, "", new { @class = "text-danger" })
 
 
@@ -142,30 +194,7 @@
 
 
             </div>
-            <div class="row mg-b-20">
-
-                <div class="parsley-input col-md-6" id="fnWrapper">
-
-
-
-                    @Html.LabelFor(model => model.MINISTRYCARDNO_From, htmlAttributes: new { @class = "" })
-
-                    @Html.EditorFor(model => model.MINISTRYCARDNO_From, new { htmlAttributes = new { @class = "form-control" } })
-                    @Html.ValidationMessageFor(model => model.MINISTRYCARDNO_From, "", new { @class = "text-danger" })
-                </div>
-
-
-                <div class="parsley-input col-md-6" id="fnWrapper">
-
-
-                    @Html.LabelFor(model => model.BLOODTYPEID, htmlAttributes: new { @class = "" })
-
-                    @Html.DropDownList("BLOODTYPEID", null, htmlAttributes: new { @class = "form-control" })
-
-                    @Html.ValidationMessageFor(model => model.BLOODTYPEID, "", new { @class = "text-danger" })
-
-                </div>
-            </div>
+       
             <div class="row mg-b-20">
 
                 <div class="parsley-input col-md-6" id="fnWrapper">
@@ -183,16 +212,18 @@
                 </div>
                 <div class="parsley-input col-md-6" id="fnWrapper">
 
+                  
+
+                    @Html.LabelFor(model => model.EMAILADDRESS, htmlAttributes: new { @class = "" })
+
+                    @Html.EditorFor(model => model.EMAILADDRESS, new { htmlAttributes = new { @class = "form-control" , @type = "email" } })
+                    @Html.ValidationMessageFor(model => model.EMAILADDRESS, "", new { @class = "text-danger" })
 
 
-
-                    @Html.LabelFor(model => model.PHOTO, htmlAttributes: new { @class = "" })
-                    <input class="form-control" id="PHOTO" name="model_Photo" type="file">
-
-                    @Html.ValidationMessageFor(model => model.PHOTO, "", new { @class = "text-danger" })
 
 
                 </div>
+     
             </div>
 
 
@@ -281,30 +312,23 @@
                                     <th>
                                         @Html.DisplayNameFor(model => model.FIRSTNAME)
                                     </th>
-                                    <th>
-                                        @Html.DisplayNameFor(model => model.MIDDLENAME)
-                                    </th>
+                                 
                                     <th>
                                         @Html.DisplayNameFor(model => model.LASTNAME)
                                     </th>
                                     <th>
                                         @Html.DisplayNameFor(model => model.EMPLOYEE_NO)
                                     </th>
-                                  
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Nationality.Nationality_Name)
+                                    </th>
                                     <th>
                                         @Html.DisplayNameFor(model => model.TELEPHONE)
                                     </th>
                                     <th>
                                         @Html.DisplayNameFor(model => model.EMAILADDRESS)
                                     </th>
-                                    <th>
-                                        @Html.DisplayNameFor(model => model.BIRTHDATE)
-                                    </th>
-
-                                    <th>
-                                        @Html.DisplayNameFor(model => model.BLOODTYPEID)
-                                    </th>
-                                 
+                                   
                                     <th>
                                         @Html.DisplayNameFor(model => model.MINISTRYCARDNO)
                                     </th>
@@ -313,30 +337,12 @@
                                     <th>
                                         @Html.DisplayNameFor(model => model.MINISTRYCARDNO_Expire)
                                     </th>
-                                    <th>
-                                        @Html.DisplayNameFor(model => model.MINISTRYCARDNO_From)
-                                    </th>
-                                    <th>
-                                        @Html.DisplayNameFor(model => model.Relative_Person_One_Name)
-                                    </th>
-                                    <th>
-                                        @Html.DisplayNameFor(model => model.Relative_Person_Two_Name)
-                                    </th>
-                                    <th>
-                                        @Html.DisplayNameFor(model => model.Relative_Person_One_Tel)
-                                    </th>
-                                    <th>
-                                        @Html.DisplayNameFor(model => model.Relative_Person_Two_Tel)
-                                    </th>
+                                  
                                     <th>
                                         @Html.DisplayNameFor(model => model.GENDER.GENDER_Name_ar)
                                     </th>
-                                    <th>
-                                        @Html.DisplayNameFor(model => model.MINISTRYCARDTYPE.MINISTRYCARDTYPE_Name)
-                                    </th>
-                                    <th>
-                                        @Html.DisplayNameFor(model => model.Nationality.Nationality_Name)
-                                    </th>
+                               
+                                    
                                     <th></th>
                                 </tr>
                             </thead>
@@ -347,30 +353,23 @@
                                         <td>
                                             @Html.DisplayFor(modelItem => item.FIRSTNAME)
                                         </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.MIDDLENAME)
-                                        </td>
+                                      
                                         <td>
                                             @Html.DisplayFor(modelItem => item.LASTNAME)
                                         </td>
                                         <td>
                                             @Html.DisplayFor(modelItem => item.EMPLOYEE_NO)
                                         </td>
-                                      
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Nationality.Nationality_Name)
+                                        </td>
                                         <td>
                                             @Html.DisplayFor(modelItem => item.TELEPHONE)
                                         </td>
                                         <td>
                                             @Html.DisplayFor(modelItem => item.EMAILADDRESS)
                                         </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.BIRTHDATE)
-                                        </td>
-
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.BLOODTYPEID)
-                                        </td>
-                                  
+                                      
                                         <td>
                                             @Html.DisplayFor(modelItem => item.MINISTRYCARDNO)
                                         </td>
@@ -379,32 +378,14 @@
                                         <td>
                                             @Html.DisplayFor(modelItem => item.MINISTRYCARDNO_Expire)
                                         </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.MINISTRYCARDNO_From)
-                                        </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.Relative_Person_One_Name)
-                                        </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.Relative_Person_Two_Name)
-                                        </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.Relative_Person_One_Tel)
-                                        </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.Relative_Person_Two_Tel)
-                                        </td>
+                                      
                                         <td>
                                             @Html.DisplayFor(modelItem => item.GENDER.GENDER_Name_ar)
                                         </td>
+                                  
+                                       
                                         <td>
-                                            @Html.DisplayFor(modelItem => item.MINISTRYCARDTYPE.MINISTRYCARDTYPE_Name)
-                                        </td>
-                                        <td>
-                                            @Html.DisplayFor(modelItem => item.Nationality.Nationality_Name)
-                                        </td>
-                                        <td>
-                                            @Html.ActionLink("Edit", "Edit", new { id = item.EMPID })
+                                            @Html.ActionLink("Details", "EmpDetails", new { id = item.EMPID })
 
                                         </td>
                                     </tr>
@@ -419,30 +400,66 @@
     </div>
 
 </div>
-@*<script>
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script>
 
     $(document).ready(function () {
 
-     $('#example1').DataTable({
-                                //scrollY: "600px",
-                                //scrollX: true,
-                                //scrollCollapse: true,
-                                //paging: false,
+        $('#example1').DataTable({
+            scrollY: "600px",
+            scrollX: true,
+            scrollCollapse: true,
+            paging: false,
+            fixedColumns: {
 
-                                dom: 'Bfrtip',
-                                buttons: [
-                                    'print'
-                                ],
-                                //fixedColumns: {
-
-                                //    rightColumns: 1
-                                //},
+                rightColumns: 1
+            },
 
 
 
 
-                            });
+            dom: 'Bfrtip',
+            buttons: [
+       'copy', 'print'
+            ]
+        });
                       
     });
 
-</script>*@
+
+
+
+
+</script>
+
+<script>
+  
+        try
+        {
+
+          
+            //var input = document.getElementsByClassName("select2-kt_select2_11-container");
+            //input.addEventListener('keydown', (e) => {
+            //    alert("fff");
+            //});
+            //input.addEventListener("keyup", function (event) {
+            //    if (event.keyCode === 13) {
+            //        var input = document.getElementsByClassName("select2-kt_select2_11-container").value;
+            //        alert(input);
+            //        event.preventDefault();
+
+            //    }
+            //});
+          
+      
+        }
+        catch(e)
+        {
+            alert(e);
+            
+        }
+    
+</script>
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/assets/js/pages/crud/forms/widgets/select2.js"></script>
+

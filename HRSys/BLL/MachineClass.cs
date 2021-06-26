@@ -33,7 +33,7 @@ namespace Present.BLL
     {
         public int Department_Id { get; set; }
         public string Department_Name { get; set; }
-        public List<Section> SectionList { get; set; }
+        //public List<Section> SectionList { get; set; }
 
     }
     public class NastedDepartment

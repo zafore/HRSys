@@ -14,19 +14,20 @@ namespace HRSys.Models
     
     public partial class DEDUCTION_MAST
     {
-        public int DED_COMP_CODE { get; set; }
-        public int DED_CODE { get; set; }
-        public string DED_NAME { get; set; }
-        public string DED_DESC { get; set; }
-        public Nullable<int> DED_STATUS_ID { get; set; }
-        public Nullable<int> DED_CRE_UID { get; set; }
-        public Nullable<System.DateTime> DED_CRE_DATE { get; set; }
-        public Nullable<int> DED_UPD_UID { get; set; }
-        public Nullable<System.DateTime> DED_UPD_DATE { get; set; }
-        public Nullable<int> EMP_PERCENTAGE { get; set; }
-        public Nullable<int> COMP_PERCENTAGE { get; set; }
-        public Nullable<int> CompId { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public DEDUCTION_MAST()
+        {
+            this.Emp_DEDUCTION = new HashSet<Emp_DEDUCTION>();
+        }
     
-        public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }
+        public int DEDUCTION_MAST_Id { get; set; }
+        public string DEDUCTION_MAST_NAME { get; set; }
+        public string DEDUCTION_MAST_DESC { get; set; }
+        public bool DEDUCTION_MAST_STATUS_ID { get; set; }
+        public string Cr_UserId { get; set; }
+        public Nullable<System.DateTime> Cr_Date { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Emp_DEDUCTION> Emp_DEDUCTION { get; set; }
     }
 }

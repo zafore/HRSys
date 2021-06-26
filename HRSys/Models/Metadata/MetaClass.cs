@@ -87,7 +87,131 @@ namespace HRSys.Models
         [Display(Name = "Gender")]
         public Nullable<int> GENDER_ID { get; set; }
 
-   
+
+
+    }
+
+    [MetadataType(typeof(GENDERMeta))]
+    public partial class GENDER
+    {
+
+
+    }
+    public class GENDERMeta
+    {
+        [Display(Name = "GENDER")]
+        public int GENDER_ID { get; set; }
+        [Display(Name = "GENDER")]
+        public string GENDER_Name_ar { get; set; }
+                [Display(Name = "GENDER")]
+        public string GENDER_Name { get; set; }
+    }
+    [MetadataType(typeof(NationalityMeta))]
+    public partial class Nationality
+    {
+
+
+    }
+    public class NationalityMeta
+    {
+        [Display(Name = "Nationality")]
+        public string Nationality_Name { get; set; }
+    }
+    [MetadataType(typeof(Pr_Search_EmpData))]
+    public partial class Pr_Search_Emp_Result
+    {
+
+
+    }
+    public class Pr_Search_EmpData
+    {
+        [Display(Name = "Emp Id")]
+        public int EMPID { get; set; }
+        [Display(Name = "First Name")]
+        public string FIRSTNAME { get; set; }
+        [Display(Name = "Middle Name")]
+        public string MIDDLENAME { get; set; }
+        [Display(Name = "Last Name")]
+        public string LASTNAME { get; set; }
+        [Display(Name = "Address")]
+        public string ADDRESS { get; set; }
+        [Display(Name = "Mobile No.")]
+        public string TELEPHONE { get; set; }
+        [Display(Name = "Email Address")]
+        public string EMAILADDRESS { get; set; }
+        [Display(Name = "Birth Date")]
+        public Nullable<System.DateTime> BIRTHDATE { get; set; }
+        public Nullable<System.DateTime> CRDATE { get; set; }
+        public Nullable<int> UserId { get; set; }
+        [Display(Name = "Blood Type")]
+        public Nullable<int> BLOODTYPEID { get; set; }
+        [Display(Name = "Photo")]
+        public string PHOTO { get; set; }
+        [Display(Name = "Id/Iqama")]
+        public string MINISTRYCARDNO { get; set; }
+        [Display(Name = "Id Type")]
+        public Nullable<int> MINISTRYCARDTYPE_Id { get; set; }
+        [Display(Name = "Emp No.")]
+        public string EMPLOYEE_NO { get; set; }
+        [Display(Name = "Company")]
+        public Nullable<int> CompId { get; set; }
+        [Display(Name = "Id Expired Date")]
+        public Nullable<System.DateTime> MINISTRYCARDNO_Expire { get; set; }
+        [Display(Name = "Nationality")]
+        public Nullable<int> Nationality_Id { get; set; }
+        [Display(Name = "Id From")]
+        public string MINISTRYCARDNO_From { get; set; }
+        [Display(Name = "Relative Person one")]
+        public string Relative_Person_One_Name { get; set; }
+        [Display(Name = "Relative Person two ")]
+        public string Relative_Person_Two_Name { get; set; }
+        [Display(Name = "Relative Person one Mobile ")]
+        public string Relative_Person_One_Tel { get; set; }
+        [Display(Name = "Relative Person two Mobile  ")]
+        public string Relative_Person_Two_Tel { get; set; }
+        [Display(Name = "Gender")]
+        public Nullable<int> GENDER_ID { get; set; }
+        [Display(Name = "EMPLOYEMENT ID")]
+        public Nullable<int> EMPLOYEMENT_ID { get; set; }
+        [Display(Name = "Aco")]
+        public Nullable<int> ACNO { get; set; }
+        [Display(Name = "Status")]
+        public Nullable<bool> IS_USED { get; set; }
+        [Display(Name = "EMPLOYMENT STATUS")]
+        public Nullable<int> EMPLOYMENT_STATUS_ID { get; set; }
+        [Display(Name = "JOB DESCRIPTION ID")]
+        public Nullable<int> JOB_DESCRIPTION_ID { get; set; }
+        [Display(Name = "EMPLOYMENT DATE")]
+        public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
+        [Display(Name = "DEPT_ID")]
+        public Nullable<int> DEPT_ID { get; set; }
+        [Display(Name = "DIVISIONID")]
+        public Nullable<int> DIVISIONID { get; set; }
+        [Display(Name = "Department")]
+        public string DEPT_NAME { get; set; }
+        [Display(Name = "Blood")]
+        public string BLOODTYPE { get; set; }
+        [Display(Name = "Gender")]
+        public string GENDER_Name_ar { get; set; }
+        [Display(Name = "Gender")]
+        public string GENDER_Name { get; set; }
+        [Display(Name = "Status")]
+        public string EMPSTATUSNAME { get; set; }
+        [Display(Name = "Nationality")]
+        public string Nationality_Name { get; set; }
+        [Display(Name = "ID Type")]
+        public string MINISTRYCARDTYPE_Name { get; set; }
+        [Display(Name = "Job Title")]
+        public string JOB_TITLE { get; set; }
+        [Display(Name = "Job description")]
+        public string JOB_DESCRIPTION { get; set; }
+        [Display(Name = "Head of Office")]
+        public Nullable<bool> HEAD_OF_OFFICE { get; set; }
+        [Display(Name = "Age")]
+        public Nullable<decimal> age { get; set; }
+
+
+
 
     }
 
