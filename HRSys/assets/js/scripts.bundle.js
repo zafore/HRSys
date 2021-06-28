@@ -9247,14 +9247,9 @@ KTUtil.ready(function() {
         KTLayoutQuickCartPanel.init('kt_quick_cart');
     }
 
-    // Init Dropdown Search
-    if (typeof KTLayoutSearch !== 'undefined') {
-        KTLayoutSearch().init('kt_quick_search_dropdown');
-    }
-
-    // Init Offcanvas Search
-    if (typeof KTLayoutSearchOffcanvas !== 'undefined') {
-        KTLayoutSearchOffcanvas().init('kt_quick_search_offcanvas');
+    // Init Inline Search
+    if (typeof KTLayoutSearchInline !== 'undefined') {
+        KTLayoutSearchInline().init('kt_quick_search_inline');
     }
 });
 
@@ -9262,7 +9257,6 @@ KTUtil.ready(function() {
 
 var KTLayoutAsideMenu = function() {
     // Private properties
-    var _body;
     var _element;
     var _menuObject;
 
@@ -9271,15 +9265,11 @@ var KTLayoutAsideMenu = function() {
 		var menuDesktopMode = (KTUtil.attr(_element, 'data-menu-dropdown') === '1' ? 'dropdown' : 'accordion');
         var scroll;
 
-		if (KTUtil.attr(_element, 'data-menu-scroll') === '1') {
+		if (KTUtil.isBreakpointDown('lg') && KTUtil.attr(_element, 'data-menu-scroll') === '1') {
 			scroll = {
 				rememberPosition: true, // remember position on page reload
 				height: function() { // calculate available scrollable area height
 					var height = parseInt(KTUtil.getViewPort().height);
-
-					if (KTUtil.isBreakpointUp('lg')) {
-						height = height - KTLayoutBrand.getHeight();
-					}
 
 					height = height - (parseInt(KTUtil.css(_element, 'marginBottom')) + parseInt(KTUtil.css(_element, 'marginTop')));
 
@@ -9306,75 +9296,9 @@ var KTLayoutAsideMenu = function() {
 		});
 	}
 
-    var _initHover = function() {
-        // Handle Minimized Aside Hover
-		if (KTUtil.hasClass(_body, 'aside-fixed') && KTUtil.hasClass(_body, 'aside-minimize-hoverable')) {
-			var insideTm;
-			var outsideTm;
-
-            // Handle Aside Hover Mode
-			KTUtil.addEvent(_element, 'mouseenter', function(e) {
-				e.preventDefault();
-
-				if (KTUtil.isBreakpointUp('lg') === false) {
-					return;
-				}
-
-				if (outsideTm) {
-					clearTimeout(outsideTm);
-					outsideTm = null;
-				}
-
-                if (insideTm) {
-					clearTimeout(insideTm);
-					insideTm = null;
-				}
-
-				insideTm = setTimeout(function() {
-					if (KTUtil.hasClass(_body, 'aside-minimize') && KTUtil.isBreakpointUp('lg')) {
-						// Hover class
-						KTUtil.addClass(_body, 'aside-minimize-hover');
-
-						KTLayoutAsideMenu.getMenu().scrollUpdate();
-						KTLayoutAsideMenu.getMenu().scrollTop();
-					}
-				}, 50);
-			});
-
-			KTUtil.addEvent(KTLayoutAside.getElement(), 'mouseleave', function(e) {
-				e.preventDefault();
-
-				if (KTUtil.isBreakpointUp('lg') === false) {
-					return;
-				}
-
-				if (insideTm) {
-					clearTimeout(insideTm);
-					insideTm = null;
-				}
-
-                if (outsideTm) {
-					clearTimeout(outsideTm);
-					outsideTm = null;
-				}
-
-				outsideTm = setTimeout(function() {
-				    if (KTUtil.hasClass(_body, 'aside-minimize-hover') && KTUtil.isBreakpointUp('lg')) {
-					    KTUtil.removeClass(_body, 'aside-minimize-hover');
-
-						// Hover class
-                        KTLayoutAsideMenu.getMenu().scrollUpdate();
-						KTLayoutAsideMenu.getMenu().scrollTop();
-					}
-				}, 100);
-			});
-		}
-	}
-
     // Public methods
 	return {
 		init: function(id) {
-            _body = KTUtil.getBody();
             _element = KTUtil.getById(id);
 
             if (!_element) {
@@ -9383,7 +9307,6 @@ var KTLayoutAsideMenu = function() {
 
             // Initialize menu
             _init();
-            _initHover();
 		},
 
 		getElement: function() {
@@ -9411,86 +9334,6 @@ var KTLayoutAsideMenu = function() {
 // Webpack support
 if (typeof module !== 'undefined') {
 	module.exports = KTLayoutAsideMenu;
-}
-
-"use strict";
-
-var KTLayoutAsideToggle = function() {
-    // Private properties
-    var _body;
-    var _element;
-    var _toggleObject;
-
-	// Initialize
-	var _init = function() {
-		_toggleObject = new KTToggle(_element, _body, {
-			targetState: 'aside-minimize',
-			toggleState: 'active'
-		});
-
-		_toggleObject.on('toggle', function(toggle) {
-            // Update sticky card
-            if (typeof KTLayoutStickyCard !== 'undefined') {
-                KTLayoutStickyCard.update();
-            }
-
-            // Pause header menu dropdowns
-            if (typeof KTLayoutHeaderMenu !== 'undefined') {
-                KTLayoutHeaderMenu.pauseDropdownHover(800);
-            }
-
-            // Pause aside menu dropdowns
-            if (typeof KTLayoutAsideMenu !== 'undefined') {
-                KTLayoutAsideMenu.pauseDropdownHover(800);
-            }
-
-            // Remember state in cookie
-			KTCookie.setCookie('kt_aside_toggle_state', toggle.getState());
-			// to set default minimized left aside use this cookie value in your
-			// server side code and add "kt-primary--minimize aside-minimize" classes to
-			// the body tag in order to initialize the minimized left aside mode during page loading.
-		});
-
-		_toggleObject.on('beforeToggle', function(toggle) {
-			if (KTUtil.hasClass(_body, 'aside-minimize') === false && KTUtil.hasClass(_body, 'aside-minimize-hover')) {
-				KTUtil.removeClass(_body, 'aside-minimize-hover');
-			}
-		});
-	}
-
-    // Public methods
-	return {
-		init: function(id) {
-            _element = KTUtil.getById(id);
-            _body = KTUtil.getBody();
-
-            if (!_element) {
-                return;
-            }
-
-            // Initialize
-            _init();
-		},
-
-        getElement: function() {
-            return _element;
-        },
-
-        getToggle: function() {
-			return _toggleObject;
-		},
-
-		onToggle: function(handler) {
-			if (typeof _toggleObject.element !== 'undefined') {
-				_toggleObject.on('toggle', handler);
-			}
-		}
-	};
-}();
-
-// Webpack support
-if (typeof module !== 'undefined') {
-	module.exports = KTLayoutAsideToggle;
 }
 
 "use strict";
@@ -9538,18 +9381,6 @@ var KTLayoutAside = function() {
 
         getOffcanvas: function() {
             return _offcanvasObject;
-        },
-
-        isFixed: function() {
-            return KTUtil.hasClass(_body, 'aside-fixed');
-        },
-
-        isMinimized: function() {
-            return (KTUtil.hasClass(_body, 'aside-fixed') && KTUtil.hasClass(_body, 'aside-minimize'));
-        },
-
-        isHoverable: function() {
-            return (KTUtil.hasClass(_body, 'aside-fixed') && KTUtil.hasClass(_body, 'aside-minimize-hoverable'));
         }
 	};
 }();
@@ -9557,48 +9388,6 @@ var KTLayoutAside = function() {
 // Webpack support
 if (typeof module !== 'undefined') {
 	module.exports = KTLayoutAside;
-}
-
-"use strict";
-
-var KTLayoutBrand = function() {
-    // Private properties
-    var _element;
-
-    // Private functions
-    var _getHeight = function() {
-        var height = 0;
-
-        if (_element) {
-            height = KTUtil.actualHeight(_element);
-        }
-
-        return height;
-    }
-
-    // Public methods
-	return {
-		init: function(id) {
-            _element = KTUtil.getById(id);
-
-            if (!_element) {
-                return;
-            }
-		},
-
-        getElement: function() {
-            return _element;
-        },
-
-        getHeight: function() {
-            return _getHeight();
-        }
-	};
-}();
-
-// Webpack support
-if (typeof module !== 'undefined') {
-	module.exports = KTLayoutBrand;
 }
 
 "use strict";
@@ -9615,7 +9404,7 @@ var KTLayoutContent = function() {
 
         if (_element) {
             height = height - parseInt(KTUtil.css(_element, 'paddingTop')) - parseInt(KTUtil.css(_element, 'paddingBottom'));
-        }
+        }        
 
         height = height - KTLayoutHeader.getHeight();
         height = height - KTLayoutSubheader.getHeight();
@@ -9700,10 +9489,10 @@ var KTLayoutHeaderMenu = function() {
 			closeBy: 'kt_header_menu_mobile_close_btn',
 			toggleBy: {
 				target: 'kt_header_mobile_toggle',
-				state: 'mobile-toggle-active'
+				state: 'burger-icon-active'
 			}
 		});
-		
+
 		_menuObject = new KTMenu(_menuElement, {
 			submenu: {
 				desktop: 'dropdown',
@@ -9715,13 +9504,6 @@ var KTLayoutHeaderMenu = function() {
 				expandAll: false // allow having multiple expanded accordions in the menu
 			}
 		});
-
-		// Close aside offcanvas panel before page reload On tablet and mobile
-        _menuObject.on('linkClick', function(menu) {
-            if (KTUtil.isBreakpointDown('lg')) { // Tablet and mobile mode
-                _offcanvasObject.hide(); // Hide offcanvas after general link click
-            }
-        });
 	}
 
     // Public methods
@@ -9782,10 +9564,10 @@ var KTLayoutHeaderTopbar = function() {
 
     // Private functions
     var _init = function() {
-        _toggleObject = new KTToggle(_toggleElement, KTUtil.getBody(), {
-            targetState: 'topbar-mobile-on',
-            toggleState: 'active',
-        });
+		_toggleObject = new KTToggle(_toggleElement, KTUtil.getBody(), {
+			targetState: 'topbar-mobile-on',
+			toggleState: 'active'
+		});
     }
 
     // Public methods
@@ -9821,7 +9603,18 @@ var KTLayoutHeader = function() {
     var _object;
 
 	// Private functions
-    // Get Height
+	var _init = function() {
+		var options = {
+            offset: {
+                desktop: 300,
+                tabletAndMobile: false
+            }
+		};
+
+		_object = new KTHeader(_element, options);
+	}
+
+    // Get height
     var _getHeight = function() {
         var height = 0;
 
@@ -9832,7 +9625,7 @@ var KTLayoutHeader = function() {
         return height;
     }
 
-    // Get Height
+    // Get height
     var _getHeightForMobile = function() {
         var height;
 
@@ -9841,7 +9634,7 @@ var KTLayoutHeader = function() {
         return height;
     }
 
-    // Public Methods
+    // Public methods
 	return {
 		init: function(id, idForMobile) {
             _element = KTUtil.getById(id);
@@ -9850,6 +9643,9 @@ var KTLayoutHeader = function() {
             if (!_element) {
                 return;
             }
+
+            // Initialize
+            _init();
 		},
 
         isFixed: function() {

@@ -138,7 +138,7 @@ var KTSelect2 = function() {
         // tagging support
         $('#kt_select2_11').select2({
             placeholder: "Add a tag",
-            tags: true,
+            tags: true
         });
 
         // disabled results
