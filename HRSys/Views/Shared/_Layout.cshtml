@@ -36,6 +36,10 @@ License: You must have a valid license purchased only from themeforest(the above
     <!--begin::Layout Themes(used by all pages)-->
     <!--end::Layout Themes-->
     <link rel="shortcut icon" href="~/assets/media/logos/favicon.ico" />
+    <!-- Data table css -->
+    <link href="~/assets/plugins/datatable/css/dataTables.bootstrap4.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/assets/plugins/datatable/css/buttons.bootstrap4.min.css">
+    <link href="~/assets/plugins/datatable/responsive.bootstrap4.min.css" rel="stylesheet" />
 </head>
 <!--end::Head-->
 <!--begin::Body-->
@@ -1042,9 +1046,10 @@ License: You must have a valid license purchased only from themeforest(the above
                                                     <span class="menu-text">Employees</span>
                                                     <i class="menu-arrow"></i>
                                                 </a>
+                                                
                                                 <div class="menu-submenu menu-submenu-classic menu-submenu-right">
                                                     <ul class="menu-subnav">
-                                                        <li  aria-haspopup="true" class="@Html.ActivePage("Index", "EMPINFOes")">
+                                                        <li  aria-haspopup="true" class="menu-item" >
                                                             <a href="@Url.Action("Index", "EMPINFOes")" class="menu-link " asp-controller="EMPINFOes" asp-action="Index">
                                                                 <i class="menu-bullet menu-bullet-dot">
                                                                     <span></span>
@@ -5136,6 +5141,32 @@ License: You must have a valid license purchased only from themeforest(the above
     <script src="~/assets/js/pages/widgets.js"></script>
     <!--end::Page Scripts-->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <!--end::Page Scripts-->
+
+    <script src="~/Scripts/jquery.unobtrusive-ajax.js"></script>
+
+
+    <!-- Data tables -->
+    <script src="~/assets/plugins/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/assets/plugins/datatables.net-dt/js/dataTables.dataTables.min.js"></script>
+    <script src="~/assets/plugins/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="~/assets/plugins/datatables.net-responsive-dt/js/responsive.dataTables.min.js"></script>
+    <script src="~/assets/plugins/datatable/js/jquery.dataTables.js"></script>
+    <script src="~/assets/plugins/datatable/js/dataTables.bootstrap4.js"></script>
+    <script src="~/assets/plugins/datatable/js/dataTables.buttons.min.js"></script>
+    <script src="~/assets/plugins/datatable/js/buttons.bootstrap4.min.js"></script>
+    <script src="~/assets/plugins/datatable/js/jszip.min.js"></script>
+    <script src="~/assets/plugins/datatable/js/pdfmake.min.js"></script>
+    <script src="~/assets/plugins/datatable/js/vfs_fonts.js"></script>
+    <script src="~/assets/plugins/datatable/js/buttons.html5.min.js"></script>
+    <script src="~/assets/plugins/datatable/js/buttons.print.min.js"></script>
+
+    <script src="~/Scripts/moment.min.js"></script>
 </body>
 <!--end::Body-->
 </html>
+<script>
+    $('li').click(function () {
+        $(this).addClass('menu-item menu-item-open menu-item-here menu-item-submenu menu-item-rel menu-item-open menu-item-here');
+    });
+</script>

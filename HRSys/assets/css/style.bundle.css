@@ -1,4 +1,4 @@
-@charset "UTF-8";
+﻿@charset "UTF-8";
 /*!
  * Bootstrap v4.6.0 (https://getbootstrap.com/)
  * Copyright 2011-2021 The Bootstrap Authors
@@ -85573,6 +85573,7 @@ background-color:#181c32;
   -ms-flex-align: center;
   align-items: center;
   padding: 0;
+
 }
 .topbar .topbar-item {
   display: -webkit-box;
@@ -85688,6 +85689,7 @@ background-color:#181c32;
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
+    background-color:rgb(83 42 102 / 68%);
 }
 
 @media (max-width: 991.98px) {
