@@ -19,7 +19,7 @@ namespace HRSys.Models
         public int EMPID { get; set; }
         public int ACNO { get; set; }
         public int JOB_DESCRIPTION_ID { get; set; }
-        public Nullable<int> CR_USERID { get; set; }
+        public string CR_USERID { get; set; }
         public Nullable<System.DateTime> CR_DATE { get; set; }
         public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
     

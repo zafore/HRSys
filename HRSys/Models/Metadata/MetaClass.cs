@@ -86,12 +86,13 @@ namespace HRSys.Models
         public string Relative_Person_Two_Tel { get; set; }
         [Display(Name = "Gender")]
         public Nullable<int> GENDER_ID { get; set; }
-
+        [Display(Name = "Employment Date")]
+        public DateTime EMPLOYMENT_DATE { get; set; }
 
 
     }
-
-    [MetadataType(typeof(GENDERMeta))]
+ 
+        [MetadataType(typeof(GENDERMeta))]
     public partial class GENDER
     {
 
@@ -106,7 +107,197 @@ namespace HRSys.Models
                 [Display(Name = "GENDER")]
         public string GENDER_Name { get; set; }
     }
-    [MetadataType(typeof(NationalityMeta))]
+
+
+    [MetadataType(typeof(LEAVE_TYPEMeta))]
+    public partial class LEAVE_TYPE
+    {
+
+
+    }
+    public class LEAVE_TYPEMeta
+    {
+        [Display(Name = "Leave Type")]
+        public int LEAVE_TYPE_ID { get; set; }
+        [Display(Name = "Leave Type")]
+        public string LEAVE_TYPE_NAME { get; set; }
+        [Display(Name = "Is Paid")]
+        public Nullable<bool> LEAVE_PAID { get; set; }
+        [Display(Name = "Duration Days")]
+        public Nullable<int> LEAVE_DURATION_DAYS { get; set; }
+        public Nullable<System.DateTime> Cr_Date { get; set; }
+        public string Cr_UserId { get; set; }
+    }
+
+    [MetadataType(typeof(DEDUCTION_MASTMeta))]
+    public partial class DEDUCTION_MAST
+    {
+
+
+    }
+    public class DEDUCTION_MASTMeta
+    {
+        [Display(Name = "Deduction Type")]
+        public int DEDUCTION_MAST_Id { get; set; }
+        [Display(Name = "Deduction Type")]
+        public string DEDUCTION_MAST_NAME { get; set; }
+        [Display(Name = "Deduction Desc")]
+        public string DEDUCTION_MAST_DESC { get; set; }
+        [Display(Name = "Deduction Status")]
+        public bool DEDUCTION_MAST_STATUS_ID { get; set; }
+        [Display(Name = "Created User")]
+        public string Cr_UserId { get; set; }
+        [Display(Name = "Created Date")]
+        public Nullable<System.DateTime> Cr_Date { get; set; }
+    }
+        [MetadataType(typeof(LEAVE_PROCESSMeta))]
+    public partial class LEAVE_PROCESS
+    {
+
+
+    }
+    public class LEAVE_PROCESSMeta
+    {
+        [Display(Name = "LEAVE PROCESS")]
+        public int LEAVE_PROCESS_ID { get; set; }
+        [Display(Name = "Emp Id")]
+        public int EMPID { get; set; }
+        [Display(Name = "Start Date")]
+        public System.DateTime START_DATE { get; set; }
+        [Display(Name = "End Date")]
+        public Nullable<System.DateTime> END_DATE { get; set; }
+        [Display(Name = "Created User")]
+        public string CR_USERID { get; set; }
+        [Display(Name = "Created Date")]
+        public Nullable<System.DateTime> CR_DATE { get; set; }
+        [Display(Name = "Is Return")]
+        public Nullable<bool> Is_Return { get; set; }
+        [Display(Name = "Return Date")]
+        public Nullable<System.DateTime> Return_Date { get; set; }
+        [Display(Name = "Return Cr User")]
+        public string Return_UserId { get; set; }
+        [Display(Name = "Return Create Date")]
+        public Nullable<System.DateTime> Return_Cr_Date { get; set; }
+        [Display(Name = "Return Note")]
+        public string Return_Note { get; set; }
+        [Display(Name = "Leave Note")]
+        public string LEAVE_Note { get; set; }
+        [Display(Name = "Leave Days")]
+        public Nullable<int> LEAVE_Dayes { get; set; }
+        [Display(Name = "Worthy Days")]
+        public Nullable<int> Worthy_Days { get; set; }
+        [Display(Name = "Remaining Days")]
+        public Nullable<int> Remaining_Days { get; set; }
+    }
+
+    
+    [MetadataType(typeof(Emp_DEDUCTIONMeta))]
+    public partial class Emp_DEDUCTION
+    {
+
+
+    }
+    public class Emp_DEDUCTIONMeta
+    {
+        [Display(Name = "Deduction Amount")]
+        public int DEDUCTION_AMOUNT_ID { get; set; }
+        [Display(Name = "Empolyee")]
+        public int EMPID { get; set; }
+        [Display(Name = "Deduction Type")]
+        public int DEDUCTION_MAST_Id { get; set; }
+        [Display(Name = "In Use")]
+        public bool IS_USED { get; set; }
+        [Display(Name = "Created Date")]
+        public System.DateTime CR_DATE { get; set; }
+        [Display(Name = "Created User")]
+        public string CR_USERID { get; set; }
+        [Display(Name = "Deduction Amount")]
+        public decimal DED_AMOUNT { get; set; }
+
+    }
+    [MetadataType(typeof(JOB_DESCRIPTIONMeta))]
+    public partial class JOB_DESCRIPTION
+    {
+
+
+    }
+    public class JOB_DESCRIPTIONMeta
+    {
+        [Display(Name = "Job Description")]
+        public int JOB_DESCRIPTION_ID { get; set; }
+        [Display(Name = "Job Title")]
+        public string JOB_TITLE { get; set; }
+        [Display(Name = "Job Description")]
+        public string JOB_DESCRIPTION1 { get; set; }
+        [Display(Name = "Created Date")]
+        public Nullable<System.DateTime> CR_DATE { get; set; }
+        [Display(Name = "Created Date")]
+        public string CR_USERID { get; set; }
+        public Nullable<System.DateTime> UPDATE_DATE { get; set; }
+        public Nullable<int> UPDATE_USER { get; set; }
+        [Display(Name = "Is Head of")]
+        public Nullable<bool> HEAD_OF_OFFICE { get; set; }
+    }
+
+    [MetadataType(typeof(EMPLOYEMENTMeta))]
+    public partial class EMPLOYEMENT
+    {
+
+
+    }
+    public class EMPLOYEMENTMeta
+    {
+        [Display(Name = "Employement Id")]
+        public int EMPLOYEMENT_ID { get; set; }
+        [Display(Name = "created date")]
+        public Nullable<System.DateTime> CR_DATE { get; set; }
+        [Display(Name = "Created User")]
+        public string CR_USERID { get; set; }
+        [Display(Name = "In Use")]
+        public Nullable<bool> IS_USED { get; set; }
+        [Display(Name = "Employement Status")]
+        public Nullable<int> EMPLOYMENT_STATUS_ID { get; set; }
+        [Display(Name = "Employement Date")]
+        public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
+        [Display(Name = "Department")]
+        public Nullable<int> DEPT_ID { get; set; }
+    }
+
+    [MetadataType(typeof(LEVEL_PRIVILEGESMeta))]
+    public partial class LEVEL_PRIVILEGES
+    {
+
+
+    }
+    public class LEVEL_PRIVILEGESMeta
+    {
+        [Display(Name = "Privilege")]
+        public int PRIVILEGE_ID { get; set; }
+        [Display(Name = "Privilege")]
+        public string PRIVILEGE_NAME { get; set; }
+    }
+    [MetadataType(typeof(Emp_Privilege_MasterMeta))]
+    public partial class Emp_Privilege_Master
+    {
+
+
+    }
+    public class Emp_Privilege_MasterMeta
+    {
+        [Display(Name = "Emp Privilege")]
+        public int Emp_Privilege_Id { get; set; }
+        [Display(Name = "Privilege")]
+        public int PRIVILEGE_ID { get; set; }
+        [Display(Name = "Privilege Amount")]
+        public decimal Privilege_AMOUNT { get; set; }
+        [Display(Name = "Crated Date")]
+        public System.DateTime Cr_Date { get; set; }
+        [Display(Name = "Privilege In Use")]
+        public bool Emp_Privilege_InUse { get; set; }
+        [Display(Name = "Created User")]
+        public string Cr_UserId { get; set; }
+    }
+        [MetadataType(typeof(NationalityMeta))]
     public partial class Nationality
     {
 

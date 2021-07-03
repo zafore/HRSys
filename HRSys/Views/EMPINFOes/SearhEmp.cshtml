@@ -410,12 +410,12 @@
             html += '<th>@Html.DisplayNameFor(model => model.LASTNAME)  </th>';
             html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEE_NO)  </th>';
             html += '<th>@Html.DisplayNameFor(model => model.TELEPHONE)  </th>';        
-            html += '<th>@Html.DisplayNameFor(model => model.EMAILADDRESS)  </th>';     
-            html += '<th>@Html.DisplayNameFor(model => model.TELEPHONE)  </th>';     
+            html += '<th>@Html.DisplayNameFor(model => model.EMAILADDRESS)  </th>';        
             html += '<th>@Html.DisplayNameFor(model => model.MINISTRYCARDNO)  </th>';             
-            html += '<th>@Html.DisplayNameFor(model => model.MINISTRYCARDNO_Expire)  </th>';        
+            html += '<th>@Html.DisplayNameFor(model => model.EMPLOYMENT_DATE)  </th>';        
             html += '<th>@Html.DisplayNameFor(model => model.MINISTRYCARDTYPE_Name)  </th>';  
             html += '<th>@Html.DisplayNameFor(model => model.Nationality_Name)  </th>';  
+            html += '<th>@Html.DisplayNameFor(model => model.MINISTRYCARDNO_Expire)  </th>';
             html += '<th>  </th>';
             html += " </tr> </thead>";
             html += "<tbody>";
@@ -429,11 +429,11 @@
                 html += "<td>" + v.EMPLOYEE_NO + "</td>";
                 html += "<td>" + v.TELEPHONE + "</td>";
                 html += "<td>" + v.EMAILADDRESS + "</td>";
-                html += "<td>" + v.TELEPHONE + "</td>";
                 html += "<td>" + v.MINISTRYCARDNO + "</td>";
                 html += "<td>" +moment(v.EMPLOYMENT_DATE).format("YYYY-MM-DD")  + "</td>";
                 html += "<td>" + v.MINISTRYCARDTYPE_Name + "</td>";
                 html += "<td>" + v.Nationality_Name + "</td>";
+                html += "<td>" + moment(v.MINISTRYCARDNO_Expire).format("YYYY-MM-DD") + "</td>";
                 html += "<td> <a href=" + Url + " class='btn btn-info'>Details</a></td>";
                 html += "</tr>";
             }

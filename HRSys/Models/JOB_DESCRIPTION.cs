@@ -29,7 +29,7 @@ namespace HRSys.Models
         public Nullable<int> DEPT_ID { get; set; }
         public Nullable<int> UNIT_ID { get; set; }
         public Nullable<System.DateTime> CR_DATE { get; set; }
-        public Nullable<int> CR_USERID { get; set; }
+        public string CR_USERID { get; set; }
         public Nullable<System.DateTime> UPDATE_DATE { get; set; }
         public Nullable<int> UPDATE_USER { get; set; }
         public Nullable<bool> HEAD_OF_OFFICE { get; set; }

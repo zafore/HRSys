@@ -23,11 +23,11 @@ namespace HRSys.Models
         public int TRAINER_ID { get; set; }
         public string TRAINER_NAME { get; set; }
         public Nullable<System.DateTime> CR_DATE { get; set; }
-        public Nullable<int> CR_USERID { get; set; }
+        public string CR_USERID { get; set; }
         public string TRAINER_COMPANY { get; set; }
         public string LOCATION { get; set; }
         public Nullable<System.DateTime> UPDATE_DATE { get; set; }
-        public Nullable<int> UPDATE_USERID { get; set; }
+        public string UPDATE_USERID { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<COURSE_DETAILS> COURSE_DETAILS { get; set; }

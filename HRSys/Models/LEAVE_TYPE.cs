@@ -22,11 +22,11 @@ namespace HRSys.Models
     
         public int LEAVE_TYPE_ID { get; set; }
         public string LEAVE_TYPE_NAME { get; set; }
-        public Nullable<decimal> LEAVE_PAID { get; set; }
+        public Nullable<bool> LEAVE_PAID { get; set; }
         public Nullable<int> LEAVE_DURATION_DAYS { get; set; }
-        public Nullable<int> COMPID { get; set; }
+        public Nullable<System.DateTime> Cr_Date { get; set; }
+        public string Cr_UserId { get; set; }
     
-        public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<LEAVE_PROCESS> LEAVE_PROCESS { get; set; }
     }

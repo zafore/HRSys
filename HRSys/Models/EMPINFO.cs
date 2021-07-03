@@ -25,6 +25,7 @@ namespace HRSys.Models
             this.Emp_Privilege_Temp = new HashSet<Emp_Privilege_Temp>();
             this.EMPLOYEMENTs = new HashSet<EMPLOYEMENT>();
             this.EMPLOYMENT_HISTORY = new HashSet<EMPLOYMENT_HISTORY>();
+            this.LEAVE_PROCESS = new HashSet<LEAVE_PROCESS>();
         }
     
         public int EMPID { get; set; }
@@ -74,5 +75,7 @@ namespace HRSys.Models
         public virtual ICollection<EMPLOYEMENT> EMPLOYEMENTs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMPLOYMENT_HISTORY> EMPLOYMENT_HISTORY { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<LEAVE_PROCESS> LEAVE_PROCESS { get; set; }
     }
 }

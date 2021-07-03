@@ -24,8 +24,8 @@ namespace HRSys.Models
         public string COURSE_DURATION { get; set; }
         public Nullable<System.DateTime> CR_DATE { get; set; }
         public Nullable<System.DateTime> UPDATE_DATE { get; set; }
-        public Nullable<int> CR_USERID { get; set; }
-        public Nullable<int> UPDATE_USERID { get; set; }
+        public string CR_USERID { get; set; }
+        public string UPDATE_USERID { get; set; }
         public Nullable<int> COMPID { get; set; }
     
         public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }

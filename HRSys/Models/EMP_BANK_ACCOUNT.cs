@@ -21,7 +21,7 @@ namespace HRSys.Models
         public Nullable<System.DateTime> CR_DATE { get; set; }
         public Nullable<int> CR_USERID { get; set; }
         public Nullable<System.DateTime> UP_DATE { get; set; }
-        public Nullable<int> UP_USERID { get; set; }
+        public string UP_USERID { get; set; }
         public string EMP_ACCOUNT_NO { get; set; }
     
         public virtual BANK_ACCOUNT BANK_ACCOUNT { get; set; }

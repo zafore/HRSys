@@ -27,8 +27,6 @@ namespace HRSys.Models
             this.DIVISIONs = new HashSet<DIVISION>();
             this.EMP_CERTIFICATE = new HashSet<EMP_CERTIFICATE>();
             this.GRADE_LEVEL = new HashSet<GRADE_LEVEL>();
-            this.LEAVE_PROCESS = new HashSet<LEAVE_PROCESS>();
-            this.LEAVE_TYPE = new HashSet<LEAVE_TYPE>();
             this.PRIVILEGE_AMOUNT = new HashSet<PRIVILEGE_AMOUNT>();
         }
     
@@ -67,10 +65,6 @@ namespace HRSys.Models
         public virtual ICollection<EMP_CERTIFICATE> EMP_CERTIFICATE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<GRADE_LEVEL> GRADE_LEVEL { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<LEAVE_PROCESS> LEAVE_PROCESS { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<LEAVE_TYPE> LEAVE_TYPE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PRIVILEGE_AMOUNT> PRIVILEGE_AMOUNT { get; set; }
     }

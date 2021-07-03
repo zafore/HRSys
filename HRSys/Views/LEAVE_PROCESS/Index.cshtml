@@ -1,0 +1,96 @@
+﻿@model IEnumerable<HRSys.Models.LEAVE_PROCESS>
+
+@{
+    ViewBag.Title = "Index";
+    Layout =null;
+}
+
+
+<table  class='table table-separate table-head-custom table-checkable'  >
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.START_DATE)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.END_DATE)
+            </th>
+
+            <th>
+                @Html.DisplayNameFor(model => model.Is_Return)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Return_Date)
+            </th>
+
+            <th>
+                @Html.DisplayNameFor(model => model.Return_Note)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LEAVE_Note)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LEAVE_Dayes)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Worthy_Days)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Remaining_Days)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EMPINFO.FIRSTNAME)
+            </th>
+
+
+            <th>
+                @Html.DisplayNameFor(model => model.LEAVE_TYPE.LEAVE_TYPE_NAME)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.START_DATE)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.END_DATE)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.Is_Return)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Return_Date)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.Return_Note)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.LEAVE_Note)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.LEAVE_Dayes)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Worthy_Days)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Remaining_Days)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.EMPINFO.FIRSTNAME)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.LEAVE_TYPE.LEAVE_TYPE_NAME)
+                </td>
+
+            </tr>
+        }
+    </tbody>
+</table>

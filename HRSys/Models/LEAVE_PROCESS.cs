@@ -15,17 +15,25 @@ namespace HRSys.Models
     public partial class LEAVE_PROCESS
     {
         public int LEAVE_PROCESS_ID { get; set; }
-        public Nullable<int> LEAVE_TYPE_ID { get; set; }
-        public Nullable<int> EMPLOYEMENT_ID { get; set; }
-        public Nullable<System.DateTime> START_DATE { get; set; }
+        public int LEAVE_TYPE_ID { get; set; }
+        public int EMPID { get; set; }
+        public System.DateTime START_DATE { get; set; }
         public Nullable<System.DateTime> END_DATE { get; set; }
-        public Nullable<int> CR_USERID { get; set; }
+        public string CR_USERID { get; set; }
         public Nullable<System.DateTime> CR_DATE { get; set; }
-        public Nullable<int> COMPID { get; set; }
+        public Nullable<bool> Is_Return { get; set; }
+        public Nullable<System.DateTime> Return_Date { get; set; }
+        public string Return_UserId { get; set; }
+        public Nullable<System.DateTime> Return_Cr_Date { get; set; }
+        public string Return_Note { get; set; }
+        public string LEAVE_Note { get; set; }
+        public Nullable<int> LEAVE_Dayes { get; set; }
+        public Nullable<int> Worthy_Days { get; set; }
+        public Nullable<int> Remaining_Days { get; set; }
     
-        public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }
-        public virtual EMPLOYEMENT EMPLOYEMENT { get; set; }
+        public virtual EMPINFO EMPINFO { get; set; }
+        public virtual LEAVE_PROCESS LEAVE_PROCESS1 { get; set; }
+        public virtual LEAVE_PROCESS LEAVE_PROCESS2 { get; set; }
         public virtual LEAVE_TYPE LEAVE_TYPE { get; set; }
-        public virtual USERACCOUNT USERACCOUNT { get; set; }
     }
 }

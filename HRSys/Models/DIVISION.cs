@@ -26,7 +26,7 @@ namespace HRSys.Models
         public string DIVISION_NAME { get; set; }
         public Nullable<int> DIVISION_STATUS { get; set; }
         public Nullable<System.DateTime> DIVISION_CRE_DATE { get; set; }
-        public Nullable<int> USERID { get; set; }
+        public string USERID { get; set; }
     
         public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

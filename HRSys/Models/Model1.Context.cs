@@ -244,5 +244,64 @@ namespace HRSys.Models
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Get_Emp_DEDUCTION_Result>("Pr_Get_Emp_DEDUCTION", eMPIDParameter);
         }
+    
+        public virtual ObjectResult<Pr_Add_Leave_Result> Pr_Add_Leave(Nullable<int> lEAVE_TYPE_ID, Nullable<int> eMPID, Nullable<System.DateTime> sTART_DATE, string uSERID, Nullable<int> lEAVE_Dayes, string lEAVE_Note)
+        {
+            var lEAVE_TYPE_IDParameter = lEAVE_TYPE_ID.HasValue ?
+                new ObjectParameter("LEAVE_TYPE_ID", lEAVE_TYPE_ID) :
+                new ObjectParameter("LEAVE_TYPE_ID", typeof(int));
+    
+            var eMPIDParameter = eMPID.HasValue ?
+                new ObjectParameter("EMPID", eMPID) :
+                new ObjectParameter("EMPID", typeof(int));
+    
+            var sTART_DATEParameter = sTART_DATE.HasValue ?
+                new ObjectParameter("START_DATE", sTART_DATE) :
+                new ObjectParameter("START_DATE", typeof(System.DateTime));
+    
+            var uSERIDParameter = uSERID != null ?
+                new ObjectParameter("USERID", uSERID) :
+                new ObjectParameter("USERID", typeof(string));
+    
+            var lEAVE_DayesParameter = lEAVE_Dayes.HasValue ?
+                new ObjectParameter("LEAVE_Dayes", lEAVE_Dayes) :
+                new ObjectParameter("LEAVE_Dayes", typeof(int));
+    
+            var lEAVE_NoteParameter = lEAVE_Note != null ?
+                new ObjectParameter("LEAVE_Note", lEAVE_Note) :
+                new ObjectParameter("LEAVE_Note", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Add_Leave_Result>("Pr_Add_Leave", lEAVE_TYPE_IDParameter, eMPIDParameter, sTART_DATEParameter, uSERIDParameter, lEAVE_DayesParameter, lEAVE_NoteParameter);
+        }
+    
+        public virtual ObjectResult<Pr_Get_LEAVE_worthy_Result> Pr_Get_LEAVE_worthy(Nullable<int> eMPID)
+        {
+            var eMPIDParameter = eMPID.HasValue ?
+                new ObjectParameter("EMPID", eMPID) :
+                new ObjectParameter("EMPID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Get_LEAVE_worthy_Result>("Pr_Get_LEAVE_worthy", eMPIDParameter);
+        }
+    
+        public virtual int Pr_Add_return(Nullable<int> lEAVE_PROCESS_ID, Nullable<System.DateTime> return_Date, string return_Note, string return_UserId)
+        {
+            var lEAVE_PROCESS_IDParameter = lEAVE_PROCESS_ID.HasValue ?
+                new ObjectParameter("LEAVE_PROCESS_ID", lEAVE_PROCESS_ID) :
+                new ObjectParameter("LEAVE_PROCESS_ID", typeof(int));
+    
+            var return_DateParameter = return_Date.HasValue ?
+                new ObjectParameter("Return_Date", return_Date) :
+                new ObjectParameter("Return_Date", typeof(System.DateTime));
+    
+            var return_NoteParameter = return_Note != null ?
+                new ObjectParameter("Return_Note", return_Note) :
+                new ObjectParameter("Return_Note", typeof(string));
+    
+            var return_UserIdParameter = return_UserId != null ?
+                new ObjectParameter("Return_UserId", return_UserId) :
+                new ObjectParameter("Return_UserId", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Add_return", lEAVE_PROCESS_IDParameter, return_DateParameter, return_NoteParameter, return_UserIdParameter);
+        }
     }
 }

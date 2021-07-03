@@ -29,10 +29,10 @@ namespace HRSys.Models
         public Nullable<int> STATUS_ID { get; set; }
         public Nullable<int> COMPID { get; set; }
         public Nullable<System.DateTime> AC_CRE_DATE { get; set; }
-        public Nullable<int> AC_CRE_UID { get; set; }
+        public string AC_CRE_UID { get; set; }
         public Nullable<int> UPER_ACCOUNT { get; set; }
         public Nullable<int> ACLEVEL { get; set; }
-        public Nullable<int> AC_UPDATE_USERID { get; set; }
+        public string AC_UPDATE_USERID { get; set; }
         public Nullable<System.DateTime> AC_UPDATE_DATE { get; set; }
     
         public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }

@@ -26,7 +26,7 @@ namespace HRSys.Models
         public Nullable<int> BANK_BRANCH_ID { get; set; }
         public Nullable<int> BANK_ACCOUNT_TYPE_ID { get; set; }
         public string ACCOUNT_NO { get; set; }
-        public Nullable<int> CR_USERID { get; set; }
+        public string CR_USERID { get; set; }
         public Nullable<System.DateTime> CR_DATE { get; set; }
         public Nullable<int> UP_USERID { get; set; }
         public Nullable<System.DateTime> UP_DATE { get; set; }

@@ -24,7 +24,6 @@ namespace HRSys.Models
             this.EMP_RESIGNATION = new HashSet<EMP_RESIGNATION>();
             this.EMP_SALARY_PROCESS = new HashSet<EMP_SALARY_PROCESS>();
             this.EMPLOYMENT_HISTORY = new HashSet<EMPLOYMENT_HISTORY>();
-            this.LEAVE_PROCESS = new HashSet<LEAVE_PROCESS>();
         }
     
         public int EMPLOYEMENT_ID { get; set; }
@@ -59,7 +58,5 @@ namespace HRSys.Models
         public virtual JOB_DESCRIPTION JOB_DESCRIPTION { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMPLOYMENT_HISTORY> EMPLOYMENT_HISTORY { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<LEAVE_PROCESS> LEAVE_PROCESS { get; set; }
     }
 }

@@ -26,12 +26,11 @@ namespace HRSys.Models
             this.GRADE_LEVEL = new HashSet<GRADE_LEVEL>();
             this.GRADE_LEVEL1 = new HashSet<GRADE_LEVEL>();
             this.JOB_DESCRIPTION = new HashSet<JOB_DESCRIPTION>();
-            this.LEAVE_PROCESS = new HashSet<LEAVE_PROCESS>();
             this.TRAINERS = new HashSet<TRAINER>();
             this.TRAINERS1 = new HashSet<TRAINER>();
         }
     
-        public int USERID { get; set; }
+        public string USERID { get; set; }
         public string USERNAME { get; set; }
         public string PASSWORD { get; set; }
         public string FULLNAME { get; set; }
@@ -65,8 +64,6 @@ namespace HRSys.Models
         public virtual ICollection<GRADE_LEVEL> GRADE_LEVEL1 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<JOB_DESCRIPTION> JOB_DESCRIPTION { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<LEAVE_PROCESS> LEAVE_PROCESS { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<TRAINER> TRAINERS { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

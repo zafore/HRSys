@@ -76,7 +76,7 @@
           <Property Name="BANK_BRANCH_ID" Type="int" />
           <Property Name="BANK_ACCOUNT_TYPE_ID" Type="int" />
           <Property Name="ACCOUNT_NO" Type="varchar" MaxLength="50" />
-          <Property Name="CR_USERID" Type="int" />
+          <Property Name="CR_USERID" Type="nvarchar" MaxLength="128" />
           <Property Name="CR_DATE" Type="date" />
           <Property Name="UP_USERID" Type="int" />
           <Property Name="UP_DATE" Type="date" />
@@ -179,8 +179,8 @@
           <Property Name="COURSE_DURATION" Type="varchar" MaxLength="50" />
           <Property Name="CR_DATE" Type="date" />
           <Property Name="UPDATE_DATE" Type="date" />
-          <Property Name="CR_USERID" Type="int" />
-          <Property Name="UPDATE_USERID" Type="int" />
+          <Property Name="CR_USERID" Type="nvarchar" MaxLength="128" />
+          <Property Name="UPDATE_USERID" Type="nvarchar" MaxLength="128" />
           <Property Name="COMPID" Type="int" />
         </EntityType>
         <EntityType Name="COURSE_NAME">
@@ -236,7 +236,7 @@
           <Property Name="DIVISION_NAME" Type="varchar" MaxLength="50" />
           <Property Name="DIVISION_STATUS" Type="int" />
           <Property Name="DIVISION_CRE_DATE" Type="date" />
-          <Property Name="USERID" Type="int" />
+          <Property Name="USERID" Type="nvarchar" MaxLength="128" />
         </EntityType>
         <EntityType Name="EMP_BANK_ACCOUNT">
           <Key>
@@ -249,7 +249,7 @@
           <Property Name="CR_DATE" Type="date" />
           <Property Name="CR_USERID" Type="int" />
           <Property Name="UP_DATE" Type="date" />
-          <Property Name="UP_USERID" Type="int" />
+          <Property Name="UP_USERID" Type="nvarchar" MaxLength="128" />
           <Property Name="EMP_ACCOUNT_NO" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="EMP_CERTIFICATE">
@@ -396,7 +396,7 @@
           <Property Name="EMPID" Type="int" Nullable="false" />
           <Property Name="ACNO" Type="int" Nullable="false" />
           <Property Name="JOB_DESCRIPTION_ID" Type="int" Nullable="false" />
-          <Property Name="CR_USERID" Type="int" />
+          <Property Name="CR_USERID" Type="nvarchar" MaxLength="128" />
           <Property Name="CR_DATE" Type="date" />
           <Property Name="EMPLOYMENT_DATE" Type="date" />
         </EntityType>
@@ -417,10 +417,10 @@
           <Property Name="STATUS_ID" Type="int" />
           <Property Name="COMPID" Type="int" />
           <Property Name="AC_CRE_DATE" Type="date" />
-          <Property Name="AC_CRE_UID" Type="int" />
+          <Property Name="AC_CRE_UID" Type="nvarchar" MaxLength="128" />
           <Property Name="UPER_ACCOUNT" Type="int" />
           <Property Name="ACLEVEL" Type="int" />
-          <Property Name="AC_UPDATE_USERID" Type="int" />
+          <Property Name="AC_UPDATE_USERID" Type="nvarchar" MaxLength="128" />
           <Property Name="AC_UPDATE_DATE" Type="date" />
         </EntityType>
         <EntityType Name="JOB_DESCRIPTION">
@@ -435,7 +435,7 @@
           <Property Name="DEPT_ID" Type="int" />
           <Property Name="UNIT_ID" Type="int" />
           <Property Name="CR_DATE" Type="date" />
-          <Property Name="CR_USERID" Type="int" />
+          <Property Name="CR_USERID" Type="nvarchar" MaxLength="128" />
           <Property Name="UPDATE_DATE" Type="date" />
           <Property Name="UPDATE_USER" Type="int" />
           <Property Name="HEAD_OF_OFFICE" Type="bit" />
@@ -456,13 +456,21 @@
             <PropertyRef Name="LEAVE_PROCESS_ID" />
           </Key>
           <Property Name="LEAVE_PROCESS_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="LEAVE_TYPE_ID" Type="int" />
-          <Property Name="EMPLOYEMENT_ID" Type="int" />
-          <Property Name="START_DATE" Type="date" />
+          <Property Name="LEAVE_TYPE_ID" Type="int" Nullable="false" />
+          <Property Name="EMPID" Type="int" Nullable="false" />
+          <Property Name="START_DATE" Type="date" Nullable="false" />
           <Property Name="END_DATE" Type="date" />
-          <Property Name="CR_USERID" Type="int" />
+          <Property Name="CR_USERID" Type="nvarchar" MaxLength="128" />
           <Property Name="CR_DATE" Type="date" />
-          <Property Name="COMPID" Type="int" />
+          <Property Name="Is_Return" Type="bit" />
+          <Property Name="Return_Date" Type="date" />
+          <Property Name="Return_UserId" Type="nvarchar" MaxLength="128" />
+          <Property Name="Return_Cr_Date" Type="datetime" />
+          <Property Name="Return_Note" Type="nvarchar(max)" />
+          <Property Name="LEAVE_Note" Type="nvarchar(max)" />
+          <Property Name="LEAVE_Dayes" Type="int" />
+          <Property Name="Worthy_Days" Type="int" />
+          <Property Name="Remaining_Days" Type="int" />
         </EntityType>
         <EntityType Name="LEAVE_TYPE">
           <Key>
@@ -470,9 +478,10 @@
           </Key>
           <Property Name="LEAVE_TYPE_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="LEAVE_TYPE_NAME" Type="varchar" MaxLength="50" />
-          <Property Name="LEAVE_PAID" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="LEAVE_PAID" Type="bit" />
           <Property Name="LEAVE_DURATION_DAYS" Type="int" />
-          <Property Name="COMPID" Type="int" />
+          <Property Name="Cr_Date" Type="datetime" />
+          <Property Name="Cr_UserId" Type="nvarchar" MaxLength="128" />
         </EntityType>
         <EntityType Name="LEVEL_PRIVILEGES">
           <Key>
@@ -556,11 +565,11 @@
           <Property Name="TRAINER_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="TRAINER_NAME" Type="varchar" MaxLength="50" />
           <Property Name="CR_DATE" Type="date" />
-          <Property Name="CR_USERID" Type="int" />
+          <Property Name="CR_USERID" Type="nvarchar" MaxLength="128" />
           <Property Name="TRAINER_COMPANY" Type="varchar" MaxLength="50" />
           <Property Name="LOCATION" Type="varchar" MaxLength="50" />
           <Property Name="UPDATE_DATE" Type="date" />
-          <Property Name="UPDATE_USERID" Type="int" />
+          <Property Name="UPDATE_USERID" Type="nvarchar" MaxLength="128" />
         </EntityType>
         <EntityType Name="UNITS">
           <Key>
@@ -577,7 +586,7 @@
           <Key>
             <PropertyRef Name="USERID" />
           </Key>
-          <Property Name="USERID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="USERID" Type="nvarchar" MaxLength="128" Nullable="false" />
           <Property Name="USERNAME" Type="varchar" MaxLength="50" />
           <Property Name="PASSWORD" Type="varchar" MaxLength="50" />
           <Property Name="FULLNAME" Type="varchar" MaxLength="50" />
@@ -1489,32 +1498,32 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_LEAVE_PROCESS_COMPANYPROFILE">
-          <End Role="COMPANYPROFILE" Type="Self.COMPANYPROFILE" Multiplicity="0..1" />
+        <Association Name="FK_LEAVE_PROCESS_EMPINFO">
+          <End Role="EMPINFO" Type="Self.EMPINFO" Multiplicity="1" />
           <End Role="LEAVE_PROCESS" Type="Self.LEAVE_PROCESS" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="COMPANYPROFILE">
-              <PropertyRef Name="COMPID" />
+            <Principal Role="EMPINFO">
+              <PropertyRef Name="EMPID" />
             </Principal>
             <Dependent Role="LEAVE_PROCESS">
-              <PropertyRef Name="COMPID" />
+              <PropertyRef Name="EMPID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_LEAVE_PROCESS_EMPLOYEMENT">
-          <End Role="EMPLOYEMENT" Type="Self.EMPLOYEMENT" Multiplicity="0..1" />
-          <End Role="LEAVE_PROCESS" Type="Self.LEAVE_PROCESS" Multiplicity="*" />
+        <Association Name="FK_LEAVE_PROCESS_LEAVE_PROCESS">
+          <End Role="LEAVE_PROCESS" Type="Self.LEAVE_PROCESS" Multiplicity="1" />
+          <End Role="LEAVE_PROCESS1" Type="Self.LEAVE_PROCESS" Multiplicity="0..1" />
           <ReferentialConstraint>
-            <Principal Role="EMPLOYEMENT">
-              <PropertyRef Name="EMPLOYEMENT_ID" />
+            <Principal Role="LEAVE_PROCESS">
+              <PropertyRef Name="LEAVE_PROCESS_ID" />
             </Principal>
-            <Dependent Role="LEAVE_PROCESS">
-              <PropertyRef Name="EMPLOYEMENT_ID" />
+            <Dependent Role="LEAVE_PROCESS1">
+              <PropertyRef Name="LEAVE_PROCESS_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_LEAVE_PROCESS_LEAVE_TYPE">
-          <End Role="LEAVE_TYPE" Type="Self.LEAVE_TYPE" Multiplicity="0..1" />
+          <End Role="LEAVE_TYPE" Type="Self.LEAVE_TYPE" Multiplicity="1" />
           <End Role="LEAVE_PROCESS" Type="Self.LEAVE_PROCESS" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="LEAVE_TYPE">
@@ -1522,30 +1531,6 @@
             </Principal>
             <Dependent Role="LEAVE_PROCESS">
               <PropertyRef Name="LEAVE_TYPE_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_LEAVE_PROCESS_USERACCOUNT">
-          <End Role="USERACCOUNT" Type="Self.USERACCOUNT" Multiplicity="0..1" />
-          <End Role="LEAVE_PROCESS" Type="Self.LEAVE_PROCESS" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="USERACCOUNT">
-              <PropertyRef Name="USERID" />
-            </Principal>
-            <Dependent Role="LEAVE_PROCESS">
-              <PropertyRef Name="CR_USERID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_LEAVE_TYPE_COMPANYPROFILE">
-          <End Role="COMPANYPROFILE" Type="Self.COMPANYPROFILE" Multiplicity="0..1" />
-          <End Role="LEAVE_TYPE" Type="Self.LEAVE_TYPE" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="COMPANYPROFILE">
-              <PropertyRef Name="COMPID" />
-            </Principal>
-            <Dependent Role="LEAVE_TYPE">
-              <PropertyRef Name="COMPID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1699,11 +1684,25 @@
           <Parameter Name="EMPID" Type="int" Mode="In" />
           <Parameter Name="UserId" Type="nvarchar(max)" Mode="In" />
         </Function>
+        <Function Name="Pr_Add_Leave" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
+          <Parameter Name="LEAVE_TYPE_ID" Type="int" Mode="In" />
+          <Parameter Name="EMPID" Type="int" Mode="In" />
+          <Parameter Name="START_DATE" Type="date" Mode="In" />
+          <Parameter Name="USERID" Type="nvarchar" Mode="In" />
+          <Parameter Name="LEAVE_Dayes" Type="int" Mode="In" />
+          <Parameter Name="LEAVE_Note" Type="nvarchar(max)" Mode="In" />
+        </Function>
         <Function Name="Pr_Add_Privilege_Master" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
           <Parameter Name="PRIVILEGE_ID" Type="int" Mode="In" />
           <Parameter Name="EMPID" Type="int" Mode="In" />
           <Parameter Name="Privilege_AMOUNT" Type="money" Mode="In" />
           <Parameter Name="UserId" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Pr_Add_return" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
+          <Parameter Name="LEAVE_PROCESS_ID" Type="int" Mode="In" />
+          <Parameter Name="Return_Date" Type="date" Mode="In" />
+          <Parameter Name="Return_Note" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="Return_UserId" Type="nvarchar(max)" Mode="In" />
         </Function>
         <Function Name="Pr_Get_Emp_DEDUCTION" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
           <Parameter Name="EMPID" Type="int" Mode="In" />
@@ -1712,6 +1711,9 @@
           <Parameter Name="EMPID" Type="int" Mode="In" />
         </Function>
         <Function Name="Pr_Get_Employement" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
+          <Parameter Name="EMPID" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pr_Get_LEAVE_worthy" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
           <Parameter Name="EMPID" Type="int" Mode="In" />
         </Function>
         <Function Name="Pr_Search_Emp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
@@ -2059,25 +2061,17 @@
             <End Role="USERACCOUNT" EntitySet="USERACCOUNT" />
             <End Role="JOB_DESCRIPTION" EntitySet="JOB_DESCRIPTION" />
           </AssociationSet>
-          <AssociationSet Name="FK_LEAVE_PROCESS_COMPANYPROFILE" Association="Self.FK_LEAVE_PROCESS_COMPANYPROFILE">
-            <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILE" />
+          <AssociationSet Name="FK_LEAVE_PROCESS_EMPINFO" Association="Self.FK_LEAVE_PROCESS_EMPINFO">
+            <End Role="EMPINFO" EntitySet="EMPINFO" />
             <End Role="LEAVE_PROCESS" EntitySet="LEAVE_PROCESS" />
           </AssociationSet>
-          <AssociationSet Name="FK_LEAVE_PROCESS_EMPLOYEMENT" Association="Self.FK_LEAVE_PROCESS_EMPLOYEMENT">
-            <End Role="EMPLOYEMENT" EntitySet="EMPLOYEMENT" />
+          <AssociationSet Name="FK_LEAVE_PROCESS_LEAVE_PROCESS" Association="Self.FK_LEAVE_PROCESS_LEAVE_PROCESS">
             <End Role="LEAVE_PROCESS" EntitySet="LEAVE_PROCESS" />
+            <End Role="LEAVE_PROCESS1" EntitySet="LEAVE_PROCESS" />
           </AssociationSet>
           <AssociationSet Name="FK_LEAVE_PROCESS_LEAVE_TYPE" Association="Self.FK_LEAVE_PROCESS_LEAVE_TYPE">
             <End Role="LEAVE_TYPE" EntitySet="LEAVE_TYPE" />
             <End Role="LEAVE_PROCESS" EntitySet="LEAVE_PROCESS" />
-          </AssociationSet>
-          <AssociationSet Name="FK_LEAVE_PROCESS_USERACCOUNT" Association="Self.FK_LEAVE_PROCESS_USERACCOUNT">
-            <End Role="USERACCOUNT" EntitySet="USERACCOUNT" />
-            <End Role="LEAVE_PROCESS" EntitySet="LEAVE_PROCESS" />
-          </AssociationSet>
-          <AssociationSet Name="FK_LEAVE_TYPE_COMPANYPROFILE" Association="Self.FK_LEAVE_TYPE_COMPANYPROFILE">
-            <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILE" />
-            <End Role="LEAVE_TYPE" EntitySet="LEAVE_TYPE" />
           </AssociationSet>
           <AssociationSet Name="FK_PRIVILEGE_AMOUNT_COMPANYPROFILE" Association="Self.FK_PRIVILEGE_AMOUNT_COMPANYPROFILE">
             <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILE" />
@@ -2302,14 +2296,6 @@
             <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILEs" />
             <End Role="GRADE_LEVEL" EntitySet="GRADE_LEVEL" />
           </AssociationSet>
-          <AssociationSet Name="FK_LEAVE_PROCESS_COMPANYPROFILE" Association="saudicor_HRModel.FK_LEAVE_PROCESS_COMPANYPROFILE">
-            <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILEs" />
-            <End Role="LEAVE_PROCESS" EntitySet="LEAVE_PROCESS" />
-          </AssociationSet>
-          <AssociationSet Name="FK_LEAVE_TYPE_COMPANYPROFILE" Association="saudicor_HRModel.FK_LEAVE_TYPE_COMPANYPROFILE">
-            <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILEs" />
-            <End Role="LEAVE_TYPE" EntitySet="LEAVE_TYPE" />
-          </AssociationSet>
           <AssociationSet Name="FK_PRIVILEGE_AMOUNT_COMPANYPROFILE" Association="saudicor_HRModel.FK_PRIVILEGE_AMOUNT_COMPANYPROFILE">
             <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILEs" />
             <End Role="PRIVILEGE_AMOUNT" EntitySet="PRIVILEGE_AMOUNT" />
@@ -2438,6 +2424,10 @@
             <End Role="EMPINFO" EntitySet="EMPINFOes" />
             <End Role="EMPLOYMENT_HISTORY" EntitySet="EMPLOYMENT_HISTORY" />
           </AssociationSet>
+          <AssociationSet Name="FK_LEAVE_PROCESS_EMPINFO" Association="saudicor_HRModel.FK_LEAVE_PROCESS_EMPINFO">
+            <End Role="EMPINFO" EntitySet="EMPINFOes" />
+            <End Role="LEAVE_PROCESS" EntitySet="LEAVE_PROCESS" />
+          </AssociationSet>
           <AssociationSet Name="FK_EMPLOYEMENT_GRADE_LEVEL" Association="saudicor_HRModel.FK_EMPLOYEMENT_GRADE_LEVEL">
             <End Role="GRADE_LEVEL" EntitySet="GRADE_LEVEL" />
             <End Role="EMPLOYEMENT" EntitySet="EMPLOYEMENTs" />
@@ -2453,10 +2443,6 @@
           <AssociationSet Name="FK_EMPLOYMENT_HISTORY_EMPLOYEMENT" Association="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_EMPLOYEMENT">
             <End Role="EMPLOYEMENT" EntitySet="EMPLOYEMENTs" />
             <End Role="EMPLOYMENT_HISTORY" EntitySet="EMPLOYMENT_HISTORY" />
-          </AssociationSet>
-          <AssociationSet Name="FK_LEAVE_PROCESS_EMPLOYEMENT" Association="saudicor_HRModel.FK_LEAVE_PROCESS_EMPLOYEMENT">
-            <End Role="EMPLOYEMENT" EntitySet="EMPLOYEMENTs" />
-            <End Role="LEAVE_PROCESS" EntitySet="LEAVE_PROCESS" />
           </AssociationSet>
           <AssociationSet Name="FK_EMPLOYMENT_HISTORY_GRADE_LEVEL" Association="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_GRADE_LEVEL">
             <End Role="GRADE_LEVEL" EntitySet="GRADE_LEVEL" />
@@ -2490,12 +2476,12 @@
             <End Role="USERACCOUNT" EntitySet="USERACCOUNTs" />
             <End Role="JOB_DESCRIPTION" EntitySet="JOB_DESCRIPTION" />
           </AssociationSet>
+          <AssociationSet Name="FK_LEAVE_PROCESS_LEAVE_PROCESS" Association="saudicor_HRModel.FK_LEAVE_PROCESS_LEAVE_PROCESS">
+            <End Role="LEAVE_PROCESS" EntitySet="LEAVE_PROCESS" />
+            <End Role="LEAVE_PROCESS1" EntitySet="LEAVE_PROCESS" />
+          </AssociationSet>
           <AssociationSet Name="FK_LEAVE_PROCESS_LEAVE_TYPE" Association="saudicor_HRModel.FK_LEAVE_PROCESS_LEAVE_TYPE">
             <End Role="LEAVE_TYPE" EntitySet="LEAVE_TYPE" />
-            <End Role="LEAVE_PROCESS" EntitySet="LEAVE_PROCESS" />
-          </AssociationSet>
-          <AssociationSet Name="FK_LEAVE_PROCESS_USERACCOUNT" Association="saudicor_HRModel.FK_LEAVE_PROCESS_USERACCOUNT">
-            <End Role="USERACCOUNT" EntitySet="USERACCOUNTs" />
             <End Role="LEAVE_PROCESS" EntitySet="LEAVE_PROCESS" />
           </AssociationSet>
           <AssociationSet Name="FK_Emp_Privilege_Master_LEVEL_PRIVILEGES" Association="saudicor_HRModel.FK_Emp_Privilege_Master_LEVEL_PRIVILEGES">
@@ -2530,6 +2516,23 @@
             <End Role="AspNetRole" EntitySet="AspNetRoles" />
             <End Role="AspNetUser" EntitySet="AspNetUsers" />
           </AssociationSet>
+          <FunctionImport Name="Pr_Add_Leave" ReturnType="Collection(saudicor_HRModel.Pr_Add_Leave_Result)">
+            <Parameter Name="LEAVE_TYPE_ID" Mode="In" Type="Int32" />
+            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+            <Parameter Name="START_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="USERID" Mode="In" Type="String" />
+            <Parameter Name="LEAVE_Dayes" Mode="In" Type="Int32" />
+            <Parameter Name="LEAVE_Note" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Get_LEAVE_worthy" ReturnType="Collection(saudicor_HRModel.Pr_Get_LEAVE_worthy_Result)">
+          <Parameter Name="EMPID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Add_return">
+            <Parameter Name="LEAVE_PROCESS_ID" Mode="In" Type="Int32" />
+            <Parameter Name="Return_Date" Mode="In" Type="DateTime" />
+            <Parameter Name="Return_Note" Mode="In" Type="String" />
+            <Parameter Name="Return_UserId" Mode="In" Type="String" />
+          </FunctionImport>
         </EntityContainer>
         <ComplexType Name="Fn_Emp_Info_Result">
           <Property Type="Int32" Name="EMPID" Nullable="false" />
@@ -2811,7 +2814,7 @@
           <Property Name="BANK_BRANCH_ID" Type="Int32" />
           <Property Name="BANK_ACCOUNT_TYPE_ID" Type="Int32" />
           <Property Name="ACCOUNT_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="CR_USERID" Type="Int32" />
+          <Property Name="CR_USERID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="CR_DATE" Type="DateTime" Precision="0" />
           <Property Name="UP_USERID" Type="Int32" />
           <Property Name="UP_DATE" Type="DateTime" Precision="0" />
@@ -2902,8 +2905,6 @@
           <NavigationProperty Name="DIVISIONs" Relationship="saudicor_HRModel.FK_DIVISION_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="DIVISION" />
           <NavigationProperty Name="EMP_CERTIFICATE" Relationship="saudicor_HRModel.FK_EMP_CERTIFICATE_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="EMP_CERTIFICATE" />
           <NavigationProperty Name="GRADE_LEVEL" Relationship="saudicor_HRModel.FK_GRADE_LEVEL_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="GRADE_LEVEL" />
-          <NavigationProperty Name="LEAVE_PROCESS" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="LEAVE_PROCESS" />
-          <NavigationProperty Name="LEAVE_TYPE" Relationship="saudicor_HRModel.FK_LEAVE_TYPE_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="LEAVE_TYPE" />
           <NavigationProperty Name="PRIVILEGE_AMOUNT" Relationship="saudicor_HRModel.FK_PRIVILEGE_AMOUNT_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="PRIVILEGE_AMOUNT" />
         </EntityType>
         <EntityType Name="CONFIRMED_SALARIES">
@@ -2947,8 +2948,8 @@
           <Property Name="COURSE_DURATION" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="CR_DATE" Type="DateTime" Precision="0" />
           <Property Name="UPDATE_DATE" Type="DateTime" Precision="0" />
-          <Property Name="CR_USERID" Type="Int32" />
-          <Property Name="UPDATE_USERID" Type="Int32" />
+          <Property Name="CR_USERID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="UPDATE_USERID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="COMPID" Type="Int32" />
           <NavigationProperty Name="COMPANYPROFILE" Relationship="saudicor_HRModel.FK_COURSE_DETAILS_COMPANYPROFILE" FromRole="COURSE_DETAILS" ToRole="COMPANYPROFILE" />
           <NavigationProperty Name="COURSE_NAME" Relationship="saudicor_HRModel.FK_COURSE_DETAILS_COURSE_NAME" FromRole="COURSE_DETAILS" ToRole="COURSE_NAME" />
@@ -3016,7 +3017,7 @@
           <Property Name="DIVISION_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="DIVISION_STATUS" Type="Int32" />
           <Property Name="DIVISION_CRE_DATE" Type="DateTime" Precision="0" />
-          <Property Name="USERID" Type="Int32" />
+          <Property Name="USERID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="COMPANYPROFILE" Relationship="saudicor_HRModel.FK_DIVISION_COMPANYPROFILE" FromRole="DIVISION" ToRole="COMPANYPROFILE" />
           <NavigationProperty Name="DEPARTMENTs" Relationship="saudicor_HRModel.FK_DEPARTMENT_DIVISION" FromRole="DIVISION" ToRole="DEPARTMENT" />
           <NavigationProperty Name="USERACCOUNT" Relationship="saudicor_HRModel.FK_DIVISION_USERACCOUNT" FromRole="DIVISION" ToRole="USERACCOUNT" />
@@ -3033,7 +3034,7 @@
           <Property Name="CR_DATE" Type="DateTime" Precision="0" />
           <Property Name="CR_USERID" Type="Int32" />
           <Property Name="UP_DATE" Type="DateTime" Precision="0" />
-          <Property Name="UP_USERID" Type="Int32" />
+          <Property Name="UP_USERID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="EMP_ACCOUNT_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="BANK_ACCOUNT" Relationship="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_BANK_ACCOUNT" FromRole="EMP_BANK_ACCOUNT" ToRole="BANK_ACCOUNT" />
           <NavigationProperty Name="EMPINFO" Relationship="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_EMPINFO" FromRole="EMP_BANK_ACCOUNT" ToRole="EMPINFO" />
@@ -3180,6 +3181,7 @@
           <NavigationProperty Name="Nationality" Relationship="saudicor_HRModel.FK_EMPINFO_Nationality" FromRole="EMPINFO" ToRole="Nationality" />
           <NavigationProperty Name="EMPLOYEMENTs" Relationship="saudicor_HRModel.FK_EMPLOYEMENT_EMPINFO" FromRole="EMPINFO" ToRole="EMPLOYEMENT" />
           <NavigationProperty Name="EMPLOYMENT_HISTORY" Relationship="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_EMPINFO" FromRole="EMPINFO" ToRole="EMPLOYMENT_HISTORY" />
+          <NavigationProperty Name="LEAVE_PROCESS" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_EMPINFO" FromRole="EMPINFO" ToRole="LEAVE_PROCESS" />
         </EntityType>
         <EntityType Name="EMPLOYEMENT">
           <Key>
@@ -3209,7 +3211,6 @@
           <NavigationProperty Name="GRADE_LEVEL1" Relationship="saudicor_HRModel.FK_EMPLOYEMENT_GRADE_LEVEL1" FromRole="EMPLOYEMENT" ToRole="GRADE_LEVEL" />
           <NavigationProperty Name="JOB_DESCRIPTION" Relationship="saudicor_HRModel.FK_EMPLOYEMENT_JOB_DESCRIPTION" FromRole="EMPLOYEMENT" ToRole="JOB_DESCRIPTION" />
           <NavigationProperty Name="EMPLOYMENT_HISTORY" Relationship="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_EMPLOYEMENT" FromRole="EMPLOYEMENT" ToRole="EMPLOYMENT_HISTORY" />
-          <NavigationProperty Name="LEAVE_PROCESS" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_EMPLOYEMENT" FromRole="EMPLOYEMENT" ToRole="LEAVE_PROCESS" />
         </EntityType>
         <EntityType Name="EMPLOYMENT_HISTORY">
           <Key>
@@ -3220,7 +3221,7 @@
           <Property Name="EMPID" Type="Int32" Nullable="false" />
           <Property Name="ACNO" Type="Int32" Nullable="false" />
           <Property Name="JOB_DESCRIPTION_ID" Type="Int32" Nullable="false" />
-          <Property Name="CR_USERID" Type="Int32" />
+          <Property Name="CR_USERID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="CR_DATE" Type="DateTime" Precision="0" />
           <Property Name="EMPLOYMENT_DATE" Type="DateTime" Precision="0" />
           <NavigationProperty Name="EMPINFO" Relationship="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_EMPINFO" FromRole="EMPLOYMENT_HISTORY" ToRole="EMPINFO" />
@@ -3246,10 +3247,10 @@
           <Property Name="STATUS_ID" Type="Int32" />
           <Property Name="COMPID" Type="Int32" />
           <Property Name="AC_CRE_DATE" Type="DateTime" Precision="0" />
-          <Property Name="AC_CRE_UID" Type="Int32" />
+          <Property Name="AC_CRE_UID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="UPER_ACCOUNT" Type="Int32" />
           <Property Name="ACLEVEL" Type="Int32" />
-          <Property Name="AC_UPDATE_USERID" Type="Int32" />
+          <Property Name="AC_UPDATE_USERID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="AC_UPDATE_DATE" Type="DateTime" Precision="0" />
           <NavigationProperty Name="COMPANYPROFILE" Relationship="saudicor_HRModel.FK_GRADE_LEVEL_COMPANYPROFILE" FromRole="GRADE_LEVEL" ToRole="COMPANYPROFILE" />
           <NavigationProperty Name="EMPLOYEMENTs" Relationship="saudicor_HRModel.FK_EMPLOYEMENT_GRADE_LEVEL" FromRole="GRADE_LEVEL" ToRole="EMPLOYEMENT" />
@@ -3271,7 +3272,7 @@
           <Property Name="DEPT_ID" Type="Int32" />
           <Property Name="UNIT_ID" Type="Int32" />
           <Property Name="CR_DATE" Type="DateTime" Precision="0" />
-          <Property Name="CR_USERID" Type="Int32" />
+          <Property Name="CR_USERID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="UPDATE_DATE" Type="DateTime" Precision="0" />
           <Property Name="UPDATE_USER" Type="Int32" />
           <Property Name="HEAD_OF_OFFICE" Type="Boolean" />
@@ -3298,17 +3299,25 @@
             <PropertyRef Name="LEAVE_PROCESS_ID" />
           </Key>
           <Property Name="LEAVE_PROCESS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="LEAVE_TYPE_ID" Type="Int32" />
-          <Property Name="EMPLOYEMENT_ID" Type="Int32" />
-          <Property Name="START_DATE" Type="DateTime" Precision="0" />
+          <Property Name="LEAVE_TYPE_ID" Type="Int32" Nullable="false" />
+          <Property Name="EMPID" Type="Int32" Nullable="false" />
+          <Property Name="START_DATE" Type="DateTime" Nullable="false" Precision="0" />
           <Property Name="END_DATE" Type="DateTime" Precision="0" />
-          <Property Name="CR_USERID" Type="Int32" />
+          <Property Name="CR_USERID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="CR_DATE" Type="DateTime" Precision="0" />
-          <Property Name="COMPID" Type="Int32" />
-          <NavigationProperty Name="COMPANYPROFILE" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_COMPANYPROFILE" FromRole="LEAVE_PROCESS" ToRole="COMPANYPROFILE" />
-          <NavigationProperty Name="EMPLOYEMENT" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_EMPLOYEMENT" FromRole="LEAVE_PROCESS" ToRole="EMPLOYEMENT" />
+          <Property Name="Is_Return" Type="Boolean" />
+          <Property Name="Return_Date" Type="DateTime" Precision="0" />
+          <Property Name="Return_UserId" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="Return_Cr_Date" Type="DateTime" Precision="3" />
+          <Property Name="Return_Note" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="LEAVE_Note" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="LEAVE_Dayes" Type="Int32" />
+          <Property Name="Worthy_Days" Type="Int32" />
+          <Property Name="Remaining_Days" Type="Int32" />
+          <NavigationProperty Name="EMPINFO" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_EMPINFO" FromRole="LEAVE_PROCESS" ToRole="EMPINFO" />
+          <NavigationProperty Name="LEAVE_PROCESS1" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_LEAVE_PROCESS" FromRole="LEAVE_PROCESS" ToRole="LEAVE_PROCESS1" />
+          <NavigationProperty Name="LEAVE_PROCESS2" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_LEAVE_PROCESS" FromRole="LEAVE_PROCESS1" ToRole="LEAVE_PROCESS" />
           <NavigationProperty Name="LEAVE_TYPE" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_LEAVE_TYPE" FromRole="LEAVE_PROCESS" ToRole="LEAVE_TYPE" />
-          <NavigationProperty Name="USERACCOUNT" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_USERACCOUNT" FromRole="LEAVE_PROCESS" ToRole="USERACCOUNT" />
         </EntityType>
         <EntityType Name="LEAVE_TYPE">
           <Key>
@@ -3316,10 +3325,10 @@
           </Key>
           <Property Name="LEAVE_TYPE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="LEAVE_TYPE_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="LEAVE_PAID" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="LEAVE_PAID" Type="Boolean" />
           <Property Name="LEAVE_DURATION_DAYS" Type="Int32" />
-          <Property Name="COMPID" Type="Int32" />
-          <NavigationProperty Name="COMPANYPROFILE" Relationship="saudicor_HRModel.FK_LEAVE_TYPE_COMPANYPROFILE" FromRole="LEAVE_TYPE" ToRole="COMPANYPROFILE" />
+          <Property Name="Cr_Date" Type="DateTime" Precision="3" />
+          <Property Name="Cr_UserId" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="LEAVE_PROCESS" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_LEAVE_TYPE" FromRole="LEAVE_TYPE" ToRole="LEAVE_PROCESS" />
         </EntityType>
         <EntityType Name="LEVEL_PRIVILEGES">
@@ -3414,11 +3423,11 @@
           <Property Name="TRAINER_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="TRAINER_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="CR_DATE" Type="DateTime" Precision="0" />
-          <Property Name="CR_USERID" Type="Int32" />
+          <Property Name="CR_USERID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="TRAINER_COMPANY" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="LOCATION" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="UPDATE_DATE" Type="DateTime" Precision="0" />
-          <Property Name="UPDATE_USERID" Type="Int32" />
+          <Property Name="UPDATE_USERID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="COURSE_DETAILS" Relationship="saudicor_HRModel.FK_COURSE_DETAILS_TRAINERS" FromRole="TRAINER" ToRole="COURSE_DETAILS" />
           <NavigationProperty Name="USERACCOUNT" Relationship="saudicor_HRModel.FK_TRAINERS_USERACCOUNT" FromRole="TRAINER" ToRole="USERACCOUNT" />
           <NavigationProperty Name="USERACCOUNT1" Relationship="saudicor_HRModel.FK_TRAINERS_USERACCOUNT1" FromRole="TRAINER" ToRole="USERACCOUNT" />
@@ -3440,7 +3449,7 @@
           <Key>
             <PropertyRef Name="USERID" />
           </Key>
-          <Property Name="USERID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="USERID" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="USERNAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="PASSWORD" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="FULLNAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
@@ -3464,7 +3473,6 @@
           <NavigationProperty Name="GRADE_LEVEL" Relationship="saudicor_HRModel.FK_GRADE_LEVEL_USERACCOUNT" FromRole="USERACCOUNT" ToRole="GRADE_LEVEL" />
           <NavigationProperty Name="GRADE_LEVEL1" Relationship="saudicor_HRModel.FK_GRADE_LEVEL_USERACCOUNT1" FromRole="USERACCOUNT" ToRole="GRADE_LEVEL" />
           <NavigationProperty Name="JOB_DESCRIPTION" Relationship="saudicor_HRModel.FK_JOB_DESCRIPTION_USERACCOUNT" FromRole="USERACCOUNT" ToRole="JOB_DESCRIPTION" />
-          <NavigationProperty Name="LEAVE_PROCESS" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_USERACCOUNT" FromRole="USERACCOUNT" ToRole="LEAVE_PROCESS" />
           <NavigationProperty Name="TRAINERS" Relationship="saudicor_HRModel.FK_TRAINERS_USERACCOUNT" FromRole="USERACCOUNT" ToRole="TRAINER" />
           <NavigationProperty Name="TRAINERS1" Relationship="saudicor_HRModel.FK_TRAINERS_USERACCOUNT1" FromRole="USERACCOUNT" ToRole="TRAINER" />
         </EntityType>
@@ -3815,30 +3823,6 @@
               <PropertyRef Name="COMPID" />
             </Principal>
             <Dependent Role="GRADE_LEVEL">
-              <PropertyRef Name="COMPID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_LEAVE_PROCESS_COMPANYPROFILE">
-          <End Type="saudicor_HRModel.COMPANYPROFILE" Role="COMPANYPROFILE" Multiplicity="0..1" />
-          <End Type="saudicor_HRModel.LEAVE_PROCESS" Role="LEAVE_PROCESS" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="COMPANYPROFILE">
-              <PropertyRef Name="COMPID" />
-            </Principal>
-            <Dependent Role="LEAVE_PROCESS">
-              <PropertyRef Name="COMPID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_LEAVE_TYPE_COMPANYPROFILE">
-          <End Type="saudicor_HRModel.COMPANYPROFILE" Role="COMPANYPROFILE" Multiplicity="0..1" />
-          <End Type="saudicor_HRModel.LEAVE_TYPE" Role="LEAVE_TYPE" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="COMPANYPROFILE">
-              <PropertyRef Name="COMPID" />
-            </Principal>
-            <Dependent Role="LEAVE_TYPE">
               <PropertyRef Name="COMPID" />
             </Dependent>
           </ReferentialConstraint>
@@ -4227,6 +4211,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_LEAVE_PROCESS_EMPINFO">
+          <End Type="saudicor_HRModel.EMPINFO" Role="EMPINFO" Multiplicity="1" />
+          <End Type="saudicor_HRModel.LEAVE_PROCESS" Role="LEAVE_PROCESS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EMPINFO">
+              <PropertyRef Name="EMPID" />
+            </Principal>
+            <Dependent Role="LEAVE_PROCESS">
+              <PropertyRef Name="EMPID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_EMPLOYEMENT_GRADE_LEVEL">
           <End Type="saudicor_HRModel.GRADE_LEVEL" Role="GRADE_LEVEL" Multiplicity="0..1" />
           <End Type="saudicor_HRModel.EMPLOYEMENT" Role="EMPLOYEMENT" Multiplicity="*" />
@@ -4271,18 +4267,6 @@
               <PropertyRef Name="EMPLOYEMENT_ID" />
             </Principal>
             <Dependent Role="EMPLOYMENT_HISTORY">
-              <PropertyRef Name="EMPLOYEMENT_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_LEAVE_PROCESS_EMPLOYEMENT">
-          <End Type="saudicor_HRModel.EMPLOYEMENT" Role="EMPLOYEMENT" Multiplicity="0..1" />
-          <End Type="saudicor_HRModel.LEAVE_PROCESS" Role="LEAVE_PROCESS" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="EMPLOYEMENT">
-              <PropertyRef Name="EMPLOYEMENT_ID" />
-            </Principal>
-            <Dependent Role="LEAVE_PROCESS">
               <PropertyRef Name="EMPLOYEMENT_ID" />
             </Dependent>
           </ReferentialConstraint>
@@ -4383,8 +4367,20 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_LEAVE_PROCESS_LEAVE_PROCESS">
+          <End Type="saudicor_HRModel.LEAVE_PROCESS" Role="LEAVE_PROCESS" Multiplicity="1" />
+          <End Type="saudicor_HRModel.LEAVE_PROCESS" Role="LEAVE_PROCESS1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="LEAVE_PROCESS">
+              <PropertyRef Name="LEAVE_PROCESS_ID" />
+            </Principal>
+            <Dependent Role="LEAVE_PROCESS1">
+              <PropertyRef Name="LEAVE_PROCESS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_LEAVE_PROCESS_LEAVE_TYPE">
-          <End Type="saudicor_HRModel.LEAVE_TYPE" Role="LEAVE_TYPE" Multiplicity="0..1" />
+          <End Type="saudicor_HRModel.LEAVE_TYPE" Role="LEAVE_TYPE" Multiplicity="1" />
           <End Type="saudicor_HRModel.LEAVE_PROCESS" Role="LEAVE_PROCESS" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="LEAVE_TYPE">
@@ -4392,18 +4388,6 @@
             </Principal>
             <Dependent Role="LEAVE_PROCESS">
               <PropertyRef Name="LEAVE_TYPE_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_LEAVE_PROCESS_USERACCOUNT">
-          <End Type="saudicor_HRModel.USERACCOUNT" Role="USERACCOUNT" Multiplicity="0..1" />
-          <End Type="saudicor_HRModel.LEAVE_PROCESS" Role="LEAVE_PROCESS" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="USERACCOUNT">
-              <PropertyRef Name="USERID" />
-            </Principal>
-            <Dependent Role="LEAVE_PROCESS">
-              <PropertyRef Name="CR_USERID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -4495,6 +4479,41 @@
           <End Type="saudicor_HRModel.AspNetRole" Role="AspNetRole" Multiplicity="*" />
           <End Type="saudicor_HRModel.AspNetUser" Role="AspNetUser" Multiplicity="*" />
         </Association>
+        <ComplexType Name="Pr_Add_Leave_Result">
+          <Property Type="Int32" Name="LEAVE_PROCESS_ID" Nullable="false" />
+          <Property Type="Int32" Name="LEAVE_TYPE_ID" Nullable="false" />
+          <Property Type="Int32" Name="EMPID" Nullable="false" />
+          <Property Type="DateTime" Name="START_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="END_DATE" Nullable="true" />
+          <Property Type="String" Name="CR_USERID" Nullable="true" MaxLength="128" />
+          <Property Type="DateTime" Name="CR_DATE" Nullable="true" />
+          <Property Type="Boolean" Name="Is_Return" Nullable="true" />
+          <Property Type="DateTime" Name="Return_Date" Nullable="true" />
+          <Property Type="String" Name="Return_UserId" Nullable="true" MaxLength="128" />
+          <Property Type="DateTime" Name="Return_Cr_Date" Nullable="true" Precision="23" />
+          <Property Type="String" Name="Return_Note" Nullable="true" />
+          <Property Type="String" Name="LEAVE_Note" Nullable="true" />
+          <Property Type="Int32" Name="LEAVE_Dayes" Nullable="true" />
+          <Property Type="Int32" Name="Worthy_Days" Nullable="true" />
+          <Property Type="Int32" Name="Remaining_Days" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Get_LEAVE_worthy_Result">
+          <Property Type="Int32" Name="EMPID" Nullable="true" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" />
+          <Property Type="String" Name="ADDRESS" Nullable="true" />
+          <Property Type="String" Name="TELEPHONE" Nullable="true" />
+          <Property Type="String" Name="EMAILADDRESS" Nullable="true" />
+          <Property Type="String" Name="UserId" Nullable="true" />
+          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" />
+          <Property Type="DateTime" Name="EMPLOYMENT_DATE" Nullable="true" />
+          <Property Type="String" Name="LastReturn" Nullable="true" />
+          <Property Type="Int32" Name="CountDays" Nullable="true" />
+          <Property Type="Int32" Name="Countmonth" Nullable="true" />
+          <Property Type="Int32" Name="worthydays" Nullable="true" />
+          <Property Type="Int32" Name="Remaining_Days" Nullable="true" />
+        </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -5213,12 +5232,20 @@
           <EntitySetMapping Name="LEAVE_PROCESS">
             <EntityTypeMapping TypeName="saudicor_HRModel.LEAVE_PROCESS">
               <MappingFragment StoreEntitySet="LEAVE_PROCESS">
-                <ScalarProperty Name="COMPID" ColumnName="COMPID" />
+                <ScalarProperty Name="Remaining_Days" ColumnName="Remaining_Days" />
+                <ScalarProperty Name="Worthy_Days" ColumnName="Worthy_Days" />
+                <ScalarProperty Name="LEAVE_Dayes" ColumnName="LEAVE_Dayes" />
+                <ScalarProperty Name="LEAVE_Note" ColumnName="LEAVE_Note" />
+                <ScalarProperty Name="Return_Note" ColumnName="Return_Note" />
+                <ScalarProperty Name="Return_Cr_Date" ColumnName="Return_Cr_Date" />
+                <ScalarProperty Name="Return_UserId" ColumnName="Return_UserId" />
+                <ScalarProperty Name="Return_Date" ColumnName="Return_Date" />
+                <ScalarProperty Name="Is_Return" ColumnName="Is_Return" />
                 <ScalarProperty Name="CR_DATE" ColumnName="CR_DATE" />
                 <ScalarProperty Name="CR_USERID" ColumnName="CR_USERID" />
                 <ScalarProperty Name="END_DATE" ColumnName="END_DATE" />
                 <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
-                <ScalarProperty Name="EMPLOYEMENT_ID" ColumnName="EMPLOYEMENT_ID" />
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
                 <ScalarProperty Name="LEAVE_TYPE_ID" ColumnName="LEAVE_TYPE_ID" />
                 <ScalarProperty Name="LEAVE_PROCESS_ID" ColumnName="LEAVE_PROCESS_ID" />
               </MappingFragment>
@@ -5227,7 +5254,8 @@
           <EntitySetMapping Name="LEAVE_TYPE">
             <EntityTypeMapping TypeName="saudicor_HRModel.LEAVE_TYPE">
               <MappingFragment StoreEntitySet="LEAVE_TYPE">
-                <ScalarProperty Name="COMPID" ColumnName="COMPID" />
+                <ScalarProperty Name="Cr_UserId" ColumnName="Cr_UserId" />
+                <ScalarProperty Name="Cr_Date" ColumnName="Cr_Date" />
                 <ScalarProperty Name="LEAVE_DURATION_DAYS" ColumnName="LEAVE_DURATION_DAYS" />
                 <ScalarProperty Name="LEAVE_PAID" ColumnName="LEAVE_PAID" />
                 <ScalarProperty Name="LEAVE_TYPE_NAME" ColumnName="LEAVE_TYPE_NAME" />
@@ -5438,7 +5466,51 @@
               <ScalarProperty Name="Id" ColumnName="RoleId" />
             </EndProperty>
           </AssociationSetMapping>
-        </EntityContainerMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Add_Leave" FunctionName="saudicor_HRModel.Store.Pr_Add_Leave">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Add_Leave_Result">
+                <ScalarProperty Name="LEAVE_PROCESS_ID" ColumnName="LEAVE_PROCESS_ID" />
+                <ScalarProperty Name="LEAVE_TYPE_ID" ColumnName="LEAVE_TYPE_ID" />
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
+                <ScalarProperty Name="END_DATE" ColumnName="END_DATE" />
+                <ScalarProperty Name="CR_USERID" ColumnName="CR_USERID" />
+                <ScalarProperty Name="CR_DATE" ColumnName="CR_DATE" />
+                <ScalarProperty Name="Is_Return" ColumnName="Is_Return" />
+                <ScalarProperty Name="Return_Date" ColumnName="Return_Date" />
+                <ScalarProperty Name="Return_UserId" ColumnName="Return_UserId" />
+                <ScalarProperty Name="Return_Cr_Date" ColumnName="Return_Cr_Date" />
+                <ScalarProperty Name="Return_Note" ColumnName="Return_Note" />
+                <ScalarProperty Name="LEAVE_Note" ColumnName="LEAVE_Note" />
+                <ScalarProperty Name="LEAVE_Dayes" ColumnName="LEAVE_Dayes" />
+                <ScalarProperty Name="Worthy_Days" ColumnName="Worthy_Days" />
+                <ScalarProperty Name="Remaining_Days" ColumnName="Remaining_Days" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Get_LEAVE_worthy" FunctionName="saudicor_HRModel.Store.Pr_Get_LEAVE_worthy">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Get_LEAVE_worthy_Result">
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="TELEPHONE" ColumnName="TELEPHONE" />
+                <ScalarProperty Name="EMAILADDRESS" ColumnName="EMAILADDRESS" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
+                <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
+                <ScalarProperty Name="LastReturn" ColumnName="LastReturn" />
+                <ScalarProperty Name="CountDays" ColumnName="CountDays" />
+                <ScalarProperty Name="Countmonth" ColumnName="Countmonth" />
+                <ScalarProperty Name="worthydays" ColumnName="worthydays" />
+                <ScalarProperty Name="Remaining_Days" ColumnName="Remaining_Days" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Add_return" FunctionName="saudicor_HRModel.Store.Pr_Add_return" />
+          </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
   </edmx:Runtime>
