@@ -1,0 +1,48 @@
+﻿@model IEnumerable<HRSys.Models.EMP_BANK_ACCOUNT>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+}
+
+
+<table class="table" dir="rtl">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.IS_VALID)
+        </th>
+
+        <th>
+            @Html.DisplayNameFor(model => model.EMP_ACCOUNT_NO)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BANK.BANK_NAME)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.EMPINFO.FIRSTNAME)
+        </th>
+       
+       
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.IS_VALID)
+        </td>
+    
+        <td>
+            @Html.DisplayFor(modelItem => item.EMP_ACCOUNT_NO)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.BANK.BANK_NAME)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.EMPINFO.FIRSTNAME)
+        </td>
+     
+      
+    </tr>
+}
+
+</table>

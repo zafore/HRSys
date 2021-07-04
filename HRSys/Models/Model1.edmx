@@ -106,7 +106,6 @@
           </Key>
           <Property Name="BANK_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="BANK_NAME" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="COMPANY_ID" Type="int" />
         </EntityType>
         <EntityType Name="BLOODTYPE">
           <Key>
@@ -244,11 +243,11 @@
           </Key>
           <Property Name="EMP_BANK_ACCOUNT_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="EMPID" Type="int" />
-          <Property Name="BANK_ACCOUNT_ID" Type="int" />
+          <Property Name="BANK_ID" Type="int" />
           <Property Name="IS_VALID" Type="bit" />
-          <Property Name="CR_DATE" Type="date" />
-          <Property Name="CR_USERID" Type="int" />
-          <Property Name="UP_DATE" Type="date" />
+          <Property Name="CR_DATE" Type="datetime" />
+          <Property Name="CR_USERID" Type="nvarchar" MaxLength="128" />
+          <Property Name="UP_DATE" Type="datetime" />
           <Property Name="UP_USERID" Type="nvarchar" MaxLength="128" />
           <Property Name="EMP_ACCOUNT_NO" Type="varchar" MaxLength="50" />
         </EntityType>
@@ -558,6 +557,14 @@
           <Property Name="version" Type="int" />
           <Property Name="definition" Type="varbinary(max)" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'saudicor_HR.dbo.TempStartDate' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="TempStartDate">
+          <Property Name="id" Type="nvarchar" MaxLength="50" />
+          <Property Name="EmpNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="StartDate" Type="date" />
+        </EntityType>-->
         <EntityType Name="TRAINERS">
           <Key>
             <PropertyRef Name="TRAINER_ID" />
@@ -755,18 +762,6 @@
             </Principal>
             <Dependent Role="BANK_BRANCHS">
               <PropertyRef Name="BANK_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_BANKS_COMPANYPROFILE">
-          <End Role="COMPANYPROFILE" Type="Self.COMPANYPROFILE" Multiplicity="0..1" />
-          <End Role="BANKS" Type="Self.BANKS" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="COMPANYPROFILE">
-              <PropertyRef Name="COMPID" />
-            </Principal>
-            <Dependent Role="BANKS">
-              <PropertyRef Name="COMPANY_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -994,15 +989,15 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_EMP_BANK_ACCOUNT_BANK_ACCOUNT">
-          <End Role="BANK_ACCOUNT" Type="Self.BANK_ACCOUNT" Multiplicity="0..1" />
+        <Association Name="FK_EMP_BANK_ACCOUNT_BANKS">
+          <End Role="BANKS" Type="Self.BANKS" Multiplicity="0..1" />
           <End Role="EMP_BANK_ACCOUNT" Type="Self.EMP_BANK_ACCOUNT" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="BANK_ACCOUNT">
-              <PropertyRef Name="BANK_ACCOUNT_ID" />
+            <Principal Role="BANKS">
+              <PropertyRef Name="BANK_ID" />
             </Principal>
             <Dependent Role="EMP_BANK_ACCOUNT">
-              <PropertyRef Name="BANK_ACCOUNT_ID" />
+              <PropertyRef Name="BANK_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1817,10 +1812,6 @@
             <End Role="BANKS" EntitySet="BANKS" />
             <End Role="BANK_BRANCHS" EntitySet="BANK_BRANCHS" />
           </AssociationSet>
-          <AssociationSet Name="FK_BANKS_COMPANYPROFILE" Association="Self.FK_BANKS_COMPANYPROFILE">
-            <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILE" />
-            <End Role="BANKS" EntitySet="BANKS" />
-          </AssociationSet>
           <AssociationSet Name="FK_CERTIFICATE_TYPE_COMPANYPROFILE" Association="Self.FK_CERTIFICATE_TYPE_COMPANYPROFILE">
             <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILE" />
             <End Role="CERTIFICATE_TYPE" EntitySet="CERTIFICATE_TYPE" />
@@ -1893,8 +1884,8 @@
             <End Role="USERACCOUNT" EntitySet="USERACCOUNT" />
             <End Role="DIVISION" EntitySet="DIVISION" />
           </AssociationSet>
-          <AssociationSet Name="FK_EMP_BANK_ACCOUNT_BANK_ACCOUNT" Association="Self.FK_EMP_BANK_ACCOUNT_BANK_ACCOUNT">
-            <End Role="BANK_ACCOUNT" EntitySet="BANK_ACCOUNT" />
+          <AssociationSet Name="FK_EMP_BANK_ACCOUNT_BANKS" Association="Self.FK_EMP_BANK_ACCOUNT_BANKS">
+            <End Role="BANKS" EntitySet="BANKS" />
             <End Role="EMP_BANK_ACCOUNT" EntitySet="EMP_BANK_ACCOUNT" />
           </AssociationSet>
           <AssociationSet Name="FK_EMP_BANK_ACCOUNT_EMPINFO" Association="Self.FK_EMP_BANK_ACCOUNT_EMPINFO">
@@ -2153,6 +2144,23 @@
           <FunctionImport Name="Pr_Get_Emp_DEDUCTION" ReturnType="Collection(saudicor_HRModel.Pr_Get_Emp_DEDUCTION_Result)">
           <Parameter Name="EMPID" Mode="In" Type="Int32" />
           </FunctionImport>
+          <FunctionImport Name="Pr_Add_Leave" ReturnType="Collection(saudicor_HRModel.Pr_Add_Leave_Result)">
+            <Parameter Name="LEAVE_TYPE_ID" Mode="In" Type="Int32" />
+            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+            <Parameter Name="START_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="USERID" Mode="In" Type="String" />
+            <Parameter Name="LEAVE_Dayes" Mode="In" Type="Int32" />
+            <Parameter Name="LEAVE_Note" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Get_LEAVE_worthy" ReturnType="Collection(saudicor_HRModel.Pr_Get_LEAVE_worthy_Result)">
+          <Parameter Name="EMPID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Add_return">
+            <Parameter Name="LEAVE_PROCESS_ID" Mode="In" Type="Int32" />
+            <Parameter Name="Return_Date" Mode="In" Type="DateTime" />
+            <Parameter Name="Return_Note" Mode="In" Type="String" />
+            <Parameter Name="Return_UserId" Mode="In" Type="String" />
+          </FunctionImport>
           <EntitySet Name="C__MigrationHistory" EntityType="saudicor_HRModel.C__MigrationHistory" />
           <EntitySet Name="AspNetRoles" EntityType="saudicor_HRModel.AspNetRole" />
           <EntitySet Name="AspNetUserClaims" EntityType="saudicor_HRModel.AspNetUserClaim" />
@@ -2252,10 +2260,6 @@
             <End Role="BANK_ACCOUNT" EntitySet="BANK_ACCOUNT" />
             <End Role="CONFIRMED_SALARIES" EntitySet="CONFIRMED_SALARIES" />
           </AssociationSet>
-          <AssociationSet Name="FK_EMP_BANK_ACCOUNT_BANK_ACCOUNT" Association="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_BANK_ACCOUNT">
-            <End Role="BANK_ACCOUNT" EntitySet="BANK_ACCOUNT" />
-            <End Role="EMP_BANK_ACCOUNT" EntitySet="EMP_BANK_ACCOUNT" />
-          </AssociationSet>
           <AssociationSet Name="FK_BANK_ACCOUNT_TYPES_COMPANYPROFILE" Association="saudicor_HRModel.FK_BANK_ACCOUNT_TYPES_COMPANYPROFILE">
             <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILEs" />
             <End Role="BANK_ACCOUNT_TYPES" EntitySet="BANK_ACCOUNT_TYPES" />
@@ -2264,9 +2268,9 @@
             <End Role="BANK" EntitySet="BANKS" />
             <End Role="BANK_BRANCHS" EntitySet="BANK_BRANCHS" />
           </AssociationSet>
-          <AssociationSet Name="FK_BANKS_COMPANYPROFILE" Association="saudicor_HRModel.FK_BANKS_COMPANYPROFILE">
-            <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILEs" />
+          <AssociationSet Name="FK_EMP_BANK_ACCOUNT_BANKS" Association="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_BANKS">
             <End Role="BANK" EntitySet="BANKS" />
+            <End Role="EMP_BANK_ACCOUNT" EntitySet="EMP_BANK_ACCOUNT" />
           </AssociationSet>
           <AssociationSet Name="FK_CERTIFICATE_TYPE_COMPANYPROFILE" Association="saudicor_HRModel.FK_CERTIFICATE_TYPE_COMPANYPROFILE">
             <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILEs" />
@@ -2516,23 +2520,6 @@
             <End Role="AspNetRole" EntitySet="AspNetRoles" />
             <End Role="AspNetUser" EntitySet="AspNetUsers" />
           </AssociationSet>
-          <FunctionImport Name="Pr_Add_Leave" ReturnType="Collection(saudicor_HRModel.Pr_Add_Leave_Result)">
-            <Parameter Name="LEAVE_TYPE_ID" Mode="In" Type="Int32" />
-            <Parameter Name="EMPID" Mode="In" Type="Int32" />
-            <Parameter Name="START_DATE" Mode="In" Type="DateTime" />
-            <Parameter Name="USERID" Mode="In" Type="String" />
-            <Parameter Name="LEAVE_Dayes" Mode="In" Type="Int32" />
-            <Parameter Name="LEAVE_Note" Mode="In" Type="String" />
-          </FunctionImport>
-          <FunctionImport Name="Pr_Get_LEAVE_worthy" ReturnType="Collection(saudicor_HRModel.Pr_Get_LEAVE_worthy_Result)">
-          <Parameter Name="EMPID" Mode="In" Type="Int32" />
-          </FunctionImport>
-          <FunctionImport Name="Pr_Add_return">
-            <Parameter Name="LEAVE_PROCESS_ID" Mode="In" Type="Int32" />
-            <Parameter Name="Return_Date" Mode="In" Type="DateTime" />
-            <Parameter Name="Return_Note" Mode="In" Type="String" />
-            <Parameter Name="Return_UserId" Mode="In" Type="String" />
-          </FunctionImport>
         </EntityContainer>
         <ComplexType Name="Fn_Emp_Info_Result">
           <Property Type="Int32" Name="EMPID" Nullable="false" />
@@ -2742,6 +2729,41 @@
           <Property Type="String" Name="DEDUCTION_MAST_DESC" Nullable="true" MaxLength="50" />
           <Property Type="Boolean" Name="DEDUCTION_MAST_STATUS_ID" Nullable="true" />
         </ComplexType>
+        <ComplexType Name="Pr_Add_Leave_Result">
+          <Property Type="Int32" Name="LEAVE_PROCESS_ID" Nullable="false" />
+          <Property Type="Int32" Name="LEAVE_TYPE_ID" Nullable="false" />
+          <Property Type="Int32" Name="EMPID" Nullable="false" />
+          <Property Type="DateTime" Name="START_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="END_DATE" Nullable="true" />
+          <Property Type="String" Name="CR_USERID" Nullable="true" MaxLength="128" />
+          <Property Type="DateTime" Name="CR_DATE" Nullable="true" />
+          <Property Type="Boolean" Name="Is_Return" Nullable="true" />
+          <Property Type="DateTime" Name="Return_Date" Nullable="true" />
+          <Property Type="String" Name="Return_UserId" Nullable="true" MaxLength="128" />
+          <Property Type="DateTime" Name="Return_Cr_Date" Nullable="true" Precision="23" />
+          <Property Type="String" Name="Return_Note" Nullable="true" />
+          <Property Type="String" Name="LEAVE_Note" Nullable="true" />
+          <Property Type="Int32" Name="LEAVE_Dayes" Nullable="true" />
+          <Property Type="Int32" Name="Worthy_Days" Nullable="true" />
+          <Property Type="Int32" Name="Remaining_Days" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Get_LEAVE_worthy_Result">
+          <Property Type="Int32" Name="EMPID" Nullable="true" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" />
+          <Property Type="String" Name="ADDRESS" Nullable="true" />
+          <Property Type="String" Name="TELEPHONE" Nullable="true" />
+          <Property Type="String" Name="EMAILADDRESS" Nullable="true" />
+          <Property Type="String" Name="UserId" Nullable="true" />
+          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" />
+          <Property Type="DateTime" Name="EMPLOYMENT_DATE" Nullable="true" />
+          <Property Type="String" Name="LastReturn" Nullable="true" />
+          <Property Type="Int32" Name="CountDays" Nullable="true" />
+          <Property Type="Int32" Name="Countmonth" Nullable="true" />
+          <Property Type="Int32" Name="worthydays" Nullable="true" />
+          <Property Type="Int32" Name="Remaining_Days" Nullable="true" />
+        </ComplexType>
         <EntityType Name="C__MigrationHistory">
           <Key>
             <PropertyRef Name="MigrationId" />
@@ -2828,7 +2850,6 @@
           <NavigationProperty Name="EMPINFO" Relationship="saudicor_HRModel.FK_BANK_ACCOUNT_EMPINFO" FromRole="BANK_ACCOUNT" ToRole="EMPINFO" />
           <NavigationProperty Name="USERACCOUNT" Relationship="saudicor_HRModel.FK_BANK_ACCOUNT_USERACCOUNT" FromRole="BANK_ACCOUNT" ToRole="USERACCOUNT" />
           <NavigationProperty Name="CONFIRMED_SALARIES" Relationship="saudicor_HRModel.FK_CONFIRMED_SALARIES_BANK_ACCOUNT" FromRole="BANK_ACCOUNT" ToRole="CONFIRMED_SALARIES" />
-          <NavigationProperty Name="EMP_BANK_ACCOUNT" Relationship="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_BANK_ACCOUNT" FromRole="BANK_ACCOUNT" ToRole="EMP_BANK_ACCOUNT" />
         </EntityType>
         <EntityType Name="BANK_ACCOUNT_TYPES">
           <Key>
@@ -2856,10 +2877,9 @@
           </Key>
           <Property Name="BANK_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="BANK_NAME" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="COMPANY_ID" Type="Int32" />
           <NavigationProperty Name="BANK_ACCOUNT" Relationship="saudicor_HRModel.FK_BANK_ACCOUNT_BANKS" FromRole="BANK" ToRole="BANK_ACCOUNT" />
           <NavigationProperty Name="BANK_BRANCHS" Relationship="saudicor_HRModel.FK_BANK_BRANCHS_BANKS" FromRole="BANK" ToRole="BANK_BRANCHS" />
-          <NavigationProperty Name="COMPANYPROFILE" Relationship="saudicor_HRModel.FK_BANKS_COMPANYPROFILE" FromRole="BANK" ToRole="COMPANYPROFILE" />
+          <NavigationProperty Name="EMP_BANK_ACCOUNT" Relationship="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_BANKS" FromRole="BANK" ToRole="EMP_BANK_ACCOUNT" />
         </EntityType>
         <EntityType Name="BLOODTYPE">
           <Key>
@@ -2897,7 +2917,6 @@
           <Property Name="USERID" Type="Int32" />
           <NavigationProperty Name="BANK_ACCOUNT" Relationship="saudicor_HRModel.FK_BANK_ACCOUNT_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="BANK_ACCOUNT" />
           <NavigationProperty Name="BANK_ACCOUNT_TYPES" Relationship="saudicor_HRModel.FK_BANK_ACCOUNT_TYPES_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="BANK_ACCOUNT_TYPES" />
-          <NavigationProperty Name="BANKS" Relationship="saudicor_HRModel.FK_BANKS_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="BANK" />
           <NavigationProperty Name="CERTIFICATE_TYPE" Relationship="saudicor_HRModel.FK_CERTIFICATE_TYPE_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="CERTIFICATE_TYPE" />
           <NavigationProperty Name="CONFIRMED_SALARIES" Relationship="saudicor_HRModel.FK_CONFIRMED_SALARIES_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="CONFIRMED_SALARIES" />
           <NavigationProperty Name="COURSE_DETAILS" Relationship="saudicor_HRModel.FK_COURSE_DETAILS_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="COURSE_DETAILS" />
@@ -3029,14 +3048,14 @@
           </Key>
           <Property Name="EMP_BANK_ACCOUNT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="EMPID" Type="Int32" />
-          <Property Name="BANK_ACCOUNT_ID" Type="Int32" />
+          <Property Name="BANK_ID" Type="Int32" />
           <Property Name="IS_VALID" Type="Boolean" />
-          <Property Name="CR_DATE" Type="DateTime" Precision="0" />
-          <Property Name="CR_USERID" Type="Int32" />
-          <Property Name="UP_DATE" Type="DateTime" Precision="0" />
+          <Property Name="CR_DATE" Type="DateTime" Precision="3" />
+          <Property Name="CR_USERID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="UP_DATE" Type="DateTime" Precision="3" />
           <Property Name="UP_USERID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="EMP_ACCOUNT_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="BANK_ACCOUNT" Relationship="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_BANK_ACCOUNT" FromRole="EMP_BANK_ACCOUNT" ToRole="BANK_ACCOUNT" />
+          <NavigationProperty Name="BANK" Relationship="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_BANKS" FromRole="EMP_BANK_ACCOUNT" ToRole="BANK" />
           <NavigationProperty Name="EMPINFO" Relationship="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_EMPINFO" FromRole="EMP_BANK_ACCOUNT" ToRole="EMPINFO" />
           <NavigationProperty Name="USERACCOUNT" Relationship="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_USERACCOUNT" FromRole="EMP_BANK_ACCOUNT" ToRole="USERACCOUNT" />
         </EntityType>
@@ -3695,18 +3714,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_EMP_BANK_ACCOUNT_BANK_ACCOUNT">
-          <End Type="saudicor_HRModel.BANK_ACCOUNT" Role="BANK_ACCOUNT" Multiplicity="0..1" />
-          <End Type="saudicor_HRModel.EMP_BANK_ACCOUNT" Role="EMP_BANK_ACCOUNT" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="BANK_ACCOUNT">
-              <PropertyRef Name="BANK_ACCOUNT_ID" />
-            </Principal>
-            <Dependent Role="EMP_BANK_ACCOUNT">
-              <PropertyRef Name="BANK_ACCOUNT_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_BANK_ACCOUNT_TYPES_COMPANYPROFILE">
           <End Type="saudicor_HRModel.COMPANYPROFILE" Role="COMPANYPROFILE" Multiplicity="0..1" />
           <End Type="saudicor_HRModel.BANK_ACCOUNT_TYPES" Role="BANK_ACCOUNT_TYPES" Multiplicity="*" />
@@ -3731,15 +3738,15 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_BANKS_COMPANYPROFILE">
-          <End Type="saudicor_HRModel.COMPANYPROFILE" Role="COMPANYPROFILE" Multiplicity="0..1" />
-          <End Type="saudicor_HRModel.BANK" Role="BANK" Multiplicity="*" />
+        <Association Name="FK_EMP_BANK_ACCOUNT_BANKS">
+          <End Type="saudicor_HRModel.BANK" Role="BANK" Multiplicity="0..1" />
+          <End Type="saudicor_HRModel.EMP_BANK_ACCOUNT" Role="EMP_BANK_ACCOUNT" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="COMPANYPROFILE">
-              <PropertyRef Name="COMPID" />
+            <Principal Role="BANK">
+              <PropertyRef Name="BANK_ID" />
             </Principal>
-            <Dependent Role="BANK">
-              <PropertyRef Name="COMPANY_ID" />
+            <Dependent Role="EMP_BANK_ACCOUNT">
+              <PropertyRef Name="BANK_ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -4479,41 +4486,6 @@
           <End Type="saudicor_HRModel.AspNetRole" Role="AspNetRole" Multiplicity="*" />
           <End Type="saudicor_HRModel.AspNetUser" Role="AspNetUser" Multiplicity="*" />
         </Association>
-        <ComplexType Name="Pr_Add_Leave_Result">
-          <Property Type="Int32" Name="LEAVE_PROCESS_ID" Nullable="false" />
-          <Property Type="Int32" Name="LEAVE_TYPE_ID" Nullable="false" />
-          <Property Type="Int32" Name="EMPID" Nullable="false" />
-          <Property Type="DateTime" Name="START_DATE" Nullable="false" />
-          <Property Type="DateTime" Name="END_DATE" Nullable="true" />
-          <Property Type="String" Name="CR_USERID" Nullable="true" MaxLength="128" />
-          <Property Type="DateTime" Name="CR_DATE" Nullable="true" />
-          <Property Type="Boolean" Name="Is_Return" Nullable="true" />
-          <Property Type="DateTime" Name="Return_Date" Nullable="true" />
-          <Property Type="String" Name="Return_UserId" Nullable="true" MaxLength="128" />
-          <Property Type="DateTime" Name="Return_Cr_Date" Nullable="true" Precision="23" />
-          <Property Type="String" Name="Return_Note" Nullable="true" />
-          <Property Type="String" Name="LEAVE_Note" Nullable="true" />
-          <Property Type="Int32" Name="LEAVE_Dayes" Nullable="true" />
-          <Property Type="Int32" Name="Worthy_Days" Nullable="true" />
-          <Property Type="Int32" Name="Remaining_Days" Nullable="true" />
-        </ComplexType>
-        <ComplexType Name="Pr_Get_LEAVE_worthy_Result">
-          <Property Type="Int32" Name="EMPID" Nullable="true" />
-          <Property Type="String" Name="FIRSTNAME" Nullable="true" />
-          <Property Type="String" Name="MIDDLENAME" Nullable="true" />
-          <Property Type="String" Name="LASTNAME" Nullable="true" />
-          <Property Type="String" Name="ADDRESS" Nullable="true" />
-          <Property Type="String" Name="TELEPHONE" Nullable="true" />
-          <Property Type="String" Name="EMAILADDRESS" Nullable="true" />
-          <Property Type="String" Name="UserId" Nullable="true" />
-          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" />
-          <Property Type="DateTime" Name="EMPLOYMENT_DATE" Nullable="true" />
-          <Property Type="String" Name="LastReturn" Nullable="true" />
-          <Property Type="Int32" Name="CountDays" Nullable="true" />
-          <Property Type="Int32" Name="Countmonth" Nullable="true" />
-          <Property Type="Int32" Name="worthydays" Nullable="true" />
-          <Property Type="Int32" Name="Remaining_Days" Nullable="true" />
-        </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -4761,6 +4733,50 @@
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Add_Leave" FunctionName="saudicor_HRModel.Store.Pr_Add_Leave">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Add_Leave_Result">
+                <ScalarProperty Name="LEAVE_PROCESS_ID" ColumnName="LEAVE_PROCESS_ID" />
+                <ScalarProperty Name="LEAVE_TYPE_ID" ColumnName="LEAVE_TYPE_ID" />
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
+                <ScalarProperty Name="END_DATE" ColumnName="END_DATE" />
+                <ScalarProperty Name="CR_USERID" ColumnName="CR_USERID" />
+                <ScalarProperty Name="CR_DATE" ColumnName="CR_DATE" />
+                <ScalarProperty Name="Is_Return" ColumnName="Is_Return" />
+                <ScalarProperty Name="Return_Date" ColumnName="Return_Date" />
+                <ScalarProperty Name="Return_UserId" ColumnName="Return_UserId" />
+                <ScalarProperty Name="Return_Cr_Date" ColumnName="Return_Cr_Date" />
+                <ScalarProperty Name="Return_Note" ColumnName="Return_Note" />
+                <ScalarProperty Name="LEAVE_Note" ColumnName="LEAVE_Note" />
+                <ScalarProperty Name="LEAVE_Dayes" ColumnName="LEAVE_Dayes" />
+                <ScalarProperty Name="Worthy_Days" ColumnName="Worthy_Days" />
+                <ScalarProperty Name="Remaining_Days" ColumnName="Remaining_Days" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Get_LEAVE_worthy" FunctionName="saudicor_HRModel.Store.Pr_Get_LEAVE_worthy">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Get_LEAVE_worthy_Result">
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="TELEPHONE" ColumnName="TELEPHONE" />
+                <ScalarProperty Name="EMAILADDRESS" ColumnName="EMAILADDRESS" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
+                <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
+                <ScalarProperty Name="LastReturn" ColumnName="LastReturn" />
+                <ScalarProperty Name="CountDays" ColumnName="CountDays" />
+                <ScalarProperty Name="Countmonth" ColumnName="Countmonth" />
+                <ScalarProperty Name="worthydays" ColumnName="worthydays" />
+                <ScalarProperty Name="Remaining_Days" ColumnName="Remaining_Days" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Add_return" FunctionName="saudicor_HRModel.Store.Pr_Add_return" />
           <EntitySetMapping Name="C__MigrationHistory">
             <EntityTypeMapping TypeName="saudicor_HRModel.C__MigrationHistory">
               <MappingFragment StoreEntitySet="__MigrationHistory">
@@ -4856,7 +4872,6 @@
           <EntitySetMapping Name="BANKS">
             <EntityTypeMapping TypeName="saudicor_HRModel.BANK">
               <MappingFragment StoreEntitySet="BANKS">
-                <ScalarProperty Name="COMPANY_ID" ColumnName="COMPANY_ID" />
                 <ScalarProperty Name="BANK_NAME" ColumnName="BANK_NAME" />
                 <ScalarProperty Name="BANK_ID" ColumnName="BANK_ID" />
               </MappingFragment>
@@ -5011,7 +5026,7 @@
                 <ScalarProperty Name="CR_USERID" ColumnName="CR_USERID" />
                 <ScalarProperty Name="CR_DATE" ColumnName="CR_DATE" />
                 <ScalarProperty Name="IS_VALID" ColumnName="IS_VALID" />
-                <ScalarProperty Name="BANK_ACCOUNT_ID" ColumnName="BANK_ACCOUNT_ID" />
+                <ScalarProperty Name="BANK_ID" ColumnName="BANK_ID" />
                 <ScalarProperty Name="EMPID" ColumnName="EMPID" />
                 <ScalarProperty Name="EMP_BANK_ACCOUNT_ID" ColumnName="EMP_BANK_ACCOUNT_ID" />
               </MappingFragment>
@@ -5466,50 +5481,6 @@
               <ScalarProperty Name="Id" ColumnName="RoleId" />
             </EndProperty>
           </AssociationSetMapping>
-          <FunctionImportMapping FunctionImportName="Pr_Add_Leave" FunctionName="saudicor_HRModel.Store.Pr_Add_Leave">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Add_Leave_Result">
-                <ScalarProperty Name="LEAVE_PROCESS_ID" ColumnName="LEAVE_PROCESS_ID" />
-                <ScalarProperty Name="LEAVE_TYPE_ID" ColumnName="LEAVE_TYPE_ID" />
-                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
-                <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
-                <ScalarProperty Name="END_DATE" ColumnName="END_DATE" />
-                <ScalarProperty Name="CR_USERID" ColumnName="CR_USERID" />
-                <ScalarProperty Name="CR_DATE" ColumnName="CR_DATE" />
-                <ScalarProperty Name="Is_Return" ColumnName="Is_Return" />
-                <ScalarProperty Name="Return_Date" ColumnName="Return_Date" />
-                <ScalarProperty Name="Return_UserId" ColumnName="Return_UserId" />
-                <ScalarProperty Name="Return_Cr_Date" ColumnName="Return_Cr_Date" />
-                <ScalarProperty Name="Return_Note" ColumnName="Return_Note" />
-                <ScalarProperty Name="LEAVE_Note" ColumnName="LEAVE_Note" />
-                <ScalarProperty Name="LEAVE_Dayes" ColumnName="LEAVE_Dayes" />
-                <ScalarProperty Name="Worthy_Days" ColumnName="Worthy_Days" />
-                <ScalarProperty Name="Remaining_Days" ColumnName="Remaining_Days" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Pr_Get_LEAVE_worthy" FunctionName="saudicor_HRModel.Store.Pr_Get_LEAVE_worthy">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Get_LEAVE_worthy_Result">
-                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
-                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
-                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
-                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
-                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
-                <ScalarProperty Name="TELEPHONE" ColumnName="TELEPHONE" />
-                <ScalarProperty Name="EMAILADDRESS" ColumnName="EMAILADDRESS" />
-                <ScalarProperty Name="UserId" ColumnName="UserId" />
-                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
-                <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
-                <ScalarProperty Name="LastReturn" ColumnName="LastReturn" />
-                <ScalarProperty Name="CountDays" ColumnName="CountDays" />
-                <ScalarProperty Name="Countmonth" ColumnName="Countmonth" />
-                <ScalarProperty Name="worthydays" ColumnName="worthydays" />
-                <ScalarProperty Name="Remaining_Days" ColumnName="Remaining_Days" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Pr_Add_return" FunctionName="saudicor_HRModel.Store.Pr_Add_return" />
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

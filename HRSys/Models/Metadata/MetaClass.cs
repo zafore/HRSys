@@ -297,7 +297,7 @@ namespace HRSys.Models
         [Display(Name = "Created User")]
         public string Cr_UserId { get; set; }
     }
-        [MetadataType(typeof(NationalityMeta))]
+    [MetadataType(typeof(NationalityMeta))]
     public partial class Nationality
     {
 
@@ -307,6 +307,44 @@ namespace HRSys.Models
     {
         [Display(Name = "Nationality")]
         public string Nationality_Name { get; set; }
+    }
+    [MetadataType(typeof(BanksMeta))]
+    public partial class BANK
+    {
+
+
+    }
+    public class BanksMeta
+    {
+        [Display(Name = "Bank")]
+        public int BANK_ID { get; set; }
+        [Display(Name = "Bank")]
+        public string BANK_NAME { get; set; }
+    }
+
+    [MetadataType(typeof(EMP_BANK_ACCOUNTMeta))]
+    public partial class EMP_BANK_ACCOUNT
+    {
+
+
+    }
+    public class EMP_BANK_ACCOUNTMeta
+    {
+        [Display(Name = "Bank Account")]
+        public int EMP_BANK_ACCOUNT_ID { get; set; }
+        [Display(Name = "Employee")]
+        public Nullable<int> EMPID { get; set; }
+        [Display(Name = "Bank")]
+        public Nullable<int> BANK_ID { get; set; }
+        [Display(Name = "Is Valid")]
+        public Nullable<bool> IS_VALID { get; set; }
+        [Display(Name = "Date")]
+        public Nullable<System.DateTime> CR_DATE { get; set; }
+        public string CR_USERID { get; set; }
+        public Nullable<System.DateTime> UP_DATE { get; set; }
+        public string UP_USERID { get; set; }
+        [Display(Name = "Account No")]
+        public string EMP_ACCOUNT_NO { get; set; }
     }
     [MetadataType(typeof(Pr_Search_EmpData))]
     public partial class Pr_Search_Emp_Result

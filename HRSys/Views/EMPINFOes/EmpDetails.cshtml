@@ -60,6 +60,12 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link" data-toggle="tab" href="#Bank">
+                            <span class="nav-icon"><i class="icon-xl la la-bank"></i></span>
+                            <span class="nav-text">Bank</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#Documents">
                             <span class="nav-icon"><i class="icon-xl la la-folder-open"></i></span>
                             <span class="nav-text">Documents</span>
@@ -472,6 +478,8 @@
                         <div id="DivDEDUCTIONList"></div>
                     </div>
                 </div>
+
+                
                 <div class="tab-pane fade " id="Vacations" role="tabpanel" aria-labelledby="Vacations">
                     <div class="card">
                         <div id="DivLEAVE_worthy"></div>
@@ -484,6 +492,17 @@
                     <div id="VacationsList">
                     </div>
                     </div>
+                <div class="tab-pane fade " id="Bank" role="tabpanel" aria-labelledby="Bank">
+                    <div class="card">
+                        <div id="DivBank"></div>
+
+                    </div>
+                    <br />
+                 
+                
+                    <div id="BankList">
+                    </div>
+                </div>
                 <div class="tab-pane fade" id="Documents" role="tabpanel" aria-labelledby="Documents">
                     Documents
                 </div>
@@ -504,6 +523,8 @@
                 Get_LEAVE_worthy();
                 Get_Create_worthy();
                 GetVacationsList();
+                GetBankLCreate();
+                GetBankList();
             }
             catch(e)
             {
@@ -526,6 +547,7 @@
         );
 
     }
+
 
     function GetPrivileges() {
         var EMPID = document.getElementById("EMPID").value;
@@ -569,10 +591,10 @@
         var Url = '@Url.Action("Create", "LEAVE_PROCESS")';
         $.get(Url, { EMPID }).done(function (result)
         {
-          
+
             $("#CrateVacations").empty();
             $("#CrateVacations").append(result);
-    
+
 
         }
 
@@ -590,6 +612,30 @@
         });
 
     }
+    
+    function GetBankLCreate() {
+        var EMPID = document.getElementById("EMPID").value;
+        var url = '@Url.Action("Create", "EMP_BANK_ACCOUNT")';
+        var Result = $.get(url);
+        Result.done(function (data) {
+            $("#DivBank").empty();
+            $("#DivBank").append(data);
+
+        });
+
+    }
+    function GetBankList() {
+        var EMPID = document.getElementById("EMPID").value;
+        var url = '@Url.Action("Index", "EMP_BANK_ACCOUNT")';
+        var Result = $.get(url, { EmpId:EMPID });
+        Result.done(function (data) {
+            $("#BankList").empty();
+            $("#BankList").append(data);
+
+        });
+
+    }
+    
 </script>
     <script>
 

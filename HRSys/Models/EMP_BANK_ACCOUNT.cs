@@ -16,15 +16,15 @@ namespace HRSys.Models
     {
         public int EMP_BANK_ACCOUNT_ID { get; set; }
         public Nullable<int> EMPID { get; set; }
-        public Nullable<int> BANK_ACCOUNT_ID { get; set; }
+        public Nullable<int> BANK_ID { get; set; }
         public Nullable<bool> IS_VALID { get; set; }
         public Nullable<System.DateTime> CR_DATE { get; set; }
-        public Nullable<int> CR_USERID { get; set; }
+        public string CR_USERID { get; set; }
         public Nullable<System.DateTime> UP_DATE { get; set; }
         public string UP_USERID { get; set; }
         public string EMP_ACCOUNT_NO { get; set; }
     
-        public virtual BANK_ACCOUNT BANK_ACCOUNT { get; set; }
+        public virtual BANK BANK { get; set; }
         public virtual EMPINFO EMPINFO { get; set; }
         public virtual USERACCOUNT USERACCOUNT { get; set; }
     }

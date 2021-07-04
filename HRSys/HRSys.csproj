@@ -208,9 +208,11 @@
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\BANKsController.cs" />
     <Compile Include="Controllers\DEDUCTION_MASTController.cs" />
     <Compile Include="Controllers\EMPINFOesController.cs" />
     <Compile Include="Controllers\EMPLOYEMENTsController.cs" />
+    <Compile Include="Controllers\EMP_BANK_ACCOUNTController.cs" />
     <Compile Include="Controllers\Emp_DEDUCTIONController.cs" />
     <Compile Include="Controllers\Emp_Privilege_MasterController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -1066,6 +1068,16 @@
     <Content Include="Views\LEAVE_PROCESS\Index.cshtml" />
     <Content Include="Views\LEAVE_PROCESS\Add_Return.cshtml" />
     <Content Include="Views\LEAVE_PROCESS\Get_Return.cshtml" />
+    <Content Include="Views\BANKs\Create.cshtml" />
+    <Content Include="Views\BANKs\Delete.cshtml" />
+    <Content Include="Views\BANKs\Details.cshtml" />
+    <Content Include="Views\BANKs\Edit.cshtml" />
+    <Content Include="Views\BANKs\Index.cshtml" />
+    <Content Include="Views\EMP_BANK_ACCOUNT\Create.cshtml" />
+    <Content Include="Views\EMP_BANK_ACCOUNT\Delete.cshtml" />
+    <Content Include="Views\EMP_BANK_ACCOUNT\Details.cshtml" />
+    <Content Include="Views\EMP_BANK_ACCOUNT\Edit.cshtml" />
+    <Content Include="Views\EMP_BANK_ACCOUNT\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -18,7 +18,6 @@ namespace HRSys.Models
         public BANK_ACCOUNT()
         {
             this.CONFIRMED_SALARIES = new HashSet<CONFIRMED_SALARIES>();
-            this.EMP_BANK_ACCOUNT = new HashSet<EMP_BANK_ACCOUNT>();
         }
     
         public int BANK_ACCOUNT_ID { get; set; }
@@ -42,7 +41,5 @@ namespace HRSys.Models
         public virtual USERACCOUNT USERACCOUNT { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CONFIRMED_SALARIES> CONFIRMED_SALARIES { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<EMP_BANK_ACCOUNT> EMP_BANK_ACCOUNT { get; set; }
     }
 }
