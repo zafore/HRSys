@@ -5,57 +5,60 @@
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
       <Diagram DiagramId="33040cbc79f74b8eba66d6ef700a4f73" Name="Diagram1" ZoomLevel="54">
-        <EntityTypeShape EntityType="saudicor_HRModel.C__MigrationHistory" Width="1.5" PointX="3.75" PointY="0.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.AspNetRole" Width="1.5" PointX="3.75" PointY="9.25" />
-        <EntityTypeShape EntityType="saudicor_HRModel.AspNetUserClaim" Width="1.5" PointX="8.25" PointY="7.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.AspNetUserLogin" Width="1.5" PointX="8.25" PointY="10.5" />
-        <EntityTypeShape EntityType="saudicor_HRModel.AspNetUser" Width="1.5" PointX="6" PointY="7.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.BANK_ACCOUNT" Width="1.5" PointX="3" PointY="27.125" />
-        <EntityTypeShape EntityType="saudicor_HRModel.BANK_ACCOUNT_TYPES" Width="1.5" PointX="0.75" PointY="35.125" />
-        <EntityTypeShape EntityType="saudicor_HRModel.BANK_BRANCHS" Width="1.5" PointX="0.75" PointY="23.625" />
-        <EntityTypeShape EntityType="saudicor_HRModel.BANK" Width="1.5" PointX="0.75" PointY="18.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.BLOODTYPE" Width="1.5" PointX="3.75" PointY="3.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.CERTIFICATE_TYPE" Width="1.5" PointX="3.75" PointY="48.875" />
-        <EntityTypeShape EntityType="saudicor_HRModel.COMPANYPROFILE" Width="1.5" PointX="1.5" PointY="38.25" />
-        <EntityTypeShape EntityType="saudicor_HRModel.CONFIRMED_SALARIES" Width="1.5" PointX="8.25" PointY="26.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.COURSE_DETAILS" Width="1.5" PointX="5.25" PointY="38.25" />
-        <EntityTypeShape EntityType="saudicor_HRModel.COURSE_NAME" Width="1.5" PointX="3" PointY="45.5" />
-        <EntityTypeShape EntityType="saudicor_HRModel.CURRENCY" Width="1.5" PointX="3.75" PointY="55.5" />
-        <EntityTypeShape EntityType="saudicor_HRModel.DEDUCTION_MAST" Width="1.5" PointX="6" PointY="13.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.DEPARTMENT" Width="1.5" PointX="5.25" PointY="33" />
-        <EntityTypeShape EntityType="saudicor_HRModel.DIVISION" Width="1.5" PointX="3" PointY="33" />
-        <EntityTypeShape EntityType="saudicor_HRModel.EMP_BANK_ACCOUNT" Width="1.5" PointX="3" PointY="22.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.EMP_CERTIFICATE" Width="1.5" PointX="5.75" PointY="21.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.EMP_COURSE" Width="1.5" PointX="13.5" PointY="30.5" />
-        <EntityTypeShape EntityType="saudicor_HRModel.Emp_DEDUCTION" Width="1.5" PointX="8.25" PointY="13.375" />
-        <EntityTypeShape EntityType="saudicor_HRModel.EMP_LOANS" Width="1.5" PointX="16.5" PointY="33.375" />
-        <EntityTypeShape EntityType="saudicor_HRModel.EMP_RESIGNATION" Width="1.5" PointX="13.5" PointY="49.25" />
-        <EntityTypeShape EntityType="saudicor_HRModel.EMP_SALARY_PROCESS" Width="1.5" PointX="16.5" PointY="29.125" />
-        <EntityTypeShape EntityType="saudicor_HRModel.EMPINFO" Width="1.5" PointX="0.75" PointY="9.5" />
-        <EntityTypeShape EntityType="saudicor_HRModel.EMPLOYEMENT" Width="1.5" PointX="11.25" PointY="32.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.EMPLOYMENT_HISTORY" Width="1.5" PointX="19" PointY="31.125" />
-        <EntityTypeShape EntityType="saudicor_HRModel.EMPSTATU" Width="1.5" PointX="5.75" PointY="0.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.GRADE_LEVEL" Width="1.5" PointX="6" PointY="27.25" />
-        <EntityTypeShape EntityType="saudicor_HRModel.JOB_DESCRIPTION" Width="1.5" PointX="13.75" PointY="34.875" />
-        <EntityTypeShape EntityType="saudicor_HRModel.JOB_TITLE" Width="1.5" PointX="5.75" PointY="3.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.LEAVE_PROCESS" Width="1.5" PointX="3" PointY="12.375" />
-        <EntityTypeShape EntityType="saudicor_HRModel.LEAVE_TYPE" Width="1.5" PointX="0.75" PointY="45.625" />
-        <EntityTypeShape EntityType="saudicor_HRModel.LEVEL_PRIVILEGES" Width="1.5" PointX="9" PointY="23.375" />
-        <EntityTypeShape EntityType="saudicor_HRModel.LOANS_TYPE" Width="1.5" PointX="14.25" PointY="40.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.PRIVILEGE_AMOUNT" Width="1.5" PointX="11.25" PointY="27.625" />
-        <EntityTypeShape EntityType="saudicor_HRModel.PROCESSSTATU" Width="1.5" PointX="7.75" PointY="0.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.SALARY_PROCESS" Width="1.5" PointX="14.25" PointY="22.625" />
-        <EntityTypeShape EntityType="saudicor_HRModel.SALARY_PROCESS_TYPE" Width="1.5" PointX="12" PointY="23.5" />
-        <EntityTypeShape EntityType="saudicor_HRModel.sysdiagram" Width="1.5" PointX="7.75" PointY="3.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.TRAINER" Width="1.5" PointX="3" PointY="51.5" />
-        <EntityTypeShape EntityType="saudicor_HRModel.UNIT" Width="1.5" PointX="7.5" PointY="45.25" />
-        <EntityTypeShape EntityType="saudicor_HRModel.USERACCOUNT" Width="1.5" PointX="0.75" PointY="26.375" />
-        <EntityTypeShape EntityType="saudicor_HRModel.Emp_Privilege_Master" Width="1.5" PointX="14.25" PointY="15" />
-        <EntityTypeShape EntityType="saudicor_HRModel.Emp_Privilege_Temp" Width="1.5" PointX="11.25" PointY="14.75" />
-        <EntityTypeShape EntityType="saudicor_HRModel.GENDER" Width="1.5" PointX="1.5" PointY="6.5" />
-        <EntityTypeShape EntityType="saudicor_HRModel.MINISTRYCARDTYPE" Width="1.5" PointX="1.5" PointY="1.5" />
-        <EntityTypeShape EntityType="saudicor_HRModel.Nationality" Width="1.5" PointX="1.5" PointY="4.125" />
-        <EntityTypeShape EntityType="saudicor_HRModel.Temp" Width="1.5" PointX="9.75" PointY="0.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.C__MigrationHistory" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.AspNetRole" Width="1.5" PointX="3.75" PointY="16" />
+        <EntityTypeShape EntityType="saudicor_HRModel.AspNetUserClaim" Width="1.5" PointX="8.25" PointY="5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.AspNetUserLogin" Width="1.5" PointX="8.25" PointY="8.5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.AspNetUser" Width="1.5" PointX="6" PointY="14.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.BANK_ACCOUNT" Width="1.5" PointX="5.25" PointY="33" />
+        <EntityTypeShape EntityType="saudicor_HRModel.BANK_ACCOUNT_TYPES" Width="1.5" PointX="3" PointY="47.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.BANK_BRANCHS" Width="1.5" PointX="3" PointY="45" />
+        <EntityTypeShape EntityType="saudicor_HRModel.BANK" Width="1.5" PointX="9" PointY="46.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.BLOODTYPE" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.CERTIFICATE_TYPE" Width="1.5" PointX="8.25" PointY="49.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.COMPANYPROFILE" Width="1.5" PointX="6" PointY="46.5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.CONFIRMED_SALARIES" Width="1.5" PointX="15.75" PointY="29.5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.COURSE_DETAILS" Width="1.5" PointX="13.5" PointY="32.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.COURSE_NAME" Width="1.5" PointX="11.25" PointY="39" />
+        <EntityTypeShape EntityType="saudicor_HRModel.CURRENCY" Width="1.5" PointX="8.25" PointY="58.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.DEDUCTION_MAST" Width="1.5" PointX="6" PointY="10.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.DEPARTMENT" Width="1.5" PointX="3" PointY="41.125" />
+        <EntityTypeShape EntityType="saudicor_HRModel.DIVISION" Width="1.5" PointX="0.75" PointY="41.125" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMP_BANK_ACCOUNT" Width="1.5" PointX="11.25" PointY="27.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMP_CERTIFICATE" Width="1.5" PointX="8.25" PointY="27.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMP_COURSE" Width="1.5" PointX="7.5" PointY="37" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Emp_DEDUCTION" Width="1.5" PointX="8.25" PointY="22.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMP_LOANS" Width="1.5" PointX="13.5" PointY="27.125" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMP_RESIGNATION" Width="1.5" PointX="7.5" PointY="43" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMP_SALARY_PROCESS" Width="1.5" PointX="10.5" PointY="31.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMPINFO" Width="1.5" PointX="3" PointY="23.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMPLOYEMENT" Width="1.5" PointX="5.25" PointY="26.5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMPLOYMENT_HISTORY" Width="1.5" PointX="13.5" PointY="22.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.EMPSTATU" Width="1.5" PointX="0.75" PointY="3.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.GRADE_LEVEL" Width="1.5" PointX="3" PointY="35.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.JOB_DESCRIPTION" Width="1.5" PointX="3" PointY="10.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.JOB_TITLE" Width="1.5" PointX="2.75" PointY="3.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.LEAVE_PROCESS" Width="1.5" PointX="5.25" PointY="20.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.LEAVE_TYPE" Width="1.5" PointX="3" PointY="20.125" />
+        <EntityTypeShape EntityType="saudicor_HRModel.LEVEL_PRIVILEGES" Width="1.5" PointX="9" PointY="19.25" />
+        <EntityTypeShape EntityType="saudicor_HRModel.LOANS_TYPE" Width="1.5" PointX="11.25" PointY="36.5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.PRIVILEGE_AMOUNT" Width="1.5" PointX="14.25" PointY="38.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.PROCESSSTATU" Width="1.5" PointX="4.75" PointY="0.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.SALARY_PROCESS" Width="1.5" PointX="8.25" PointY="53.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.SALARY_PROCESS_TYPE" Width="1.5" PointX="6" PointY="54.375" />
+        <EntityTypeShape EntityType="saudicor_HRModel.sysdiagram" Width="1.5" PointX="4.75" PointY="3.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.TRAINER" Width="1.5" PointX="11.25" PointY="18.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.UNIT" Width="1.5" PointX="0.75" PointY="11.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.USERACCOUNT" Width="1.5" PointX="9" PointY="12" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Emp_Privilege_Master" Width="1.5" PointX="11.25" PointY="22.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Emp_Privilege_Temp" Width="1.5" PointX="8.25" PointY="32.5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Family_Members" Width="1.5" PointX="6.75" PointY="0.75" />
+        <EntityTypeShape EntityType="saudicor_HRModel.GENDER" Width="1.5" PointX="0.75" PointY="36" />
+        <EntityTypeShape EntityType="saudicor_HRModel.MINISTRYCARDTYPE" Width="1.5" PointX="0.75" PointY="28.5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Nationality" Width="1.5" PointX="0.75" PointY="24.875" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Religion" Width="1.5" PointX="0.75" PointY="31.25" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Social_status" Width="1.5" PointX="0.75" PointY="33.625" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Emp_DEDUCTION_Temp" Width="1.5" PointX="8.75" PointY="0.75" />
         <AssociationConnector Association="saudicor_HRModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" />
         <AssociationConnector Association="saudicor_HRModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" />
         <AssociationConnector Association="saudicor_HRModel.FK_Emp_DEDUCTION_AspNetUsers" />
@@ -108,6 +111,8 @@
         <AssociationConnector Association="saudicor_HRModel.FK_EMPINFO_GENDER" />
         <AssociationConnector Association="saudicor_HRModel.FK_EMPINFO_MINISTRYCARDTYPE" />
         <AssociationConnector Association="saudicor_HRModel.FK_EMPINFO_Nationality" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPINFO_Religion" />
+        <AssociationConnector Association="saudicor_HRModel.FK_EMPINFO_Social_status" />
         <AssociationConnector Association="saudicor_HRModel.FK_EMPLOYEMENT_EMPINFO" />
         <AssociationConnector Association="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_EMPINFO" />
         <AssociationConnector Association="saudicor_HRModel.FK_LEAVE_PROCESS_EMPINFO" />

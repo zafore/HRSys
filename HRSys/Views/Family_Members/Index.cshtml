@@ -1,0 +1,121 @@
+﻿@model HRSys.Models.Family_Members
+
+@{
+    Layout = null;
+    IEnumerable<HRSys.Models.Family_Members> FamilyList = ViewBag.FamilyList as IEnumerable<HRSys.Models.Family_Members>;
+}
+
+<!DOCTYPE html>
+
+<div class="card">
+    <div class="card-header">
+        Family Members
+    </div>
+    <div class="card-body">
+      
+@using (Ajax.BeginForm("Create", "Family_Members", new AjaxOptions()
+{
+    HttpMethod = "POST",
+    InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
+    UpdateTargetId = "DivFamily",
+    OnBegin = "StartLoader();",
+    OnComplete = "EndLoader();"
+}))
+{
+            @Html.AntiForgeryToken()
+    <input type="hidden" name="EMPID" value="@ViewBag.EmpId" />
+            <div class="form-horizontal">
+         
+                <hr />
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="form-group">
+                    @Html.LabelFor(model => model.FullName, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.FullName, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.FullName, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.IdCardNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.IdCardNo, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.IdCardNo, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Relative_Relation, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Relative_Relation, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Relative_Relation, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Create" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+
+   
+        </div>
+    </div>
+
+
+
+        <br />
+        <br />
+        <div class="card">
+            <div class="card-header">
+                Family Members
+            </div>
+            <div class="card-body">
+
+
+                <table class="table text-md-nowrap " id="example1">
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.FullName)
+                            </th>
+                           
+                            <th>
+                                @Html.DisplayNameFor(model => model.IdCardNo)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Relative_Relation)
+                            </th>
+                            @*<th></th>*@
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in FamilyList)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FullName)
+                    </td>
+                   
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdCardNo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Relative_Relation)
+                    </td>
+                    @*<td>
+                        @Html.ActionLink("Edit", "Edit", new { id = item.Family_member_Id }) |
+                        @Html.ActionLink("Details", "Details", new { id = item.Family_member_Id }) |
+                        @Html.ActionLink("Delete", "Delete", new { id = item.Family_member_Id })
+                    </td>*@
+                </tr>
+                }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>

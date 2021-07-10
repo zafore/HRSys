@@ -21,9 +21,9 @@ namespace HRSys.Controllers
             var lEAVE_PROCESS = db.LEAVE_PROCESS.Where(x=>x.EMPID== EmpId);
             return View(lEAVE_PROCESS.ToList());
         }
-        public JsonResult Get_LEAVE_worthy(int EmpId)
+        public JsonResult Get_LEAVE_worthy(string Name, string MINISTRYCARDNO, string EMPLOYEE_NO, int? DEPT_ID, int? JOB_DESCRIPTION_ID, int? Nationality_Id, DateTime? FMINISTRYCARDNO_Expire, DateTime? TMINISTRYCARDNO_Expire, int? MINISTRYCARDTYPE_Id, string UserId, DateTime? FEMPLOYMENT_DATE, DateTime? TEMPLOYMENT_DATE, int? EMPID, int? GENDER_ID, int? COMPID, int? DIVISIONID, int? EMPSTATUSID)
         {
-            var model = db.Pr_Get_LEAVE_worthy(EmpId).ToList();
+            var model = db.Pr_Get_LEAVE_worthy( Name,  MINISTRYCARDNO,  EMPLOYEE_NO, DEPT_ID,  JOB_DESCRIPTION_ID, Nationality_Id,  FMINISTRYCARDNO_Expire,  TMINISTRYCARDNO_Expire,  MINISTRYCARDTYPE_Id,  UserId,  FEMPLOYMENT_DATE,  TEMPLOYMENT_DATE,  EMPID,  GENDER_ID,  COMPID, DIVISIONID,  EMPSTATUSID).ToList();
             return Json(model, JsonRequestBehavior.AllowGet);
 
 

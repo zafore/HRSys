@@ -39,7 +39,8 @@ namespace HRSys.Models
     }
     public class EmployeesMetaData
     {
-
+        [Display(Name = "Arabic Name")]
+        public string Arabic_Name { get; set; }
         [Display(Name = "Emp Id")]
         public int EMPID { get; set; }
         [Display(Name = "First Name")]
@@ -88,7 +89,16 @@ namespace HRSys.Models
         public Nullable<int> GENDER_ID { get; set; }
         [Display(Name = "Employment Date")]
         public DateTime EMPLOYMENT_DATE { get; set; }
-
+        [Display(Name = "Identity Card End Date")]
+        public DateTime Identity_Card_End_Date { get; set; }
+        [Display(Name = "Passport End Date")]
+        public DateTime Passport_End_Date { get; set; }
+        [Display(Name = "Passport No")]
+        public string Passport_No { get; set; }
+        [Display(Name = "Religion")]
+        public int Religion_Id { get; set; }
+        [Display(Name = "Social status")]
+        public int Social_status_Id { get; set; }
 
     }
  
@@ -345,8 +355,29 @@ namespace HRSys.Models
         public string UP_USERID { get; set; }
         [Display(Name = "Account No")]
         public string EMP_ACCOUNT_NO { get; set; }
+        [Display(Name = "IBAN No")]
+        public string Emp_IBAN { get; set; }
+        
     }
-    [MetadataType(typeof(Pr_Search_EmpData))]
+    [MetadataType(typeof(Family_MembersData))]
+    public partial class Family_Members
+    {
+
+
+    }
+    public class Family_MembersData
+    {
+        [Display(Name = "Family Member")]
+        public int Family_member_Id { get; set; }
+        [Display(Name = "Full Name")]
+        public string FullName { get; set; }
+        public int EMPID { get; set; }
+        [Display(Name = "Id/Iqama")]
+        public string IdCardNo { get; set; }
+        [Display(Name = "Relative Relation")]
+        public string Relative_Relation { get; set; }
+    }
+        [MetadataType(typeof(Pr_Search_EmpData))]
     public partial class Pr_Search_Emp_Result
     {
 
@@ -354,6 +385,8 @@ namespace HRSys.Models
     }
     public class Pr_Search_EmpData
     {
+    
+        
         [Display(Name = "Emp Id")]
         public int EMPID { get; set; }
         [Display(Name = "First Name")]
@@ -362,8 +395,8 @@ namespace HRSys.Models
         public string MIDDLENAME { get; set; }
         [Display(Name = "Last Name")]
         public string LASTNAME { get; set; }
-        [Display(Name = "Address")]
-        public string ADDRESS { get; set; }
+        //[Display(Name = "Address")]
+        //public string ADDRESS { get; set; }
         [Display(Name = "Mobile No.")]
         public string TELEPHONE { get; set; }
         [Display(Name = "Email Address")]
@@ -443,7 +476,62 @@ namespace HRSys.Models
 
 
     }
+    [MetadataType(typeof(ReligionMetaData))]
+    public partial class Religion
+    {
 
+
+    }
+    public class ReligionMetaData
+    {
+        [Display(Name = "Religion")]
+        public int Religion_Id { get; set; }
+        [Display(Name = "Religion")]
+        public string Religion_Name { get; set; }
+    }
+
+    [MetadataType(typeof(Social_statusMetaData))]
+    public partial class Social_status
+    {
+
+
+    }
+    public class Social_statusMetaData
+    {
+        [Display(Name = "Social status")]
+        public int Social_status_Id { get; set; }
+        [Display(Name = "Social status")]
+        public string Social_status_Name { get; set; }
+    }
+
+    [MetadataType(typeof(COMPANYPROFILEMetaData))]
+    public partial class COMPANYPROFILE
+    {
+
+
+    }
+    public class COMPANYPROFILEMetaData
+    {
+        [Display(Name = "Company")]
+        public int COMPID { get; set; }
+        [Display(Name = "Company")]
+        public string COMPNAME { get; set; }
+        [Display(Name = "Company code")]
+        public string COMPCITCODE { get; set; }
+        [Display(Name = "Company Email")]
+        public string COMPEMAIL { get; set; }
+        public string COMPFAX { get; set; }
+        public string COMPTEL1 { get; set; }
+        public string COMPTEL2 { get; set; }
+        public string COMPFACEBOOK { get; set; }
+        public string COMPTWITTER { get; set; }
+        public string COMPCONTACT { get; set; }
+        [Display(Name = "Company Status")]
+        public Nullable<bool> COMPISACTIVE { get; set; }
+        public Nullable<System.DateTime> COMPCRE_DATE { get; set; }
+        public string COMPADDRESS { get; set; }
+        public Nullable<int> USERID { get; set; }
+    }
     [MetadataType(typeof(ShiftMetaData))]
     public partial class Shift
     {

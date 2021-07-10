@@ -17,7 +17,7 @@ namespace HRSys.Models
         public string FIRSTNAME { get; set; }
         public string MIDDLENAME { get; set; }
         public string LASTNAME { get; set; }
-        public string ADDRESS { get; set; }
+        public string EMPLOYEE_NO { get; set; }
         public string TELEPHONE { get; set; }
         public string EMAILADDRESS { get; set; }
         public string UserId { get; set; }

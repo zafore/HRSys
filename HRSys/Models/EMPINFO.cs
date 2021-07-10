@@ -55,6 +55,16 @@ namespace HRSys.Models
         public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
         public string Cr_UserId { get; set; }
         public Nullable<System.DateTime> Cr_Date { get; set; }
+        public string Passport_No { get; set; }
+        public Nullable<System.DateTime> Passport_End_Date { get; set; }
+        public string National_address { get; set; }
+        public string Border_Number { get; set; }
+        public string Arabic_Name { get; set; }
+        public Nullable<int> Social_status_Id { get; set; }
+        public string Identity_Profession { get; set; }
+        public string Identity_Location { get; set; }
+        public Nullable<System.DateTime> Identity_Card_End_Date { get; set; }
+        public Nullable<int> Religion_Id { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<BANK_ACCOUNT> BANK_ACCOUNT { get; set; }
@@ -71,6 +81,8 @@ namespace HRSys.Models
         public virtual GENDER GENDER { get; set; }
         public virtual MINISTRYCARDTYPE MINISTRYCARDTYPE { get; set; }
         public virtual Nationality Nationality { get; set; }
+        public virtual Religion Religion { get; set; }
+        public virtual Social_status Social_status { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMPLOYEMENT> EMPLOYEMENTs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

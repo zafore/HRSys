@@ -13,11 +13,10 @@ namespace HRSys.Models
     
     public partial class Pr_Search_Emp_Result
     {
-        public int EMPID { get; set; }
+        public Nullable<int> EMPID { get; set; }
         public string FIRSTNAME { get; set; }
         public string MIDDLENAME { get; set; }
         public string LASTNAME { get; set; }
-        public string ADDRESS { get; set; }
         public string TELEPHONE { get; set; }
         public string EMAILADDRESS { get; set; }
         public Nullable<System.DateTime> BIRTHDATE { get; set; }
@@ -38,7 +37,7 @@ namespace HRSys.Models
         public string Relative_Person_Two_Tel { get; set; }
         public Nullable<int> GENDER_ID { get; set; }
         public Nullable<int> EMPLOYEMENT_ID { get; set; }
-        public Nullable<int> ACNO { get; set; }
+        public string ACNO { get; set; }
         public Nullable<bool> IS_USED { get; set; }
         public Nullable<int> EMPLOYMENT_STATUS_ID { get; set; }
         public Nullable<int> JOB_DESCRIPTION_ID { get; set; }
@@ -55,6 +54,6 @@ namespace HRSys.Models
         public string JOB_TITLE { get; set; }
         public string JOB_DESCRIPTION { get; set; }
         public Nullable<bool> HEAD_OF_OFFICE { get; set; }
-        public Nullable<decimal> age { get; set; }
+        public Nullable<int> age { get; set; }
     }
 }

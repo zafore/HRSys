@@ -1,0 +1,552 @@
+﻿@model HRSys.Models.EMPINFO
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@{
+    List <HRSys.Models.EMPINFO>  Employeeslist = ViewData["Employeeslist"] as List<HRSys.Models.EMPINFO>;
+}
+@using (Html.BeginForm("Create", "EMPINFOes"))
+{
+    @Html.AntiForgeryToken()
+
+   
+        //var AddDescriptionUrl
+       
+        <input type="hidden" id="AddDescriptionUrl" value="@Url.Action("AddJobDescription")" />
+
+<div id="loading" style="display: none;">
+
+<img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
+    </div>
+    <div class="card">
+        @*<div class="card-headr">
+                <div class="main-content-label mg-b-5">
+                    Add New Empoyee
+                </div>
+            </div>*@
+        
+        <div class="card-body">
+
+
+
+
+
+            <div class="card">
+                <div class="card-header">
+                    Basci Info
+                </div>
+                <div class="card-body">
+
+                    <div class="row mg-b-20">
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+                            @Html.LabelFor(model => model.FIRSTNAME, htmlAttributes: new { @class = "" })
+
+                            @*@Html.EditorFor(model =>  EMPINFOes.FIRSTNAME, new { htmlAttributes = new { @class = "form-control" } })*@
+                            <input type="text" id="FIRSTNAME" name="FIRSTNAME" class="form-control" required />
+                            @Html.ValidationMessageFor(model => model.FIRSTNAME, "", new { @class = "text-danger" })
+
+                        </div>
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                            @Html.LabelFor(model => model.MIDDLENAME, htmlAttributes: new { @class = "" })
+
+                            @Html.EditorFor(model => model.MIDDLENAME, new { htmlAttributes = new { @class = "form-control", @required = "required" } })
+                            @Html.ValidationMessageFor(model => model.MIDDLENAME, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="row mg-b-20">
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+                            @Html.LabelFor(model => model.LASTNAME, htmlAttributes: new { @class = "" })
+
+                            @Html.EditorFor(model => model.LASTNAME, new { htmlAttributes = new { @class = "form-control", @required = "required" } })
+                            @Html.ValidationMessageFor(model => model.LASTNAME, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+                            @Html.LabelFor(model => model.Arabic_Name, htmlAttributes: new { @class = "" })
+
+                            @Html.EditorFor(model => model.Arabic_Name, new { htmlAttributes = new { @class = "form-control", @required = "required" } })
+                            @Html.ValidationMessageFor(model => model.Arabic_Name, "", new { @class = "text-danger" })
+                        </div>
+
+                    </div>
+
+                    <div class="row mg-b-20">
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+
+                            @Html.LabelFor(model => model.GENDER_ID, htmlAttributes: new { @class = "" })
+
+                            @Html.DropDownList("GENDER_ID", null, "--Select---", htmlAttributes: new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.GENDER_ID, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+
+                            @Html.LabelFor(model => model.Religion_Id, htmlAttributes: new { @class = "" })
+
+                            @Html.DropDownList("Religion_Id", null, "--Select---", htmlAttributes: new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Religion_Id, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="row mg-b-20">
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+
+                            @Html.LabelFor(model => model.Social_status_Id, htmlAttributes: new { @class = "" })
+
+                            @Html.DropDownList("Social_status_Id", null, "--Select---", htmlAttributes: new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Social_status_Id, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                            @Html.LabelFor(model => model.BIRTHDATE, htmlAttributes: new { @class = "" })
+
+                            <input type="date" name="BIRTHDATE" id="BIRTHDATE" class="form-control" required />
+                            @Html.ValidationMessageFor(model => model.BIRTHDATE, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="row mg-b-20">
+
+
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                            @Html.LabelFor(model => model.Nationality_Id, htmlAttributes: new { @class = "" })
+
+                            @Html.DropDownList("Nationality_Id", null, "--Select---", htmlAttributes: new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Nationality_Id, "", new { @class = "text-danger" })
+
+                        </div>
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+                            @Html.LabelFor(model => model.BLOODTYPEID, htmlAttributes: new { @class = "" })
+
+                            @Html.DropDownList("BLOODTYPEID", null, "--Select---", htmlAttributes: new { @class = "form-control" })
+
+                            @Html.ValidationMessageFor(model => model.BLOODTYPEID, "", new { @class = "text-danger" })
+
+                        </div>
+
+
+
+
+
+                    </div>
+
+                    <div class="row mg-b-20">
+
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+
+                            @Html.LabelFor(model => model.TELEPHONE, htmlAttributes: new { @class = "" })
+
+                            @Html.EditorFor(model => model.TELEPHONE, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.TELEPHONE, "", new { @class = "text-danger" })
+
+
+
+
+                        </div>
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+
+                            @Html.LabelFor(model => model.EMAILADDRESS, htmlAttributes: new { @class = "" })
+
+                            @Html.EditorFor(model => model.EMAILADDRESS, new { htmlAttributes = new { @class = "form-control", @type = "email" } })
+                            @Html.ValidationMessageFor(model => model.EMAILADDRESS, "", new { @class = "text-danger" })
+
+
+
+
+                        </div>
+
+                    </div>
+                </div>
+
+
+            </div>
+
+          
+            <br />
+            <hr />
+            <br />
+            <div class="card">
+
+                <div class="card-header">
+                    Identity Info
+                </div>
+                <div class="card-body ">
+                    
+                        <div class="row mg-b-20">
+
+                            <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+
+
+                                @Html.LabelFor(model => model.MINISTRYCARDTYPE_Id, htmlAttributes: new { @class = "" })
+
+                                @Html.DropDownList("MINISTRYCARDTYPE_Id", null, "--Select---", htmlAttributes: new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.MINISTRYCARDTYPE_Id, "", new { @class = "text-danger" })
+
+
+
+
+                            </div>
+                            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                                @Html.LabelFor(model => model.MINISTRYCARDNO, htmlAttributes: new { @class = "" })
+
+                                @Html.EditorFor(model => model.MINISTRYCARDNO, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.MINISTRYCARDNO, "", new { @class = "text-danger" })
+                            </div>
+
+
+
+                        </div>
+                        <div class="row mg-b-20">
+
+
+
+
+
+                            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                                @Html.LabelFor(model => model.MINISTRYCARDNO_Expire, htmlAttributes: new { @class = "" })
+
+                                <input type="date" name="MINISTRYCARDNO_Expire" id="MINISTRYCARDNO_Expire" class="form-control" required />
+                                @*@Html.EditorFor(model =>  model.MINISTRYCARDNO_Expire, new { htmlAttributes = new { @class = "form-control" } })*@
+                                @Html.ValidationMessageFor(model => model.MINISTRYCARDNO_Expire, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                                @Html.LabelFor(model => model.Passport_No, htmlAttributes: new { @class = "" })
+
+                                @Html.EditorFor(model => model.Passport_No, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Passport_No, "", new { @class = "text-danger" })
+                            </div>
+
+                        </div>
+
+                        <div class="row mg-b-20">
+
+
+
+
+
+                            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                                @Html.LabelFor(model => model.Passport_End_Date, htmlAttributes: new { @class = "" })
+
+                                <input type="date" name="Passport_End_Date" id="MINISTRYCARDNO_Expire" class="form-control" required />
+                                @*@Html.EditorFor(model =>  model.MINISTRYCARDNO_Expire, new { htmlAttributes = new { @class = "form-control" } })*@
+                                @Html.ValidationMessageFor(model => model.Passport_End_Date, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                                @Html.LabelFor(model => model.Identity_Card_End_Date, htmlAttributes: new { @class = "" })
+
+                                @Html.EditorFor(model => model.Identity_Card_End_Date, new { htmlAttributes = new { @Type = "date", @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Identity_Card_End_Date, "", new { @class = "text-danger" })
+                            </div>
+
+                        </div>
+                    </div>
+            </div>
+
+
+            <br />
+            <hr />
+            <br />
+            <div class="card">
+
+                <div class="card-header">
+                    Emoloyment Info
+                </div>
+                <div class="card-body ">
+                    <div class="row mg-b-20">
+
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+                            @Html.LabelFor(model => model.CompId, htmlAttributes: new { @class = "" })
+                            @Html.DropDownList("COMPID", null, "--Select---", htmlAttributes: new { @class = "form-control", @onchange = "GetDivistionByCompany()" })
+                            @Html.ValidationMessageFor(model => model.CompId, "", new { @class = "text-danger" })
+
+                        </div>
+
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+                            <label>  Division</label>
+                            
+                            @Html.DropDownList("DIVISIONID", null, "--Select---", htmlAttributes: new { @class = "form-control",@onchange = "GetDepartmentByDivision()" })
+                        </div>
+                    </div>
+                    <div class="row mg-b-20">
+
+
+
+
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+
+                            <label> Department</label>
+
+                            @Html.DropDownList("DEPT_ID", null, "--select--", htmlAttributes: new { @class = "form-control", @required = "required" })
+
+                        </div>
+
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                            <label> Emoloyment Date</label>
+
+                            <input type="date" name="EMPLOYMENT_DATE" id="EMPLOYMENT_DATE" class="form-control" required />
+
+
+                        </div>
+
+
+                    </div>
+
+                    <div class="row mg-b-20">
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                            <label>
+                                Job Description
+                                </label>
+                                @Html.DropDownList("JOB_DESCRIPTION_ID", null, "--select--", htmlAttributes: new { @class = "form-control", @required = "required" })
+             
+</div>
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+                            @Html.LabelFor(model => model.EMPLOYEE_NO, htmlAttributes: new { @class = "" })
+
+                            @Html.EditorFor(model => model.EMPLOYEE_NO, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.EMPLOYEE_NO, "", new { @class = "text-danger" })
+
+
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+            <br />
+            <hr />
+            <br />
+            <div class="card">
+                <div class="card-header">
+                    Relative Person
+                </div>
+                <div class="card-body">
+
+
+                    <div class="row mg-b-20">
+
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+
+                            @Html.LabelFor(model => model.Relative_Person_One_Name, htmlAttributes: new { @class = "" })
+
+                            @Html.EditorFor(model => model.Relative_Person_One_Name, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Relative_Person_One_Name, "", new { @class = "text-danger" })
+
+
+
+
+                        </div>
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+
+                            @Html.LabelFor(model => model.Relative_Person_One_Tel, htmlAttributes: new { @class = "" })
+                            <input type="tel" id="Relative_Person_One_Tel" name="Relative_Person_One_Tel" class="form-control" placeholder="966XXXXXXXXX+" />
+
+                            @Html.ValidationMessageFor(model => model.Relative_Person_One_Tel, "", new { @class = "text-danger" })
+
+                        </div>
+                    </div>
+
+                    <div class="row mg-b-20">
+
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+
+                            @Html.LabelFor(model => model.Relative_Person_Two_Name, htmlAttributes: new { @class = "" })
+
+                            @Html.EditorFor(model => model.Relative_Person_Two_Name, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Relative_Person_Two_Name, "", new { @class = "text-danger" })
+
+
+
+
+                        </div>
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+
+                            @Html.LabelFor(model => model.Relative_Person_Two_Tel, htmlAttributes: new { @class = "" })
+                            <input type="tel" id="Relative_Person_Two_Tel" name="Relative_Person_One_Tel" class="form-control" placeholder="966XXXXXXXXX+" />
+
+                            @Html.ValidationMessageFor(model => model.Relative_Person_Two_Tel, "", new { @class = "text-danger" })
+
+                        </div>
+                    </div>
+
+                  
+
+                </div>
+
+            </div>
+        
+        </div>
+        <br />
+        <hr />
+        <br />
+        <div class="mg-t-30 pull-left">
+            <button class="btn btn-success pd-x-20" type="submit">Save</button>
+
+            <input type="reset" value="Clear" class="btn btn-primary  pd-x-20" id="btnClear" />
+        </div>
+            </div>
+
+            }
+
+
+            <br />
+            <br />
+            <div class="row">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="main-content-label mg-b-5">
+
+                        </div>
+                        <div id="DivEmpList">
+                            <div id="m_datatable_latest_orders">
+                                <div class="table-responsive">
+                                    <table class="table text-md-nowrap " id="example1">
+                                        <thead>
+                                            <tr>
+                                                <th>
+                                                    @Html.DisplayNameFor(model => model.FIRSTNAME)
+                                                </th>
+
+                                                <th>
+                                                    @Html.DisplayNameFor(model => model.LASTNAME)
+                                                </th>
+                                                <th>
+                                                    @Html.DisplayNameFor(model => model.EMPLOYEE_NO)
+                                                </th>
+                                                <th>
+                                                    @Html.DisplayNameFor(model => model.Nationality.Nationality_Name)
+                                                </th>
+                                                <th>
+                                                    @Html.DisplayNameFor(model => model.TELEPHONE)
+                                                </th>
+                                                <th>
+                                                    @Html.DisplayNameFor(model => model.EMAILADDRESS)
+                                                </th>
+
+                                                <th>
+                                                    @Html.DisplayNameFor(model => model.MINISTRYCARDNO)
+                                                </th>
+
+
+                                                <th>
+                                                    @Html.DisplayNameFor(model => model.MINISTRYCARDNO_Expire)
+                                                </th>
+
+                                                <th>
+                                                    @Html.DisplayNameFor(model => model.GENDER.GENDER_Name_ar)
+                                                </th>
+
+
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Employeeslist)
+                                            {
+                                                <tr>
+                                                    <td>
+                                                        @Html.DisplayFor(modelItem => item.FIRSTNAME)
+                                                    </td>
+
+                                                    <td>
+                                                        @Html.DisplayFor(modelItem => item.LASTNAME)
+                                                    </td>
+                                                    <td>
+                                                        @Html.DisplayFor(modelItem => item.EMPLOYEE_NO)
+                                                    </td>
+                                                    <td>
+                                                        @Html.DisplayFor(modelItem => item.Nationality.Nationality_Name)
+                                                    </td>
+                                                    <td>
+                                                        @Html.DisplayFor(modelItem => item.TELEPHONE)
+                                                    </td>
+                                                    <td>
+                                                        @Html.DisplayFor(modelItem => item.EMAILADDRESS)
+                                                    </td>
+
+                                                    <td>
+                                                        @Html.DisplayFor(modelItem => item.MINISTRYCARDNO)
+                                                    </td>
+
+
+                                                    <td>
+                                                        @Html.DisplayFor(modelItem => item.MINISTRYCARDNO_Expire)
+                                                    </td>
+
+                                                    <td>
+                                                        @Html.DisplayFor(modelItem => item.GENDER.GENDER_Name_ar)
+                                                    </td>
+
+
+                                                    <td>
+                                                        @Html.ActionLink("Details", "EmpDetails", new { id = item.EMPID })
+
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <script src="~/Scripts/jquery-1.10.2.js"></script>
+            <script>
+
+                $(document).ready(function () {
+
+                    $('#example1').DataTable({
+                        scrollY: "600px",
+                        scrollX: true,
+                        scrollCollapse: true,
+                        paging: false,
+                        fixedColumns: {
+
+                            rightColumns: 1
+                        },
+
+
+
+
+                        dom: 'Bfrtip',
+                        buttons: [
+                   'copy', 'print'
+                        ]
+                    });
+
+                });
+
+
+
+
+
+            </script>
+
+            
+            <script src="~/Scripts/jquery-1.10.2.js"></script>
+            <script src="~/assets/js/pages/crud/forms/widgets/select2.js"></script>
+@Html.Partial("_EmpJs")
+

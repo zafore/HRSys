@@ -1,0 +1,145 @@
+﻿@{
+    Layout = null;
+}
+
+<script>
+   
+
+
+    function LoadFamily()
+    {
+        try
+        {
+            StartLoader();
+            var EMPID = document.getElementById("EMPID").value;
+            var Url = '@Url.Action("Index", "Family_Members")';
+            var DataReslt = $.get(Url, { EmpId: EMPID });
+                DataReslt.done(function (data) {
+                $("#DivFamily").empty();
+                $("#DivFamily").append(data);
+                            EndLoader();
+                        });
+
+
+                    }
+        catch(ex)
+        {
+            alert(ex);
+                }
+            }
+            function Load_EmpEdit()
+            {
+                try
+                {
+                    StartLoader();
+                    var EMPID = document.getElementById("EMPID").value;
+                    var Url = '@Url.Action("Edit")';
+                    var DataReslt = $.get(Url, { id: EMPID });
+                    DataReslt.done(function (data) {
+                $("#EmpEdit").empty();
+                $("#EmpEdit").append(data);
+                        EndLoader();
+                    });
+
+
+                }
+                catch(ex)
+                {
+                    EndLoader();
+                    alert(ex);
+                }
+
+            }
+
+
+            function GetDivistionByCompany() {
+                try {
+                    var CompId = document.getElementById("COMPID").value;
+                    var Url = '@Url.Action("GetDIVISIONByCompId")';
+                    var DataResult = $.getJSON(Url, { CompId });
+                    DataResult.done(function (data) { LoadDivistion(data); LoadDparment(data) });
+
+                }
+                catch (e) {
+                    alert(e);
+                }
+
+            }
+            function GetDepartmentByDivision() {
+                try {
+                    var DIVISIONID = document.getElementById("DIVISIONID").value;
+                    var Url = '@Url.Action("GetDepartment")';
+                    var DataResult = $.getJSON(Url, { DIVISIONID });
+                    DataResult.done(function (data) { LoadDparmentNormal(data) });
+
+                }
+                catch (e) {
+                    alert(e);
+                }
+
+            }
+            function LoadDivistion(data) {
+                try
+                {
+            
+            $('#DIVISIONID').empty();
+            $(data).each(function () {
+                $("<option />", {
+                            val: this.DIVISIONID,
+                    text: this.DIVISION_NAME
+                }).appendTo('#DIVISIONID');
+                    });
+
+                }
+                catch(e)
+                {
+                    alert(e);
+                }
+
+            }
+            function LoadDparmentNormal(data) {
+                try {
+
+            $('#DEPT_ID').empty();
+            $(data).each(function (key1, x) {
+              
+                
+                    $("<option />", {
+                            val: x.DEPT_ID,
+                        text: x.DEPT_NAME
+                    }).appendTo('#DEPT_ID');
+
+                    });
+                }
+
+                catch (e) {
+                    alert(e);
+                }
+
+            }
+            function LoadDparment(data) {
+                try {
+       
+            $('#DEPT_ID').empty();
+            $(data).each(function (key1,x) {
+                $(x.DEPARTMENT).each(function (key2, m) {
+                            console.log(m);
+                    $("<option />", {
+                                val: m.DEPT_ID,
+                        text: m.DEPT_NAME
+                    }).appendTo('#DEPT_ID');
+                        });
+                    });
+                }
+
+                catch (e) {
+                    alert(e);
+                }
+
+            }
+
+
+
+
+
+        </script>
