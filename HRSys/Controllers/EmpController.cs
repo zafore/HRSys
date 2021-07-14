@@ -10,6 +10,7 @@ using HRSys.Models;
 using Microsoft.AspNet.Identity;
 using Microsoft.AspNet.Identity.Owin;
 using System.Threading.Tasks;
+using System.IO;
 
 namespace HRSys.Controllers
 {
@@ -32,7 +33,7 @@ namespace HRSys.Controllers
             ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name");
             ViewBag.CompId = new SelectList(db.COMPANYPROFILEs, "COMPID", "COMPNAME");
             ViewBag.DIVISIONID = new SelectList(db.DIVISIONs, "DIVISIONID", "DIVISION_NAME");
-            ViewBag.Employeeslist = db.EMPINFOes.Where(x=> DbFunctions.TruncateTime(x.Cr_Date)== DbFunctions.TruncateTime(System.DateTime.Now)).Include(e => e.GENDER).Include(e => e.MINISTRYCARDTYPE).Include(e => e.Nationality).ToList();
+            ViewBag.Employeeslist = db.EMPINFOes.Where(x=> DbFunctions.TruncateTime(x.Cr_Date)== DbFunctions.TruncateTime(System.DateTime.Now)).Include(e => e.GENDER).Include(e => e.MINISTRYCARDTYPE).ToList();
             return View();
         }
         public ActionResult SearhEmp()
@@ -48,7 +49,7 @@ namespace HRSys.Controllers
             ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name");
             ViewBag.CompId = new SelectList(db.COMPANYPROFILEs, "COMPID", "COMPNAME");
             ViewBag.DIVISIONID = new SelectList(db.DIVISIONs, "DIVISIONID", "DIVISION_NAME");
-            ViewBag.Employeeslist = db.EMPINFOes.Include(e => e.GENDER).Include(e => e.MINISTRYCARDTYPE).Include(e => e.Nationality).ToList();
+            ViewBag.Employeeslist = db.EMPINFOes.Include(e => e.GENDER).Include(e => e.MINISTRYCARDTYPE).ToList();
             return View();
         }
   
@@ -319,13 +320,35 @@ namespace HRSys.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Edit(EMPINFO eMPINFO, int? JOB_DESCRIPTION_ID, int? DEPT_ID, DateTime? EMPLOYMENT_DATE, int? COMPID, int? DIVISIONID)
         {
+            if (eMPINFO.files != null)
+            {
+                foreach (var file in eMPINFO.files)
+                {
+                    if (file != null)
+                    {
+                        if (file.ContentLength > 0)
+                        {
+                            var fileName = Path.GetFileName(file.FileName);
+                            string time = DateTime.Now.Day.ToString() + DateTime.Now.Month.ToString() + DateTime.Now.Year.ToString() + DateTime.Now.Hour.ToString() + DateTime.Now.Minute.ToString() + DateTime.Now.Millisecond.ToString();
+
+                            FileInfo fileInfo = new FileInfo(file.FileName);
+                            var FileName = time + fileInfo;
+                            var path = Path.Combine(Server.MapPath("~/Files"), FileName);
+                            file.SaveAs(path);
+                            eMPINFO.PHOTO = "~/Files/"+ FileName;
+
+
+                        }
+                    }
+                }
+            }
             if (ModelState.IsValid)
             {
                 db.Entry(eMPINFO).State = EntityState.Modified;
                 db.SaveChanges();
                
             }
-            
+         
             var Deparment = db.EMPLOYEMENTs.Where(x => x.EMPID == eMPINFO.EMPID && x.IS_USED == true).FirstOrDefault();
             if(Deparment ==null|| Deparment.DEPT_ID != DEPT_ID || Deparment.JOB_DESCRIPTION_ID!= JOB_DESCRIPTION_ID)
             {

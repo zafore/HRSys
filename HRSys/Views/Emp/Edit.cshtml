@@ -17,13 +17,13 @@
 
 
 
-
     @using (Ajax.BeginForm("Edit", "Emp", new AjaxOptions()
     {
         HttpMethod = "POST",
+
         InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
         UpdateTargetId = "EmpEdit",OnBegin="StartLoader();",OnComplete= "EndLoader();"
-    }))
+    }, new { enctype = "multipart/form-data" }))
     {
         <input type="hidden"  name="EMPID" value="@Model.EMPID" />
     @Html.AntiForgeryToken()
@@ -165,6 +165,24 @@
 
 
                         </div>
+
+                    </div>
+                    <div class="row mg-b-20">
+
+                        <div class="parsley-input col-md-6" id="fnWrapper">
+
+
+
+                            @Html.LabelFor(model => model.PHOTO, htmlAttributes: new { @class = "" })
+
+                   <input type="file" name="files" class= "form-control"  accept="image/png, image/jpeg"  />
+                            @Html.ValidationMessageFor(model => model.PHOTO, "", new { @class = "text-danger" })
+
+
+
+
+                        </div>
+                       
 
                     </div>
                 </div>

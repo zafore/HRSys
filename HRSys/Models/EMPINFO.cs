@@ -17,6 +17,7 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public EMPINFO()
         {
+            this.Application_Level_Assigned = new HashSet<Application_Level_Assigned>();
             this.BANK_ACCOUNT = new HashSet<BANK_ACCOUNT>();
             this.EMP_BANK_ACCOUNT = new HashSet<EMP_BANK_ACCOUNT>();
             this.EMP_CERTIFICATE = new HashSet<EMP_CERTIFICATE>();
@@ -26,6 +27,9 @@ namespace HRSys.Models
             this.EMPLOYEMENTs = new HashSet<EMPLOYEMENT>();
             this.EMPLOYMENT_HISTORY = new HashSet<EMPLOYMENT_HISTORY>();
             this.LEAVE_PROCESS = new HashSet<LEAVE_PROCESS>();
+            this.Requests = new HashSet<Request>();
+            this.Request_Level = new HashSet<Request_Level>();
+            this.Request_Level1 = new HashSet<Request_Level>();
         }
     
         public int EMPID { get; set; }
@@ -67,6 +71,8 @@ namespace HRSys.Models
         public Nullable<int> Religion_Id { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Application_Level_Assigned> Application_Level_Assigned { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<BANK_ACCOUNT> BANK_ACCOUNT { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMP_BANK_ACCOUNT> EMP_BANK_ACCOUNT { get; set; }
@@ -80,8 +86,8 @@ namespace HRSys.Models
         public virtual ICollection<Emp_Privilege_Temp> Emp_Privilege_Temp { get; set; }
         public virtual GENDER GENDER { get; set; }
         public virtual MINISTRYCARDTYPE MINISTRYCARDTYPE { get; set; }
-        public virtual Nationality Nationality { get; set; }
-        public virtual Religion Religion { get; set; }
+        public virtual Nationality1 Nationality1 { get; set; }
+        public virtual Religion1 Religion { get; set; }
         public virtual Social_status Social_status { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMPLOYEMENT> EMPLOYEMENTs { get; set; }
@@ -89,5 +95,11 @@ namespace HRSys.Models
         public virtual ICollection<EMPLOYMENT_HISTORY> EMPLOYMENT_HISTORY { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<LEAVE_PROCESS> LEAVE_PROCESS { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Request> Requests { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Request_Level> Request_Level { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Request_Level> Request_Level1 { get; set; }
     }
 }

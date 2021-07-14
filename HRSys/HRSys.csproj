@@ -77,6 +77,9 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="MVCEncrypt">
+      <HintPath>..\..\..\WorkFlow\WorkFlow\Project\WorkFlow\bin\MVCEncrypt.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
@@ -208,6 +211,7 @@
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\ApplicationsController.cs" />
     <Compile Include="Controllers\BANKsController.cs" />
     <Compile Include="Controllers\DEDUCTION_MASTController.cs" />
     <Compile Include="Controllers\EmpController.cs" />
@@ -220,12 +224,29 @@
     <Compile Include="Controllers\LEAVE_PROCESSController.cs" />
     <Compile Include="Controllers\LEVEL_PRIVILEGESController.cs" />
     <Compile Include="Controllers\ManageController.cs" />
+    <Compile Include="Controllers\RequestsController.cs" />
+    <Compile Include="Controllers\Request_LevelController.cs" />
     <Compile Include="Controllers\SalaryController.cs" />
     <Compile Include="Controllers\VacationsController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\Application.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Application_Levels.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Application_Level_Assigned.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Application_Requirement.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Application_Requirement_Details.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\AspNetRole.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -256,6 +277,9 @@
     <Compile Include="Models\CERTIFICATE_TYPE.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Check_List_Details.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\COMPANYPROFILE.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -280,6 +304,9 @@
     <Compile Include="Models\DEPARTMENT.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Department_Manager.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\DIVISION.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -287,6 +314,9 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\EMPLOYEMENT.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Employe_Info_Attach.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\EMPLOYMENT_HISTORY.cs">
@@ -310,7 +340,13 @@
     <Compile Include="Models\Emp_DEDUCTION_Temp.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Emp_Dep_Section.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\EMP_LOANS.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Emp_Policy.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Emp_Privilege_Master.cs">
@@ -325,6 +361,9 @@
     <Compile Include="Models\EMP_SALARY_PROCESS.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Error_message.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Family_Members.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -337,6 +376,27 @@
     <Compile Include="Models\Fn_Get_Division_Employees_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Fu_Application_Requirement_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fu_Employee_Managers_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fu_Get_Applications_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fu_Get_Application_Level_Assigned_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fu_Get_Assigned_Emp_And_Application_Level_Id_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fu_level_Not_Assigned_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fu_Next_Level_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\GENDER.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -345,6 +405,9 @@
     </Compile>
     <Compile Include="Models\HtmlHelper.cs" />
     <Compile Include="Models\IdentityModels.cs" />
+    <Compile Include="Models\JobTitle.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\JOB_DESCRIPTION.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -363,7 +426,13 @@
     <Compile Include="Models\LOANS_TYPE.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Manager_Types.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\ManageViewModels.cs" />
+    <Compile Include="Models\Marital_status.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Metadata\MetaClass.cs" />
     <Compile Include="Models\MINISTRYCARDTYPE.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -384,6 +453,9 @@
       <DependentUpon>Model1.edmx</DependentUpon>
     </Compile>
     <Compile Include="Models\Nationality.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Nationality1.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\PRIVILEGE_AMOUNT.cs">
@@ -425,7 +497,31 @@
     <Compile Include="Models\Pr_Search_Emp_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Pr_Shared_Tabel_Data_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Religion.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Religion1.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Request.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Request_Details.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Request_Details_Attach.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Request_Details_Status.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Request_Level.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Request_Status.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\SALARY_PROCESS.cs">
@@ -434,10 +530,19 @@
     <Compile Include="Models\SALARY_PROCESS_TYPE.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Section.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Shared_Table.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Social_status.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\sysdiagram.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Tool.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\TRAINER.cs">
@@ -972,6 +1077,7 @@
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
     <Content Include="Imgs\Logo.png" />
+    <Content Include="Imgs\logoNew.ico" />
     <Content Include="Imgs\logoNew.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -1116,6 +1222,24 @@
     <Content Include="Views\Salary\Edit.cshtml" />
     <Content Include="Views\Salary\Index.cshtml" />
     <Content Include="Views\Vacations\Index.cshtml" />
+    <Content Include="Views\Requests\Create.cshtml" />
+    <Content Include="Views\Requests\Delete.cshtml" />
+    <Content Include="Views\Requests\Details.cshtml" />
+    <Content Include="Views\Requests\Edit.cshtml" />
+    <Content Include="Views\Requests\Inbox.cshtml" />
+    <Content Include="Views\Requests\Index.cshtml" />
+    <Content Include="Views\Requests\My_Inbox.cshtml" />
+    <Content Include="Views\Requests\My_Request.cshtml" />
+    <Content Include="Views\Requests\My_Request_Details.cshtml" />
+    <Content Include="Views\Requests\New_Request.cshtml" />
+    <Content Include="Views\Requests\RequestAction.cshtml" />
+    <Content Include="Views\Requests\RequestForm.cshtml" />
+    <Content Include="Views\Requests\Request_Process.cshtml" />
+    <Content Include="Views\Applications\Create.cshtml" />
+    <Content Include="Views\Applications\Delete.cshtml" />
+    <Content Include="Views\Applications\Details.cshtml" />
+    <Content Include="Views\Applications\Edit.cshtml" />
+    <Content Include="Views\Applications\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -1123,6 +1247,8 @@
     <Folder Include="assets\js\" />
     <Folder Include="assets\media\" />
     <Folder Include="assets\plugins\" />
+    <Folder Include="Files\" />
+    <Folder Include="Views\Request_Level\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff" />

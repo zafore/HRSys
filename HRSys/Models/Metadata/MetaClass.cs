@@ -35,7 +35,7 @@ namespace HRSys.Models
     public partial class EMPINFO
     {
 
-
+        public IEnumerable<HttpPostedFileBase> files { get; set; }
     }
     public class EmployeesMetaData
     {
@@ -821,12 +821,12 @@ namespace HRSys.Models
     public class SectionMetaData
     {
      
-        [Display(Name = "الشعبة")]
+        [Display(Name = "Section")]
         public int Section_Id { get; set; }
-        [Display(Name = "الشعبة")]
-        public string Section_Name { get; set; }
-        [Display(Name = "الحالة")]
-        public bool Section_InUse { get; set; }
+        [Display(Name = "Section")]
+        public string Section_Name_Eng { get; set; }
+        [Display(Name = "Section Status")]
+        public bool Section_In_Use { get; set; }
     }
 
 

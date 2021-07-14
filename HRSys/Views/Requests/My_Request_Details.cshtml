@@ -1,0 +1,94 @@
+﻿@model IEnumerable<HRSys.Models.Request_Level>
+@using MVCEncrypt; 
+@{
+    ViewBag.Title = "My_Request_Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+<div class="form-horizontal">
+
+
+
+
+    <table class="table table">
+        <thead class="label-danger">
+            <tr>
+                <th>Request #</th>
+                <th>Employee Name</th>
+                <th>Request Name</th>
+                <th>To Department</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>@Model.First().Request_ID</td>
+                <td>@Model.First().Request.Employee.Emp_Full_Name</td>
+                <td>@Model.First().Application_Levels.Application.Application_Name_Eng</td>
+                <td>@Model.First().Request.Application.Department.Department_Name_Eng</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    @foreach (var Req in Model)
+    {
+
+        <div class="box box-title">
+            <div class="box-header with-border label-primary ">
+                <h3 class="box-title ">@Req.Application_Levels.Application_Level_Name</h3><p class="pull-right">Level Name </p>
+
+            </div>
+
+
+            <table class="table table-bordered table-responsive">
+                <tr>
+                    <td> Time </td>
+                    <td>Date</td>
+                    <td>Assigned To</td>
+                </tr>
+                <tbody>
+                    <tr>
+
+                        <td> @((@Req.Assigned_Date - @Req.Assigned_Date).TotalHours)</td>
+                        <td>@Req.Assigned_Date</td>
+                        <td>@Req.Employee.Emp_Full_Name</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="form-horizontal">
+                @foreach (var Detail in Req.Request_Details)
+                    {
+                    <div class="form-group">
+                        <label for="inputEmail" class="col-lg-2 control-label">@Detail.Application_Requirement.Column_Name_Value</label>
+                        <div class="col-lg-10">
+                            @if (Detail.Application_Requirement.Tools_Id == 3 || Detail.Application_Requirement.Tools_Id == 9)
+                            {
+                                <label class="form-control">@Detail.S_Date</label>
+                                }
+                                else
+                                {
+                                <label class="form-control">@Detail.S_Value</label>
+                                }
+
+                        </div>
+                    </div>
+
+
+
+
+
+
+
+                    }
+            </div>
+
+
+        </div>
+    }
+    </div>
+
