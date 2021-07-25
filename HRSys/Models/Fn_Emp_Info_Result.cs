@@ -42,7 +42,7 @@ namespace HRSys.Models
         public Nullable<int> EMPLOYMENT_STATUS_ID { get; set; }
         public Nullable<int> JOB_DESCRIPTION_ID { get; set; }
         public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
-        public Nullable<int> DEPT_ID { get; set; }
+        public Nullable<int> Department_Id { get; set; }
         public Nullable<int> DIVISIONID { get; set; }
         public string DEPT_NAME { get; set; }
         public string BLOODTYPE { get; set; }

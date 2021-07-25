@@ -17,13 +17,13 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public MINISTRYCARDTYPE()
         {
-            this.EMPINFOes = new HashSet<EMPINFO>();
+            this.Employes = new HashSet<Employe>();
         }
     
         public int MINISTRYCARDTYPE_Id { get; set; }
         public string MINISTRYCARDTYPE_Name { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<EMPINFO> EMPINFOes { get; set; }
+        public virtual ICollection<Employe> Employes { get; set; }
     }
 }

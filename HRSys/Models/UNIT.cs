@@ -27,7 +27,7 @@ namespace HRSys.Models
         public Nullable<int> UNIT_CRE_UID { get; set; }
         public Nullable<System.DateTime> UNIT_CRE_DATE { get; set; }
     
-        public virtual DEPARTMENT DEPARTMENT { get; set; }
+        public virtual Department Department { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<JOB_DESCRIPTION> JOB_DESCRIPTION { get; set; }
     }

@@ -50,7 +50,7 @@ namespace HRSys.Models
         public virtual DbSet<COURSE_NAME> COURSE_NAME { get; set; }
         public virtual DbSet<CURRENCY> CURRENCies { get; set; }
         public virtual DbSet<DEDUCTION_MAST> DEDUCTION_MAST { get; set; }
-        public virtual DbSet<DEPARTMENT> DEPARTMENTs { get; set; }
+        public virtual DbSet<Department> Departments { get; set; }
         public virtual DbSet<Department_Manager> Department_Manager { get; set; }
         public virtual DbSet<DIVISION> DIVISIONs { get; set; }
         public virtual DbSet<EMP_BANK_ACCOUNT> EMP_BANK_ACCOUNT { get; set; }
@@ -62,7 +62,7 @@ namespace HRSys.Models
         public virtual DbSet<Emp_Policy> Emp_Policy { get; set; }
         public virtual DbSet<EMP_RESIGNATION> EMP_RESIGNATION { get; set; }
         public virtual DbSet<EMP_SALARY_PROCESS> EMP_SALARY_PROCESS { get; set; }
-        public virtual DbSet<EMPINFO> EMPINFOes { get; set; }
+        public virtual DbSet<Employe> Employes { get; set; }
         public virtual DbSet<Employe_Info_Attach> Employe_Info_Attach { get; set; }
         public virtual DbSet<EMPLOYEMENT> EMPLOYEMENTs { get; set; }
         public virtual DbSet<EMPLOYMENT_HISTORY> EMPLOYMENT_HISTORY { get; set; }
@@ -103,9 +103,248 @@ namespace HRSys.Models
         public virtual DbSet<MINISTRYCARDTYPE> MINISTRYCARDTYPEs { get; set; }
         public virtual DbSet<Nationality1> Nationality1 { get; set; }
         public virtual DbSet<Religion1> Religions1 { get; set; }
+        public virtual DbSet<Request_Level_Assigned> Request_Level_Assigned { get; set; }
         public virtual DbSet<Section> Sections { get; set; }
         public virtual DbSet<Social_status> Social_status { get; set; }
         public virtual DbSet<Emp_DEDUCTION_Temp> Emp_DEDUCTION_Temp { get; set; }
+    
+        public virtual int Add_Request_Level(Nullable<int> application_Level_Id, Nullable<int> request_ID, Nullable<int> assigned_To_Emp_Id, Nullable<int> request_Details_Status_Id)
+        {
+            var application_Level_IdParameter = application_Level_Id.HasValue ?
+                new ObjectParameter("Application_Level_Id", application_Level_Id) :
+                new ObjectParameter("Application_Level_Id", typeof(int));
+    
+            var request_IDParameter = request_ID.HasValue ?
+                new ObjectParameter("Request_ID", request_ID) :
+                new ObjectParameter("Request_ID", typeof(int));
+    
+            var assigned_To_Emp_IdParameter = assigned_To_Emp_Id.HasValue ?
+                new ObjectParameter("Assigned_To_Emp_Id", assigned_To_Emp_Id) :
+                new ObjectParameter("Assigned_To_Emp_Id", typeof(int));
+    
+            var request_Details_Status_IdParameter = request_Details_Status_Id.HasValue ?
+                new ObjectParameter("Request_Details_Status_Id", request_Details_Status_Id) :
+                new ObjectParameter("Request_Details_Status_Id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Add_Request_Level", application_Level_IdParameter, request_IDParameter, assigned_To_Emp_IdParameter, request_Details_Status_IdParameter);
+        }
+    
+        [DbFunction("saudicor_HREntities", "Fu_Application_Requirement")]
+        public virtual IQueryable<Fu_Application_Requirement_Result> Fu_Application_Requirement()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fu_Application_Requirement_Result>("[saudicor_HREntities].[Fu_Application_Requirement]()");
+        }
+    
+        [DbFunction("saudicor_HREntities", "Fu_Employee_Managers")]
+        public virtual IQueryable<Fu_Employee_Managers_Result> Fu_Employee_Managers(Nullable<int> empID)
+        {
+            var empIDParameter = empID.HasValue ?
+                new ObjectParameter("EmpID", empID) :
+                new ObjectParameter("EmpID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fu_Employee_Managers_Result>("[saudicor_HREntities].[Fu_Employee_Managers](@EmpID)", empIDParameter);
+        }
+    
+        [DbFunction("saudicor_HREntities", "Fu_Get_Application_Level_Assigned")]
+        public virtual IQueryable<Fu_Get_Application_Level_Assigned_Result> Fu_Get_Application_Level_Assigned(Nullable<int> application_Level_Id)
+        {
+            var application_Level_IdParameter = application_Level_Id.HasValue ?
+                new ObjectParameter("Application_Level_Id", application_Level_Id) :
+                new ObjectParameter("Application_Level_Id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fu_Get_Application_Level_Assigned_Result>("[saudicor_HREntities].[Fu_Get_Application_Level_Assigned](@Application_Level_Id)", application_Level_IdParameter);
+        }
+    
+        [DbFunction("saudicor_HREntities", "Fu_Get_Applications")]
+        public virtual IQueryable<Fu_Get_Applications_Result> Fu_Get_Applications()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fu_Get_Applications_Result>("[saudicor_HREntities].[Fu_Get_Applications]()");
+        }
+    
+        [DbFunction("saudicor_HREntities", "Fu_Get_Assigned_Emp_And_Application_Level_Id")]
+        public virtual IQueryable<Fu_Get_Assigned_Emp_And_Application_Level_Id_Result> Fu_Get_Assigned_Emp_And_Application_Level_Id(Nullable<int> empId, Nullable<int> application_Level_Id)
+        {
+            var empIdParameter = empId.HasValue ?
+                new ObjectParameter("EmpId", empId) :
+                new ObjectParameter("EmpId", typeof(int));
+    
+            var application_Level_IdParameter = application_Level_Id.HasValue ?
+                new ObjectParameter("Application_Level_Id", application_Level_Id) :
+                new ObjectParameter("Application_Level_Id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fu_Get_Assigned_Emp_And_Application_Level_Id_Result>("[saudicor_HREntities].[Fu_Get_Assigned_Emp_And_Application_Level_Id](@EmpId, @Application_Level_Id)", empIdParameter, application_Level_IdParameter);
+        }
+    
+        [DbFunction("saudicor_HREntities", "Fu_level_Not_Assigned")]
+        public virtual IQueryable<Fu_level_Not_Assigned_Result> Fu_level_Not_Assigned(Nullable<int> application_Id)
+        {
+            var application_IdParameter = application_Id.HasValue ?
+                new ObjectParameter("Application_Id", application_Id) :
+                new ObjectParameter("Application_Id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fu_level_Not_Assigned_Result>("[saudicor_HREntities].[Fu_level_Not_Assigned](@Application_Id)", application_IdParameter);
+        }
+    
+        [DbFunction("saudicor_HREntities", "Fu_Next_Level")]
+        public virtual IQueryable<Fu_Next_Level_Result> Fu_Next_Level(Nullable<int> application_Id, Nullable<int> current_Index)
+        {
+            var application_IdParameter = application_Id.HasValue ?
+                new ObjectParameter("Application_Id", application_Id) :
+                new ObjectParameter("Application_Id", typeof(int));
+    
+            var current_IndexParameter = current_Index.HasValue ?
+                new ObjectParameter("Current_Index", current_Index) :
+                new ObjectParameter("Current_Index", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fu_Next_Level_Result>("[saudicor_HREntities].[Fu_Next_Level](@Application_Id, @Current_Index)", application_IdParameter, current_IndexParameter);
+        }
+    
+        public virtual int Pr_Add_New_Request(string appId, string empId)
+        {
+            var appIdParameter = appId != null ?
+                new ObjectParameter("appId", appId) :
+                new ObjectParameter("appId", typeof(string));
+    
+            var empIdParameter = empId != null ?
+                new ObjectParameter("EmpId", empId) :
+                new ObjectParameter("EmpId", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Add_New_Request", appIdParameter, empIdParameter);
+        }
+    
+        public virtual int Pr_Add_Request_Details(Nullable<int> application_Requirement_Id, Nullable<int> request_ID, Nullable<int> s_Application_Req_Details_Id, Nullable<int> s_Shared_Table_Id, string s_Shared_Table_Id_Value, string s_Value, Nullable<System.DateTime> s_Date, Nullable<int> request_Level_Id)
+        {
+            var application_Requirement_IdParameter = application_Requirement_Id.HasValue ?
+                new ObjectParameter("Application_Requirement_Id", application_Requirement_Id) :
+                new ObjectParameter("Application_Requirement_Id", typeof(int));
+    
+            var request_IDParameter = request_ID.HasValue ?
+                new ObjectParameter("Request_ID", request_ID) :
+                new ObjectParameter("Request_ID", typeof(int));
+    
+            var s_Application_Req_Details_IdParameter = s_Application_Req_Details_Id.HasValue ?
+                new ObjectParameter("S_Application_Req_Details_Id", s_Application_Req_Details_Id) :
+                new ObjectParameter("S_Application_Req_Details_Id", typeof(int));
+    
+            var s_Shared_Table_IdParameter = s_Shared_Table_Id.HasValue ?
+                new ObjectParameter("S_Shared_Table_Id", s_Shared_Table_Id) :
+                new ObjectParameter("S_Shared_Table_Id", typeof(int));
+    
+            var s_Shared_Table_Id_ValueParameter = s_Shared_Table_Id_Value != null ?
+                new ObjectParameter("S_Shared_Table_Id_Value", s_Shared_Table_Id_Value) :
+                new ObjectParameter("S_Shared_Table_Id_Value", typeof(string));
+    
+            var s_ValueParameter = s_Value != null ?
+                new ObjectParameter("S_Value", s_Value) :
+                new ObjectParameter("S_Value", typeof(string));
+    
+            var s_DateParameter = s_Date.HasValue ?
+                new ObjectParameter("S_Date", s_Date) :
+                new ObjectParameter("S_Date", typeof(System.DateTime));
+    
+            var request_Level_IdParameter = request_Level_Id.HasValue ?
+                new ObjectParameter("Request_Level_Id", request_Level_Id) :
+                new ObjectParameter("Request_Level_Id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Add_Request_Details", application_Requirement_IdParameter, request_IDParameter, s_Application_Req_Details_IdParameter, s_Shared_Table_IdParameter, s_Shared_Table_Id_ValueParameter, s_ValueParameter, s_DateParameter, request_Level_IdParameter);
+        }
+    
+        public virtual int Pr_Add_Request_Details_Attach(Nullable<int> request_ID, Nullable<int> application_Requirement_Id, string request_Details_Attach_Path, string request_Details_Attach_Name, Nullable<System.DateTime> cr_Date, Nullable<int> emp_Id, Nullable<int> request_Level_Id)
+        {
+            var request_IDParameter = request_ID.HasValue ?
+                new ObjectParameter("Request_ID", request_ID) :
+                new ObjectParameter("Request_ID", typeof(int));
+    
+            var application_Requirement_IdParameter = application_Requirement_Id.HasValue ?
+                new ObjectParameter("Application_Requirement_Id", application_Requirement_Id) :
+                new ObjectParameter("Application_Requirement_Id", typeof(int));
+    
+            var request_Details_Attach_PathParameter = request_Details_Attach_Path != null ?
+                new ObjectParameter("Request_Details_Attach_Path", request_Details_Attach_Path) :
+                new ObjectParameter("Request_Details_Attach_Path", typeof(string));
+    
+            var request_Details_Attach_NameParameter = request_Details_Attach_Name != null ?
+                new ObjectParameter("Request_Details_Attach_Name", request_Details_Attach_Name) :
+                new ObjectParameter("Request_Details_Attach_Name", typeof(string));
+    
+            var cr_DateParameter = cr_Date.HasValue ?
+                new ObjectParameter("Cr_Date", cr_Date) :
+                new ObjectParameter("Cr_Date", typeof(System.DateTime));
+    
+            var emp_IdParameter = emp_Id.HasValue ?
+                new ObjectParameter("Emp_Id", emp_Id) :
+                new ObjectParameter("Emp_Id", typeof(int));
+    
+            var request_Level_IdParameter = request_Level_Id.HasValue ?
+                new ObjectParameter("Request_Level_Id", request_Level_Id) :
+                new ObjectParameter("Request_Level_Id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Add_Request_Details_Attach", request_IDParameter, application_Requirement_IdParameter, request_Details_Attach_PathParameter, request_Details_Attach_NameParameter, cr_DateParameter, emp_IdParameter, request_Level_IdParameter);
+        }
+    
+        public virtual int Pr_Check_Manager_Available(Nullable<int> application_Level_Id, Nullable<int> empId)
+        {
+            var application_Level_IdParameter = application_Level_Id.HasValue ?
+                new ObjectParameter("Application_Level_Id", application_Level_Id) :
+                new ObjectParameter("Application_Level_Id", typeof(int));
+    
+            var empIdParameter = empId.HasValue ?
+                new ObjectParameter("EmpId", empId) :
+                new ObjectParameter("EmpId", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Check_Manager_Available", application_Level_IdParameter, empIdParameter);
+        }
+    
+        public virtual int Pr_Next_Level(Nullable<int> application_Id, Nullable<int> current_Index)
+        {
+            var application_IdParameter = application_Id.HasValue ?
+                new ObjectParameter("Application_Id", application_Id) :
+                new ObjectParameter("Application_Id", typeof(int));
+    
+            var current_IndexParameter = current_Index.HasValue ?
+                new ObjectParameter("Current_Index", current_Index) :
+                new ObjectParameter("Current_Index", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Next_Level", application_IdParameter, current_IndexParameter);
+        }
+    
+        public virtual int Pr_Request_Level_Process(Nullable<int> application_Id, Nullable<int> request_ID, Nullable<int> application_Level_Index, Nullable<int> application_Level_Id, Nullable<int> request_Details_Status_Id, Nullable<int> request_Level_Id, Nullable<int> empId)
+        {
+            var application_IdParameter = application_Id.HasValue ?
+                new ObjectParameter("Application_Id", application_Id) :
+                new ObjectParameter("Application_Id", typeof(int));
+    
+            var request_IDParameter = request_ID.HasValue ?
+                new ObjectParameter("Request_ID", request_ID) :
+                new ObjectParameter("Request_ID", typeof(int));
+    
+            var application_Level_IndexParameter = application_Level_Index.HasValue ?
+                new ObjectParameter("Application_Level_Index", application_Level_Index) :
+                new ObjectParameter("Application_Level_Index", typeof(int));
+    
+            var application_Level_IdParameter = application_Level_Id.HasValue ?
+                new ObjectParameter("Application_Level_Id", application_Level_Id) :
+                new ObjectParameter("Application_Level_Id", typeof(int));
+    
+            var request_Details_Status_IdParameter = request_Details_Status_Id.HasValue ?
+                new ObjectParameter("Request_Details_Status_Id", request_Details_Status_Id) :
+                new ObjectParameter("Request_Details_Status_Id", typeof(int));
+    
+            var request_Level_IdParameter = request_Level_Id.HasValue ?
+                new ObjectParameter("Request_Level_Id", request_Level_Id) :
+                new ObjectParameter("Request_Level_Id", typeof(int));
+    
+            var empIdParameter = empId.HasValue ?
+                new ObjectParameter("EmpId", empId) :
+                new ObjectParameter("EmpId", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Request_Level_Process", application_IdParameter, request_IDParameter, application_Level_IndexParameter, application_Level_IdParameter, request_Details_Status_IdParameter, request_Level_IdParameter, empIdParameter);
+        }
+    
+        public virtual ObjectResult<Pr_Shared_Tabel_Data_Result> Pr_Shared_Tabel_Data()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Shared_Tabel_Data_Result>("Pr_Shared_Tabel_Data");
+        }
     
         public virtual int sp_upgraddiagrams()
         {
@@ -136,6 +375,12 @@ namespace HRSys.Models
                 new ObjectParameter("DIVISIONID", typeof(int));
     
             return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fn_Get_Division_Employees_Result>("[saudicor_HREntities].[Fn_Get_Division_Employees](@DIVISIONID)", dIVISIONIDParameter);
+        }
+    
+        [DbFunction("saudicor_HREntities", "Fn_User_Info")]
+        public virtual IQueryable<Fn_User_Info_Result> Fn_User_Info()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fn_User_Info_Result>("[saudicor_HREntities].[Fn_User_Info]()");
         }
     
         public virtual ObjectResult<Pr_Add_Emp_DEDUCTION_Result> Pr_Add_Emp_DEDUCTION(Nullable<int> eMPID, Nullable<int> dEDUCTION_MAST_Id, string cR_USERID, Nullable<decimal> dED_AMOUNT)
@@ -213,7 +458,7 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Add_Leave_Result>("Pr_Add_Leave", lEAVE_TYPE_IDParameter, eMPIDParameter, sTART_DATEParameter, uSERIDParameter, lEAVE_DayesParameter, lEAVE_NoteParameter);
         }
     
-        public virtual ObjectResult<Pr_Add_Privilege_Master_Result> Pr_Add_Privilege_Master(Nullable<int> pRIVILEGE_ID, Nullable<int> eMPID, Nullable<decimal> privilege_AMOUNT, string userId)
+        public virtual ObjectResult<Pr_Add_Privilege_Master_Result> Pr_Add_Privilege_Master(Nullable<int> pRIVILEGE_ID, Nullable<int> eMPID, Nullable<decimal> privilege_AMOUNT, string userId, Nullable<System.DateTime> privilegForMonth, Nullable<int> privilegeopertaionType, string emp_Privilege_Temp_Note)
         {
             var pRIVILEGE_IDParameter = pRIVILEGE_ID.HasValue ?
                 new ObjectParameter("PRIVILEGE_ID", pRIVILEGE_ID) :
@@ -231,7 +476,19 @@ namespace HRSys.Models
                 new ObjectParameter("UserId", userId) :
                 new ObjectParameter("UserId", typeof(string));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Add_Privilege_Master_Result>("Pr_Add_Privilege_Master", pRIVILEGE_IDParameter, eMPIDParameter, privilege_AMOUNTParameter, userIdParameter);
+            var privilegForMonthParameter = privilegForMonth.HasValue ?
+                new ObjectParameter("privilegForMonth", privilegForMonth) :
+                new ObjectParameter("privilegForMonth", typeof(System.DateTime));
+    
+            var privilegeopertaionTypeParameter = privilegeopertaionType.HasValue ?
+                new ObjectParameter("privilegeopertaionType", privilegeopertaionType) :
+                new ObjectParameter("privilegeopertaionType", typeof(int));
+    
+            var emp_Privilege_Temp_NoteParameter = emp_Privilege_Temp_Note != null ?
+                new ObjectParameter("Emp_Privilege_Temp_Note", emp_Privilege_Temp_Note) :
+                new ObjectParameter("Emp_Privilege_Temp_Note", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Add_Privilege_Master_Result>("Pr_Add_Privilege_Master", pRIVILEGE_IDParameter, eMPIDParameter, privilege_AMOUNTParameter, userIdParameter, privilegForMonthParameter, privilegeopertaionTypeParameter, emp_Privilege_Temp_NoteParameter);
         }
     
         public virtual int Pr_Add_return(Nullable<int> lEAVE_PROCESS_ID, Nullable<System.DateTime> return_Date, string return_Note, string return_UserId)
@@ -444,79 +701,6 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Get_Employement_Result>("Pr_Get_Employement", eMPIDParameter);
         }
     
-        public virtual ObjectResult<Pr_Search_Emp_Result> Pr_Search_Emp(string name, string mINISTRYCARDNO, string eMPLOYEE_NO, Nullable<int> dEPT_ID, Nullable<int> jOB_DESCRIPTION_ID, Nullable<int> nationality_Id, Nullable<System.DateTime> fMINISTRYCARDNO_Expire, Nullable<System.DateTime> tMINISTRYCARDNO_Expire, Nullable<int> mINISTRYCARDTYPE_Id, string userId, Nullable<System.DateTime> fEMPLOYMENT_DATE, Nullable<System.DateTime> tEMPLOYMENT_DATE, Nullable<int> eMPID, Nullable<int> gENDER_ID, Nullable<int> cOMPID, Nullable<int> dIVISIONID, Nullable<int> eMPSTATUSID)
-        {
-            var nameParameter = name != null ?
-                new ObjectParameter("Name", name) :
-                new ObjectParameter("Name", typeof(string));
-    
-            var mINISTRYCARDNOParameter = mINISTRYCARDNO != null ?
-                new ObjectParameter("MINISTRYCARDNO", mINISTRYCARDNO) :
-                new ObjectParameter("MINISTRYCARDNO", typeof(string));
-    
-            var eMPLOYEE_NOParameter = eMPLOYEE_NO != null ?
-                new ObjectParameter("EMPLOYEE_NO", eMPLOYEE_NO) :
-                new ObjectParameter("EMPLOYEE_NO", typeof(string));
-    
-            var dEPT_IDParameter = dEPT_ID.HasValue ?
-                new ObjectParameter("DEPT_ID", dEPT_ID) :
-                new ObjectParameter("DEPT_ID", typeof(int));
-    
-            var jOB_DESCRIPTION_IDParameter = jOB_DESCRIPTION_ID.HasValue ?
-                new ObjectParameter("JOB_DESCRIPTION_ID", jOB_DESCRIPTION_ID) :
-                new ObjectParameter("JOB_DESCRIPTION_ID", typeof(int));
-    
-            var nationality_IdParameter = nationality_Id.HasValue ?
-                new ObjectParameter("Nationality_Id", nationality_Id) :
-                new ObjectParameter("Nationality_Id", typeof(int));
-    
-            var fMINISTRYCARDNO_ExpireParameter = fMINISTRYCARDNO_Expire.HasValue ?
-                new ObjectParameter("FMINISTRYCARDNO_Expire", fMINISTRYCARDNO_Expire) :
-                new ObjectParameter("FMINISTRYCARDNO_Expire", typeof(System.DateTime));
-    
-            var tMINISTRYCARDNO_ExpireParameter = tMINISTRYCARDNO_Expire.HasValue ?
-                new ObjectParameter("TMINISTRYCARDNO_Expire", tMINISTRYCARDNO_Expire) :
-                new ObjectParameter("TMINISTRYCARDNO_Expire", typeof(System.DateTime));
-    
-            var mINISTRYCARDTYPE_IdParameter = mINISTRYCARDTYPE_Id.HasValue ?
-                new ObjectParameter("MINISTRYCARDTYPE_Id", mINISTRYCARDTYPE_Id) :
-                new ObjectParameter("MINISTRYCARDTYPE_Id", typeof(int));
-    
-            var userIdParameter = userId != null ?
-                new ObjectParameter("UserId", userId) :
-                new ObjectParameter("UserId", typeof(string));
-    
-            var fEMPLOYMENT_DATEParameter = fEMPLOYMENT_DATE.HasValue ?
-                new ObjectParameter("FEMPLOYMENT_DATE", fEMPLOYMENT_DATE) :
-                new ObjectParameter("FEMPLOYMENT_DATE", typeof(System.DateTime));
-    
-            var tEMPLOYMENT_DATEParameter = tEMPLOYMENT_DATE.HasValue ?
-                new ObjectParameter("TEMPLOYMENT_DATE", tEMPLOYMENT_DATE) :
-                new ObjectParameter("TEMPLOYMENT_DATE", typeof(System.DateTime));
-    
-            var eMPIDParameter = eMPID.HasValue ?
-                new ObjectParameter("EMPID", eMPID) :
-                new ObjectParameter("EMPID", typeof(int));
-    
-            var gENDER_IDParameter = gENDER_ID.HasValue ?
-                new ObjectParameter("GENDER_ID", gENDER_ID) :
-                new ObjectParameter("GENDER_ID", typeof(int));
-    
-            var cOMPIDParameter = cOMPID.HasValue ?
-                new ObjectParameter("COMPID", cOMPID) :
-                new ObjectParameter("COMPID", typeof(int));
-    
-            var dIVISIONIDParameter = dIVISIONID.HasValue ?
-                new ObjectParameter("DIVISIONID", dIVISIONID) :
-                new ObjectParameter("DIVISIONID", typeof(int));
-    
-            var eMPSTATUSIDParameter = eMPSTATUSID.HasValue ?
-                new ObjectParameter("EMPSTATUSID", eMPSTATUSID) :
-                new ObjectParameter("EMPSTATUSID", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Search_Emp_Result>("Pr_Search_Emp", nameParameter, mINISTRYCARDNOParameter, eMPLOYEE_NOParameter, dEPT_IDParameter, jOB_DESCRIPTION_IDParameter, nationality_IdParameter, fMINISTRYCARDNO_ExpireParameter, tMINISTRYCARDNO_ExpireParameter, mINISTRYCARDTYPE_IdParameter, userIdParameter, fEMPLOYMENT_DATEParameter, tEMPLOYMENT_DATEParameter, eMPIDParameter, gENDER_IDParameter, cOMPIDParameter, dIVISIONIDParameter, eMPSTATUSIDParameter);
-        }
-    
         public virtual ObjectResult<Pr_Get_LEAVE_worthy_Result> Pr_Get_LEAVE_worthy(string name, string mINISTRYCARDNO, string eMPLOYEE_NO, Nullable<int> dEPT_ID, Nullable<int> jOB_DESCRIPTION_ID, Nullable<int> nationality_Id, Nullable<System.DateTime> fMINISTRYCARDNO_Expire, Nullable<System.DateTime> tMINISTRYCARDNO_Expire, Nullable<int> mINISTRYCARDTYPE_Id, string userId, Nullable<System.DateTime> fEMPLOYMENT_DATE, Nullable<System.DateTime> tEMPLOYMENT_DATE, Nullable<int> eMPID, Nullable<int> gENDER_ID, Nullable<int> cOMPID, Nullable<int> dIVISIONID, Nullable<int> eMPSTATUSID)
         {
             var nameParameter = name != null ?
@@ -590,238 +774,77 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Get_LEAVE_worthy_Result>("Pr_Get_LEAVE_worthy", nameParameter, mINISTRYCARDNOParameter, eMPLOYEE_NOParameter, dEPT_IDParameter, jOB_DESCRIPTION_IDParameter, nationality_IdParameter, fMINISTRYCARDNO_ExpireParameter, tMINISTRYCARDNO_ExpireParameter, mINISTRYCARDTYPE_IdParameter, userIdParameter, fEMPLOYMENT_DATEParameter, tEMPLOYMENT_DATEParameter, eMPIDParameter, gENDER_IDParameter, cOMPIDParameter, dIVISIONIDParameter, eMPSTATUSIDParameter);
         }
     
-        public virtual int Add_Request_Level(Nullable<int> application_Level_Id, Nullable<int> request_ID, Nullable<int> assigned_To_Emp_Id, Nullable<int> request_Details_Status_Id)
+        public virtual ObjectResult<Pr_Search_Emp_Result> Pr_Search_Emp(string name, string mINISTRYCARDNO, string eMPLOYEE_NO, Nullable<int> dEPT_ID, Nullable<int> jOB_DESCRIPTION_ID, Nullable<int> nationality_Id, Nullable<System.DateTime> fMINISTRYCARDNO_Expire, Nullable<System.DateTime> tMINISTRYCARDNO_Expire, Nullable<int> mINISTRYCARDTYPE_Id, string userId, Nullable<System.DateTime> fEMPLOYMENT_DATE, Nullable<System.DateTime> tEMPLOYMENT_DATE, Nullable<int> eMPID, Nullable<int> gENDER_ID, Nullable<int> cOMPID, Nullable<int> dIVISIONID, Nullable<int> eMPSTATUSID)
         {
-            var application_Level_IdParameter = application_Level_Id.HasValue ?
-                new ObjectParameter("Application_Level_Id", application_Level_Id) :
-                new ObjectParameter("Application_Level_Id", typeof(int));
+            var nameParameter = name != null ?
+                new ObjectParameter("Name", name) :
+                new ObjectParameter("Name", typeof(string));
     
-            var request_IDParameter = request_ID.HasValue ?
-                new ObjectParameter("Request_ID", request_ID) :
-                new ObjectParameter("Request_ID", typeof(int));
+            var mINISTRYCARDNOParameter = mINISTRYCARDNO != null ?
+                new ObjectParameter("MINISTRYCARDNO", mINISTRYCARDNO) :
+                new ObjectParameter("MINISTRYCARDNO", typeof(string));
     
-            var assigned_To_Emp_IdParameter = assigned_To_Emp_Id.HasValue ?
-                new ObjectParameter("Assigned_To_Emp_Id", assigned_To_Emp_Id) :
-                new ObjectParameter("Assigned_To_Emp_Id", typeof(int));
+            var eMPLOYEE_NOParameter = eMPLOYEE_NO != null ?
+                new ObjectParameter("EMPLOYEE_NO", eMPLOYEE_NO) :
+                new ObjectParameter("EMPLOYEE_NO", typeof(string));
     
-            var request_Details_Status_IdParameter = request_Details_Status_Id.HasValue ?
-                new ObjectParameter("Request_Details_Status_Id", request_Details_Status_Id) :
-                new ObjectParameter("Request_Details_Status_Id", typeof(int));
+            var dEPT_IDParameter = dEPT_ID.HasValue ?
+                new ObjectParameter("DEPT_ID", dEPT_ID) :
+                new ObjectParameter("DEPT_ID", typeof(int));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Add_Request_Level", application_Level_IdParameter, request_IDParameter, assigned_To_Emp_IdParameter, request_Details_Status_IdParameter);
-        }
+            var jOB_DESCRIPTION_IDParameter = jOB_DESCRIPTION_ID.HasValue ?
+                new ObjectParameter("JOB_DESCRIPTION_ID", jOB_DESCRIPTION_ID) :
+                new ObjectParameter("JOB_DESCRIPTION_ID", typeof(int));
     
-        public virtual int Pr_Add_New_Request(string appId, string empId)
-        {
-            var appIdParameter = appId != null ?
-                new ObjectParameter("appId", appId) :
-                new ObjectParameter("appId", typeof(string));
+            var nationality_IdParameter = nationality_Id.HasValue ?
+                new ObjectParameter("Nationality_Id", nationality_Id) :
+                new ObjectParameter("Nationality_Id", typeof(int));
     
-            var empIdParameter = empId != null ?
-                new ObjectParameter("EmpId", empId) :
-                new ObjectParameter("EmpId", typeof(string));
+            var fMINISTRYCARDNO_ExpireParameter = fMINISTRYCARDNO_Expire.HasValue ?
+                new ObjectParameter("FMINISTRYCARDNO_Expire", fMINISTRYCARDNO_Expire) :
+                new ObjectParameter("FMINISTRYCARDNO_Expire", typeof(System.DateTime));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Add_New_Request", appIdParameter, empIdParameter);
-        }
+            var tMINISTRYCARDNO_ExpireParameter = tMINISTRYCARDNO_Expire.HasValue ?
+                new ObjectParameter("TMINISTRYCARDNO_Expire", tMINISTRYCARDNO_Expire) :
+                new ObjectParameter("TMINISTRYCARDNO_Expire", typeof(System.DateTime));
     
-        public virtual int Pr_Add_Request_Details(Nullable<int> application_Requirement_Id, Nullable<int> request_ID, Nullable<int> s_Application_Req_Details_Id, Nullable<int> s_Shared_Table_Id, string s_Shared_Table_Id_Value, string s_Value, Nullable<System.DateTime> s_Date, Nullable<int> request_Level_Id)
-        {
-            var application_Requirement_IdParameter = application_Requirement_Id.HasValue ?
-                new ObjectParameter("Application_Requirement_Id", application_Requirement_Id) :
-                new ObjectParameter("Application_Requirement_Id", typeof(int));
+            var mINISTRYCARDTYPE_IdParameter = mINISTRYCARDTYPE_Id.HasValue ?
+                new ObjectParameter("MINISTRYCARDTYPE_Id", mINISTRYCARDTYPE_Id) :
+                new ObjectParameter("MINISTRYCARDTYPE_Id", typeof(int));
     
-            var request_IDParameter = request_ID.HasValue ?
-                new ObjectParameter("Request_ID", request_ID) :
-                new ObjectParameter("Request_ID", typeof(int));
+            var userIdParameter = userId != null ?
+                new ObjectParameter("UserId", userId) :
+                new ObjectParameter("UserId", typeof(string));
     
-            var s_Application_Req_Details_IdParameter = s_Application_Req_Details_Id.HasValue ?
-                new ObjectParameter("S_Application_Req_Details_Id", s_Application_Req_Details_Id) :
-                new ObjectParameter("S_Application_Req_Details_Id", typeof(int));
+            var fEMPLOYMENT_DATEParameter = fEMPLOYMENT_DATE.HasValue ?
+                new ObjectParameter("FEMPLOYMENT_DATE", fEMPLOYMENT_DATE) :
+                new ObjectParameter("FEMPLOYMENT_DATE", typeof(System.DateTime));
     
-            var s_Shared_Table_IdParameter = s_Shared_Table_Id.HasValue ?
-                new ObjectParameter("S_Shared_Table_Id", s_Shared_Table_Id) :
-                new ObjectParameter("S_Shared_Table_Id", typeof(int));
+            var tEMPLOYMENT_DATEParameter = tEMPLOYMENT_DATE.HasValue ?
+                new ObjectParameter("TEMPLOYMENT_DATE", tEMPLOYMENT_DATE) :
+                new ObjectParameter("TEMPLOYMENT_DATE", typeof(System.DateTime));
     
-            var s_Shared_Table_Id_ValueParameter = s_Shared_Table_Id_Value != null ?
-                new ObjectParameter("S_Shared_Table_Id_Value", s_Shared_Table_Id_Value) :
-                new ObjectParameter("S_Shared_Table_Id_Value", typeof(string));
+            var eMPIDParameter = eMPID.HasValue ?
+                new ObjectParameter("EMPID", eMPID) :
+                new ObjectParameter("EMPID", typeof(int));
     
-            var s_ValueParameter = s_Value != null ?
-                new ObjectParameter("S_Value", s_Value) :
-                new ObjectParameter("S_Value", typeof(string));
+            var gENDER_IDParameter = gENDER_ID.HasValue ?
+                new ObjectParameter("GENDER_ID", gENDER_ID) :
+                new ObjectParameter("GENDER_ID", typeof(int));
     
-            var s_DateParameter = s_Date.HasValue ?
-                new ObjectParameter("S_Date", s_Date) :
-                new ObjectParameter("S_Date", typeof(System.DateTime));
+            var cOMPIDParameter = cOMPID.HasValue ?
+                new ObjectParameter("COMPID", cOMPID) :
+                new ObjectParameter("COMPID", typeof(int));
     
-            var request_Level_IdParameter = request_Level_Id.HasValue ?
-                new ObjectParameter("Request_Level_Id", request_Level_Id) :
-                new ObjectParameter("Request_Level_Id", typeof(int));
+            var dIVISIONIDParameter = dIVISIONID.HasValue ?
+                new ObjectParameter("DIVISIONID", dIVISIONID) :
+                new ObjectParameter("DIVISIONID", typeof(int));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Add_Request_Details", application_Requirement_IdParameter, request_IDParameter, s_Application_Req_Details_IdParameter, s_Shared_Table_IdParameter, s_Shared_Table_Id_ValueParameter, s_ValueParameter, s_DateParameter, request_Level_IdParameter);
-        }
+            var eMPSTATUSIDParameter = eMPSTATUSID.HasValue ?
+                new ObjectParameter("EMPSTATUSID", eMPSTATUSID) :
+                new ObjectParameter("EMPSTATUSID", typeof(int));
     
-        public virtual int Pr_Add_Request_Details_Attach(Nullable<int> request_ID, Nullable<int> application_Requirement_Id, string request_Details_Attach_Path, string request_Details_Attach_Name, Nullable<System.DateTime> cr_Date, Nullable<int> emp_Id, Nullable<int> request_Level_Id)
-        {
-            var request_IDParameter = request_ID.HasValue ?
-                new ObjectParameter("Request_ID", request_ID) :
-                new ObjectParameter("Request_ID", typeof(int));
-    
-            var application_Requirement_IdParameter = application_Requirement_Id.HasValue ?
-                new ObjectParameter("Application_Requirement_Id", application_Requirement_Id) :
-                new ObjectParameter("Application_Requirement_Id", typeof(int));
-    
-            var request_Details_Attach_PathParameter = request_Details_Attach_Path != null ?
-                new ObjectParameter("Request_Details_Attach_Path", request_Details_Attach_Path) :
-                new ObjectParameter("Request_Details_Attach_Path", typeof(string));
-    
-            var request_Details_Attach_NameParameter = request_Details_Attach_Name != null ?
-                new ObjectParameter("Request_Details_Attach_Name", request_Details_Attach_Name) :
-                new ObjectParameter("Request_Details_Attach_Name", typeof(string));
-    
-            var cr_DateParameter = cr_Date.HasValue ?
-                new ObjectParameter("Cr_Date", cr_Date) :
-                new ObjectParameter("Cr_Date", typeof(System.DateTime));
-    
-            var emp_IdParameter = emp_Id.HasValue ?
-                new ObjectParameter("Emp_Id", emp_Id) :
-                new ObjectParameter("Emp_Id", typeof(int));
-    
-            var request_Level_IdParameter = request_Level_Id.HasValue ?
-                new ObjectParameter("Request_Level_Id", request_Level_Id) :
-                new ObjectParameter("Request_Level_Id", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Add_Request_Details_Attach", request_IDParameter, application_Requirement_IdParameter, request_Details_Attach_PathParameter, request_Details_Attach_NameParameter, cr_DateParameter, emp_IdParameter, request_Level_IdParameter);
-        }
-    
-        public virtual int Pr_Check_Manager_Available(Nullable<int> application_Level_Id, Nullable<int> empId)
-        {
-            var application_Level_IdParameter = application_Level_Id.HasValue ?
-                new ObjectParameter("Application_Level_Id", application_Level_Id) :
-                new ObjectParameter("Application_Level_Id", typeof(int));
-    
-            var empIdParameter = empId.HasValue ?
-                new ObjectParameter("EmpId", empId) :
-                new ObjectParameter("EmpId", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Check_Manager_Available", application_Level_IdParameter, empIdParameter);
-        }
-    
-        public virtual int Pr_Next_Level(Nullable<int> application_Id, Nullable<int> current_Index)
-        {
-            var application_IdParameter = application_Id.HasValue ?
-                new ObjectParameter("Application_Id", application_Id) :
-                new ObjectParameter("Application_Id", typeof(int));
-    
-            var current_IndexParameter = current_Index.HasValue ?
-                new ObjectParameter("Current_Index", current_Index) :
-                new ObjectParameter("Current_Index", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Next_Level", application_IdParameter, current_IndexParameter);
-        }
-    
-        public virtual int Pr_Request_Level_Process(Nullable<int> application_Id, Nullable<int> request_ID, Nullable<int> application_Level_Index, Nullable<int> application_Level_Id, Nullable<int> request_Details_Status_Id, Nullable<int> request_Level_Id, Nullable<int> empId)
-        {
-            var application_IdParameter = application_Id.HasValue ?
-                new ObjectParameter("Application_Id", application_Id) :
-                new ObjectParameter("Application_Id", typeof(int));
-    
-            var request_IDParameter = request_ID.HasValue ?
-                new ObjectParameter("Request_ID", request_ID) :
-                new ObjectParameter("Request_ID", typeof(int));
-    
-            var application_Level_IndexParameter = application_Level_Index.HasValue ?
-                new ObjectParameter("Application_Level_Index", application_Level_Index) :
-                new ObjectParameter("Application_Level_Index", typeof(int));
-    
-            var application_Level_IdParameter = application_Level_Id.HasValue ?
-                new ObjectParameter("Application_Level_Id", application_Level_Id) :
-                new ObjectParameter("Application_Level_Id", typeof(int));
-    
-            var request_Details_Status_IdParameter = request_Details_Status_Id.HasValue ?
-                new ObjectParameter("Request_Details_Status_Id", request_Details_Status_Id) :
-                new ObjectParameter("Request_Details_Status_Id", typeof(int));
-    
-            var request_Level_IdParameter = request_Level_Id.HasValue ?
-                new ObjectParameter("Request_Level_Id", request_Level_Id) :
-                new ObjectParameter("Request_Level_Id", typeof(int));
-    
-            var empIdParameter = empId.HasValue ?
-                new ObjectParameter("EmpId", empId) :
-                new ObjectParameter("EmpId", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Request_Level_Process", application_IdParameter, request_IDParameter, application_Level_IndexParameter, application_Level_IdParameter, request_Details_Status_IdParameter, request_Level_IdParameter, empIdParameter);
-        }
-    
-        public virtual ObjectResult<Pr_Shared_Tabel_Data_Result> Pr_Shared_Tabel_Data()
-        {
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Shared_Tabel_Data_Result>("Pr_Shared_Tabel_Data");
-        }
-    
-        [DbFunction("saudicor_HREntities", "Fu_Application_Requirement")]
-        public virtual IQueryable<Fu_Application_Requirement_Result> Fu_Application_Requirement()
-        {
-            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fu_Application_Requirement_Result>("[saudicor_HREntities].[Fu_Application_Requirement]()");
-        }
-    
-        [DbFunction("saudicor_HREntities", "Fu_Employee_Managers")]
-        public virtual IQueryable<Fu_Employee_Managers_Result> Fu_Employee_Managers(Nullable<int> empID)
-        {
-            var empIDParameter = empID.HasValue ?
-                new ObjectParameter("EmpID", empID) :
-                new ObjectParameter("EmpID", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fu_Employee_Managers_Result>("[saudicor_HREntities].[Fu_Employee_Managers](@EmpID)", empIDParameter);
-        }
-    
-        [DbFunction("saudicor_HREntities", "Fu_Get_Application_Level_Assigned")]
-        public virtual IQueryable<Fu_Get_Application_Level_Assigned_Result> Fu_Get_Application_Level_Assigned()
-        {
-            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fu_Get_Application_Level_Assigned_Result>("[saudicor_HREntities].[Fu_Get_Application_Level_Assigned]()");
-        }
-    
-        [DbFunction("saudicor_HREntities", "Fu_Get_Applications")]
-        public virtual IQueryable<Fu_Get_Applications_Result> Fu_Get_Applications()
-        {
-            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fu_Get_Applications_Result>("[saudicor_HREntities].[Fu_Get_Applications]()");
-        }
-    
-        [DbFunction("saudicor_HREntities", "Fu_Get_Assigned_Emp_And_Application_Level_Id")]
-        public virtual IQueryable<Fu_Get_Assigned_Emp_And_Application_Level_Id_Result> Fu_Get_Assigned_Emp_And_Application_Level_Id(Nullable<int> empId, Nullable<int> application_Level_Id)
-        {
-            var empIdParameter = empId.HasValue ?
-                new ObjectParameter("EmpId", empId) :
-                new ObjectParameter("EmpId", typeof(int));
-    
-            var application_Level_IdParameter = application_Level_Id.HasValue ?
-                new ObjectParameter("Application_Level_Id", application_Level_Id) :
-                new ObjectParameter("Application_Level_Id", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fu_Get_Assigned_Emp_And_Application_Level_Id_Result>("[saudicor_HREntities].[Fu_Get_Assigned_Emp_And_Application_Level_Id](@EmpId, @Application_Level_Id)", empIdParameter, application_Level_IdParameter);
-        }
-    
-        [DbFunction("saudicor_HREntities", "Fu_level_Not_Assigned")]
-        public virtual IQueryable<Fu_level_Not_Assigned_Result> Fu_level_Not_Assigned(Nullable<int> application_Id)
-        {
-            var application_IdParameter = application_Id.HasValue ?
-                new ObjectParameter("Application_Id", application_Id) :
-                new ObjectParameter("Application_Id", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fu_level_Not_Assigned_Result>("[saudicor_HREntities].[Fu_level_Not_Assigned](@Application_Id)", application_IdParameter);
-        }
-    
-        [DbFunction("saudicor_HREntities", "Fu_Next_Level")]
-        public virtual IQueryable<Fu_Next_Level_Result> Fu_Next_Level(Nullable<int> application_Id, Nullable<int> current_Index)
-        {
-            var application_IdParameter = application_Id.HasValue ?
-                new ObjectParameter("Application_Id", application_Id) :
-                new ObjectParameter("Application_Id", typeof(int));
-    
-            var current_IndexParameter = current_Index.HasValue ?
-                new ObjectParameter("Current_Index", current_Index) :
-                new ObjectParameter("Current_Index", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fu_Next_Level_Result>("[saudicor_HREntities].[Fu_Next_Level](@Application_Id, @Current_Index)", application_IdParameter, current_IndexParameter);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Search_Emp_Result>("Pr_Search_Emp", nameParameter, mINISTRYCARDNOParameter, eMPLOYEE_NOParameter, dEPT_IDParameter, jOB_DESCRIPTION_IDParameter, nationality_IdParameter, fMINISTRYCARDNO_ExpireParameter, tMINISTRYCARDNO_ExpireParameter, mINISTRYCARDTYPE_IdParameter, userIdParameter, fEMPLOYMENT_DATEParameter, tEMPLOYMENT_DATEParameter, eMPIDParameter, gENDER_IDParameter, cOMPIDParameter, dIVISIONIDParameter, eMPSTATUSIDParameter);
         }
     }
 }

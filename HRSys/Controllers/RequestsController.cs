@@ -1,6 +1,5 @@
 ﻿
 
-using HRSys.Models;
 using Microsoft.AspNet.Identity;
 using MVCEncrypt;
 using System;
@@ -17,19 +16,19 @@ using System.Security.Cryptography;
 using System.Web;
 using System.Web.Mvc;
 
+using HRSys.Models;
 
-
-namespace HRSys.Controllers
+namespace WorkFlow.Controllers
 {
    [Authorize]
         
     public class RequestsController : Controller
     {
-
+       
         private saudicor_HREntities db = new saudicor_HREntities();
 
         //  public SqlConnection myConnection = new SqlConnection("Data Source=.;Initial Catalog=WorkFlow;User ID=test;Password=123;");
-
+     
 
 
         public class FormPost
@@ -124,9 +123,12 @@ namespace HRSys.Controllers
         // GET: Requests
         public ActionResult My_Request()
         {
-           
-                int EmpId = int.Parse(User.Identity.GetUserId());
-                var requests = db.Requests.Include(r => r.Request_Status).Include(r => r.EMPINFO).Include(r => r.Application).Where(x=>x.Assigned_From_Emp_Id== EmpId && x.Is_End==false);
+            int UserId =      int.Parse( User.Identity.GetUserId());
+
+            int EmpId = UserId;
+
+                ///policy.GetUser().UserId;
+            var requests = db.Requests.Include(r => r.Request_Status).Include(r => r.Employe).Include(r => r.Application).Where(x=>x.Assigned_From_Emp_Id== EmpId && x.Is_End==false);
                 return View(requests.ToList());
           
         }
@@ -135,7 +137,7 @@ namespace HRSys.Controllers
         public ActionResult New_Request()
         {
            
-                ViewBag.Department_Id = new SelectList(db.DEPARTMENTs, "DEPT_ID", "DEPT_NAME");
+                ViewBag.Department_Id = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng");
                 return View();
           
         }
@@ -168,8 +170,9 @@ namespace HRSys.Controllers
            
 
                 var appId = int.Parse(Session["appId"].ToString());
-                var EmpId = int.Parse(User.Identity.GetUserId());
-                var Emp_Full_Name = Session["Emp_Full_Name"].ToString();
+            int UserId =      int.Parse( User.Identity.GetUserId());
+            var EmpId = UserId;
+            var Emp_Full_Name = User.GetFullName();
                 var modelData = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == appId);
                 var model = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == appId)
                        .Select(x => new Application_Requirement
@@ -202,10 +205,11 @@ namespace HRSys.Controllers
         [HttpPost]
         public ActionResult RequestForm( List<FormPost>  collection)
         {
+           
 
             var appId = int.Parse(Session["appId"].ToString());
-            var EmpId = int.Parse(User.Identity.GetUserId());
-            var Emp_Full_Name = Session["Emp_Full_Name"].ToString();
+            var EmpId =      int.Parse( User.Identity.GetUserId());
+            var Emp_Full_Name = User.GetFullName();
             var modelData = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == appId);
             var model = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == appId)
                    .Select(x => new Application_Requirement
@@ -241,7 +245,7 @@ namespace HRSys.Controllers
 
 
                 int ApplicationId = int.Parse(Session["appId"].ToString());
-                int EmployeId = int.Parse(User.Identity.GetUserId());
+                int EmployeId =      int.Parse( User.Identity.GetUserId());
        
 
 
@@ -389,8 +393,7 @@ namespace HRSys.Controllers
         public ActionResult Create()
         {
             ViewBag.Request_Status_Id = new SelectList(db.Request_Status, "Request_Status_Id", "Request_Status_Eng");
-            ViewBag.Assigned_To_Emp_Id = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME");
-       
+            ViewBag.Assigned_From_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
             ViewBag.Application_Id = new SelectList(db.Applications, "Application_Id", "Application_Name_Eng");
             return View();
         }
@@ -412,9 +415,8 @@ namespace HRSys.Controllers
                 }
 
                 ViewBag.Request_Status_Id = new SelectList(db.Request_Status, "Request_Status_Id", "Request_Status_Eng", request.Request_Status_Id);
-                ViewBag.Assigned_From_Emp_Id = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", request.Assigned_From_Emp_Id);
-
-            ViewBag.Application_Id = new SelectList(db.Applications, "Application_Id", "Application_Name_Eng", request.Application_Id);
+                ViewBag.Assigned_From_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME", request.Assigned_From_Emp_Id);
+                ViewBag.Application_Id = new SelectList(db.Applications, "Application_Id", "Application_Name_Eng", request.Application_Id);
                 return View(request);
             
          
@@ -433,8 +435,8 @@ namespace HRSys.Controllers
                     return HttpNotFound();
                 }
                 ViewBag.Request_Status_Id = new SelectList(db.Request_Status, "Request_Status_Id", "Request_Status_Eng", request.Request_Status_Id);
-            ViewBag.Assigned_From_Emp_Id = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", request.Assigned_From_Emp_Id);
-            ViewBag.Application_Id = new SelectList(db.Applications, "Application_Id", "Application_Name_Eng", request.Application_Id);
+                ViewBag.Assigned_From_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME", request.Assigned_From_Emp_Id);
+                ViewBag.Application_Id = new SelectList(db.Applications, "Application_Id", "Application_Name_Eng", request.Application_Id);
                 return View(request);
            
         }
@@ -453,7 +455,7 @@ namespace HRSys.Controllers
                 return RedirectToAction("Index");
             }
             ViewBag.Request_Status_Id = new SelectList(db.Request_Status, "Request_Status_Id", "Request_Status_Eng", request.Request_Status_Id);
-            ViewBag.Assigned_From_Emp_Id = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", request.Assigned_From_Emp_Id);
+            ViewBag.Assigned_From_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME", request.Assigned_From_Emp_Id);
             ViewBag.Application_Id = new SelectList(db.Applications, "Application_Id", "Application_Name_Eng", request.Application_Id);
             return View(request);
         }
@@ -504,7 +506,7 @@ namespace HRSys.Controllers
 
 
                 int ApplicationId = int.Parse(Session["appId"].ToString());
-                int EmployeId = int.Parse(User.Identity.GetUserId());
+                int EmployeId =      int.Parse( User.Identity.GetUserId());
                 //var returnCode = new SqlParameter();
                 //returnCode.ParameterName = "@ReturnCode";
                 //returnCode.SqlDbType = SqlDbType.Int;
@@ -639,23 +641,23 @@ namespace HRSys.Controllers
         [MVCDecryptFilter(secret = "mySecret")]
         public ActionResult My_Request_Details(int AppId)
         {
-            var request_Level = db.Request_Level.Where(x => x.Request_ID == AppId).Include(r => r.Application_Levels).Include(r => r.EMPINFO).Include(r => r.EMPINFO1).Include(r => r.Request);
+            var request_Level = db.Request_Level.Where(x => x.Request_ID == AppId).Include(r => r.Application_Levels).Include(r => r.Employe).Include(r => r.Employe1).Include(r => r.Request);
             return View(request_Level.ToList());
         }
         public ActionResult My_Inbox()
         {
-           
-                int EmpId = int.Parse(User.Identity.GetUserId());
-             // var  requests = db.Fu_User_Inbox(EmpId);
-                return View();
-          
+
+            //  int EmpId =      int.Parse( User.Identity.GetUserId());
+            //var  requests = db.Fu_User_Inbox(EmpId);
+            //  return View(requests);
+            return View();
         }
         [MVCDecryptFilter(secret = "mySecret")]
         public ActionResult Request_Process(int ReqLevel ,int Request_ID)
         {
 
      
-                var Request_Level_View = db.Request_Level.Where(x => x.Request_ID == Request_ID).Include(r => r.Application_Levels).Include(r => r.EMPINFO).Include(r => r.EMPINFO1).Include(r => r.Request);
+                var Request_Level_View = db.Request_Level.Where(x => x.Request_ID == Request_ID).Include(r => r.Application_Levels).Include(r => r.Employe).Include(r => r.Employe1).Include(r => r.Request);
                 var Application_Level_Id = Request_Level_View.First().Application_Level_Id;
                 var ActionR = db.Application_Levels.Where(x => x.Application_Level_Id == Application_Level_Id);
                 ViewBag.ActionR = ActionR;
@@ -732,7 +734,7 @@ namespace HRSys.Controllers
                                     var path = Path.Combine(Server.MapPath("~/Files"), FileName);
                                     file.SaveAs(path);
                                     db.Pr_Add_Request_Details_Attach(x.RequestID, Application_Requirement_Id, FileName, file.FileName, System.DateTime.Now, x.EmployeId, x.Request_Level_Id);
-
+                                db.SaveChanges();
 
                                 }
                             }

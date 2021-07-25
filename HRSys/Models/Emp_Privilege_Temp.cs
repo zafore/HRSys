@@ -27,7 +27,7 @@ namespace HRSys.Models
         public string Emp_Privilege_Temp_Note { get; set; }
     
         public virtual AspNetUser AspNetUser { get; set; }
-        public virtual EMPINFO EMPINFO { get; set; }
+        public virtual Employe Employe { get; set; }
         public virtual LEVEL_PRIVILEGES LEVEL_PRIVILEGES { get; set; }
     }
 }

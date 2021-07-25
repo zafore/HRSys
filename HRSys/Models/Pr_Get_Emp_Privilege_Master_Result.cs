@@ -13,11 +13,12 @@ namespace HRSys.Models
     
     public partial class Pr_Get_Emp_Privilege_Master_Result
     {
-        public int Emp_Privilege_Id { get; set; }
-        public int PRIVILEGE_ID { get; set; }
-        public decimal Privilege_AMOUNT { get; set; }
-        public System.DateTime Cr_Date { get; set; }
-        public bool Emp_Privilege_InUse { get; set; }
+        public int id { get; set; }
+        public Nullable<int> Emp_Privilege_Id { get; set; }
+        public Nullable<int> PRIVILEGE_ID { get; set; }
+        public Nullable<decimal> Privilege_AMOUNT { get; set; }
+        public string Cr_Date { get; set; }
+        public Nullable<bool> Emp_Privilege_InUse { get; set; }
         public string Cr_UserId { get; set; }
         public string UserName { get; set; }
         public string FullName { get; set; }
@@ -27,6 +28,10 @@ namespace HRSys.Models
         public string MINISTRYCARDNO { get; set; }
         public string EMPLOYEE_NO { get; set; }
         public string PRIVILEGE_NAME { get; set; }
-        public int EMPID { get; set; }
+        public Nullable<int> EMPID { get; set; }
+        public string opertationType { get; set; }
+        public Nullable<int> ForMonth { get; set; }
+        public Nullable<int> ForYear { get; set; }
+        public string Emp_Privilege_Temp_Note { get; set; }
     }
 }

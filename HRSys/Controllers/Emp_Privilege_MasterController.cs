@@ -18,7 +18,7 @@ namespace HRSys.Controllers
         // GET: Emp_Privilege_Master
         public ActionResult Index()
         {
-            var emp_Privilege_Master = db.Emp_Privilege_Master.Include(e => e.AspNetUser).Include(e => e.EMPINFO).Include(e => e.LEVEL_PRIVILEGES).Include(e => e.Emp_Privilege_Master1).Include(e => e.Emp_Privilege_Master2);
+            var emp_Privilege_Master = db.Emp_Privilege_Master.Include(e => e.AspNetUser).Include(e => e.Employe).Include(e => e.LEVEL_PRIVILEGES).Include(e => e.Emp_Privilege_Master1).Include(e => e.Emp_Privilege_Master2);
             return View(emp_Privilege_Master.ToList());
         }
         public JsonResult GetEmpPrivilege(Emp_Privilege_Master Emp_Privilege_Master)
@@ -33,11 +33,11 @@ namespace HRSys.Controllers
                 return Json(ex.Message, JsonRequestBehavior.AllowGet);
             }
         }
-        public JsonResult AddEmpPrivilegeMaster(Emp_Privilege_Master Emp_Privilege_Master)
+        public JsonResult AddEmpPrivilegeMaster(Emp_Privilege_Master Emp_Privilege_Master,DateTime? privilegForMonth,int? privilegeopertaionType,string PrivilegeNote)
         {
             try
             {
-                var model = db.Pr_Add_Privilege_Master(Emp_Privilege_Master.PRIVILEGE_ID, Emp_Privilege_Master.EMPID, Emp_Privilege_Master.Privilege_AMOUNT, User.Identity.GetUserId()).ToList();
+                var model = db.Pr_Add_Privilege_Master(Emp_Privilege_Master.PRIVILEGE_ID, Emp_Privilege_Master.EMPID, Emp_Privilege_Master.Privilege_AMOUNT, User.Identity.GetUserId(), privilegForMonth,  privilegeopertaionType, PrivilegeNote).ToList();
                 return Json(model, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
@@ -64,7 +64,7 @@ namespace HRSys.Controllers
         public ActionResult Create()
         {
             ViewBag.Cr_UserId = new SelectList(db.AspNetUsers, "Id", "Email");
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME");
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME");
             ViewBag.PRIVILEGE_ID = new SelectList(db.LEVEL_PRIVILEGES, "PRIVILEGE_ID", "PRIVILEGE_NAME");
             ViewBag.Emp_Privilege_Id = new SelectList(db.Emp_Privilege_Master, "Emp_Privilege_Id", "Cr_UserId");
             ViewBag.Emp_Privilege_Id = new SelectList(db.Emp_Privilege_Master, "Emp_Privilege_Id", "Cr_UserId");
@@ -86,7 +86,7 @@ namespace HRSys.Controllers
             }
 
             ViewBag.Cr_UserId = new SelectList(db.AspNetUsers, "Id", "Email", emp_Privilege_Master.Cr_UserId);
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", emp_Privilege_Master.EMPID);
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME", emp_Privilege_Master.EMPID);
             ViewBag.PRIVILEGE_ID = new SelectList(db.LEVEL_PRIVILEGES, "PRIVILEGE_ID", "PRIVILEGE_NAME", emp_Privilege_Master.PRIVILEGE_ID);
             ViewBag.Emp_Privilege_Id = new SelectList(db.Emp_Privilege_Master, "Emp_Privilege_Id", "Cr_UserId", emp_Privilege_Master.Emp_Privilege_Id);
             ViewBag.Emp_Privilege_Id = new SelectList(db.Emp_Privilege_Master, "Emp_Privilege_Id", "Cr_UserId", emp_Privilege_Master.Emp_Privilege_Id);
@@ -106,7 +106,7 @@ namespace HRSys.Controllers
                 return HttpNotFound();
             }
             ViewBag.Cr_UserId = new SelectList(db.AspNetUsers, "Id", "Email", emp_Privilege_Master.Cr_UserId);
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", emp_Privilege_Master.EMPID);
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME", emp_Privilege_Master.EMPID);
             ViewBag.PRIVILEGE_ID = new SelectList(db.LEVEL_PRIVILEGES, "PRIVILEGE_ID", "PRIVILEGE_NAME", emp_Privilege_Master.PRIVILEGE_ID);
             ViewBag.Emp_Privilege_Id = new SelectList(db.Emp_Privilege_Master, "Emp_Privilege_Id", "Cr_UserId", emp_Privilege_Master.Emp_Privilege_Id);
             ViewBag.Emp_Privilege_Id = new SelectList(db.Emp_Privilege_Master, "Emp_Privilege_Id", "Cr_UserId", emp_Privilege_Master.Emp_Privilege_Id);
@@ -127,7 +127,7 @@ namespace HRSys.Controllers
                 return RedirectToAction("Index");
             }
             ViewBag.Cr_UserId = new SelectList(db.AspNetUsers, "Id", "Email", emp_Privilege_Master.Cr_UserId);
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", emp_Privilege_Master.EMPID);
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME", emp_Privilege_Master.EMPID);
             ViewBag.PRIVILEGE_ID = new SelectList(db.LEVEL_PRIVILEGES, "PRIVILEGE_ID", "PRIVILEGE_NAME", emp_Privilege_Master.PRIVILEGE_ID);
             ViewBag.Emp_Privilege_Id = new SelectList(db.Emp_Privilege_Master, "Emp_Privilege_Id", "Cr_UserId", emp_Privilege_Master.Emp_Privilege_Id);
             ViewBag.Emp_Privilege_Id = new SelectList(db.Emp_Privilege_Master, "Emp_Privilege_Id", "Cr_UserId", emp_Privilege_Master.Emp_Privilege_Id);

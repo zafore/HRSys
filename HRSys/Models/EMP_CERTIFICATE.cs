@@ -29,6 +29,6 @@ namespace HRSys.Models
         public Nullable<int> UPDATE_USER { get; set; }
     
         public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }
-        public virtual EMPINFO EMPINFO { get; set; }
+        public virtual Employe Employe { get; set; }
     }
 }

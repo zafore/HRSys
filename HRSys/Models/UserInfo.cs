@@ -24,6 +24,27 @@ namespace Microsoft.AspNet.Identity
             else
                 return "";
         }
+        public static string GetEmpId(this IPrincipal user)
+        {
+            if (user.Identity.IsAuthenticated)
+            {
+                ClaimsIdentity claimsIdentity = user.Identity as ClaimsIdentity;
+                foreach (var claim in claimsIdentity.Claims)
+                {
+                    if (claim.Type == "EMPID")
+                    {
+                        if (claim.Value != null)
+
+                            return claim.Value;
+                        else
+                            return "";
+                    }
+                }
+                return "";
+            }
+            else
+                return "";
+        }
     }
 
 }

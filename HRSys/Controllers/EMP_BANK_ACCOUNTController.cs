@@ -18,7 +18,7 @@ namespace HRSys.Controllers
         // GET: EMP_BANK_ACCOUNT
         public ActionResult Index(int EmpId)
         {
-            var eMP_BANK_ACCOUNT = db.EMP_BANK_ACCOUNT.Where(x=>x.EMPID== EmpId).Include(e => e.BANK).Include(e => e.EMPINFO).Include(e => e.USERACCOUNT);
+            var eMP_BANK_ACCOUNT = db.EMP_BANK_ACCOUNT.Where(x=>x.EMPID == EmpId).Include(e => e.BANK).Include(e => e.Employe).Include(e => e.USERACCOUNT);
             return View(eMP_BANK_ACCOUNT.ToList());
         }
 
@@ -41,7 +41,7 @@ namespace HRSys.Controllers
         public ActionResult Create()
         {
             ViewBag.BANK_ID = new SelectList(db.BANKS, "BANK_ID", "BANK_NAME");
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME");
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME");
             ViewBag.UP_USERID = new SelectList(db.USERACCOUNTs, "USERID", "USERNAME");
             return View();
         }
@@ -84,7 +84,7 @@ namespace HRSys.Controllers
                 return HttpNotFound();
             }
             ViewBag.BANK_ID = new SelectList(db.BANKS, "BANK_ID", "BANK_NAME", eMP_BANK_ACCOUNT.BANK_ID);
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", eMP_BANK_ACCOUNT.EMPID);
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME", eMP_BANK_ACCOUNT.EMPID);
             ViewBag.UP_USERID = new SelectList(db.USERACCOUNTs, "USERID", "USERNAME", eMP_BANK_ACCOUNT.UP_USERID);
             return View(eMP_BANK_ACCOUNT);
         }
@@ -103,7 +103,7 @@ namespace HRSys.Controllers
                 return RedirectToAction("Index");
             }
             ViewBag.BANK_ID = new SelectList(db.BANKS, "BANK_ID", "BANK_NAME", eMP_BANK_ACCOUNT.BANK_ID);
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", eMP_BANK_ACCOUNT.EMPID);
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME", eMP_BANK_ACCOUNT.EMPID);
             ViewBag.UP_USERID = new SelectList(db.USERACCOUNTs, "USERID", "USERNAME", eMP_BANK_ACCOUNT.UP_USERID);
             return View(eMP_BANK_ACCOUNT);
         }

@@ -17,7 +17,7 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public GENDER()
         {
-            this.EMPINFOes = new HashSet<EMPINFO>();
+            this.Employes = new HashSet<Employe>();
         }
     
         public int GENDER_ID { get; set; }
@@ -25,6 +25,6 @@ namespace HRSys.Models
         public string GENDER_Name { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<EMPINFO> EMPINFOes { get; set; }
+        public virtual ICollection<Employe> Employes { get; set; }
     }
 }

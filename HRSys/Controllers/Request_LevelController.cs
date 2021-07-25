@@ -1,5 +1,4 @@
-﻿using HRSys.Models;
-using MVCEncrypt;
+﻿using MVCEncrypt;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -9,9 +8,9 @@ using System.Net;
 using System.Net.Sockets;
 using System.Web;
 using System.Web.Mvc;
+using HRSys.Models;
 
-
-namespace HRSys.Controllers
+namespace WorkFlow.Controllers
 {
     public class Request_LevelController : Controller
     {
@@ -21,7 +20,7 @@ namespace HRSys.Controllers
         [MVCDecryptFilter(secret = "mySecret")]
         public ActionResult My_Request_Details(int AppId)
         {
-            var request_Level = db.Request_Level.Where(x=>x.Request_ID== AppId).Include(r => r.Application_Levels).Include(r => r.EMPINFO).Include(r => r.EMPINFO1).Include(r => r.Request);
+            var request_Level = db.Request_Level.Where(x=>x.Request_ID== AppId).Include(r => r.Application_Levels).Include(r => r.Employe).Include(r => r.Employe1).Include(r => r.Request);
             return View(request_Level.ToList());
         }
 
@@ -44,8 +43,8 @@ namespace HRSys.Controllers
         public ActionResult Create()
         {
             ViewBag.Application_Level_Id = new SelectList(db.Application_Levels, "Application_Level_Id", "Application_Level_Name");
-            ViewBag.Assigned_To_Emp_Id = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME");
-            ViewBag.Conversion_To_Emp_Id = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME");
+            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
+            ViewBag.Conversion_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
             ViewBag.Request_ID = new SelectList(db.Requests, "Request_ID", "Request_ID");
             return View();
         }
@@ -65,8 +64,8 @@ namespace HRSys.Controllers
             }
 
             ViewBag.Application_Level_Id = new SelectList(db.Application_Levels, "Application_Level_Id", "Application_Level_Name", request_Level.Application_Level_Id);
-            ViewBag.Assigned_To_Emp_Id = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", request_Level.Assigned_To_Emp_Id);
-            ViewBag.Conversion_To_Emp_Id = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", request_Level.Conversion_To_Emp_Id);
+            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME", request_Level.Assigned_To_Emp_Id);
+            ViewBag.Conversion_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME", request_Level.Conversion_To_Emp_Id);
             ViewBag.Request_ID = new SelectList(db.Requests, "Request_ID", "Request_ID", request_Level.Request_ID);
             return View(request_Level);
         }
@@ -84,8 +83,8 @@ namespace HRSys.Controllers
                 return HttpNotFound();
             }
             ViewBag.Application_Level_Id = new SelectList(db.Application_Levels, "Application_Level_Id", "Application_Level_Name", request_Level.Application_Level_Id);
-            ViewBag.Assigned_To_Emp_Id = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", request_Level.Assigned_To_Emp_Id);
-            ViewBag.Conversion_To_Emp_Id = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", request_Level.Conversion_To_Emp_Id);
+            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME", request_Level.Assigned_To_Emp_Id);
+            ViewBag.Conversion_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME", request_Level.Conversion_To_Emp_Id);
             ViewBag.Request_ID = new SelectList(db.Requests, "Request_ID", "Request_ID", request_Level.Request_ID);
             return View(request_Level);
         }
@@ -104,8 +103,8 @@ namespace HRSys.Controllers
                 return RedirectToAction("Index");
             }
             ViewBag.Application_Level_Id = new SelectList(db.Application_Levels, "Application_Level_Id", "Application_Level_Name", request_Level.Application_Level_Id);
-            ViewBag.Assigned_To_Emp_Id = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", request_Level.Assigned_To_Emp_Id);
-            ViewBag.Conversion_To_Emp_Id = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", request_Level.Conversion_To_Emp_Id);
+            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME", request_Level.Assigned_To_Emp_Id);
+            ViewBag.Conversion_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME", request_Level.Conversion_To_Emp_Id);
             ViewBag.Request_ID = new SelectList(db.Requests, "Request_ID", "Request_ID", request_Level.Request_ID);
             return View(request_Level);
         }

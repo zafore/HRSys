@@ -24,6 +24,6 @@ namespace HRSys.Models
     
         public virtual AspNetUser AspNetUser { get; set; }
         public virtual DEDUCTION_MAST DEDUCTION_MAST { get; set; }
-        public virtual EMPINFO EMPINFO { get; set; }
+        public virtual Employe Employe { get; set; }
     }
 }

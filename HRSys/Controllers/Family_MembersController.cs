@@ -17,7 +17,7 @@ namespace HRSys.Controllers
         // GET: Family_Members
         public ActionResult Index(int EmpId)
         {
-            ViewBag.EmpId = EmpId;
+            ViewBag.Employe_Id = EmpId;
             ViewBag.FamilyList = db.Family_Members.Where(x => x.EMPID == EmpId).ToList();
             return View();
         }
@@ -57,7 +57,7 @@ namespace HRSys.Controllers
                 
             }
 
-            return RedirectToAction("Index",new { EmpId=family_Members.EMPID});
+            return RedirectToAction("Index",new { EmpId=family_Members.EMPID });
         }
 
         // GET: Family_Members/Edit/5

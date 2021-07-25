@@ -18,7 +18,7 @@ namespace HRSys.Controllers
         // GET: Emp_DEDUCTION
         public ActionResult Index()
         {
-            var emp_DEDUCTION = db.Emp_DEDUCTION.Include(e => e.AspNetUser).Include(e => e.DEDUCTION_MAST).Include(e => e.EMPINFO);
+            var emp_DEDUCTION = db.Emp_DEDUCTION.Include(e => e.AspNetUser).Include(e => e.DEDUCTION_MAST).Include(e => e.Employe);
             return View(emp_DEDUCTION.ToList());
         }
         public JsonResult GetEmpDEDUCTION(Emp_DEDUCTION emp_DEDUCTION)
@@ -65,7 +65,7 @@ namespace HRSys.Controllers
         {
             ViewBag.CR_USERID = new SelectList(db.AspNetUsers, "Id", "Email");
             ViewBag.DEDUCTION_MAST_Id = new SelectList(db.DEDUCTION_MAST, "DEDUCTION_MAST_Id", "DEDUCTION_MAST_NAME");
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME");
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME");
             return View();
         }
 
@@ -85,7 +85,7 @@ namespace HRSys.Controllers
 
             ViewBag.CR_USERID = new SelectList(db.AspNetUsers, "Id", "Email", emp_DEDUCTION.CR_USERID);
             ViewBag.DEDUCTION_MAST_Id = new SelectList(db.DEDUCTION_MAST, "DEDUCTION_MAST_Id", "DEDUCTION_MAST_NAME", emp_DEDUCTION.DEDUCTION_MAST_Id);
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", emp_DEDUCTION.EMPID);
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME", emp_DEDUCTION.EMPID);
             return View(emp_DEDUCTION);
         }
 
@@ -103,7 +103,7 @@ namespace HRSys.Controllers
             }
             ViewBag.CR_USERID = new SelectList(db.AspNetUsers, "Id", "Email", emp_DEDUCTION.CR_USERID);
             ViewBag.DEDUCTION_MAST_Id = new SelectList(db.DEDUCTION_MAST, "DEDUCTION_MAST_Id", "DEDUCTION_MAST_NAME", emp_DEDUCTION.DEDUCTION_MAST_Id);
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", emp_DEDUCTION.EMPID);
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME", emp_DEDUCTION.EMPID);
             return View(emp_DEDUCTION);
         }
 
@@ -122,7 +122,7 @@ namespace HRSys.Controllers
             }
             ViewBag.CR_USERID = new SelectList(db.AspNetUsers, "Id", "Email", emp_DEDUCTION.CR_USERID);
             ViewBag.DEDUCTION_MAST_Id = new SelectList(db.DEDUCTION_MAST, "DEDUCTION_MAST_Id", "DEDUCTION_MAST_NAME", emp_DEDUCTION.DEDUCTION_MAST_Id);
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", emp_DEDUCTION.EMPID);
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME", emp_DEDUCTION.EMPID);
             return View(emp_DEDUCTION);
         }
 

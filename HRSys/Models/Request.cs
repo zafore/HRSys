@@ -32,7 +32,7 @@ namespace HRSys.Models
         public Nullable<System.DateTime> Complate_Date { get; set; }
     
         public virtual Application Application { get; set; }
-        public virtual EMPINFO EMPINFO { get; set; }
+        public virtual Employe Employe { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Request_Details> Request_Details { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

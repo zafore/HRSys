@@ -12,10 +12,10 @@ namespace HRSys.Models
     using System;
     using System.Collections.Generic;
     
-    public partial class DEPARTMENT
+    public partial class Department
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public DEPARTMENT()
+        public Department()
         {
             this.Applications = new HashSet<Application>();
             this.EMPLOYEMENTs = new HashSet<EMPLOYEMENT>();
@@ -24,12 +24,13 @@ namespace HRSys.Models
             this.UNITS = new HashSet<UNIT>();
         }
     
-        public int DEPT_ID { get; set; }
+        public int Department_Id { get; set; }
         public int DIVISIONID { get; set; }
-        public string DEPT_NAME { get; set; }
+        public string Department_Name_Eng { get; set; }
         public Nullable<int> STATUS_ID { get; set; }
         public Nullable<int> DEPT_CRE_UID { get; set; }
         public Nullable<System.DateTime> DEPT_CRE_DATE { get; set; }
+        public string Department_Name_Ar { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application> Applications { get; set; }

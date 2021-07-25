@@ -1,5 +1,4 @@
 ﻿
-using HRSys.Models;
 using Microsoft.AspNet.Identity;
 using MVCEncrypt;
 using System;
@@ -13,18 +12,16 @@ using System.Net;
 using System.Text;
 using System.Web.Mvc;
 
+using HRSys.Models;
+using HRSys.Controllers;
 
-
-
-
-
-namespace HRSys.Controllers
+namespace WorkFlow.Controllers
 {
 
     [Authorize]
     public class ApplicationsController : Controller
     {
-        HomeController home = new Controllers.HomeController();
+
         public class values
         {
 
@@ -52,7 +49,7 @@ namespace HRSys.Controllers
 
         }
 
-        public class Employee
+        public class Employe
         {
             public int Employe_Id { get; set; }
             public string Emp_Full_Name { get; set; }
@@ -83,7 +80,7 @@ namespace HRSys.Controllers
         }
 
         
- private saudicor_HREntities db = new saudicor_HREntities();
+        private saudicor_HREntities db = new saudicor_HREntities();
 
 
 
@@ -93,9 +90,9 @@ namespace HRSys.Controllers
         public ActionResult Index()
         {
 
-           
+          
 
-            var applications = db.Applications;
+            var applications = db.Applications.Include(a => a.Department).Include(a => a.Section);
                 return View(applications.ToList());
            
         }
@@ -120,7 +117,7 @@ namespace HRSys.Controllers
         public ActionResult Create()
         {
        
-                ViewBag.Department_Id = new SelectList(db.DEPARTMENTs, "DEPT_ID", "DEPT_NAME");
+                ViewBag.Department_Id = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng");
                 ViewBag.Section_Id = new SelectList(db.Sections, "Section_Id", "Section_Name_Eng");
                 return View();
          
@@ -135,13 +132,13 @@ namespace HRSys.Controllers
         public ActionResult Create([Bind(Include = "Application_Id,Application_Name_Eng,Application_Name_Ar,Department_Id,Section_Id,Cr_Date,Cr_Emp_Id,Up_Date,Up_Emp_Id,Application_In_Use,Is_Active")] Application application)
         {
 
-                  
+               
            
                 if (ModelState.IsValid)
                 {
                     application.Cr_Date = System.DateTime.Now;
                     application.Application_In_Use = false;
-                    application.Cr_Emp_Id = User.Identity.GetUserId();
+                    application.Cr_Emp_Id = User.Identity.GetUserId() ;
                     db.Applications.Add(application);
                     db.SaveChanges();
                     Application_Levels FirstAp = new Application_Levels();
@@ -164,9 +161,9 @@ namespace HRSys.Controllers
 
                 }
 
-            ViewBag.Department_Id = new SelectList(db.DEPARTMENTs, "DEPT_ID", "DEPT_NAME", application.Department_Id);
-          ViewBag.Section_Id = new SelectList(db.Sections, "Section_Id", "Section_Name_Eng", application.Section_Id);
-            return View(application);
+                ViewBag.Department_Id = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng", application.Department_Id);
+                ViewBag.Section_Id = new SelectList(db.Sections, "Section_Id", "Section_Name_Eng", application.Section_Id);
+                return View(application);
         
         
         }
@@ -175,7 +172,7 @@ namespace HRSys.Controllers
         [MVCDecryptFilter(secret = "mySecret")]
         public ActionResult Edit(int AppId)
         {
-            //home.chLogo();
+       
             if (AppId == null)
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
@@ -185,9 +182,7 @@ namespace HRSys.Controllers
             {
                 return HttpNotFound();
             }
-            ViewBag.Department_Id = new SelectList(db.DEPARTMENTs, "DEPT_ID", "DEPT_NAME", application.Department_Id);
-            ViewBag.Section_Id = new SelectList(db.Sections, "Section_Id", "Section_Name_Eng", application.Section_Id);
-            ViewBag.Department_Id = new SelectList(db.DEPARTMENTs, "DEPT_ID", "DEPT_NAME", application.Department_Id);
+            ViewBag.Department_Id = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng", application.Department_Id);
             ViewBag.Section_Id = new SelectList(db.Sections, "Section_Id", "Section_Name_Eng", application.Section_Id);
             ViewBag.Tools_Id = new SelectList(db.Tools.Where (x=>x.Tool_In_Use==true), "Tools_Id", "Tool_Name", application.Section_Id);
             ViewBag.Shared_Table_Id = new SelectList(db.Shared_Table, "Shared_Table_Id", "Shared_Table_Name", application);
@@ -200,11 +195,12 @@ namespace HRSys.Controllers
         {
             if (App_R.Column_Name_Value != null)
             {
+                var EmpId = User.GetEmpId();
 
                 App_R.Cr_Date = System.DateTime.Now;
                 App_R.Application_Requirement_In_Use =true ;
                 App_R.In_Start = true;
-                App_R.Cr_Emp_Id = int.Parse(User.Identity.GetUserId());
+                App_R.Cr_Emp_Id = int.Parse(EmpId);
                 if (App_R.Tools_Id !=5 && App_R.Tools_Id !=7)
                     App_R.Shared_Table_Id = null;
                 db.Application_Requirement.Add(App_R);
@@ -238,7 +234,7 @@ namespace HRSys.Controllers
                 App_R.Cr_Date = System.DateTime.Now;
                 App_R.Application_Requirement_In_Use = true;
                 App_R.In_Start = false;
-                App_R.Cr_Emp_Id = int.Parse(User.Identity.GetUserId());
+                App_R.Cr_Emp_Id = int.Parse( User.GetEmpId());
                 if (App_R.Tools_Id != 5 && App_R.Tools_Id != 7)
                     App_R.Shared_Table_Id = null;
                 db.Application_Requirement.Add(App_R);
@@ -253,9 +249,8 @@ namespace HRSys.Controllers
         [HttpGet]
         public JsonResult Get_AppReq_level(int id)
         {
-            //var model = (from e in db.Fu_Application_Requirement() where e.Application_Level_Id == id select e).ToList();
-            //return Json(model, JsonRequestBehavior.AllowGet);
-            return Json(null, JsonRequestBehavior.AllowGet);
+            var model = (from e in db.Fu_Application_Requirement() where e.Application_Level_Id == id select e).ToList();
+            return Json(model, JsonRequestBehavior.AllowGet);
         }
       
         [HttpPost]
@@ -298,10 +293,7 @@ namespace HRSys.Controllers
                 model.Can_Show_Attach = App_L.Can_Show_Attach;
                 model.Application_Level_InUse = App_L.Application_Level_InUse;
                 model.Application_Level_Up_Date = System.DateTime.Now;
-                model.Application_Level_Up_EmpId = int.Parse(User.Identity.GetUserId());
-
-
-
+                model.Application_Level_Up_EmpId =  int.Parse(User.GetEmpId())  ;
                 db.SaveChanges();
                 ViewBag.SuccessMessage = "<p>Success!</p>";
                 //return RedirectToAction("Edit/" + model.Application_Id);
@@ -315,7 +307,7 @@ namespace HRSys.Controllers
         [MVCDecryptFilter(secret = "mySecret")]
         public int ChangeEmpAss(int id)
         {
-            var userid = User.Identity.GetUserId();
+            var userid = User.GetEmpId();
             if (id != null)
             {
 
@@ -324,7 +316,7 @@ namespace HRSys.Controllers
                 {
                     model.Assigned_In_Use = false;
                     model.Up_Date = System.DateTime.Now;
-                    model.Up_Emp_Id =User.Identity.GetUserId();
+                    model.Up_Emp_Id = userid;
 
                 }
                 else
@@ -332,7 +324,7 @@ namespace HRSys.Controllers
 
                     model.Assigned_In_Use = true;
                     model.Up_Date = System.DateTime.Now;
-                    model.Up_Emp_Id = User.Identity.GetUserId();
+                    model.Up_Emp_Id =userid;
 
                 }
                 db.SaveChanges();
@@ -349,14 +341,14 @@ namespace HRSys.Controllers
         [MVCDecryptFilter(secret = "mySecret")]
         public ActionResult Edit([Bind(Include = "Application_Id,Application_Name_Eng,Application_Name_Ar,Department_Id,Section_Id,Cr_Date,Cr_Emp_Id,Up_Date,Up_Emp_Id,Application_In_Use,Is_Active")] Application application)
         {
-            
+      
             if (ModelState.IsValid)
             {
               //  db.Entry(application).State = EntityState.Modified;
                 db.SaveChanges();
                 return RedirectToAction("Index");
             }
-            ViewBag.Department_Id = new SelectList(db.DEPARTMENTs, "DEPT_ID", "DEPT_NAME", application.Department_Id);
+            ViewBag.Department_Id = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng", application.Department_Id);
             ViewBag.Section_Id = new SelectList(db.Sections, "Section_Id", "Section_Name_Eng", application.Section_Id);
             ViewBag.Application_Requirement = db.Application_Requirement.Where(x => x.Application_Id == application.Application_Id).ToList();
             ViewBag.Application_Levels = db.Application_Levels.Where(x => x.Application_Id == application.Application_Id).ToList().OrderByDescending(x => x.Application_Level_Index);
@@ -379,46 +371,45 @@ namespace HRSys.Controllers
         }
         public JsonResult GetLevelassign(int id)
         {
-         //   var model = db.Fu_Get_Application_Level_Assigned().Where(e => e.Application_Level_Id == id).Select(x => new LevelAss
-         //   {
-         //       level_ID = x.Application_Level_Assigned_Id
-         //   , Emp_Name = x.Emp_Full_Name,
-         //       Emp_ID = x.Assigned_To_Emp_Id,
-         //       InUse = x.Assigned_In_Use,
-         //       ManagerType = x.Manager_Type_Eng
+            var model = db.Fu_Get_Application_Level_Assigned(id).Select(x => new LevelAss
+            {
+                level_ID = x.Application_Level_Assigned_Id
+            , Emp_Name = x.Emp_Full_Name,
+                Emp_ID = x.Assigned_To_Emp_Id,
+                InUse = x.Assigned_In_Use,
+                ManagerType = x.Manager_Type_Eng
 
 
 
-         //   });
-        return   Json(null, JsonRequestBehavior.AllowGet);
+            });
+         return   Json(model, JsonRequestBehavior.AllowGet);
         }
         [HttpGet]
         public JsonResult GetEmpByDep(int id)
         {
-            //var model = db.Emp_Dep_Section.Where(e => e.Department_Id == id).Select(x => new Employee
-            //{
+            var model = db.EMPLOYEMENTs.Where(e => e.DEPT_ID == id && e.IS_USED==true && e.EMPLOYMENT_STATUS_ID==1).Select(x => new Employe
+            {
+               
+             Employe_Id=   x.EMPID.Value,
+              Emp_Full_Name=  x.Employe.FIRSTNAME
 
-            // Employe_Id=   x.Employe_Id,
-            //  Emp_Full_Name=  x.Employee.Emp_Full_Name
 
-
-            //}).ToList();
-            //return Json(model, JsonRequestBehavior.AllowGet);
-            return Json(null, JsonRequestBehavior.AllowGet);
+            }).ToList();
+            return Json(model, JsonRequestBehavior.AllowGet);
         }
 
         [HttpGet]
         public JsonResult GetManagerType()
         {
-            //var model = db.Manager_Types.Where(x=>x.ManagerType_In_Use==true).Select(x => new Manager_Type_list
-            //{
+            var model = db.Manager_Types.Where(x=>x.ManagerType_In_Use==true).Select(x => new Manager_Type_list
+            {
 
-            //    Manager_Type_Eng = x.Manager_Type_Eng,
-            //    Manager_Type_Id = x.Manager_Type_Id
+                Manager_Type_Eng = x.Manager_Type_Eng,
+                Manager_Type_Id = x.Manager_Type_Id
 
 
-            //}).ToList();
-            return Json(null, JsonRequestBehavior.AllowGet);
+            }).ToList();
+            return Json(model, JsonRequestBehavior.AllowGet);
         }
         // POST: Applications/Delete/5
         [HttpPost, ActionName("Delete")]
@@ -450,7 +441,7 @@ namespace HRSys.Controllers
         {
             AssLevel.Cr_Date = System.DateTime.Now;
             AssLevel.Assigned_In_Use = true;
-            AssLevel.Cr_Emp_Id = User.Identity.GetUserId();
+            AssLevel.Cr_Emp_Id = User.GetEmpId();
            
             db.Application_Level_Assigned.Add(AssLevel);
 
@@ -565,17 +556,17 @@ namespace HRSys.Controllers
             }
             else
             {
-              //var levelCount = db.Fu_level_Not_Assigned(id).ToList();
-              //  if (levelCount.Count == 0)
-              //  {
-              //      model.Application_In_Use = true;
-              //      Msg = "Done";
-              //  }
-              //  else
-              //  {
-              //      Msg = " there Level Not assigned to anyone !!!";
+              var levelCount = db.Fu_level_Not_Assigned(id).ToList();
+                if (levelCount.Count == 0)
+                {
+                    model.Application_In_Use = true;
+                    Msg = "Done";
+                }
+                else
+                {
+                    Msg = " there Level Not assigned to anyone !!!";
                     
-              //  }
+                }
 
             }
             db.SaveChanges();

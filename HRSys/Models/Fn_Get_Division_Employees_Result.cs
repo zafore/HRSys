@@ -25,10 +25,10 @@ namespace HRSys.Models
         public Nullable<int> JOB_DESCRIPTION_ID { get; set; }
         public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
         public Nullable<int> DIVISIONID { get; set; }
-        public Nullable<int> DEPT_ID { get; set; }
+        public Nullable<int> Department_Id { get; set; }
         public Nullable<int> COMPID { get; set; }
         public string DIVISION_NAME { get; set; }
-        public string DEPT_NAME { get; set; }
+        public string Department_Name_Eng { get; set; }
         public string COMPNAME { get; set; }
         public string COMPCITCODE { get; set; }
     }

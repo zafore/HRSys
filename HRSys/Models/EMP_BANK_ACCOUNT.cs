@@ -26,7 +26,7 @@ namespace HRSys.Models
         public string Emp_IBAN { get; set; }
     
         public virtual BANK BANK { get; set; }
-        public virtual EMPINFO EMPINFO { get; set; }
+        public virtual Employe Employe { get; set; }
         public virtual USERACCOUNT USERACCOUNT { get; set; }
     }
 }

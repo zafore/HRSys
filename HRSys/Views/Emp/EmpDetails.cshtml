@@ -1,21 +1,25 @@
-﻿@model HRSys.Models.EMPINFO
+﻿@model HRSys.Models.Employe
 @{
     ViewBag.Title = "EmpDetails";
     Layout = "~/Views/Shared/_Layout.cshtml";
 
-    IEnumerable<HRSys.Models.EMPLOYEMENT> listeMPLOYEMENTs = ViewBag.eMPLOYEMENTs as IEnumerable<HRSys.Models.EMPLOYEMENT>;
+
 }
-<input type="hidden" id="EMPID" name="EMPID" value="@Model.EMPID" />
+<input type="hidden" id="EMPID" name="EMPID" value="@Model.Employe_Id" />
 
 <div class="card card-custom">
     <div class="d-flex align-items-center mt-5">
         <div class="symbol symbol-100 mr-5">
-            <div class="symbol-label" ><img src="@Url.Content(Model.PHOTO)" width="100%" height="100%" /> </div>
+            <div class="symbol-label" >
+            @if (Model.PHOTO != null)
+            {
+            <img src="@Url.Content("../"+Model.PHOTO)" width="100%" height="100%" />
+            } </div>
             <i class="symbol-badge bg-success"></i>
         </div>
         <div class="d-flex flex-column">
             <a href="#" class="font-weight-bold font-size-h5 text-dark-75 text-hover-primary">@Model.FIRSTNAME &nbsp; @Model.LASTNAME  </a>
-            <div class="text-muted mt-1">@Model.EMPLOYEMENTs.Where(x=>x.IS_USED==true && x.EMPID== Model.EMPID).FirstOrDefault().JOB_DESCRIPTION.JOB_TITLE </div>
+            @*<div class="text-muted mt-1">@Model.EMPLOYEMENTs.Where(x=>x.IS_USED==true && x.EMPID == Model.Employe_Id).FirstOrDefault().JOB_DESCRIPTION.JOB_TITLE </div>*@
             <div class="navi mt-2">
                 <a href="#" class="navi-item">
 
@@ -91,7 +95,7 @@
 
 
                     <li class="nav-item">
-                        <a class="nav-link active" data-toggle="tab" href="#EmpInfo">
+                        <a class="nav-link active" data-toggle="tab" href="#Employe">
                             <span class="nav-icon"><i class="flaticon2-user"></i></span>
                             <span class="nav-text">Personal</span>
                         </a>
@@ -159,7 +163,7 @@
         </div>
         <div class="card-body">
             <div class="tab-content">
-                <div class="tab-pane fade show active" id="EmpInfo" role="tabpanel" aria-labelledby="EmpInfo">
+                <div class="tab-pane fade show active" id="Employe" role="tabpanel" aria-labelledby="Employe">
                  
         <div id="EmpEdit"></div>
                 </div>
@@ -225,35 +229,61 @@
                         <div class="form-horizontal">
 
                             @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-                            <div class="form-group">
-                                @Html.LabelFor(model => model.Emp_Privilege_Master.First().PRIVILEGE_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="form-group" >
+                                <span class="control-label col-md-2">Operation type</span>
                                 <div class="col-md-10">
-                                    @Html.DropDownList("PRIVILEGE_ID", null,"Select", htmlAttributes: new { @class = "form-control", required= "required" })
-                                    @Html.ValidationMessageFor(model => model.Emp_Privilege_Master.First().PRIVILEGE_ID, "", new { @class = "text-danger" })
+                                    <select class="form-control" id="privilegeopertaionType" onchange="PrivilegeType()" required>
+                                        <option value="0">Select</option>
+                                        <option value="1">Monthly</option>
+                                        <option value="2">specific month</option>
+                                    </select>
+
                                 </div>
-                            </div>
-
-
-
-                            <div class="form-group">
-                                @Html.LabelFor(model => model.Emp_Privilege_Master.FirstOrDefault().Privilege_AMOUNT, htmlAttributes: new { @class = "control-label col-md-2" })
+                            </div> 
+                            <div class="form-group" id="divprivilegMonth" >
+                                <span class="control-label col-md-2">For Month</span>
                                 <div class="col-md-10">
-                                    <input id=Privilege_AMOUNT type="number" class="form-control" required />
-                                  
-                                    @Html.ValidationMessageFor(model => model.Emp_Privilege_Master.First().Privilege_AMOUNT, "", new { @class = "text-danger" })
+                                 
+                                    <input type="date" id="privilegForMonth" class="form-control" />
+
+                                </div>
+                            </div> 
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Emp_Privilege_Master.First().PRIVILEGE_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.DropDownList("PRIVILEGE_ID", null, "Select", htmlAttributes: new { @class = "form-control", required = "required" })
+                                        @Html.ValidationMessageFor(model => model.Emp_Privilege_Master.First().PRIVILEGE_ID, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Emp_Privilege_Master.FirstOrDefault().Privilege_AMOUNT, htmlAttributes: new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        <input id=Privilege_AMOUNT type="number" class="form-control" required />
+
+                                        @Html.ValidationMessageFor(model => model.Emp_Privilege_Master.First().Privilege_AMOUNT, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+
+
+                            <div class="form-group" id="divPrivilegeNote">
+                                <span class="control-label col-md-2">Note</span>
+                                <div class="col-md-10">
+                                    @*<textarea rows="4" id="PrivilegeNote"  class="form-control"  />*@
+                                    <textarea type="text" id="PrivilegeNote" name="PrivilegeNote" class="form-control" ></textarea>
+</div>
+                            </div>
+                            
+
+
+                                <div class="form-group">
+                                    <div class="col-md-offset-2 col-md-10">
+                                        <input type="button" value="Save" class="btn btn-success" onclick="AddPriveleges()" />
+                                    </div>
                                 </div>
                             </div>
-
-
-
-
-
-                            <div class="form-group">
-                                <div class="col-md-offset-2 col-md-10">
-                                    <input type="button" value="Save" class="btn btn-success" onclick="AddPriveleges()" />
-                                </div>
-                            </div>
-                        </div>
 
 
                     </div>
@@ -503,9 +533,9 @@
                 var html = "";
                 html += "<table class='table table-separate table-head-custom table-checkable' width='100%' id='tbEmploymentList'> <thead> <tr>";
 
-                html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().EMPINFO.FIRSTNAME)  </th>';
-                html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().EMPINFO.EMPLOYEE_NO)  </th>';
-                html += '<th> @Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().DEPARTMENT.DEPT_NAME) </th>';
+                html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().Employe.FIRSTNAME)  </th>';
+                html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().Employe.EMPLOYEE_NO)  </th>';
+                html += '<th> @Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().Department.Department_Name_Eng) </th>';
                 html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().JOB_DESCRIPTION.JOB_TITLE)  </th>';
                 html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().EMPLOYMENT_DATE) </th>';
                 html += '<th> @Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().IS_USED) </th>';
@@ -566,27 +596,7 @@
 @Html.Partial("_EmpJs")
 @*Privileges*@
 <script>
-    function AddPriveleges() {
-        try {
-
-            var PRIVILEGE_ID = document.getElementById("PRIVILEGE_ID").value;
-            var Privilege_AMOUNT = document.getElementById("Privilege_AMOUNT").value;
-            var EMPID = document.getElementById("EMPID").value;
-            var Url = '@Url.Action("AddEmpPrivilegeMaster", "Emp_Privilege_Master")';
-            $.getJSON(Url, {PRIVILEGE_ID, Privilege_AMOUNT, EMPID }, function (result) {
-
-                TbPrivileges(result);
-
-            }
-
-            );
-
-        }
-        catch (e) {
-            alert(e);
-        }
-
-    }
+   
 
     function TbPrivileges(data) {
         try {
@@ -596,9 +606,11 @@
 
             html += '<th> @Html.DisplayNameFor(model => model.Emp_Privilege_Master.FirstOrDefault().PRIVILEGE_ID)  </th>';
             html += '<th> Privilege AMOUNT </th>';
-            
-
-
+            html += '<th> Operation Type </th>';
+            html += '<th> For Month </th>';
+            html += '<th> For Year </th>';
+            html += '<th> Note </th>';
+       
             html += " </tr> </thead>";
             html += "<tbody>";
             $.each(data, function (key, v) {
@@ -606,8 +618,10 @@
                 html += "<tr>";
                 html += "<td>" + v.PRIVILEGE_NAME + "</td>";
                 html += "<td>" + v.Privilege_AMOUNT + "</td>";
-            
-
+                html += "<td>" + v.opertationType + "</td>";
+                html += "<td>" + v.ForMonth + "</td>";
+                html += "<td>" + v.ForYear + "</td>";
+                html += "<td>" + v.Emp_Privilege_Temp_Note + "</td>";
                 html += "</tr>";
             }
             );

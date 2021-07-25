@@ -31,18 +31,18 @@ namespace HRSys.Models
         public bool MachineActive { get; set; }
     }
 
-    [MetadataType(typeof(EmployeesMetaData))]
-    public partial class EMPINFO
+    [MetadataType(typeof(EmployesMetaData))]
+    public partial class Employe
     {
 
         public IEnumerable<HttpPostedFileBase> files { get; set; }
     }
-    public class EmployeesMetaData
+    public class EmployesMetaData
     {
         [Display(Name = "Arabic Name")]
         public string Arabic_Name { get; set; }
         [Display(Name = "Emp Id")]
-        public int EMPID { get; set; }
+        public int Employe_Id { get; set; }
         [Display(Name = "First Name")]
         public string FIRSTNAME { get; set; }
         [Display(Name = "Middle Name")]
@@ -342,7 +342,7 @@ namespace HRSys.Models
     {
         [Display(Name = "Bank Account")]
         public int EMP_BANK_ACCOUNT_ID { get; set; }
-        [Display(Name = "Employee")]
+        [Display(Name = "Employe")]
         public Nullable<int> EMPID { get; set; }
         [Display(Name = "Bank")]
         public Nullable<int> BANK_ID { get; set; }
@@ -598,9 +598,9 @@ namespace HRSys.Models
         [Display(Name = "No.")]
         public int id { get; set; }
         [Display(Name = "الاسم")]
-        public string Employee_Name { get; set; }
+        public string Employe_Name { get; set; }
         [Display(Name = "رقم")]
-        public Nullable<long> Employee_Number { get; set; }
+        public Nullable<long> Employe_Number { get; set; }
         [Display(Name = "جوال")]
         public string mobile { get; set; }
         [Display(Name = "بريد")]
@@ -730,21 +730,7 @@ namespace HRSys.Models
 
 
 
-    [MetadataType(typeof(DepartmentMetaData))]
-    public partial class Department
-    {
-
-    }
-    public class DepartmentMetaData
-    {
-        [Display(Name = "الادارة")]
-        public int Branch_Id { get; set; }
-        [Display(Name = "الادارة")]
-        public string Department_Name { get; set; }
-        [Display(Name = "الحالة")]
-        public bool Department_InUse { get; set; }
-
-    }
+    
 
 
 
@@ -868,7 +854,7 @@ namespace HRSys.Models
         public int Request_Id { get; set; }
      
         [Display(Name = "الموظف")]
-        public int EmployeeID { get; set; }
+        public int EmployeID { get; set; }
         [Display(Name = "تاريخ الطلب")]
         public System.DateTime Request_Date { get; set; }
         [Display(Name = "من الساعة")]
@@ -914,15 +900,15 @@ namespace HRSys.Models
     {
        
             [Display(Name = "رقم الموظف")]
-            public int EmployeeID { get; set; }
+            public int EmployeID { get; set; }
             [Display(Name = "اسم الموظف")]
-            public string Employee_Name { get; set; }
-            public long Employee_Number { get; set; }
+            public string Employe_Name { get; set; }
+            public long Employe_Number { get; set; }
             public string NT_User { get; set; }
             public string Email { get; set; }
             public string mobile { get; set; }
-            public Nullable<bool> Employee_Active { get; set; }
-            public string Employee_Photo { get; set; }
+            public Nullable<bool> Employe_Active { get; set; }
+            public string Employe_Photo { get; set; }
             public Nullable<int> Def_MachineID { get; set; }
             public string EmpTypeName { get; set; }
             public string MilitaryRank_Name { get; set; }
@@ -942,17 +928,17 @@ namespace HRSys.Models
         public string Request_Type_Name { get; set; }
     }
 
-    [MetadataType(typeof(Fn_Get_EmployeesMetaData))]
-    public partial class Fn_Get_Employees_Result
+    [MetadataType(typeof(Fn_Get_EmployesMetaData))]
+    public partial class Fn_Get_Employes_Result
     {
 
     }
-    public class Fn_Get_EmployeesMetaData
+    public class Fn_Get_EmployesMetaData
     {
         [Display(Name = "رقم الموظف")]
-        public int EmployeeID { get; set; }
+        public int EmployeID { get; set; }
         [Display(Name = "اسم الموظف")]
-        public string Employee_Name { get; set; }
+        public string Employe_Name { get; set; }
     }
 
 
@@ -964,9 +950,9 @@ namespace HRSys.Models
     public class Fn_Get_leaveMetaData
     {
         [Display(Name = "رقم الموظف")]
-        public int EmployeeID { get; set; }
+        public int EmployeID { get; set; }
         [Display(Name = "اسم الموظف")]
-        public string Employee_Name { get; set; }
+        public string Employe_Name { get; set; }
         [Display(Name = "رقم الطلب")]
         public int Request_Id { get; set; }
 
@@ -1044,13 +1030,13 @@ namespace HRSys.Models
     //    public bool MachineActive { get; set; }
     //}
 
-    //[MetadataType(typeof(EmployeesMetaData))]
-    //public partial class EMPINFO
+    //[MetadataType(typeof(EmployesMetaData))]
+    //public partial class Employe
     //{
 
 
     //}
-    //public class EmployeesMetaData
+    //public class EmployesMetaData
     //{
 
     //    [Display(Name = "رقم وظيفي")]
@@ -1080,7 +1066,7 @@ namespace HRSys.Models
     //    [Display(Name = "نوع الاثبات")]
     //    public Nullable<int> MINISTRYCARDTYPE_Id { get; set; }
     //    [Display(Name = "الرقم الوظيفي")]
-    //    public string EMPLOYEE_NO { get; set; }
+    //    public string Employe_NO { get; set; }
     //    [Display(Name = "الشركة")]
     //    public Nullable<int> CompId { get; set; }
     //    [Display(Name = "تاريخ انتهاء الاثبات")]
@@ -1170,9 +1156,9 @@ namespace HRSys.Models
     //    [Display(Name = "No.")]
     //    public int id { get; set; }
     //    [Display(Name = "الاسم")]
-    //    public string Employee_Name { get; set; }
+    //    public string Employe_Name { get; set; }
     //    [Display(Name = "رقم")]
-    //    public Nullable<long> Employee_Number { get; set; }
+    //    public Nullable<long> Employe_Number { get; set; }
     //    [Display(Name = "جوال")]
     //    public string mobile { get; set; }
     //    [Display(Name = "بريد")]
@@ -1440,7 +1426,7 @@ namespace HRSys.Models
     //    public int Request_Id { get; set; }
 
     //    [Display(Name = "الموظف")]
-    //    public int EmployeeID { get; set; }
+    //    public int EmployeID { get; set; }
     //    [Display(Name = "تاريخ الطلب")]
     //    public System.DateTime Request_Date { get; set; }
     //    [Display(Name = "من الساعة")]
@@ -1486,15 +1472,15 @@ namespace HRSys.Models
     //{
 
     //    [Display(Name = "رقم الموظف")]
-    //    public int EmployeeID { get; set; }
+    //    public int EmployeID { get; set; }
     //    [Display(Name = "اسم الموظف")]
-    //    public string Employee_Name { get; set; }
-    //    public long Employee_Number { get; set; }
+    //    public string Employe_Name { get; set; }
+    //    public long Employe_Number { get; set; }
     //    public string NT_User { get; set; }
     //    public string Email { get; set; }
     //    public string mobile { get; set; }
-    //    public Nullable<bool> Employee_Active { get; set; }
-    //    public string Employee_Photo { get; set; }
+    //    public Nullable<bool> Employe_Active { get; set; }
+    //    public string Employe_Photo { get; set; }
     //    public Nullable<int> Def_MachineID { get; set; }
     //    public string EmpTypeName { get; set; }
     //    public string MilitaryRank_Name { get; set; }
@@ -1514,17 +1500,17 @@ namespace HRSys.Models
     //    public string Request_Type_Name { get; set; }
     //}
 
-    //[MetadataType(typeof(Fn_Get_EmployeesMetaData))]
-    //public partial class Fn_Get_Employees_Result
+    //[MetadataType(typeof(Fn_Get_EmployesMetaData))]
+    //public partial class Fn_Get_Employes_Result
     //{
 
     //}
-    //public class Fn_Get_EmployeesMetaData
+    //public class Fn_Get_EmployesMetaData
     //{
     //    [Display(Name = "رقم الموظف")]
-    //    public int EmployeeID { get; set; }
+    //    public int EmployeID { get; set; }
     //    [Display(Name = "اسم الموظف")]
-    //    public string Employee_Name { get; set; }
+    //    public string Employe_Name { get; set; }
     //}
 
 
@@ -1536,9 +1522,9 @@ namespace HRSys.Models
     //public class Fn_Get_leaveMetaData
     //{
     //    [Display(Name = "رقم الموظف")]
-    //    public int EmployeeID { get; set; }
+    //    public int EmployeID { get; set; }
     //    [Display(Name = "اسم الموظف")]
-    //    public string Employee_Name { get; set; }
+    //    public string Employe_Name { get; set; }
     //    [Display(Name = "رقم الطلب")]
     //    public int Request_Id { get; set; }
 

@@ -31,6 +31,6 @@ namespace HRSys.Models
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application> Applications { get; set; }
-        public virtual DEPARTMENT DEPARTMENT { get; set; }
+        public virtual Department Department { get; set; }
     }
 }

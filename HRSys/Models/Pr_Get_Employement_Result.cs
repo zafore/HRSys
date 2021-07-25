@@ -32,7 +32,7 @@ namespace HRSys.Models
         public string JOB_TITLE { get; set; }
         public string JOB_DESCRIPTION { get; set; }
         public Nullable<bool> HEAD_OF_OFFICE { get; set; }
-        public string DEPT_NAME { get; set; }
+        public string Department_Name_Eng { get; set; }
         public string EMPSTATUSNAME { get; set; }
     }
 }

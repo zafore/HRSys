@@ -28,7 +28,7 @@
             <div class="parsley-input col-md-6" id="fnWrapper">
                 <span>Name</span>
 
-                @*@Html.EditorFor(model =>  EMPINFOes.FIRSTNAME, new { htmlAttributes = new { @class = "form-control" } })*@
+                @*@Html.EditorFor(model =>  Employes.FIRSTNAME, new { htmlAttributes = new { @class = "form-control" } })*@
                 <input type="text" id="FIRSTNAME" name="FIRSTNAME" class="form-control" required />
                 @Html.ValidationMessageFor(model => model.FIRSTNAME, "", new { @class = "text-danger" })
 
@@ -245,7 +245,7 @@
             var Url='@Url.Action("SearchJson")';
             var Name = document.getElementById("FIRSTNAME").value;
             var MINISTRYCARDNO = document.getElementById("MINISTRYCARDNO").value;
-            var EMPLOYEE_NO = document.getElementById("EMPLOYEE_NO").value;
+            var Employe_NO = document.getElementById("EMPLOYEE_NO").value;
             var DEPT_ID = document.getElementById("DEPT_ID").value;
             var JOB_DESCRIPTION_ID = document.getElementById("JOB_DESCRIPTION_ID").value;
             var FMINISTRYCARDNO_Expire = document.getElementById("FMINISTRYCARDNO_Expire").value;
@@ -256,7 +256,7 @@
             var TEMPLOYMENT_DATE = document.getElementById("TEMPLOYMENT_DATE").value;
             var Nationality_Id = document.getElementById("Nationality_Id").value;
 
-            var Data = { Name, MINISTRYCARDNO, EMPLOYEE_NO, DEPT_ID, JOB_DESCRIPTION_ID, FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id, GENDER_ID, FEMPLOYMENT_DATE, TEMPLOYMENT_DATE, Nationality_Id };
+            var Data = { Name, MINISTRYCARDNO, Employe_NO, DEPT_ID, JOB_DESCRIPTION_ID, FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id, GENDER_ID, FEMPLOYMENT_DATE, TEMPLOYMENT_DATE, Nationality_Id };
             $.getJSON(Url, Data, function (Result) {
                 DataList(Result);
             }
@@ -275,7 +275,7 @@
     {
         try
         {
-            var UrlEdit = '@Url.Action("EmpDetails")';
+            var UrlEdit = '@Url.Action("EmpDetails","Emp")';
             var html="";
             html += "<table class='table table-separate table-head-custom table-checkable' id='example1'> <thead> <tr>";
 
@@ -297,7 +297,7 @@
             $.each(data,function(key, v)
 
             {
-                var Url =UrlEdit+ "?id=" + v.EMPID;
+                var Url =UrlEdit+ "?id=" +v.EMPID;
                 html += "<tr>";
                 html += "<td>" + v.FIRSTNAME + "</td>";
                 html += "<td>" + v.LASTNAME + "</td>";

@@ -17,13 +17,13 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Social_status()
         {
-            this.EMPINFOes = new HashSet<EMPINFO>();
+            this.Employes = new HashSet<Employe>();
         }
     
         public int Social_status_Id { get; set; }
         public string Social_status_Name { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<EMPINFO> EMPINFOes { get; set; }
+        public virtual ICollection<Employe> Employes { get; set; }
     }
 }

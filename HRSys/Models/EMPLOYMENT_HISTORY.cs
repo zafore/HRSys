@@ -23,7 +23,7 @@ namespace HRSys.Models
         public Nullable<System.DateTime> CR_DATE { get; set; }
         public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
     
-        public virtual EMPINFO EMPINFO { get; set; }
+        public virtual Employe Employe { get; set; }
         public virtual EMPLOYEMENT EMPLOYEMENT { get; set; }
         public virtual GRADE_LEVEL GRADE_LEVEL { get; set; }
         public virtual JOB_DESCRIPTION JOB_DESCRIPTION { get; set; }

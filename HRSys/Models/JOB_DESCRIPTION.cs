@@ -34,7 +34,7 @@ namespace HRSys.Models
         public Nullable<int> UPDATE_USER { get; set; }
         public Nullable<bool> HEAD_OF_OFFICE { get; set; }
     
-        public virtual DEPARTMENT DEPARTMENT { get; set; }
+        public virtual Department Department { get; set; }
         public virtual DIVISION DIVISION { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMPLOYEMENT> EMPLOYEMENTs { get; set; }

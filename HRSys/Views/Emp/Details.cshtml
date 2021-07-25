@@ -1,4 +1,4 @@
-﻿@model HRSys.Models.EMPINFO
+﻿@model HRSys.Models.Employe
 
 @{
     ViewBag.Title = "Details";
@@ -8,7 +8,7 @@
 <h2>Details</h2>
 
 <div>
-    <h4>EMPINFO</h4>
+    <h4>Employe</h4>
     <hr />
     <dl class="dl-horizontal">
         <dt>
@@ -198,6 +198,6 @@
     </dl>
 </div>
 <p>
-    @Html.ActionLink("Edit", "Edit", new { id = Model.EMPID }) |
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Employe_Id }) |
     @Html.ActionLink("Back to List", "Index")
 </p>

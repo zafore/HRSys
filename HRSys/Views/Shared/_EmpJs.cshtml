@@ -50,7 +50,64 @@
                 }
 
             }
+    function PrivilegeType()
+    {
+        try
+        {
+            var privilegeopertaionType = document.getElementById("privilegeopertaionType").value;
+            if (privilegeopertaionType ==1)
+            {
+                $('#divprivilegMonth').hide();
+                $('#divPrivilegeNote').hide();
+            } else if (privilegeopertaionType == 2)
+            {
+                $('#divprivilegMonth').show();
+                $('#divPrivilegeNote').show();
 
+            }
+           
+
+        }
+        catch(ex)
+        {
+            alert(ex);
+        }
+
+
+
+    }
+    function AddPriveleges() {
+        try {
+
+            var privilegeopertaionType = document.getElementById("privilegeopertaionType").value;
+            if (privilegeopertaionType == 0) {
+                alert("Select opertation Type!!");
+                return;
+            }
+            else {
+                var PRIVILEGE_ID = document.getElementById("PRIVILEGE_ID").value;
+                var Privilege_AMOUNT = document.getElementById("Privilege_AMOUNT").value;
+                var EMPID = document.getElementById("EMPID").value;
+                var privilegForMonth = document.getElementById("privilegForMonth").value;
+                var PrivilegeNote = document.getElementById("PrivilegeNote").value;
+                
+                var Url = '@Url.Action("AddEmpPrivilegeMaster", "Emp_Privilege_Master")';
+
+                $.getJSON(Url, { PRIVILEGE_ID, Privilege_AMOUNT, EMPID,privilegForMonth, privilegeopertaionType, PrivilegeNote }, function (result) {
+
+                    TbPrivileges(result);
+
+                }
+
+                );
+            }
+
+        }
+        catch (e) {
+            alert(e);
+        }
+
+    }
 
             function GetDivistionByCompany() {
                 try {

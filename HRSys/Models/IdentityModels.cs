@@ -10,13 +10,15 @@ namespace HRSys.Models
     public class ApplicationUser : IdentityUser
     {
         public string FullName { get; set; }
-
+        public int? EMPID { get; set; }
         public async Task<ClaimsIdentity> GenerateUserIdentityAsync(UserManager<ApplicationUser> manager)
         {
             // Note the authenticationType must match the one defined in CookieAuthenticationOptions.AuthenticationType
             var userIdentity = await manager.CreateIdentityAsync(this, DefaultAuthenticationTypes.ApplicationCookie);
             userIdentity.AddClaim(new Claim("FullName", this.FullName));
-       
+            userIdentity.AddClaim(new Claim("UserName", this.UserName));
+            if(this.EMPID.HasValue)
+            userIdentity.AddClaim(new Claim("EMPID",  this.EMPID.Value.ToString()) );
             // Add custom user claims here
             return userIdentity;
         }

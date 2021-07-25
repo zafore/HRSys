@@ -10,44 +10,59 @@
 
 
 <!-- Font Awesome -->
-<link href="~/assets/plugins/fontawesome-free/css/all.min.css" rel="stylesheet">
 
-<!-- Bootstrap -->
-<link href="~/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet">
 
-<!-- Ionicons -->
-<link href="~/assets/plugins/ionicons/css/ionicons.min.css" rel="stylesheet">
 
-<!-- Typicons -->
-<link href="~/assets/plugins/typicons.font/typicons.css" rel="stylesheet">
+  
 
-<!-- Sidebar css -->
-<link href="~/assets/plugins/sidebar/sidebar.css" rel="stylesheet">
 
-<!-- Horizontal-Menu css-->
-<link id="switcher" href="~/assets/plugins/horizontal-menu/horizontal-menu.css" rel="stylesheet">
+@*@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}*@
 
-<!-- Custom Scroll bar-->
-<link href="~/assets/plugins/mscrollbar/jquery.mCustomScrollbar.css" rel="stylesheet" />
+<html lang="en">
+<!--begin::Head-->
+<head>
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <base href="../../../../">
+    <meta charset="utf-8" />
+    <title>Login Page 5 | Keenthemes</title>
+    <meta name="description" content="Login page example" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <link rel="canonical" href="https://keenthemes.com/metronic" />
+    <!--begin::Fonts-->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
+    <!--end::Fonts-->
+    <!--begin::Page Custom Styles(used by this page)-->
+    <link href="~/assets/css/pages/login/classic/login-5.css" rel="stylesheet" type="text/css" />
+    <!--end::Page Custom Styles-->
+    <!--begin::Global Theme Styles(used by all pages)-->
+    <link href="~/assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/plugins/custom/prismjs/prismjs.bundle.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
+    <!--end::Global Theme Styles-->
+    <!--begin::Layout Themes(used by all pages)-->
+    <!--end::Layout Themes-->
+    <link rel="shortcut icon" href="~/assets/media/logos/favicon.ico" />
+</head>
+<!--end::Head-->
+<!--begin::Body-->
+<body id="kt_body" class="header-fixed subheader-enabled page-loading">
+    <!--begin::Main-->
+    <br />
+    <br />
+    <br />
+    <div class="container">
 
-<!-- Style Css -->
-<link href="~/assets/css/dashboard-four.css" rel="stylesheet">
-<link href="~/assets/css/dashboard-four-dark.css" rel="stylesheet">
-
-<!-- Icon Style -->
-<link href="~/assets/css/icons.css" rel="stylesheet">
-
-<div class="container">
-
-            @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+        @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
             {
-                @Html.AntiForgeryToken()
+            @Html.AntiForgeryToken()
 
 
                     <!-- Loader -->
-                    <div id="loading" style="display: none;">
-                        <img src="~/assets/img/loader4.svg" class="loader-img" alt="Loader">
-                    </div>
+            <div id="loading" style="display: none;">
+                <img src="~assets/img/loader4.svg" class="loader-img" alt="Loader">
+            </div>
 
                     <!-- Main-signin-wrapper -->
                     <div class="main-signin-wrapper">
@@ -55,101 +70,48 @@
                             <div class="col-lg-6 d-block mx-auto">
                                 <div class="card">
                                     <div class="card-body">
-                                        <img src="~/Imgs/logoNew.png"  class="mb-3" alt="Logo">
+                                        <img src="~/Imgs/logoNew.png" class="mb-3" alt="Logo">
 
-                                     
+
                                         <form action="#" class="text-left mt-3">
                                             <div class="form-group">
-                                                <label class="pull-left"> UserName</label> <input class="form-control" name="UserName" placeholder="Enter your UserName" type="text" required>
+                                                <label class="pull-left"> UserName</label> <input class="form-control" name="UserName" placeholder="Enter your UserName" type="text" required autofocus>
                                             </div>
                                             <div class="form-group">
                                                 <label class="pull-left">Password</label> <input class="form-control" name="Password" placeholder="Enter your password" type="password" required>
-                                            </div><button class="btn btn-main-primary btn-block">Sign In</button>
+                                            </div><button class="btn btn-light-primary font-weight-bold" >Sign In</button>
                                         </form>
                                         <div class="main-signin-footer mg-t-5">
                                             @*<p><a href="">Forgot password?</a></p>
-                                            <p>Don't have an account? <a href="page-signup.html">Create an Account</a></p>*@
+                                                <p>Don't have an account? <a href="page-signup.html">Create an Account</a></p>*@
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <!-- Main-signin-wrapper -->
-                    <!-- JQuery min js -->
-                    <script src="~/assets/plugins/jquery/jquery.min.js"></script>
-
-                    <!-- Bootstrap Bundle js -->
-                    <script src="~/assets/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-                    <!-- Ionicons js -->
-                    <script src="~/assets/plugins/ionicons/ionicons.js"></script>
-
-                    <!-- Eva-Icons js -->
-                    <script src="~/assets/plugins/web-fonts/eva.min.js"></script>
-
-                    <!-- Moment js -->
-                    <script src="~/assets/plugins/moment/moment.js"></script>
-
-                    <!-- Perfect-scrollbar js -->
-                    <script src="~/assets/plugins/perfect-scrollbar/perfect-scrollbar.min.js"></script>
-
-                    <!-- Custom Scroll bar Js-->
-                    <script src="~/assets/plugins/mscrollbar/jquery.mCustomScrollbar.concat.min.js"></script>
-
-                    <!-- Custom js -->
-                    <script src="~/assets/js/custom.js"></script>
-
-
-                    <div class="main-navbar-backdrop"></div>
-       
+               
 
 
 
-                @*@Html.AntiForgeryToken()
-                <h4>Use a local account to log in.</h4>
-                <hr />
-                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-                <div class="form-group">
-                    @Html.LabelFor(m => m.UserName, new { @class = "col-md-2 control-label" })
-                    <div class="col-md-10">
-                        @Html.TextBoxFor(m => m.UserName, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(m => m.UserName, "", new { @class = "text-danger" })
-                    </div>
-                </div>
-                <div class="form-group">
-                    @Html.LabelFor(m => m.Password, new { @class = "col-md-2 control-label" })
-                    <div class="col-md-10">
-                        @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
-                        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
-                    </div>
-                </div>
-                <div class="form-group">
-                    <div class="col-md-offset-2 col-md-10">
-                        <div class="checkbox">
-                            @Html.CheckBoxFor(m => m.RememberMe)
-                            @Html.LabelFor(m => m.RememberMe)
-                        </div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <div class="col-md-offset-2 col-md-10">
-                        <input type="submit" value="Log in" class="btn btn-default" />
-                    </div>
-                </div>
-                <p>
-                    @Html.ActionLink("Register as a new user", "Register")
-                </p>*@
-                @* Enable this once you have account confirmation enabled for password reset functionality
-                    <p>
-                        @Html.ActionLink("Forgot your password?", "ForgotPassword")
-                    </p>*@
-            }
-     
+
+        }
+
     </div>
-  
 
-
-@*@section Scripts {
-    @Scripts.Render("~/bundles/jqueryval")
-}*@
+    <!--end::Main-->
+    <script>var HOST_URL = "https://preview.keenthemes.com/metronic/theme/html/tools/preview";</script>
+    <!--begin::Global Config(global config for global JS scripts)-->
+    <script>var KTAppSettings = { "breakpoints": { "sm": 576, "md": 768, "lg": 992, "xl": 1200, "xxl": 1200 }, "colors": { "theme": { "base": { "white": "#ffffff", "primary": "#8950FC", "secondary": "#E5EAEE", "success": "#1BC5BD", "info": "#6993FF", "warning": "#FFA800", "danger": "#F64E60", "light": "#F3F6F9", "dark": "#212121" }, "light": { "white": "#ffffff", "primary": "#EEE5FF", "secondary": "#ECF0F3", "success": "#C9F7F5", "info": "#E1E9FF", "warning": "#FFF4DE", "danger": "#FFE2E5", "light": "#F3F6F9", "dark": "#D6D6E0" }, "inverse": { "white": "#ffffff", "primary": "#ffffff", "secondary": "#212121", "success": "#ffffff", "info": "#ffffff", "warning": "#ffffff", "danger": "#ffffff", "light": "#464E5F", "dark": "#ffffff" } }, "gray": { "gray-100": "#F3F6F9", "gray-200": "#ECF0F3", "gray-300": "#E5EAEE", "gray-400": "#D6D6E0", "gray-500": "#B5B5C3", "gray-600": "#80808F", "gray-700": "#464E5F", "gray-800": "#1B283F", "gray-900": "#212121" } }, "font-family": "Poppins" };</script>
+    <!--end::Global Config-->
+    <!--begin::Global Theme Bundle(used by all pages)-->
+    <script src="~/assets/plugins/global/plugins.bundle.js"></script>
+    <script src="~/assets/plugins/custom/prismjs/prismjs.bundle.js"></script>
+    <script src="~/assets/js/scripts.bundle.js"></script>
+    <!--end::Global Theme Bundle-->
+    <!--begin::Page Scripts(used by this page)-->
+    <script src="~/assets/js/pages/custom/login/login-general.js"></script>
+    <!--end::Page Scripts-->
+</body>
+<!--end::Body-->
+</html>

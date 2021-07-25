@@ -81128,7 +81128,7 @@ code {
   background: #ffffff;
 }
 .noUi-target.nouislider.nouislider-bg-light-white {
-  background: #abcdef;
+  background: #ffffff;
 }
 .noUi-target.nouislider-shadowless .noUi-handle {
   -webkit-box-shadow: none;
@@ -83194,7 +83194,7 @@ canvas {
   }
 }
 body {
-  background-color: #56077E;
+  background-color:#3F4254;
   background-image: url("../media/bg/b10.jpg");
   background-size: cover;
   background-attachment: fixed;
@@ -83240,7 +83240,6 @@ body {
 }
 @media (min-width: 992px) {
   .header {
-    background-color:rgb(82 63 105 / 15%) ;
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -83271,13 +83270,13 @@ body {
   .header-fixed[data-header-scroll=on] .header {
     background-size: cover;
     background-repeat: no-repeat;
-    background-image: url("../media/bg/bg10.jpg");
+    background-image: url("../media/bg/bg-7.jpg");
     position: fixed;
     top: 0;
     right: 0;
     left: 0;
     z-index: 97;
-
+    background-color: transparent;
     -webkit-box-shadow: none;
     box-shadow: none;
     height: 70px;
@@ -85457,8 +85456,6 @@ body {
     -webkit-box-align: stretch;
     -ms-flex-align: stretch;
     align-items: stretch;
-background-color:#181c32;
-
   }
   .header-menu .menu-nav {
     display: -webkit-box;
@@ -85503,7 +85500,7 @@ background-color:#181c32;
     color: #e5eaee;
   }
   .header-menu .menu-nav > .menu-item > .menu-link .menu-icon i {
- 
+    color: #e5eaee;
   }
   .header-menu .menu-nav > .menu-item > .menu-link .menu-icon .svg-icon svg g [fill] {
     -webkit-transition: fill 0.3s ease;
@@ -85573,7 +85570,6 @@ background-color:#181c32;
   -ms-flex-align: center;
   align-items: center;
   padding: 0;
-
 }
 .topbar .topbar-item {
   display: -webkit-box;
@@ -85689,7 +85685,6 @@ background-color:#181c32;
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
-    background-color:rgb(83 42 102 / 68%);
 }
 
 @media (max-width: 991.98px) {
@@ -86613,7 +86608,7 @@ background-color:#181c32;
 }
 .aside-menu .menu-nav > .menu-item > .menu-heading .menu-bullet.menu-bullet-line > span,
 .aside-menu .menu-nav > .menu-item > .menu-link .menu-bullet.menu-bullet-line > span {
-   background-color: transparent;
+  background-color: #B5B5C3;
 }
 .aside-menu .menu-nav > .menu-item > .menu-heading .menu-arrow,
 .aside-menu .menu-nav > .menu-item > .menu-link .menu-arrow {
@@ -86625,7 +86620,7 @@ background-color:#181c32;
 }
 .aside-menu .menu-nav > .menu-item.menu-item-open > .menu-heading,
 .aside-menu .menu-nav > .menu-item.menu-item-open > .menu-link {
-   background-color: transparent;
+  background-color: #F3F6F9;
 }
 .aside-menu .menu-nav > .menu-item.menu-item-open > .menu-heading .menu-text,
 .aside-menu .menu-nav > .menu-item.menu-item-open > .menu-link .menu-text {

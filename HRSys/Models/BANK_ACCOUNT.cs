@@ -37,7 +37,7 @@ namespace HRSys.Models
         public virtual BANK_BRANCHS BANK_BRANCHS { get; set; }
         public virtual BANK BANK { get; set; }
         public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }
-        public virtual EMPINFO EMPINFO { get; set; }
+        public virtual Employe Employe { get; set; }
         public virtual USERACCOUNT USERACCOUNT { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CONFIRMED_SALARIES> CONFIRMED_SALARIES { get; set; }

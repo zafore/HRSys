@@ -41,7 +41,7 @@ namespace HRSys.Models
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CONFIRMED_SALARIES> CONFIRMED_SALARIES { get; set; }
-        public virtual DEPARTMENT DEPARTMENT { get; set; }
+        public virtual Department Department { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMP_COURSE> EMP_COURSE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -52,7 +52,7 @@ namespace HRSys.Models
         public virtual ICollection<EMP_RESIGNATION> EMP_RESIGNATION { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMP_SALARY_PROCESS> EMP_SALARY_PROCESS { get; set; }
-        public virtual EMPINFO EMPINFO { get; set; }
+        public virtual Employe Employe { get; set; }
         public virtual GRADE_LEVEL GRADE_LEVEL { get; set; }
         public virtual GRADE_LEVEL GRADE_LEVEL1 { get; set; }
         public virtual JOB_DESCRIPTION JOB_DESCRIPTION { get; set; }

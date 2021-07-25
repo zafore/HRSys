@@ -18,7 +18,7 @@ namespace HRSys.Controllers
         // GET: EMPLOYEMENTs
         public ActionResult Index(int id)
         {
-            var eMPLOYEMENTs = db.EMPLOYEMENTs.Where(x=>x.EMPID==id).Include(e => e.DEPARTMENT).Include(e => e.EMPINFO).Include(e => e.GRADE_LEVEL).Include(e => e.GRADE_LEVEL1).Include(e => e.JOB_DESCRIPTION);
+            var eMPLOYEMENTs = db.EMPLOYEMENTs.Where(x=>x.EMPID == id).Include(e => e.Department).Include(e => e.Employe).Include(e => e.GRADE_LEVEL).Include(e => e.GRADE_LEVEL1).Include(e => e.JOB_DESCRIPTION);
             return View(eMPLOYEMENTs.ToList());
         }
         
@@ -66,8 +66,8 @@ namespace HRSys.Controllers
         // GET: EMPLOYEMENTs/Create
         public ActionResult Create()
         {
-            ViewBag.DEPT_ID = new SelectList(db.DEPARTMENTs, "DEPT_ID", "DEPT_NAME");
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME");
+            ViewBag.DEPT_ID = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng");
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME");
             ViewBag.ACNO = new SelectList(db.GRADE_LEVEL, "ACNO", "ACOUNT_NAME");
             ViewBag.ACNO = new SelectList(db.GRADE_LEVEL, "ACNO", "ACOUNT_NAME");
             ViewBag.JOB_DESCRIPTION_ID = new SelectList(db.JOB_DESCRIPTION, "JOB_DESCRIPTION_ID", "JOB_TITLE");
@@ -88,8 +88,8 @@ namespace HRSys.Controllers
                 return RedirectToAction("Index");
             }
 
-            ViewBag.DEPT_ID = new SelectList(db.DEPARTMENTs, "DEPT_ID", "DEPT_NAME", eMPLOYEMENT.DEPT_ID);
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", eMPLOYEMENT.EMPID);
+            ViewBag.DEPT_ID = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng", eMPLOYEMENT.DEPT_ID);
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME", eMPLOYEMENT.EMPID);
             ViewBag.ACNO = new SelectList(db.GRADE_LEVEL, "ACNO", "ACOUNT_NAME", eMPLOYEMENT.ACNO);
             ViewBag.ACNO = new SelectList(db.GRADE_LEVEL, "ACNO", "ACOUNT_NAME", eMPLOYEMENT.ACNO);
             ViewBag.JOB_DESCRIPTION_ID = new SelectList(db.JOB_DESCRIPTION, "JOB_DESCRIPTION_ID", "JOB_TITLE", eMPLOYEMENT.JOB_DESCRIPTION_ID);
@@ -108,8 +108,8 @@ namespace HRSys.Controllers
             {
                 return HttpNotFound();
             }
-            ViewBag.DEPT_ID = new SelectList(db.DEPARTMENTs, "DEPT_ID", "DEPT_NAME", eMPLOYEMENT.DEPT_ID);
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", eMPLOYEMENT.EMPID);
+            ViewBag.DEPT_ID = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng", eMPLOYEMENT.DEPT_ID);
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME", eMPLOYEMENT.EMPID);
             ViewBag.ACNO = new SelectList(db.GRADE_LEVEL, "ACNO", "ACOUNT_NAME", eMPLOYEMENT.ACNO);
             ViewBag.ACNO = new SelectList(db.GRADE_LEVEL, "ACNO", "ACOUNT_NAME", eMPLOYEMENT.ACNO);
             ViewBag.JOB_DESCRIPTION_ID = new SelectList(db.JOB_DESCRIPTION, "JOB_DESCRIPTION_ID", "JOB_TITLE", eMPLOYEMENT.JOB_DESCRIPTION_ID);
@@ -129,8 +129,8 @@ namespace HRSys.Controllers
                 db.SaveChanges();
                 return RedirectToAction("Index");
             }
-            ViewBag.DEPT_ID = new SelectList(db.DEPARTMENTs, "DEPT_ID", "DEPT_NAME", eMPLOYEMENT.DEPT_ID);
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", eMPLOYEMENT.EMPID);
+            ViewBag.DEPT_ID = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng", eMPLOYEMENT.DEPT_ID);
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME", eMPLOYEMENT.EMPID);
             ViewBag.ACNO = new SelectList(db.GRADE_LEVEL, "ACNO", "ACOUNT_NAME", eMPLOYEMENT.ACNO);
             ViewBag.ACNO = new SelectList(db.GRADE_LEVEL, "ACNO", "ACOUNT_NAME", eMPLOYEMENT.ACNO);
             ViewBag.JOB_DESCRIPTION_ID = new SelectList(db.JOB_DESCRIPTION, "JOB_DESCRIPTION_ID", "JOB_TITLE", eMPLOYEMENT.JOB_DESCRIPTION_ID);

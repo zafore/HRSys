@@ -17,7 +17,7 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public DIVISION()
         {
-            this.DEPARTMENTs = new HashSet<DEPARTMENT>();
+            this.Departments = new HashSet<Department>();
             this.JOB_DESCRIPTION = new HashSet<JOB_DESCRIPTION>();
         }
     
@@ -30,7 +30,7 @@ namespace HRSys.Models
     
         public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<DEPARTMENT> DEPARTMENTs { get; set; }
+        public virtual ICollection<Department> Departments { get; set; }
         public virtual USERACCOUNT USERACCOUNT { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<JOB_DESCRIPTION> JOB_DESCRIPTION { get; set; }

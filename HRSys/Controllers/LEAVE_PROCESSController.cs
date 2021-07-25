@@ -18,12 +18,12 @@ namespace HRSys.Controllers
         // GET: LEAVE_PROCESS
         public ActionResult Index(int EmpId)
         {
-            var lEAVE_PROCESS = db.LEAVE_PROCESS.Where(x=>x.EMPID== EmpId);
+            var lEAVE_PROCESS = db.LEAVE_PROCESS.Where(x=>x.EMPID == EmpId);
             return View(lEAVE_PROCESS.ToList());
         }
-        public JsonResult Get_LEAVE_worthy(string Name, string MINISTRYCARDNO, string EMPLOYEE_NO, int? DEPT_ID, int? JOB_DESCRIPTION_ID, int? Nationality_Id, DateTime? FMINISTRYCARDNO_Expire, DateTime? TMINISTRYCARDNO_Expire, int? MINISTRYCARDTYPE_Id, string UserId, DateTime? FEMPLOYMENT_DATE, DateTime? TEMPLOYMENT_DATE, int? EMPID, int? GENDER_ID, int? COMPID, int? DIVISIONID, int? EMPSTATUSID)
+        public JsonResult Get_LEAVE_worthy(string Name, string MINISTRYCARDNO, string Employe_NO, int? DEPT_ID, int? JOB_DESCRIPTION_ID, int? Nationality_Id, DateTime? FMINISTRYCARDNO_Expire, DateTime? TMINISTRYCARDNO_Expire, int? MINISTRYCARDTYPE_Id, string UserId, DateTime? FEMPLOYMENT_DATE, DateTime? TEMPLOYMENT_DATE, int? EMPID, int? GENDER_ID, int? COMPID, int? DIVISIONID, int? EMPSTATUSID)
         {
-            var model = db.Pr_Get_LEAVE_worthy( Name,  MINISTRYCARDNO,  EMPLOYEE_NO, DEPT_ID,  JOB_DESCRIPTION_ID, Nationality_Id,  FMINISTRYCARDNO_Expire,  TMINISTRYCARDNO_Expire,  MINISTRYCARDTYPE_Id,  UserId,  FEMPLOYMENT_DATE,  TEMPLOYMENT_DATE,  EMPID,  GENDER_ID,  COMPID, DIVISIONID,  EMPSTATUSID).ToList();
+            var model = db.Pr_Get_LEAVE_worthy( Name,  MINISTRYCARDNO,  Employe_NO, DEPT_ID,  JOB_DESCRIPTION_ID, Nationality_Id,  FMINISTRYCARDNO_Expire,  TMINISTRYCARDNO_Expire,  MINISTRYCARDTYPE_Id,  UserId,  FEMPLOYMENT_DATE,  TEMPLOYMENT_DATE,  EMPID,  GENDER_ID,  COMPID, DIVISIONID,  EMPSTATUSID).ToList();
             return Json(model, JsonRequestBehavior.AllowGet);
 
 
@@ -32,6 +32,7 @@ namespace HRSys.Controllers
         {
             try
             {
+         
                 var lEAVE_PROCESS = db.LEAVE_PROCESS.Where(x => x.LEAVE_PROCESS_ID == LEAVE_PROCESS_ID).FirstOrDefault();
                 return View(lEAVE_PROCESS);
 
@@ -48,7 +49,7 @@ namespace HRSys.Controllers
             {
                 db.Pr_Add_return(LEAVE_PROCESS_ID, Return_Date, Return_Note, User.Identity.GetUserId());
                 var lEAVE_PROCESS = db.LEAVE_PROCESS.Where(x => x.EMPID == EMPID && x.Is_Return != true).FirstOrDefault();
-                ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME");
+                ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME");
                 ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID");
                 ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID");
                 ViewBag.LEAVE_TYPE_ID = new SelectList(db.LEAVE_TYPE, "LEAVE_TYPE_ID", "LEAVE_TYPE_NAME");
@@ -99,7 +100,7 @@ namespace HRSys.Controllers
         public PartialViewResult Create(int EMPID)
         {
             var lEAVE_PROCESS = db.LEAVE_PROCESS.Where(x => x.EMPID == EMPID && x.Is_Return!=true).FirstOrDefault();
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME");
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME");
             ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID");
             ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID");
             ViewBag.LEAVE_TYPE_ID = new SelectList(db.LEAVE_TYPE, "LEAVE_TYPE_ID", "LEAVE_TYPE_NAME");
@@ -128,7 +129,7 @@ namespace HRSys.Controllers
                 return RedirectToAction("Index");
             }
 
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", lEAVE_PROCESS.EMPID);
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME", lEAVE_PROCESS.EMPID);
             ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID", lEAVE_PROCESS.LEAVE_PROCESS_ID);
             ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID", lEAVE_PROCESS.LEAVE_PROCESS_ID);
             ViewBag.LEAVE_TYPE_ID = new SelectList(db.LEAVE_TYPE, "LEAVE_TYPE_ID", "LEAVE_TYPE_NAME", lEAVE_PROCESS.LEAVE_TYPE_ID);
@@ -147,7 +148,7 @@ namespace HRSys.Controllers
             {
                 return HttpNotFound();
             }
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", lEAVE_PROCESS.EMPID);
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME", lEAVE_PROCESS.EMPID);
             ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID", lEAVE_PROCESS.LEAVE_PROCESS_ID);
             ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID", lEAVE_PROCESS.LEAVE_PROCESS_ID);
             ViewBag.LEAVE_TYPE_ID = new SelectList(db.LEAVE_TYPE, "LEAVE_TYPE_ID", "LEAVE_TYPE_NAME", lEAVE_PROCESS.LEAVE_TYPE_ID);
@@ -167,7 +168,7 @@ namespace HRSys.Controllers
                 db.SaveChanges();
                 return RedirectToAction("Index");
             }
-            ViewBag.EMPID = new SelectList(db.EMPINFOes, "EMPID", "FIRSTNAME", lEAVE_PROCESS.EMPID);
+            ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME", lEAVE_PROCESS.EMPID);
             ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID", lEAVE_PROCESS.LEAVE_PROCESS_ID);
             ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID", lEAVE_PROCESS.LEAVE_PROCESS_ID);
             ViewBag.LEAVE_TYPE_ID = new SelectList(db.LEAVE_TYPE, "LEAVE_TYPE_ID", "LEAVE_TYPE_NAME", lEAVE_PROCESS.LEAVE_TYPE_ID);

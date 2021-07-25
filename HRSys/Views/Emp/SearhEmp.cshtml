@@ -7,7 +7,7 @@
 
 
 @{
-    List<HRSys.Models.EMPINFO> Employeeslist = ViewData["Employeeslist"] as List<HRSys.Models.EMPINFO>;
+    List<HRSys.Models.Employe> Employeslist = ViewData["Employeslist"] as List<HRSys.Models.Employe>;
 }
 
 
@@ -31,7 +31,7 @@
                 <div class="parsley-input col-md-6" id="fnWrapper">
       <span>Name</span>
 
-                    @*@Html.EditorFor(model =>  EMPINFOes.FIRSTNAME, new { htmlAttributes = new { @class = "form-control" } })*@
+                    @*@Html.EditorFor(model =>  Employes.FIRSTNAME, new { htmlAttributes = new { @class = "form-control" } })*@
                     <input type="text" id="FIRSTNAME" name="FIRSTNAME" class="form-control" required />
                     @Html.ValidationMessageFor(model => model.FIRSTNAME, "", new { @class = "text-danger" })
 
@@ -245,7 +245,7 @@
                                         @Html.DisplayNameFor(model => model.LASTNAME)
                                     </th>
                                     <th>
-                                        @Html.DisplayNameFor(model => model.EMPLOYEE_NO)
+                                        @Html.DisplayNameFor(model => model.Employe_NO)
                                     </th>
 
                                     <th>
@@ -298,7 +298,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach (var item in Employeeslist)
+                                @foreach (var item in Employeslist)
                                 {
                                     <tr>
                                         <td>
@@ -311,7 +311,7 @@
                                             @Html.DisplayFor(modelItem => item.LASTNAME)
                                         </td>
                                         <td>
-                                            @Html.DisplayFor(modelItem => item.EMPLOYEE_NO)
+                                            @Html.DisplayFor(modelItem => item.Employe_NO)
                                         </td>
 
                                         <td>
@@ -361,7 +361,7 @@
                                             @Html.DisplayFor(modelItem => item.Nationality.Nationality_Name)
                                         </td>
                                         <td>
-                                            @Html.ActionLink("Edit", "Edit", new { id = item.EMPID })
+                                            @Html.ActionLink("Edit", "Edit", new { id = item.Employe_Id })
 
                                         </td>
                                     </tr>
@@ -388,7 +388,7 @@
             var Url='@Url.Action("SearchJson")';
             var Name = document.getElementById("FIRSTNAME").value;
             var MINISTRYCARDNO = document.getElementById("MINISTRYCARDNO").value;
-            var EMPLOYEE_NO = document.getElementById("EMPLOYEE_NO").value;
+            var Employe_NO = document.getElementById("EMPLOYEE_NO").value;
             var DEPT_ID = document.getElementById("DEPT_ID").value;
             var JOB_DESCRIPTION_ID = document.getElementById("JOB_DESCRIPTION_ID").value;
             var FMINISTRYCARDNO_Expire = document.getElementById("FMINISTRYCARDNO_Expire").value;
@@ -399,7 +399,7 @@
             var TEMPLOYMENT_DATE = document.getElementById("TEMPLOYMENT_DATE").value;
             var Nationality_Id = document.getElementById("Nationality_Id").value;
             
-            var Data = { Name, MINISTRYCARDNO, EMPLOYEE_NO, DEPT_ID, JOB_DESCRIPTION_ID, FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id, GENDER_ID, FEMPLOYMENT_DATE, TEMPLOYMENT_DATE, Nationality_Id };
+            var Data = { Name, MINISTRYCARDNO, Employe_NO, DEPT_ID, JOB_DESCRIPTION_ID, FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id, GENDER_ID, FEMPLOYMENT_DATE, TEMPLOYMENT_DATE, Nationality_Id };
             $.getJSON(Url, Data, function (Result) {
                 DataList(Result);
             }
@@ -438,11 +438,11 @@
             $.each(data,function(key, v)
             
             {
-                var Url =UrlEdit+ "?id=" + v.EMPID;
+                var Url = UrlEdit + "?id=" + v.EMPID;
                 html += "<tr>";
                 html += "<td>" + v.FIRSTNAME + "</td>";
                 html += "<td>" + v.LASTNAME + "</td>";
-                html += "<td>" + v.EMPLOYEE_NO + "</td>";
+                html += "<td>" + v.Employe_NO + "</td>";
                 html += "<td>" + v.TELEPHONE + "</td>";
                 html += "<td>" + v.EMAILADDRESS + "</td>";
                 html += "<td>" + v.MINISTRYCARDNO + "</td>";

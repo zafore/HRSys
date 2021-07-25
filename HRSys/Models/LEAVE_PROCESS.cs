@@ -31,7 +31,7 @@ namespace HRSys.Models
         public Nullable<int> Worthy_Days { get; set; }
         public Nullable<int> Remaining_Days { get; set; }
     
-        public virtual EMPINFO EMPINFO { get; set; }
+        public virtual Employe Employe { get; set; }
         public virtual LEAVE_PROCESS LEAVE_PROCESS1 { get; set; }
         public virtual LEAVE_PROCESS LEAVE_PROCESS2 { get; set; }
         public virtual LEAVE_TYPE LEAVE_TYPE { get; set; }
