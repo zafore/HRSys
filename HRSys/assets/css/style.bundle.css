@@ -85570,6 +85570,8 @@ body {
   -ms-flex-align: center;
   align-items: center;
   padding: 0;
+  color:white;
+  background-color: #2eaa6e;
 }
 .topbar .topbar-item {
   display: -webkit-box;

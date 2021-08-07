@@ -169,7 +169,7 @@ namespace WorkFlow.Controllers
         }
 
         // GET: Applications/Edit/5
-        [MVCDecryptFilter(secret = "mySecret")]
+
         public ActionResult Edit(int AppId)
         {
        
@@ -186,11 +186,13 @@ namespace WorkFlow.Controllers
             ViewBag.Section_Id = new SelectList(db.Sections, "Section_Id", "Section_Name_Eng", application.Section_Id);
             ViewBag.Tools_Id = new SelectList(db.Tools.Where (x=>x.Tool_In_Use==true), "Tools_Id", "Tool_Name", application.Section_Id);
             ViewBag.Shared_Table_Id = new SelectList(db.Shared_Table, "Shared_Table_Id", "Shared_Table_Name", application);
-            ViewBag.Application_Level_Id = db.Application_Levels.Where(x => x.Application_Id == AppId && x.Application_Level_Index == 0).First().Application_Level_Id;
+         var Application_Level_Id= db.Application_Levels.Where(x => x.Application_Id == AppId && x.Application_Level_Index == 0).First().Application_Level_Id;
+            ViewBag.Application_Level_Id = Application_Level_Id;
+            ViewBag.application_Requirement = db.Application_Requirement.Where(x => x.Application_Level_Id == Application_Level_Id && x.In_Start==true).ToList();
             return View(application);
         }
         [HttpPost]
-        [MVCDecryptFilter(secret = "mySecret")]
+        
         public ActionResult Add_AppReq(Application_Requirement App_R)
         {
             if (App_R.Column_Name_Value != null)
@@ -209,7 +211,7 @@ namespace WorkFlow.Controllers
             }
 
 
-            return Redirect(HttpContext.Request.UrlReferrer.AbsoluteUri);
+            return RedirectToAction("Edit",new { AppId = App_R.Application_Id});
         }
         [HttpGet]
         public JsonResult Requirment_Satus(int? id)

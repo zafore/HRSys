@@ -286,6 +286,90 @@ namespace HRSys.Models
         [Display(Name = "Privilege")]
         public string PRIVILEGE_NAME { get; set; }
     }
+    [MetadataType(typeof(Archives_masterMeta))]
+    public partial class Archives_master
+    {
+
+
+    }
+    public class Archives_masterMeta
+    {
+        [Display(Name = "Archives Name")]
+        public int Archives_master_Id { get; set; }
+        [Display(Name = "Archives Name")]
+        public string Archives_master_Name { get; set; }
+        [Display(Name = "Archives Note")]
+        public string Archives_master_Note { get; set; }
+        [Display(Name = "Department")]
+        public int Department_Id { get; set; }
+        [Display(Name = "User")]
+        public string Cr_UserId { get; set; }
+        [Display(Name = "Date")]
+        public System.DateTime Cr_Date { get; set; }
+        [Display(Name = "Is Active")]
+        public Nullable<bool> Archives_master_Active { get; set; }
+        [Display(Name = "update user")]
+        public string Up_UserId { get; set; }
+        [Display(Name = "update Date")]
+        public Nullable<System.DateTime> up_Date { get; set; }
+    }
+    
+          [MetadataType(typeof(Application_Requirement_DetailsMeta))]
+    public partial class Application_Requirement_Details
+    {
+
+
+    }
+    public class Application_Requirement_DetailsMeta
+    {
+        [Display(Name = "List Data")]
+        public int Application_Req_Details_Id { get; set; }
+        [Display(Name = "List Data")]
+        public int Application_Requirement_Id { get; set; }
+        [Display(Name = "List Data")]
+        public string App_Req_D_Value { get; set; }
+        [Display(Name = "Is Active")]
+        public bool Application_Req_Details_In_Use { get; set; }
+        public System.DateTime Cr_Date { get; set; }
+        public int Cr_Emp_Id { get; set; }
+        public Nullable<System.DateTime> Up_Date { get; set; }
+        public Nullable<int> Up_Emp_Id { get; set; }
+    }
+    
+   [MetadataType(typeof(Application_RequirementMeta))]
+    public partial class Application_Requirement
+    {
+
+
+    }
+    public class Application_RequirementMeta
+    {
+        [Display(Name = "App Requirement")]
+        public int Application_Requirement_Id { get; set; }
+        [Display(Name = "App")]
+        public Nullable<int> Application_Id { get; set; }
+        [Display(Name = "Archive Id")]
+        public Nullable<int> Archives_master_Id { get; set; }
+        [Display(Name = "Requirement Name")]
+        public string Column_Name_Value { get; set; }
+        [Display(Name = "Tool")]
+        public int Tools_Id { get; set; }
+        [Display(Name = "Is Required")]
+        public bool Is_Required { get; set; }
+        [Display(Name = "Share Table")]
+        public Nullable<int> Shared_Table_Id { get; set; }
+        [Display(Name = "In Use")]
+        public bool Application_Requirement_In_Use { get; set; }
+        [Display(Name = "Date")]
+        public System.DateTime Cr_Date { get; set; }
+        public int Cr_Emp_Id { get; set; }
+        public Nullable<System.DateTime> Up_Date { get; set; }
+        public Nullable<int> Up_Emp_Id { get; set; }
+        [Display(Name = "Is Active")]
+        public Nullable<bool> In_Start { get; set; }
+        [Display(Name = "Level")]
+        public Nullable<int> Application_Level_Id { get; set; }
+    }
     [MetadataType(typeof(Emp_Privilege_MasterMeta))]
     public partial class Emp_Privilege_Master
     {
@@ -294,20 +378,9 @@ namespace HRSys.Models
     }
     public class Emp_Privilege_MasterMeta
     {
-        [Display(Name = "Emp Privilege")]
-        public int Emp_Privilege_Id { get; set; }
-        [Display(Name = "Privilege")]
-        public int PRIVILEGE_ID { get; set; }
-        [Display(Name = "Privilege Amount")]
-        public decimal Privilege_AMOUNT { get; set; }
-        [Display(Name = "Crated Date")]
-        public System.DateTime Cr_Date { get; set; }
-        [Display(Name = "Privilege In Use")]
-        public bool Emp_Privilege_InUse { get; set; }
-        [Display(Name = "Created User")]
-        public string Cr_UserId { get; set; }
     }
-    [MetadataType(typeof(NationalityMeta))]
+
+        [MetadataType(typeof(NationalityMeta))]
     public partial class Nationality
     {
 
@@ -315,8 +388,8 @@ namespace HRSys.Models
     }
     public class NationalityMeta
     {
-        [Display(Name = "Nationality")]
-        public string Nationality_Name { get; set; }
+        //[Display(Name = "Nationality")]
+        //public string Nationality_Name { get; set; }
     }
     [MetadataType(typeof(BanksMeta))]
     public partial class BANK
@@ -484,10 +557,10 @@ namespace HRSys.Models
     }
     public class ReligionMetaData
     {
-        [Display(Name = "Religion")]
-        public int Religion_Id { get; set; }
-        [Display(Name = "Religion")]
-        public string Religion_Name { get; set; }
+        //[Display(Name = "Religion")]
+        //public int Religion_Id { get; set; }
+        //[Display(Name = "Religion")]
+        //public string Religion_Name { get; set; }
     }
 
     [MetadataType(typeof(Social_statusMetaData))]
@@ -850,31 +923,31 @@ namespace HRSys.Models
     public class RequestMetaData
     {
   
-        [Display(Name = "رقم الطلب")]
-        public int Request_Id { get; set; }
+        //[Display(Name = "رقم الطلب")]
+        //public int Request_Id { get; set; }
      
-        [Display(Name = "الموظف")]
-        public int EmployeID { get; set; }
-        [Display(Name = "تاريخ الطلب")]
-        public System.DateTime Request_Date { get; set; }
-        [Display(Name = "من الساعة")]
-        public Nullable<System.TimeSpan> From_Time { get; set; }
-        [Display(Name = "الي الساعة")]
-        public Nullable<System.TimeSpan> To_Time { get; set; }
-        [Display(Name = "التوضيح")]
-        public string Request_Note { get; set; }
-        [Display(Name = "ملف مرفق")]
-        public int Attachment_Id { get; set; }
-        [Display(Name = "طلب جديد")]
-        public bool Is_Request_New { get; set; }
-        [Display(Name = "من يوم")]
-        public Nullable<System.DateTime> From_Date { get; set; }
-        [Display(Name = "الي يوم")]
-        public Nullable<System.DateTime> To_Date { get; set; }
-        [Display(Name = "منهي")]
-        public Nullable<bool> Is_Request_End { get; set; }
-        [Display(Name = "تاريخ انهاء")]
-        public Nullable<System.DateTime> Request_Process_End_Date { get; set; }
+        //[Display(Name = "الموظف")]
+        //public int EmployeID { get; set; }
+        //[Display(Name = "تاريخ الطلب")]
+        //public System.DateTime Request_Date { get; set; }
+        //[Display(Name = "من الساعة")]
+        //public Nullable<System.TimeSpan> From_Time { get; set; }
+        //[Display(Name = "الي الساعة")]
+        //public Nullable<System.TimeSpan> To_Time { get; set; }
+        //[Display(Name = "التوضيح")]
+        //public string Request_Note { get; set; }
+        //[Display(Name = "ملف مرفق")]
+        //public int Attachment_Id { get; set; }
+        //[Display(Name = "طلب جديد")]
+        //public bool Is_Request_New { get; set; }
+        //[Display(Name = "من يوم")]
+        //public Nullable<System.DateTime> From_Date { get; set; }
+        //[Display(Name = "الي يوم")]
+        //public Nullable<System.DateTime> To_Date { get; set; }
+        //[Display(Name = "منهي")]
+        //public Nullable<bool> Is_Request_End { get; set; }
+        //[Display(Name = "تاريخ انهاء")]
+        //public Nullable<System.DateTime> Request_Process_End_Date { get; set; }
      
 
 

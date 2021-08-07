@@ -96,6 +96,7 @@ namespace HRSys.Models
         public virtual DbSet<TRAINER> TRAINERS { get; set; }
         public virtual DbSet<UNIT> UNITS { get; set; }
         public virtual DbSet<USERACCOUNT> USERACCOUNTs { get; set; }
+        public virtual DbSet<Archives_master> Archives_master { get; set; }
         public virtual DbSet<Emp_Privilege_Master> Emp_Privilege_Master { get; set; }
         public virtual DbSet<Emp_Privilege_Temp> Emp_Privilege_Temp { get; set; }
         public virtual DbSet<Family_Members> Family_Members { get; set; }
@@ -845,6 +846,20 @@ namespace HRSys.Models
                 new ObjectParameter("EMPSTATUSID", typeof(int));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Search_Emp_Result>("Pr_Search_Emp", nameParameter, mINISTRYCARDNOParameter, eMPLOYEE_NOParameter, dEPT_IDParameter, jOB_DESCRIPTION_IDParameter, nationality_IdParameter, fMINISTRYCARDNO_ExpireParameter, tMINISTRYCARDNO_ExpireParameter, mINISTRYCARDTYPE_IdParameter, userIdParameter, fEMPLOYMENT_DATEParameter, tEMPLOYMENT_DATEParameter, eMPIDParameter, gENDER_IDParameter, cOMPIDParameter, dIVISIONIDParameter, eMPSTATUSIDParameter);
+        }
+    
+        public virtual ObjectResult<Pr_Get_Department_Count_Result> Pr_Get_Department_Count()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Get_Department_Count_Result>("Pr_Get_Department_Count");
+        }
+    
+        public virtual ObjectResult<Pr_User_Roles_Result> Pr_User_Roles(Nullable<int> employe_Id)
+        {
+            var employe_IdParameter = employe_Id.HasValue ?
+                new ObjectParameter("Employe_Id", employe_Id) :
+                new ObjectParameter("Employe_Id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_User_Roles_Result>("Pr_User_Roles", employe_IdParameter);
         }
     }
 }

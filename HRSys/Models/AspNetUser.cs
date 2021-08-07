@@ -22,6 +22,7 @@ namespace HRSys.Models
             this.Applications = new HashSet<Application>();
             this.AspNetUserClaims = new HashSet<AspNetUserClaim>();
             this.AspNetUserLogins = new HashSet<AspNetUserLogin>();
+            this.Archives_master = new HashSet<Archives_master>();
             this.Emp_DEDUCTION = new HashSet<Emp_DEDUCTION>();
             this.Emp_Privilege_Master = new HashSet<Emp_Privilege_Master>();
             this.Emp_Privilege_Temp = new HashSet<Emp_Privilege_Temp>();
@@ -54,6 +55,8 @@ namespace HRSys.Models
         public virtual ICollection<AspNetUserClaim> AspNetUserClaims { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AspNetUserLogin> AspNetUserLogins { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Archives_master> Archives_master { get; set; }
         public virtual Employe Employe { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Emp_DEDUCTION> Emp_DEDUCTION { get; set; }

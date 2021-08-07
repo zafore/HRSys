@@ -24,7 +24,8 @@ namespace HRSys.Models
         }
     
         public int Application_Level_Id { get; set; }
-        public int Application_Id { get; set; }
+        public Nullable<int> Application_Id { get; set; }
+        public Nullable<int> Archives_master_Id { get; set; }
         public string Application_Level_Name { get; set; }
         public int Application_Level_Index { get; set; }
         public bool Can_Show_Attach { get; set; }
@@ -39,6 +40,7 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application_Level_Assigned> Application_Level_Assigned { get; set; }
         public virtual Application Application { get; set; }
+        public virtual Archives_master Archives_master { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application_Requirement> Application_Requirement { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

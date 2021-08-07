@@ -8,13 +8,20 @@
 <input type="hidden" id="EMPID" name="EMPID" value="@Model.Employe_Id" />
 
 <div class="card card-custom">
-    <div class="d-flex align-items-center mt-5">
+    <div class="d-flex align-items-center  mt-5">
         <div class="symbol symbol-100 mr-5">
             <div class="symbol-label" >
-            @if (Model.PHOTO != null)
-            {
-            <img src="@Url.Content("../"+Model.PHOTO)" width="100%" height="100%" />
-            } </div>
+        
+                @if (Model.PHOTO != null)
+                {
+                    <img src="@Url.Content("../" + Model.PHOTO)" width="100" height="100" />
+                }
+                else
+                {
+                    <img src="@Url.Content("~/Imgs/12.jpg")" />
+
+                }
+            </div>
             <i class="symbol-badge bg-success"></i>
         </div>
         <div class="d-flex flex-column">
@@ -91,7 +98,7 @@
     <div class="card card-custom">
         <div class="card-header card-header-tabs-line">
             <div class="card-toolbar">
-                <ul class="nav nav-tabs nav-bold nav-tabs-line">
+                <ul class="nav nav-tabs nav-bold nav-tabs-line  ">
 
 
                     <li class="nav-item">
@@ -146,20 +153,7 @@
 
                 </ul>
             </div>
-            <div class="card-toolbar">
-                <div class="dropdown dropdown-inline">
-                    <button type="button" class="btn btn-hover-light-primary btn-icon btn-sm" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        <i class="ki ki-bold-more-hor "></i>
-                    </button>
-                    <div class="dropdown-menu dropdown-menu-sm dropdown-menu-right">
-                        <a class="dropdown-item" href="#">Action</a>
-                        <a class="dropdown-item" href="#">Another action</a>
-                        <a class="dropdown-item" href="#">Something else here</a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" href="#">Separated link</a>
-                    </div>
-                </div>
-            </div>
+            
         </div>
         <div class="card-body">
             <div class="tab-content">

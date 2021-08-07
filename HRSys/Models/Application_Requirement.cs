@@ -23,7 +23,8 @@ namespace HRSys.Models
         }
     
         public int Application_Requirement_Id { get; set; }
-        public int Application_Id { get; set; }
+        public Nullable<int> Application_Id { get; set; }
+        public Nullable<int> Archives_master_Id { get; set; }
         public string Column_Name_Value { get; set; }
         public int Tools_Id { get; set; }
         public bool Is_Required { get; set; }
@@ -46,5 +47,6 @@ namespace HRSys.Models
         public virtual ICollection<Request_Details> Request_Details { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Request_Details_Attach> Request_Details_Attach { get; set; }
+        public virtual Archives_master Archives_master { get; set; }
     }
 }

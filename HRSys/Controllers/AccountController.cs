@@ -18,6 +18,7 @@ namespace HRSys.Controllers
     [Authorize]
     public class AccountController : Controller
     {
+        private saudicor_HREntities db = new saudicor_HREntities();
         private ApplicationSignInManager _signInManager;
         private ApplicationUserManager _userManager;
 
@@ -45,6 +46,27 @@ namespace HRSys.Controllers
             memoryStream.Close();
             cryptoStream.Close();
             return Encoding.UTF8.GetString(plainTextBytes, 0, decryptedByteCount);
+        }
+        public ActionResult UserManagment()
+        {
+            ViewBag.GENDER_ID = new SelectList(db.GENDERs, "GENDER_ID", "GENDER_Name_ar");
+            ViewBag.MINISTRYCARDTYPE_Id = new SelectList(db.MINISTRYCARDTYPEs, "MINISTRYCARDTYPE_Id", "MINISTRYCARDTYPE_Name");
+            ViewBag.Nationality_Id = new SelectList(db.Nationalities, "Nationality_Id", "Nationality_Name");
+            ViewBag.BLOODTYPEID = new SelectList(db.BLOODTYPEs, "BLOODTYPEID", "BLOODTYPE1");
+            ViewBag.DEPT_ID = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng");
+            ViewBag.JOB_DESCRIPTION_ID = new SelectList(db.JOB_DESCRIPTION, "JOB_DESCRIPTION_ID", "JOB_TITLE");
+            ViewBag.Religion_Id = new SelectList(db.Religions, "Religion_Id", "Religion_Name");
+            ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name");
+            ViewBag.CompId = new SelectList(db.COMPANYPROFILEs, "COMPID", "COMPNAME");
+            ViewBag.DIVISIONID = new SelectList(db.DIVISIONs, "DIVISIONID", "DIVISION_NAME");
+            return View();
+
+          
+        }
+        public ActionResult UserRoles(int EmpId)
+        {
+            var model = db.Pr_User_Roles(EmpId).ToList();
+            return View(model);
         }
         public AccountController(ApplicationUserManager userManager, ApplicationSignInManager signInManager )
         {

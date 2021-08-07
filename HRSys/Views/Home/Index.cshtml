@@ -1,434 +1,552 @@
 ﻿@{
-    ViewBag.Title = "Home Page"; Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Home Page"; ;
 }
 
-@*<div class="container">
+<div class="card">
+    
+    <div id="GreadChart"></div>
+</div>
+<script src="~/Scripts/jquery-1.10.2.js"></script>
 
-    <!--Main Content Header-->
-    <div class="main-content-header pt-4 pb-4">
-        <h3 class="main-content-title tx-18 mg-b-5 mg-t-7"> مؤاشرات الحضور</h3>
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
-            <li class="breadcrumb-item active" aria-current="page">مؤاشرات الحضور</li>
-        </ol>
-    </div>
-    <!--Main Content Header-->
-    <!--Row-->
-    <div class="row">
-        <div class="col-md-12">
-            <div class="card mg-b-20">
-                <div class="row mr-0 ml-0">
-                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                        <div class="card-body text-center">
-                            <p class="mb-1">نسبة الحضور </p>
-                            <h2 class="mb-0">23,678</h2>
-                            <span class="mb-0 text-muted tx-12"><span class="text-success"><i class="fa fa-caret-up  ml-1"></i> 0.7%</span> Last month</span>
-                        </div>
-                    </div>
-                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                        <div class="card-body text-center">
-                            <p class="mb-1">نسبة الغياب</p>
-                            <h2 class="mb-0">26.19%</h2>
-                            <span class="mb-0 text-muted tx-12"><span class="text-success"><i class="fa fa-caret-up  ml-1"></i> 0.2%</span> Last month</span>
-                        </div>
-                    </div>
-                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                        <div class="card-body text-center">
-                            <p class="mb-1">نسبة التاخير الصباحي</p>
-                            <h2 class="mb-0">26.19%</h2>
-                            <span class="mb-0 text-muted tx-12"><span class="text-success"><i class="fa fa-caret-up  ml-1"></i> 0.2%</span> Last month</span>
-                        </div>
-                    </div>
-                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                        <div class="card-body text-center">
-                            <p class="mb-1">عدد المسجلين</p>
-                            <h2 class="mb-0">45Sec</h2>
-                            <span class="mb-0 text-muted tx-12"><span class="text-success"><i class="fa fa-caret-up  ml-1"></i> 0.26%</span> Last month</span>
-                        </div>
-                    </div>
-                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                        <div class="card-body text-center">
-                            <p class="mb-1">عدد الاداراة</p>
-                            <h2 class="mb-0">10,567</h2>
-                            <span class="mb-0 text-muted tx-12"><span class="text-danger"><i class="fa fa-caret-down  ml-1"></i> 12%</span> Last month</span>
-                        </div>
-                    </div>
-                
-                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                        <div class="card-body text-center">
-                            <p class="mb-1">Pages per Visit</p>
-                            <h2 class="mb-0">1:56</h2>
-                            <span class="mb-0 text-muted tx-12"><span class="text-danger"><i class="fa fa-caret-down  ml-1"></i> 1.2%</span> Last month</span>
-                        </div>
-                    </div>
-            
-                </div>
+
+<script>
+$(document).ready(function () {
+
+FnDepCount();
+});
+  
+
+    function FnDepCount() {
+ 
+        var CHContainerData = [];
+        $.ajax({
+            url: '@Url.Action("DepCount", "Dashboard")',
+            type: 'post',
+            cache: false,
+            async: true,
+
+            success: function (result) {
+
+                $.each(result, function (k, v) {
+                    CHContainerData.push(v);
+                });
+
+                $('#GreadChart').highcharts(ChContainer);
+            }
+        });
+
+     
+
+
+     
+        //colors: ['#4572A7', '#AA4643', '#89A54E', '#80699B', '#3D96AE',
+        //       '#DB843D', '#92A8CD', '#A47D7C', '#B5CA92'],
+        //colors: ['#058DC7', '#50B432', '#ED561B', '#DDDF00', '#24CBE5', '#64E572',
+        //         '#FF9655', '#FFF263', '#6AF9C4']
+        var ChContainer = {
+            colors: ['#058DC7', '#50B432', '#ED561B', '#DDDF00', '#24CBE5', '#64E572',
+                    '#FF9655', '#FFF263', '#6AF9C4'],
+            //colors: ['#4572A7', '#AA4643', '#89A54E', '#80699B', '#3D96AE',
+            //  '#DB843D', '#92A8CD', '#A47D7C', '#B5CA92'],
+            chart: {
+                type: 'line',
+                plotBackgroundColor: null
+            },
+            plotOptions: {
+                column: {
+                    colorByPoint: true
+                }
+            },
+
+            title: {
+                style: {
+                    color: '#000',
+                    font: 'bold 16px "Trebuchet MS", Verdana, sans-serif'
+                },
+                text: 'Department Employees'
+            },
+            subtitle: {
+                //text: 'Click the columns to view versions. Source: <a href="http://statcounter.com" target="_blank">statcounter.com</a>'
+            },
+            accessibility: {
+                announceNewData: {
+                    enabled: true
+                }
+            },
+            xAxis: {
+                type: 'category',
+
+            },
+            yAxis: {
+                title: {
+                    text: 'Total percent market share'
+                },
+
+
+            },
+            legend: {
+                enabled: false
+            },
+
+
+            plotOptions: {
+
+                series: {
+
+                    borderWidth: 0,
+                    dataLabels: {
+                        enabled: true,
+                        format: '{point.y:.1f}%'
+
+                    }
+                }
+            },
+
+            tooltip: {
+                headerFormat: '<span style="font-size:11px">{series.name}</span><br>',
+                pointFormat: '{point.name}: <b>{point.y:.2f}%</b> of total<br/>'
+            },
+
+            series: [{
+
+                data: CHContainerData,
+                colorByPoint: true
+
+            }]
+
+
+        };
+    }
+
+</script>
+
+    @*<div class="container">
+
+            <!--Main Content Header-->
+            <div class="main-content-header pt-4 pb-4">
+                <h3 class="main-content-title tx-18 mg-b-5 mg-t-7"> مؤاشرات الحضور</h3>
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">مؤاشرات الحضور</li>
+                </ol>
             </div>
-        </div>
-    </div>
-    <div class="row row-sm">
-        <div class="col-sm-6 col-xl-3">
-            <div class="card card-dashboard-twentysix mg-b-20 overflow-hidden">
-                <div class="card-body">
-                    <div class="d-flex">
-                        <div class="">
-                            <span>Total Revenue</span>
-                            <h4>$89.342</h4>
-                            <span class=""><small class="text-danger mr-1">-0.5%</small>last month</span>
-                        </div>
-                        <div class="mr-auto">
-                            <div class="media-icon bg-primary-transparent">
-                                <i class="ti-stats-up text-primary"></i>
+            <!--Main Content Header-->
+            <!--Row-->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card mg-b-20">
+                        <div class="row mr-0 ml-0">
+                            <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                <div class="card-body text-center">
+                                    <p class="mb-1">نسبة الحضور </p>
+                                    <h2 class="mb-0">23,678</h2>
+                                    <span class="mb-0 text-muted tx-12"><span class="text-success"><i class="fa fa-caret-up  ml-1"></i> 0.7%</span> Last month</span>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="chart-wrapper">
-                    <div id="flotChart1" class="flot-chart " style="padding: 0px; position: relative;"><canvas class="flot-base" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas><div class="flot-text" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px; font-size: smaller; color: rgb(84, 84, 84);"><div class="flot-x-axis flot-x1-axis xAxis x1Axis" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px;"><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 2px; text-align: center;">Jan</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 71px; text-align: center;">Feb</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 138px; text-align: center;">Mar</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 208px; text-align: center;">Apr</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 276px; text-align: center;">May</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 345px; text-align: center;">Jun</div></div></div><canvas class="flot-overlay" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas></div>
-                </div>
-            </div>
-        </div>
-        <div class="col-sm-6 col-xl-3">
-            <div class="card card-dashboard-twentysix mg-b-20 overflow-hidden">
-                <div class="card-body">
-                    <div class="d-flex">
-                        <div class="">
-                            <span>Marketing Spend</span>
-                            <h4>$75.045</h4>
-                            <span class=""><small class="text-success mr-1">+0.1%</small>last month</span>
-                        </div>
-                        <div class="mr-auto">
-                            <div class="media-icon bg-info-transparent">
-                                <i class="ti-layers-alt text-info"></i>
+                            <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                <div class="card-body text-center">
+                                    <p class="mb-1">نسبة الغياب</p>
+                                    <h2 class="mb-0">26.19%</h2>
+                                    <span class="mb-0 text-muted tx-12"><span class="text-success"><i class="fa fa-caret-up  ml-1"></i> 0.2%</span> Last month</span>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="chart-wrapper">
-                    <div id="flotChart2" class="flot-chart " style="padding: 0px; position: relative;"><canvas class="flot-base" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas><div class="flot-text" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px; font-size: smaller; color: rgb(84, 84, 84);"><div class="flot-x-axis flot-x1-axis xAxis x1Axis" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px;"><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 2px; text-align: center;">Jan</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 71px; text-align: center;">Feb</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 138px; text-align: center;">Mar</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 208px; text-align: center;">Apr</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 276px; text-align: center;">May</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 345px; text-align: center;">Jun</div></div></div><canvas class="flot-overlay" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas></div>
-                </div>
-            </div>
-        </div>
-        <div class="col-sm-6 col-xl-3">
-            <div class="card card-dashboard-twentysix mg-b-20 overflow-hidden">
-                <div class="card-body">
-                    <div class="d-flex">
-                        <div class="">
-                            <span>Total Profit</span>
-                            <h4>$46.352</h4>
-                            <span class=""><small class="text-danger mr-1">-2.1%</small>last month</span>
-                        </div>
-                        <div class="mr-auto">
-                            <div class="media-icon bg-secondary-transparent">
-                                <i class="ti-money text-secondary"></i>
+                            <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                <div class="card-body text-center">
+                                    <p class="mb-1">نسبة التاخير الصباحي</p>
+                                    <h2 class="mb-0">26.19%</h2>
+                                    <span class="mb-0 text-muted tx-12"><span class="text-success"><i class="fa fa-caret-up  ml-1"></i> 0.2%</span> Last month</span>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="chart-wrapper">
-                    <div id="flotChart3" class="flot-chart " style="padding: 0px; position: relative;"><canvas class="flot-base" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas><div class="flot-text" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px; font-size: smaller; color: rgb(84, 84, 84);"><div class="flot-x-axis flot-x1-axis xAxis x1Axis" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px;"><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 2px; text-align: center;">Jan</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 71px; text-align: center;">Feb</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 138px; text-align: center;">Mar</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 208px; text-align: center;">Apr</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 276px; text-align: center;">May</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 345px; text-align: center;">Jun</div></div></div><canvas class="flot-overlay" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas></div>
-                </div>
-            </div>
-        </div>
-        <div class="col-sm-6 col-xl-3">
-            <div class="card card-dashboard-twentysix mg-b-20 overflow-hidden">
-                <div class="card-body">
-                    <div class="d-flex">
-                        <div class="">
-                            <span>Total Investment</span>
-                            <h4>62%</h4>
-                            <span class=""><small class="text-success mr-1">+0.8%</small>last month</span>
-                        </div>
-                        <div class="mr-auto">
-                            <div class="media-icon bg-teal-transparent">
-                                <i class="ti-bar-chart text-teal"></i>
+                            <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                <div class="card-body text-center">
+                                    <p class="mb-1">عدد المسجلين</p>
+                                    <h2 class="mb-0">45Sec</h2>
+                                    <span class="mb-0 text-muted tx-12"><span class="text-success"><i class="fa fa-caret-up  ml-1"></i> 0.26%</span> Last month</span>
+                                </div>
                             </div>
+                            <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                <div class="card-body text-center">
+                                    <p class="mb-1">عدد الاداراة</p>
+                                    <h2 class="mb-0">10,567</h2>
+                                    <span class="mb-0 text-muted tx-12"><span class="text-danger"><i class="fa fa-caret-down  ml-1"></i> 12%</span> Last month</span>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                <div class="card-body text-center">
+                                    <p class="mb-1">Pages per Visit</p>
+                                    <h2 class="mb-0">1:56</h2>
+                                    <span class="mb-0 text-muted tx-12"><span class="text-danger"><i class="fa fa-caret-down  ml-1"></i> 1.2%</span> Last month</span>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
-                </div>
-                <div class="chart-wrapper">
-                    <div id="flotChart4" class="flot-chart" style="padding: 0px; position: relative;"><canvas class="flot-base" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas><div class="flot-text" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px; font-size: smaller; color: rgb(84, 84, 84);"><div class="flot-x-axis flot-x1-axis xAxis x1Axis" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px;"><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 2px; text-align: center;">Jan</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 71px; text-align: center;">Feb</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 138px; text-align: center;">Mar</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 208px; text-align: center;">Apr</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 276px; text-align: center;">May</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 345px; text-align: center;">Jun</div></div></div><canvas class="flot-overlay" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas></div>
                 </div>
             </div>
-        </div>
-    </div>
-    <!--/Row-->
-    <!--Row-->
-    <div class="row row-sm">
-        <div class="col-sm-12 col-lg-9">
-            <div class="card card-dashboard-twelve mg-b-20 overflow-hidden">
-                <div class="d-flex p-3">
-                    <div>
-                        <label class="main-content-label mb-1">Visitors by User Type &amp; Conturywise Visitors</label>
-                        <span class="d-block tx-12 text-muted">Nemo enim ipsam voluptatem fugit sequi nesciunt.</span>
-                    </div>
-                    <div class="card-option mr-auto d-none d-md-flex">
-                        <div class="btns">
-                            <a class="" href=""><span>Week</span></a>
-                            <a class="active" href=""><span>Month</span></a>
-                            <a class="" href=""><span>Year</span></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-body pt-1">
-                    <div class="row row-sm">
-                        <div class="col-lg-8">
-                            <div class="sales-overview">
-                                <div class="media">
-                                    <div class="media-icon bg-purple"><i class="typcn typcn-ticket"></i></div>
-                                    <div class="media-body mb-3">
-                                        <div class="tx-14">Total Users</div>
-                                        <h3 class="tx-40 font-weight-bold mb-0">56,345</h3>
-                                        <span><i class="fe fe-arrow-up text-success tx-14"></i><strong>10.5%</strong> increase</span>
+            <div class="row row-sm">
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card card-dashboard-twentysix mg-b-20 overflow-hidden">
+                        <div class="card-body">
+                            <div class="d-flex">
+                                <div class="">
+                                    <span>Total Revenue</span>
+                                    <h4>$89.342</h4>
+                                    <span class=""><small class="text-danger mr-1">-0.5%</small>last month</span>
+                                </div>
+                                <div class="mr-auto">
+                                    <div class="media-icon bg-primary-transparent">
+                                        <i class="ti-stats-up text-primary"></i>
                                     </div>
                                 </div>
                             </div>
-                            <div class="chart-legend mt-5">
-                                <div><span class="bg-pink"></span> New Visitors</div>
-                                <div><span class="bg-primary"></span>Returning Visitors</div>
-                            </div>
-                            <div class="chartjs-wrapper ht-340">
-                                <div class="chartjs-size-monitor" style="position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; overflow: hidden; pointer-events: none; visibility: hidden; z-index: -1;"><div class="chartjs-size-monitor-expand" style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;"><div style="position:absolute;width:1000000px;height:1000000px;left:0;top:0"></div></div><div class="chartjs-size-monitor-shrink" style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;"><div style="position:absolute;width:200%;height:200%;left:0; top:0"></div></div></div>
-                                <canvas id="chartBar6" width="532" height="340" class="chartjs-render-monitor" style="display: block; width: 532px; height: 340px;"></canvas>
+                        </div>
+                        <div class="chart-wrapper">
+                            <div id="flotChart1" class="flot-chart " style="padding: 0px; position: relative;"><canvas class="flot-base" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas><div class="flot-text" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px; font-size: smaller; color: rgb(84, 84, 84);"><div class="flot-x-axis flot-x1-axis xAxis x1Axis" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px;"><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 2px; text-align: center;">Jan</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 71px; text-align: center;">Feb</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 138px; text-align: center;">Mar</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 208px; text-align: center;">Apr</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 276px; text-align: center;">May</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 345px; text-align: center;">Jun</div></div></div><canvas class="flot-overlay" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card card-dashboard-twentysix mg-b-20 overflow-hidden">
+                        <div class="card-body">
+                            <div class="d-flex">
+                                <div class="">
+                                    <span>Marketing Spend</span>
+                                    <h4>$75.045</h4>
+                                    <span class=""><small class="text-success mr-1">+0.1%</small>last month</span>
+                                </div>
+                                <div class="mr-auto">
+                                    <div class="media-icon bg-info-transparent">
+                                        <i class="ti-layers-alt text-info"></i>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-lg-4">
-                            <div class="list-group custome-border">
-                                <div class="list-group-item d-flex border-0">
-                                    <i class="flag-icon flag-icon-us flag-icon-squared"></i>
-                                    <p class="mr-3 mb-0">United States</p>
-                                    <span class="ml-auto font-weight-bold">$12,897</span>
+                        <div class="chart-wrapper">
+                            <div id="flotChart2" class="flot-chart " style="padding: 0px; position: relative;"><canvas class="flot-base" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas><div class="flot-text" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px; font-size: smaller; color: rgb(84, 84, 84);"><div class="flot-x-axis flot-x1-axis xAxis x1Axis" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px;"><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 2px; text-align: center;">Jan</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 71px; text-align: center;">Feb</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 138px; text-align: center;">Mar</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 208px; text-align: center;">Apr</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 276px; text-align: center;">May</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 345px; text-align: center;">Jun</div></div></div><canvas class="flot-overlay" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card card-dashboard-twentysix mg-b-20 overflow-hidden">
+                        <div class="card-body">
+                            <div class="d-flex">
+                                <div class="">
+                                    <span>Total Profit</span>
+                                    <h4>$46.352</h4>
+                                    <span class=""><small class="text-danger mr-1">-2.1%</small>last month</span>
                                 </div>
-                                <div class="list-group-item d-flex border-0">
-                                    <i class="flag-icon flag-icon-nl flag-icon-squared"></i>
-                                    <p class="mr-3 mb-0">Netherlands</p>
-                                    <span class="ml-auto font-weight-bold">$11,789</span>
+                                <div class="mr-auto">
+                                    <div class="media-icon bg-secondary-transparent">
+                                        <i class="ti-money text-secondary"></i>
+                                    </div>
                                 </div>
-                                <div class="list-group-item d-flex border-0">
-                                    <i class="flag-icon flag-icon-gb flag-icon-squared"></i>
-                                    <p class="mr-3 mb-0">United Kingdom</p>
-                                    <span class="ml-auto font-weight-bold">$10,234</span>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <div id="flotChart3" class="flot-chart " style="padding: 0px; position: relative;"><canvas class="flot-base" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas><div class="flot-text" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px; font-size: smaller; color: rgb(84, 84, 84);"><div class="flot-x-axis flot-x1-axis xAxis x1Axis" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px;"><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 2px; text-align: center;">Jan</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 71px; text-align: center;">Feb</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 138px; text-align: center;">Mar</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 208px; text-align: center;">Apr</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 276px; text-align: center;">May</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 345px; text-align: center;">Jun</div></div></div><canvas class="flot-overlay" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="card card-dashboard-twentysix mg-b-20 overflow-hidden">
+                        <div class="card-body">
+                            <div class="d-flex">
+                                <div class="">
+                                    <span>Total Investment</span>
+                                    <h4>62%</h4>
+                                    <span class=""><small class="text-success mr-1">+0.8%</small>last month</span>
                                 </div>
-                                <div class="list-group-item d-flex border-0">
-                                    <i class="flag-icon flag-icon-ca flag-icon-squared"></i>
-                                    <p class="mr-3 mb-0">Canada</p>
-                                    <span class="ml-auto font-weight-bold">$9,104</span>
+                                <div class="mr-auto">
+                                    <div class="media-icon bg-teal-transparent">
+                                        <i class="ti-bar-chart text-teal"></i>
+                                    </div>
                                 </div>
-                                <div class="list-group-item d-flex border-0">
-                                    <i class="flag-icon flag-icon-au flag-icon-squared"></i>
-                                    <p class="mr-3 mb-0">Australia</p>
-                                    <span class="ml-auto font-weight-bold">$16,205</span>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <div id="flotChart4" class="flot-chart" style="padding: 0px; position: relative;"><canvas class="flot-base" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas><div class="flot-text" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px; font-size: smaller; color: rgb(84, 84, 84);"><div class="flot-x-axis flot-x1-axis xAxis x1Axis" style="position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px;"><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 2px; text-align: center;">Jan</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 71px; text-align: center;">Feb</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 138px; text-align: center;">Mar</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 208px; text-align: center;">Apr</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 276px; text-align: center;">May</div><div class="flot-tick-label tickLabel" style="position: absolute; max-width: 50px; top: 105px; left: 345px; text-align: center;">Jun</div></div></div><canvas class="flot-overlay" width="367" height="120" style="direction: ltr; position: absolute; left: 0px; top: 0px; width: 367.5px; height: 120px;"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--/Row-->
+            <!--Row-->
+            <div class="row row-sm">
+                <div class="col-sm-12 col-lg-9">
+                    <div class="card card-dashboard-twelve mg-b-20 overflow-hidden">
+                        <div class="d-flex p-3">
+                            <div>
+                                <label class="main-content-label mb-1">Visitors by User Type &amp; Conturywise Visitors</label>
+                                <span class="d-block tx-12 text-muted">Nemo enim ipsam voluptatem fugit sequi nesciunt.</span>
+                            </div>
+                            <div class="card-option mr-auto d-none d-md-flex">
+                                <div class="btns">
+                                    <a class="" href=""><span>Week</span></a>
+                                    <a class="active" href=""><span>Month</span></a>
+                                    <a class="" href=""><span>Year</span></a>
                                 </div>
-                                <div class="list-group-item d-flex border-0">
-                                    <i class="flag-icon flag-icon-si flag-icon-squared"></i>
-                                    <p class="mr-3 mb-0">Slovenia</p>
-                                    <span class="ml-auto font-weight-bold">$18,165</span>
+                            </div>
+                        </div>
+                        <div class="card-body pt-1">
+                            <div class="row row-sm">
+                                <div class="col-lg-8">
+                                    <div class="sales-overview">
+                                        <div class="media">
+                                            <div class="media-icon bg-purple"><i class="typcn typcn-ticket"></i></div>
+                                            <div class="media-body mb-3">
+                                                <div class="tx-14">Total Users</div>
+                                                <h3 class="tx-40 font-weight-bold mb-0">56,345</h3>
+                                                <span><i class="fe fe-arrow-up text-success tx-14"></i><strong>10.5%</strong> increase</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="chart-legend mt-5">
+                                        <div><span class="bg-pink"></span> New Visitors</div>
+                                        <div><span class="bg-primary"></span>Returning Visitors</div>
+                                    </div>
+                                    <div class="chartjs-wrapper ht-340">
+                                        <div class="chartjs-size-monitor" style="position: absolute; left: 0px; top: 0px; right: 0px; bottom: 0px; overflow: hidden; pointer-events: none; visibility: hidden; z-index: -1;"><div class="chartjs-size-monitor-expand" style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;"><div style="position:absolute;width:1000000px;height:1000000px;left:0;top:0"></div></div><div class="chartjs-size-monitor-shrink" style="position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;visibility:hidden;z-index:-1;"><div style="position:absolute;width:200%;height:200%;left:0; top:0"></div></div></div>
+                                        <canvas id="chartBar6" width="532" height="340" class="chartjs-render-monitor" style="display: block; width: 532px; height: 340px;"></canvas>
+                                    </div>
                                 </div>
-                                <div class="list-group-item d-flex border-0">
-                                    <i class="flag-icon flag-icon-de flag-icon-squared"></i>
-                                    <p class="mr-3 mb-0">Denmark</p>
-                                    <span class="ml-auto font-weight-bold">$19,765</span>
+                                <div class="col-lg-4">
+                                    <div class="list-group custome-border">
+                                        <div class="list-group-item d-flex border-0">
+                                            <i class="flag-icon flag-icon-us flag-icon-squared"></i>
+                                            <p class="mr-3 mb-0">United States</p>
+                                            <span class="ml-auto font-weight-bold">$12,897</span>
+                                        </div>
+                                        <div class="list-group-item d-flex border-0">
+                                            <i class="flag-icon flag-icon-nl flag-icon-squared"></i>
+                                            <p class="mr-3 mb-0">Netherlands</p>
+                                            <span class="ml-auto font-weight-bold">$11,789</span>
+                                        </div>
+                                        <div class="list-group-item d-flex border-0">
+                                            <i class="flag-icon flag-icon-gb flag-icon-squared"></i>
+                                            <p class="mr-3 mb-0">United Kingdom</p>
+                                            <span class="ml-auto font-weight-bold">$10,234</span>
+                                        </div>
+                                        <div class="list-group-item d-flex border-0">
+                                            <i class="flag-icon flag-icon-ca flag-icon-squared"></i>
+                                            <p class="mr-3 mb-0">Canada</p>
+                                            <span class="ml-auto font-weight-bold">$9,104</span>
+                                        </div>
+                                        <div class="list-group-item d-flex border-0">
+                                            <i class="flag-icon flag-icon-au flag-icon-squared"></i>
+                                            <p class="mr-3 mb-0">Australia</p>
+                                            <span class="ml-auto font-weight-bold">$16,205</span>
+                                        </div>
+                                        <div class="list-group-item d-flex border-0">
+                                            <i class="flag-icon flag-icon-si flag-icon-squared"></i>
+                                            <p class="mr-3 mb-0">Slovenia</p>
+                                            <span class="ml-auto font-weight-bold">$18,165</span>
+                                        </div>
+                                        <div class="list-group-item d-flex border-0">
+                                            <i class="flag-icon flag-icon-de flag-icon-squared"></i>
+                                            <p class="mr-3 mb-0">Denmark</p>
+                                            <span class="ml-auto font-weight-bold">$19,765</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-lg-3">
+                    <div class="card mg-b-20">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <h6 class="mb-1 font-weight-semibold">Cost per Acquisition</h6>
+                                <h2 class="mb-1"><span>$</span>67,891</h2>
+                                <span class="tx-12"><span class="tx-success tx-bold"><i class="fas fa-caret-up mr-1"></i>18.2%</span> vs previous month</span>
+                            </div>
+                            <h6 class="card-title">CPA by Channel</h6>
+                            <div class="table-responsive">
+                                <table class="table mg-b-0 border">
+                                    <tbody>
+                                        <tr>
+                                            <td class="bd-t-0 font-weight-semibold">Search</td>
+                                            <td class="bd-t-0 font-weight-bold tx-15">$309</td>
+                                            <td class="bd-t-0"><span class="spark1"><canvas width="80" height="20" style="display: inline-block; width: 80px; height: 20px; vertical-align: top;"></canvas></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="bd-t-0 font-weight-semibold">Display</td>
+                                            <td class="bd-t-0 font-weight-bold tx-15">$942</td>
+                                            <td class="bd-t-0"><span class="spark2"><canvas width="80" height="20" style="display: inline-block; width: 80px; height: 20px; vertical-align: top;"></canvas></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="bd-t-0 font-weight-semibold">Social</td>
+                                            <td class="bd-t-0 font-weight-bold tx-15">$278</td>
+                                            <td class="bd-t-0"><span class="spark3"><canvas width="80" height="20" style="display: inline-block; width: 80px; height: 20px; vertical-align: top;"></canvas></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="bd-t-0 font-weight-semibold">TV</td>
+                                            <td class="bd-t-0 font-weight-bold tx-15">$876</td>
+                                            <td class="bd-t-0"><span class="spark4"><canvas width="80" height="20" style="display: inline-block; width: 80px; height: 20px; vertical-align: top;"></canvas></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="bd-t-0 font-weight-semibold">Fairs</td>
+                                            <td class="bd-t-0 font-weight-bold tx-15">$124</td>
+                                            <td class="bd-t-0"><span class="spark5"><canvas width="80" height="20" style="display: inline-block; width: 80px; height: 20px; vertical-align: top;"></canvas></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="bd-t-0 font-weight-semibold">Paid</td>
+                                            <td class="bd-t-0 font-weight-bold tx-15">$267</td>
+                                            <td class="bd-t-0"><span class="spark6"><canvas width="80" height="20" style="display: inline-block; width: 80px; height: 20px; vertical-align: top;"></canvas></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="bd-t-0 font-weight-semibold">Oragnic</td>
+                                            <td class="bd-t-0 font-weight-bold tx-15">$538</td>
+                                            <td class="bd-t-0"><span class="spark7"><canvas width="80" height="20" style="display: inline-block; width: 80px; height: 20px; vertical-align: top;"></canvas></span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--/Row-->
+            <!--Row-->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card mg-b-20">
+                        <div class="row mr-0 ml-0">
+                            <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                <div class="card-body text-center">
+                                    <p class="mb-1">Visits</p>
+                                    <h2 class="mb-0">23,678</h2>
+                                    <span class="mb-0 text-muted tx-12"><span class="text-success"><i class="fa fa-caret-up  ml-1"></i> 0.7%</span> Last month</span>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                <div class="card-body text-center">
+                                    <p class="mb-1">Avg visit Duration</p>
+                                    <h2 class="mb-0">45Sec</h2>
+                                    <span class="mb-0 text-muted tx-12"><span class="text-success"><i class="fa fa-caret-up  ml-1"></i> 0.26%</span> Last month</span>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                <div class="card-body text-center">
+                                    <p class="mb-1">Page Views</p>
+                                    <h2 class="mb-0">10,567</h2>
+                                    <span class="mb-0 text-muted tx-12"><span class="text-danger"><i class="fa fa-caret-down  ml-1"></i> 12%</span> Last month</span>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                <div class="card-body text-center">
+                                    <p class="mb-1">Bounce Rate</p>
+                                    <h2 class="mb-0">26.19%</h2>
+                                    <span class="mb-0 text-muted tx-12"><span class="text-success"><i class="fa fa-caret-up  ml-1"></i> 0.2%</span> Last month</span>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                <div class="card-body text-center">
+                                    <p class="mb-1">Pages per Visit</p>
+                                    <h2 class="mb-0">1:56</h2>
+                                    <span class="mb-0 text-muted tx-12"><span class="text-danger"><i class="fa fa-caret-down  ml-1"></i> 1.2%</span> Last month</span>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0">
+                                <div class="card-body text-center">
+                                    <p class="mb-1">Goal Conversion</p>
+                                    <h2 class="mb-0">34.89%</h2>
+                                    <span class="mb-0 text-muted tx-12"><span class="text-danger"><i class="fa fa-caret-down  ml-1"></i> 0.6%</span> Last month</span>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="col-md-12 col-lg-3">
-            <div class="card mg-b-20">
-                <div class="card-body">
-                    <div class="mb-3">
-                        <h6 class="mb-1 font-weight-semibold">Cost per Acquisition</h6>
-                        <h2 class="mb-1"><span>$</span>67,891</h2>
-                        <span class="tx-12"><span class="tx-success tx-bold"><i class="fas fa-caret-up mr-1"></i>18.2%</span> vs previous month</span>
-                    </div>
-                    <h6 class="card-title">CPA by Channel</h6>
-                    <div class="table-responsive">
-                        <table class="table mg-b-0 border">
-                            <tbody>
-                                <tr>
-                                    <td class="bd-t-0 font-weight-semibold">Search</td>
-                                    <td class="bd-t-0 font-weight-bold tx-15">$309</td>
-                                    <td class="bd-t-0"><span class="spark1"><canvas width="80" height="20" style="display: inline-block; width: 80px; height: 20px; vertical-align: top;"></canvas></span></td>
-                                </tr>
-                                <tr>
-                                    <td class="bd-t-0 font-weight-semibold">Display</td>
-                                    <td class="bd-t-0 font-weight-bold tx-15">$942</td>
-                                    <td class="bd-t-0"><span class="spark2"><canvas width="80" height="20" style="display: inline-block; width: 80px; height: 20px; vertical-align: top;"></canvas></span></td>
-                                </tr>
-                                <tr>
-                                    <td class="bd-t-0 font-weight-semibold">Social</td>
-                                    <td class="bd-t-0 font-weight-bold tx-15">$278</td>
-                                    <td class="bd-t-0"><span class="spark3"><canvas width="80" height="20" style="display: inline-block; width: 80px; height: 20px; vertical-align: top;"></canvas></span></td>
-                                </tr>
-                                <tr>
-                                    <td class="bd-t-0 font-weight-semibold">TV</td>
-                                    <td class="bd-t-0 font-weight-bold tx-15">$876</td>
-                                    <td class="bd-t-0"><span class="spark4"><canvas width="80" height="20" style="display: inline-block; width: 80px; height: 20px; vertical-align: top;"></canvas></span></td>
-                                </tr>
-                                <tr>
-                                    <td class="bd-t-0 font-weight-semibold">Fairs</td>
-                                    <td class="bd-t-0 font-weight-bold tx-15">$124</td>
-                                    <td class="bd-t-0"><span class="spark5"><canvas width="80" height="20" style="display: inline-block; width: 80px; height: 20px; vertical-align: top;"></canvas></span></td>
-                                </tr>
-                                <tr>
-                                    <td class="bd-t-0 font-weight-semibold">Paid</td>
-                                    <td class="bd-t-0 font-weight-bold tx-15">$267</td>
-                                    <td class="bd-t-0"><span class="spark6"><canvas width="80" height="20" style="display: inline-block; width: 80px; height: 20px; vertical-align: top;"></canvas></span></td>
-                                </tr>
-                                <tr>
-                                    <td class="bd-t-0 font-weight-semibold">Oragnic</td>
-                                    <td class="bd-t-0 font-weight-bold tx-15">$538</td>
-                                    <td class="bd-t-0"><span class="spark7"><canvas width="80" height="20" style="display: inline-block; width: 80px; height: 20px; vertical-align: top;"></canvas></span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!--/Row-->
-    <!--Row-->
-    <div class="row">
-        <div class="col-md-12">
-            <div class="card mg-b-20">
-                <div class="row mr-0 ml-0">
-                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                        <div class="card-body text-center">
-                            <p class="mb-1">Visits</p>
-                            <h2 class="mb-0">23,678</h2>
-                            <span class="mb-0 text-muted tx-12"><span class="text-success"><i class="fa fa-caret-up  ml-1"></i> 0.7%</span> Last month</span>
+            <!--/Row-->
+            <!--Row-->
+            <div class="row row-sm">
+                <div class="col-md-12 col-lg-12">
+                    <div class="card">
+                        <div class="p-3">
+                            <div>
+                                <label class="main-content-label mb-1">Overview of Marketing Values</label>
+                                <span class="d-block tx-12 text-muted">Nemo enim ipsam voluptatem fugit sequi nesciunt.</span>
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                        <div class="card-body text-center">
-                            <p class="mb-1">Avg visit Duration</p>
-                            <h2 class="mb-0">45Sec</h2>
-                            <span class="mb-0 text-muted tx-12"><span class="text-success"><i class="fa fa-caret-up  ml-1"></i> 0.26%</span> Last month</span>
-                        </div>
-                    </div>
-                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                        <div class="card-body text-center">
-                            <p class="mb-1">Page Views</p>
-                            <h2 class="mb-0">10,567</h2>
-                            <span class="mb-0 text-muted tx-12"><span class="text-danger"><i class="fa fa-caret-down  ml-1"></i> 12%</span> Last month</span>
-                        </div>
-                    </div>
-                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                        <div class="card-body text-center">
-                            <p class="mb-1">Bounce Rate</p>
-                            <h2 class="mb-0">26.19%</h2>
-                            <span class="mb-0 text-muted tx-12"><span class="text-success"><i class="fa fa-caret-up  ml-1"></i> 0.2%</span> Last month</span>
-                        </div>
-                    </div>
-                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                        <div class="card-body text-center">
-                            <p class="mb-1">Pages per Visit</p>
-                            <h2 class="mb-0">1:56</h2>
-                            <span class="mb-0 text-muted tx-12"><span class="text-danger"><i class="fa fa-caret-down  ml-1"></i> 1.2%</span> Last month</span>
-                        </div>
-                    </div>
-                    <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0">
-                        <div class="card-body text-center">
-                            <p class="mb-1">Goal Conversion</p>
-                            <h2 class="mb-0">34.89%</h2>
-                            <span class="mb-0 text-muted tx-12"><span class="text-danger"><i class="fa fa-caret-down  ml-1"></i> 0.6%</span> Last month</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!--/Row-->
-    <!--Row-->
-    <div class="row row-sm">
-        <div class="col-md-12 col-lg-12">
-            <div class="card">
-                <div class="p-3">
-                    <div>
-                        <label class="main-content-label mb-1">Overview of Marketing Values</label>
-                        <span class="d-block tx-12 text-muted">Nemo enim ipsam voluptatem fugit sequi nesciunt.</span>
-                    </div>
-                </div>
-                <div class="card-body pt-0">
-                    <div class="table-responsive mb-0">
-                        <table class="table border table-bordered text-nowrap mb-0">
-                            <thead>
-                                <tr>
-                                    <th>NO</th>
-                                    <th>Currency</th>
-                                    <th>Price</th>
-                                    <th>Market Cap</th>
-                                    <th>Volume 1D</th>
-                                    <th>Change % (1D)</th>
-                                    <th>Change % (1W)</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>1</td>
-                                    <td>Bitcoin</td>
-                                    <td class="number-font1">$1.67</td>
-                                    <td class="number-font1">$61,191,183,730</td>
-                                    <td class="number-font1">$10,133,400,000</td>
-                                    <td><span class="badge  badge-primary"><i class="fe fe-arrow-up"></i><span class="number-font1">17.66%</span></span></td>
-                                    <td><span class="badge badge-secondary"><i class="fe fe-arrow-down"></i><span class="number-font1"> -15.25%</span></span></td>
+                        <div class="card-body pt-0">
+                            <div class="table-responsive mb-0">
+                                <table class="table border table-bordered text-nowrap mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>NO</th>
+                                            <th>Currency</th>
+                                            <th>Price</th>
+                                            <th>Market Cap</th>
+                                            <th>Volume 1D</th>
+                                            <th>Change % (1D)</th>
+                                            <th>Change % (1W)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Bitcoin</td>
+                                            <td class="number-font1">$1.67</td>
+                                            <td class="number-font1">$61,191,183,730</td>
+                                            <td class="number-font1">$10,133,400,000</td>
+                                            <td><span class="badge  badge-primary"><i class="fe fe-arrow-up"></i><span class="number-font1">17.66%</span></span></td>
+                                            <td><span class="badge badge-secondary"><i class="fe fe-arrow-down"></i><span class="number-font1"> -15.25%</span></span></td>
 
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td>Dash</td>
-                                    <td class="number-font1">$865.25</td>
-                                    <td class="number-font1">$6,778,308,110</td>
-                                    <td class="number-font1">$193,430,000</td>
-                                    <td><span class="badge  badge-primary"><i class="fe fe-arrow-up"></i> <span class="number-font1">30.80%</span></span></td>
-                                    <td><span class="badge badge-secondary"><i class="fe fe-arrow-down"></i><span class="number-font1"> -16.40%</span></span></td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td>Euro</td>
-                                    <td class="number-font1">$0.70</td>
-                                    <td class="number-font1">$17,633,890,043</td>
-                                    <td class="number-font1">$1,677,430,000</td>
-                                    <td><span class="badge  badge-primary"><i class="fe fe-arrow-up"></i> <span class="number-font1">40.79%</span></span></td>
-                                    <td><span class="badge badge-secondary"><i class="fe fe-arrow-down"></i> <span class="number-font1">-5.81%</span></span></td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td>Qtum</td>
-                                    <td class="number-font1">$1.67</td>
-                                    <td class="number-font1">$61,191,183,730</td>
-                                    <td class="number-font1">$10,133,400,000</td>
-                                    <td><span class="badge  badge-primary"><i class="fe fe-arrow-up"></i> <span class="number-font1">17.66%</span></span></td>
-                                    <td><span class="badge badge-secondary"><i class="fe fe-arrow-down"></i><span class="number-font1"> -15.25%</span></span></td>
-                                </tr>
-                                <tr>
-                                    <td>4</td>
-                                    <td>Ripple</td>
-                                    <td class="number-font1">$11,723.48</td>
-                                    <td class="number-font1">$179,078,267,295</td>
-                                    <td class="number-font1">$17,959,900,000</td>
-                                    <td><span class="badge  badge-primary"><i class="fe fe-arrow-up"></i><span class="number-font1"> 66.26%</span></span></td>
-                                    <td><span class="badge badge-secondary"><i class="fe fe-arrow-down"></i><span class="number-font1"> -16.48%</span></span></td>
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td>Stellar</td>
-                                    <td class="number-font1">$149.18</td>
-                                    <td class="number-font1">$9,644,490,000</td>
-                                    <td class="number-font1">$1,310,130,000</td>
-                                    <td><span class="badge  badge-primary"><i class="fe fe-arrow-up"></i> <span class="number-font1">36.98%</span></span></td>
-                                    <td><span class="badge badge-secondary"><i class="fe fe-arrow-down"></i><span class="number-font1"> 31.09%</span></span></td>
-                                </tr>
-                            </tbody>
-                        </table>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Dash</td>
+                                            <td class="number-font1">$865.25</td>
+                                            <td class="number-font1">$6,778,308,110</td>
+                                            <td class="number-font1">$193,430,000</td>
+                                            <td><span class="badge  badge-primary"><i class="fe fe-arrow-up"></i> <span class="number-font1">30.80%</span></span></td>
+                                            <td><span class="badge badge-secondary"><i class="fe fe-arrow-down"></i><span class="number-font1"> -16.40%</span></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Euro</td>
+                                            <td class="number-font1">$0.70</td>
+                                            <td class="number-font1">$17,633,890,043</td>
+                                            <td class="number-font1">$1,677,430,000</td>
+                                            <td><span class="badge  badge-primary"><i class="fe fe-arrow-up"></i> <span class="number-font1">40.79%</span></span></td>
+                                            <td><span class="badge badge-secondary"><i class="fe fe-arrow-down"></i> <span class="number-font1">-5.81%</span></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Qtum</td>
+                                            <td class="number-font1">$1.67</td>
+                                            <td class="number-font1">$61,191,183,730</td>
+                                            <td class="number-font1">$10,133,400,000</td>
+                                            <td><span class="badge  badge-primary"><i class="fe fe-arrow-up"></i> <span class="number-font1">17.66%</span></span></td>
+                                            <td><span class="badge badge-secondary"><i class="fe fe-arrow-down"></i><span class="number-font1"> -15.25%</span></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Ripple</td>
+                                            <td class="number-font1">$11,723.48</td>
+                                            <td class="number-font1">$179,078,267,295</td>
+                                            <td class="number-font1">$17,959,900,000</td>
+                                            <td><span class="badge  badge-primary"><i class="fe fe-arrow-up"></i><span class="number-font1"> 66.26%</span></span></td>
+                                            <td><span class="badge badge-secondary"><i class="fe fe-arrow-down"></i><span class="number-font1"> -16.48%</span></span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Stellar</td>
+                                            <td class="number-font1">$149.18</td>
+                                            <td class="number-font1">$9,644,490,000</td>
+                                            <td class="number-font1">$1,310,130,000</td>
+                                            <td><span class="badge  badge-primary"><i class="fe fe-arrow-up"></i> <span class="number-font1">36.98%</span></span></td>
+                                            <td><span class="badge badge-secondary"><i class="fe fe-arrow-down"></i><span class="number-font1"> 31.09%</span></span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
-                </div>
+                </div><!-- COL END -->
             </div>
-        </div><!-- COL END -->
-    </div>
-    <!-- /Row -->
+            <!-- /Row -->
 
-</div>*@
+        </div>*@
