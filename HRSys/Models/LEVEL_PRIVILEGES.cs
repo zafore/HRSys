@@ -17,8 +17,6 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public LEVEL_PRIVILEGES()
         {
-            this.Emp_Privilege_Master = new HashSet<Emp_Privilege_Master>();
-            this.Emp_Privilege_Temp = new HashSet<Emp_Privilege_Temp>();
             this.PRIVILEGE_AMOUNT = new HashSet<PRIVILEGE_AMOUNT>();
         }
     
@@ -26,10 +24,6 @@ namespace HRSys.Models
         public string PRIVILEGE_NAME { get; set; }
         public Nullable<int> COMPID { get; set; }
     
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Emp_Privilege_Master> Emp_Privilege_Master { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Emp_Privilege_Temp> Emp_Privilege_Temp { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PRIVILEGE_AMOUNT> PRIVILEGE_AMOUNT { get; set; }
     }

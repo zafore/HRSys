@@ -18,16 +18,15 @@ namespace HRSys.Models
         public AspNetUser()
         {
             this.Application_Level_Assigned = new HashSet<Application_Level_Assigned>();
-            this.Application_Level_Assigned1 = new HashSet<Application_Level_Assigned>();
             this.Applications = new HashSet<Application>();
             this.AspNetUserClaims = new HashSet<AspNetUserClaim>();
             this.AspNetUserLogins = new HashSet<AspNetUserLogin>();
+            this.AspNetUserRoles = new HashSet<AspNetUserRole>();
             this.Archives_master = new HashSet<Archives_master>();
             this.Emp_DEDUCTION = new HashSet<Emp_DEDUCTION>();
             this.Emp_Privilege_Master = new HashSet<Emp_Privilege_Master>();
             this.Emp_Privilege_Temp = new HashSet<Emp_Privilege_Temp>();
             this.Request_Level_Assigned = new HashSet<Request_Level_Assigned>();
-            this.AspNetRoles = new HashSet<AspNetRole>();
         }
     
         public string Id { get; set; }
@@ -48,13 +47,13 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application_Level_Assigned> Application_Level_Assigned { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Application_Level_Assigned> Application_Level_Assigned1 { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application> Applications { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AspNetUserClaim> AspNetUserClaims { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AspNetUserLogin> AspNetUserLogins { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<AspNetUserRole> AspNetUserRoles { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Archives_master> Archives_master { get; set; }
         public virtual Employe Employe { get; set; }
@@ -66,7 +65,5 @@ namespace HRSys.Models
         public virtual ICollection<Emp_Privilege_Temp> Emp_Privilege_Temp { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Request_Level_Assigned> Request_Level_Assigned { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<AspNetRole> AspNetRoles { get; set; }
     }
 }

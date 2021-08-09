@@ -16,7 +16,7 @@ namespace HRSys.Models
     {
         public int Application_Level_Assigned_Id { get; set; }
         public int Application_Level_Id { get; set; }
-        public string Assigned_To_Emp_Id { get; set; }
+        public Nullable<int> Assigned_To_Emp_Id { get; set; }
         public Nullable<int> Assigned_To_Manager_Type_Id { get; set; }
         public Nullable<bool> Assigned_In_Use { get; set; }
         public Nullable<System.DateTime> Cr_Date { get; set; }
@@ -28,6 +28,6 @@ namespace HRSys.Models
         public virtual Application_Level_Assigned Application_Level_Assigned2 { get; set; }
         public virtual Application_Levels Application_Levels { get; set; }
         public virtual AspNetUser AspNetUser { get; set; }
-        public virtual AspNetUser AspNetUser1 { get; set; }
+        public virtual Employe Employe { get; set; }
     }
 }

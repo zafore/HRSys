@@ -18,7 +18,7 @@ namespace HRSys.Controllers
         // GET: Emp_Privilege_Master
         public ActionResult Index()
         {
-            var emp_Privilege_Master = db.Emp_Privilege_Master.Include(e => e.AspNetUser).Include(e => e.Employe).Include(e => e.LEVEL_PRIVILEGES).Include(e => e.Emp_Privilege_Master1).Include(e => e.Emp_Privilege_Master2);
+            var emp_Privilege_Master = db.Emp_Privilege_Master.Include(e => e.AspNetUser).Include(e => e.Emp_Privilege_Master1).Include(e => e.Emp_Privilege_Master2);
             return View(emp_Privilege_Master.ToList());
         }
         public JsonResult GetEmpPrivilege(Emp_Privilege_Master Emp_Privilege_Master)

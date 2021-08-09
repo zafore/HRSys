@@ -21,6 +21,5 @@ namespace HRSys.Models
     
         public virtual Application_Levels Application_Levels { get; set; }
         public virtual AspNetUser AspNetUser { get; set; }
-        public virtual Request_Level Request_Level { get; set; }
     }
 }

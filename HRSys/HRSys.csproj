@@ -213,6 +213,7 @@
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\ApplicationsController.cs" />
     <Compile Include="Controllers\Application_LevelsController.cs" />
+    <Compile Include="Controllers\Application_Level_AssignedController.cs" />
     <Compile Include="Controllers\Application_RequirementController.cs" />
     <Compile Include="Controllers\Application_Requirement_DetailsController.cs" />
     <Compile Include="Controllers\Archives_masterController.cs" />
@@ -265,6 +266,9 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\AspNetUserLogin.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AspNetUserRole.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\BANK.cs">
@@ -1286,6 +1290,7 @@
     <Content Include="Views\Application_Requirement\Create.cshtml" />
     <Content Include="Views\Application_Requirement_Details\CreateForMaster.cshtml" />
     <Content Include="Scripts\jquery.validate.unobtrusive.bootstrap.min.js.map" />
+    <Content Include="Views\Application_Level_Assigned\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

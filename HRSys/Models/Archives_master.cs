@@ -33,9 +33,9 @@ namespace HRSys.Models
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application_Levels> Application_Levels { get; set; }
-        public virtual AspNetUser AspNetUser { get; set; }
-        public virtual Department Department { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application_Requirement> Application_Requirement { get; set; }
+        public virtual AspNetUser AspNetUser { get; set; }
+        public virtual Department Department { get; set; }
     }
 }

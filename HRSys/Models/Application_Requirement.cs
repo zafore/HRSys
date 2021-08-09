@@ -39,6 +39,7 @@ namespace HRSys.Models
     
         public virtual Application_Levels Application_Levels { get; set; }
         public virtual Application Application { get; set; }
+        public virtual Archives_master Archives_master { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application_Requirement_Details> Application_Requirement_Details { get; set; }
         public virtual Shared_Table Shared_Table { get; set; }
@@ -47,6 +48,5 @@ namespace HRSys.Models
         public virtual ICollection<Request_Details> Request_Details { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Request_Details_Attach> Request_Details_Attach { get; set; }
-        public virtual Archives_master Archives_master { get; set; }
     }
 }
