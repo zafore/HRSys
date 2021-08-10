@@ -117,34 +117,7 @@
 
     }
 
-    function GetEmpByDep() {
-        var GetDepId = document.getElementById("Department_Id");
-        var index = GetDepId.options[GetDepId.selectedIndex].value;
-        var Depdata = $.getJSON("../Applications/GetEmpByDep/" + index);
-        var html = ' <select id="Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" class="form-control">  <option value="0">--Select Emp--</option>';
-
-        Depdata.done(function (data) {
-
-
-
-
-            $.each(data, function (i, Depv) {
-                html +=
-                     '  <option value=" ' + Depv.Employe_Id + '"> ' + Depv.Emp_Full_Name + '  </option>'
-            });
-
-            html += '</select>';
-
-
-            $('#DevEmpList').empty();
-            $('#DevEmpList').append(html);
-        }
-
-    );
-
-
-
-    }
+    
 
 
     function GetManagerTypes() {

@@ -23,4 +23,33 @@
 
         }
     }
+    function GetEmpByDep() {
+
+        var url = '@Url.Action("SearchJson","Emp")';
+
+        var Depdata = $.getJSON(url);
+
+
+        Depdata.done(function (data) {
+            var html = ' <select id="Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" class="form-control">  <option value="0">--Select Emp--</option>';
+
+
+
+            $.each(data, function (i, Depv) {
+                html +=
+                     '  <option value=" ' + Depv.Employe_Id + '"> ' + Depv.FIRSTNAME + '  </option>'
+            });
+
+            html += '</select>';
+
+
+            $('#DevEmpList').empty();
+            $('#DevEmpList').append(html);
+        }
+
+    );
+
+
+
+    }
 </script>
