@@ -1,0 +1,23 @@
+﻿
+<script>
+    function GetRequestList() {
+        var Dep = document.getElementById("Department_Id");
+        var DepId = Dep.value;
+        var url='@Url.Action("GetApplicationByDepId", "Requests")';
+        var ApplicationList = $.getJSON(url, { id:DepId });
+        ApplicationList.done(function (data) {
+
+            var html = ' ';
+
+            $.each(data, function (id, items) {
+                html += '<option  value="' + items.ApplicationId + ' " >' + items.ApplicationName + '</option>'
+            });
+
+            html += '</select>';
+            $("#ApplicationId").empty();
+            $("#ApplicationId").append(html);
+        });
+
+
+    }
+</script>

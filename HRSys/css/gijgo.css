@@ -1017,13 +1017,13 @@ table.gj-grid-md thead th.gj-grid-select-all {
     margin-left: 12px;
 }
 
-.gj-grid-md tfoot tr[data-role="pager"] .gj-dropdown-md [role="presenter"] {
+.gj-grid-md tfoot tr[data-role="pager"] .gj-dropdown-md [role="HRSyser"] {
     font-size: 12px;
     font-weight: bold;
     color: rgba(0,0,0,.54);
 }
 
-.gj-grid-md tfoot tr[data-role="pager"] .gj-dropdown-md [role="presenter"] [role="display"] {
+.gj-grid-md tfoot tr[data-role="pager"] .gj-dropdown-md [role="HRSyser"] [role="display"] {
     text-align: right;
 }
 
@@ -1086,15 +1086,15 @@ table.gj-grid-md thead th.gj-grid-select-all {
     line-height: 14px;
 }
 
-.gj-grid-bootstrap tfoot tr[data-role="pager"] th .gj-dropdown-bootstrap [role="presenter"] [role="display"] {
+.gj-grid-bootstrap tfoot tr[data-role="pager"] th .gj-dropdown-bootstrap [role="HRSyser"] [role="display"] {
     font-weight: bold;
 }
 
-.gj-grid-bootstrap tfoot tr[data-role="pager"] th .gj-dropdown-bootstrap-3 [role="presenter"] {
+.gj-grid-bootstrap tfoot tr[data-role="pager"] th .gj-dropdown-bootstrap-3 [role="HRSyser"] {
     padding: 2px 8px;
 }
 
-.gj-grid-bootstrap tfoot tr[data-role="pager"] th .gj-dropdown-bootstrap-4 [role="presenter"] {
+.gj-grid-bootstrap tfoot tr[data-role="pager"] th .gj-dropdown-bootstrap-4 [role="HRSyser"] {
     padding: 1px 8px;
 }
 .gj-grid thead tr th div.gj-grid-column-resizer-wrapper {
@@ -1174,7 +1174,7 @@ span.gj-grid-column-resizer {
     padding: 0px 18px;
 }
 
-.gj-grid-md tbody .gj-dropdown-md [role="presenter"] [role="display"] {
+.gj-grid-md tbody .gj-dropdown-md [role="HRSyser"] [role="display"] {
     padding: 0px;
 }
 
@@ -1201,7 +1201,7 @@ span.gj-grid-column-resizer {
     padding: 8px;
 }
 
-.gj-grid-bootstrap-3 tbody tr td[data-mode="edit"] .gj-dropdown-bootstrap [role="presenter"] {
+.gj-grid-bootstrap-3 tbody tr td[data-mode="edit"] .gj-dropdown-bootstrap [role="HRSyser"] {
     border: 0px;
     border-radius: 0px;
     height: 37px;
@@ -1239,7 +1239,7 @@ span.gj-grid-column-resizer {
     padding-left: 12px;
 }
 
-.gj-grid-bootstrap-4 tbody tr td[data-mode="edit"] .gj-dropdown-bootstrap [role="presenter"] {
+.gj-grid-bootstrap-4 tbody tr td[data-mode="edit"] .gj-dropdown-bootstrap [role="HRSyser"] {
     border: 0px;
     border-radius: 0px;
     height: 48px;
@@ -1795,20 +1795,20 @@ ul.gj-list-md li.disabled > [data-role="wrapper"] > [data-role="expander"] {
     border-collapse: separate;
 }
 
-.gj-dropdown [role="presenter"] {
+.gj-dropdown [role="HRSyser"] {
     display: table;
     cursor: pointer;
     outline: none;
     position: relative;
 }
 
-.gj-dropdown [role="presenter"] [role="display"] {
+.gj-dropdown [role="HRSyser"] [role="display"] {
     display: table-cell;
     text-align: left;
     width: 100%;
 }
 
-.gj-dropdown [role="presenter"] [role="expander"] {
+.gj-dropdown [role="HRSyser"] [role="expander"] {
     display: table-cell;
     vertical-align:middle;
     text-align:center;
@@ -1817,7 +1817,7 @@ ul.gj-list-md li.disabled > [data-role="wrapper"] > [data-role="expander"] {
 }
 
 /* Material Design */
-.gj-dropdown-md [role="presenter"] {
+.gj-dropdown-md [role="HRSyser"] {
     font-family: "Roboto","Helvetica","Arial",sans-serif;
     font-size: 16px;
     font-weight: 400;
@@ -1830,17 +1830,17 @@ ul.gj-list-md li.disabled > [data-role="wrapper"] > [data-role="expander"] {
     background: transparent;
 }
 
-.gj-dropdown-md [role="presenter"]:focus,
-.gj-dropdown-md [role="presenter"]:active {
+.gj-dropdown-md [role="HRSyser"]:focus,
+.gj-dropdown-md [role="HRSyser"]:active {
     border-bottom: 2px solid rgba(0,0,0,.42);
 }
 
-.gj-dropdown-md [role="presenter"] [role="display"] {
+.gj-dropdown-md [role="HRSyser"] [role="display"] {
     padding: 4px 0px;
     line-height: 18px;
 }
 
-.gj-dropdown-md [role="presenter"] [role="display"] .placeholder {
+.gj-dropdown-md [role="HRSyser"] [role="display"] .placeholder {
     color: #8e8e8e;
 }
 
@@ -1859,48 +1859,48 @@ ul.gj-list-md li.disabled > [data-role="wrapper"] > [data-role="expander"] {
 }
 
 /* Bootstrap */
-.gj-dropdown-bootstrap [role="presenter"] [role="display"] {
+.gj-dropdown-bootstrap [role="HRSyser"] [role="display"] {
     padding-right: 5px;
 }
 
-.gj-dropdown-bootstrap [role="presenter"] [role="expander"] {
+.gj-dropdown-bootstrap [role="HRSyser"] [role="expander"] {
     padding-left: 5px;
 }
 
-.gj-dropdown-bootstrap [role="presenter"] [role="expander"].gj-dropdown-expander-mi {
+.gj-dropdown-bootstrap [role="HRSyser"] [role="expander"].gj-dropdown-expander-mi {
     width: 24px;
 }
 
-.gj-dropdown-bootstrap-3 [role="presenter"] [role="display"] {
+.gj-dropdown-bootstrap-3 [role="HRSyser"] [role="display"] {
     line-height: 20px;
 }
 
-.gj-dropdown-bootstrap-3 [role="presenter"] [role="display"] .placeholder {
+.gj-dropdown-bootstrap-3 [role="HRSyser"] [role="display"] .placeholder {
     color: #9999b3;
 }
 
-.gj-dropdown-bootstrap-3 [role="presenter"] [role="expander"] {
+.gj-dropdown-bootstrap-3 [role="HRSyser"] [role="expander"] {
     width: 20px;
     height: 20px;
 }
 
-.gj-dropdown-bootstrap-3 [role="presenter"] [role="expander"].gj-dropdown-expander-mi .gj-icon,
-.gj-dropdown-bootstrap-3 [role="presenter"] [role="expander"].gj-dropdown-expander-mi .material-icons {
+.gj-dropdown-bootstrap-3 [role="HRSyser"] [role="expander"].gj-dropdown-expander-mi .gj-icon,
+.gj-dropdown-bootstrap-3 [role="HRSyser"] [role="expander"].gj-dropdown-expander-mi .material-icons {
     top: 5px;
     right: 10px;
     position: absolute;
 }
 
-.gj-dropdown-bootstrap-4 [role="presenter"] {
+.gj-dropdown-bootstrap-4 [role="HRSyser"] {
     border: 1px solid #ced4da;
 }
 
-.gj-dropdown-bootstrap-4 [role="presenter"] [role="display"] {
+.gj-dropdown-bootstrap-4 [role="HRSyser"] [role="display"] {
     line-height: 24px;
 }
 
-.gj-dropdown-bootstrap-4 [role="presenter"] [role="expander"].gj-dropdown-expander-mi .gj-icon,
-.gj-dropdown-bootstrap-4 [role="presenter"] [role="expander"].gj-dropdown-expander-mi .material-icons {
+.gj-dropdown-bootstrap-4 [role="HRSyser"] [role="expander"].gj-dropdown-expander-mi .gj-icon,
+.gj-dropdown-bootstrap-4 [role="HRSyser"] [role="expander"].gj-dropdown-expander-mi .material-icons {
     top: 7px;
     right: 10px;
     position: absolute;

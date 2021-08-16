@@ -23,6 +23,49 @@
 
         }
     }
+    function LevelRequermentAssign(Application_Level_Id) {
+
+        try {
+            StartLoader();
+
+            var Url = '@Url.Action("Index", "Application_Level_Assigned")';
+            var DataReslt = $.get(Url, { Application_Level_Id });
+            DataReslt.done(function (data) {
+                ShowHide('DivmainApp', 'DivLevelDetails');
+                $("#DivLevelDetails").empty();
+                $("#DivLevelDetails").append(data);
+                EndLoader();
+            });
+
+        }
+        catch (ex) {
+            EndLoader();
+            alert(ex);
+
+        }
+    }
+    function DeleteLevelRequermentAssign(Application_Level_Assigned_Id) {
+
+        try {
+            StartLoader();
+
+            var Url = '@Url.Action("DeleteConfirmed", "Application_Level_Assigned")';
+            var DataReslt = $.get(Url, { id:Application_Level_Assigned_Id });
+            DataReslt.done(function (data) {
+                ShowHide('DivmainApp', 'DivLevelDetails');
+                $("#DivLevelDetails").empty();
+                $("#DivLevelDetails").append(data);
+                EndLoader();
+            });
+
+        }
+        catch (ex) {
+            EndLoader();
+            alert(ex);
+
+        }
+    }
+    
     function GetEmpByDep() {
 
         var url = '@Url.Action("SearchJson","Emp")';
@@ -31,20 +74,20 @@
 
 
         Depdata.done(function (data) {
-            var html = ' <select id="Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" class="form-control">  <option value="0">--Select Emp--</option>';
+            var html = '   <option value="0">--Select Emp--</option>';
 
 
 
             $.each(data, function (i, Depv) {
                 html +=
-                     '  <option value=" ' + Depv.Employe_Id + '"> ' + Depv.FIRSTNAME + '  </option>'
+                     '  <option value=" ' + Depv.EMPID + '"> ' + Depv.FIRSTNAME + '  </option>'
             });
 
-            html += '</select>';
+    
 
 
-            $('#DevEmpList').empty();
-            $('#DevEmpList').append(html);
+            $('#Assigned_To_Emp_Id').empty();
+            $('#Assigned_To_Emp_Id').append(html);
         }
 
     );

@@ -19,6 +19,7 @@ namespace HRSys.Models
         {
             this.Request_Details = new HashSet<Request_Details>();
             this.Request_Details_Attach = new HashSet<Request_Details_Attach>();
+            this.Request_Level_Assigned = new HashSet<Request_Level_Assigned>();
         }
     
         public int Request_Level_Id { get; set; }
@@ -40,5 +41,7 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Request_Details_Attach> Request_Details_Attach { get; set; }
         public virtual Request_Details_Status Request_Details_Status { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Request_Level_Assigned> Request_Level_Assigned { get; set; }
     }
 }

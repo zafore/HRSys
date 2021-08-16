@@ -7,6 +7,7 @@ using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using HRSys.Models;
+using Microsoft.AspNet.Identity;
 
 namespace HRSys.Controllers
 {
@@ -15,14 +16,15 @@ namespace HRSys.Controllers
         private saudicor_HREntities db = new saudicor_HREntities();
 
         // GET: Application_Level_Assigned
-        public ActionResult Index()
+        public ActionResult Index(int Application_Level_Id)
         {
             ViewBag.Application_Level_Assigned_Id = new SelectList(db.Application_Level_Assigned, "Application_Level_Assigned_Id", "Cr_Emp_Id");
-            ViewBag.Application_Level_Assigned_Id = new SelectList(db.Application_Level_Assigned, "Application_Level_Assigned_Id", "Cr_Emp_Id");
+       
             ViewBag.Application_Level_Id = new SelectList(db.Application_Levels, "Application_Level_Id", "Application_Level_Name");
             ViewBag.Cr_Emp_Id = new SelectList(db.AspNetUsers, "Id", "Email");
             ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
-            ViewBag.application_Level_Assigned = db.Application_Level_Assigned.Include(a => a.Application_Level_Assigned1).Include(a => a.Application_Level_Assigned2).Include(a => a.Application_Levels).Include(a => a.AspNetUser).Include(a => a.Employe);
+            ViewBag.LevelInfo = db.Application_Levels.Where(x => x.Application_Level_Id == Application_Level_Id).FirstOrDefault();
+            ViewBag.Application_Level_Assigned = db.Application_Level_Assigned.Where(x=>x.Application_Level_Id== Application_Level_Id).ToList();
             return View();
         }
 
@@ -57,21 +59,26 @@ namespace HRSys.Controllers
         // more details see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create([Bind(Include = "Application_Level_Assigned_Id,Application_Level_Id,Assigned_To_Emp_Id,Assigned_To_Manager_Type_Id,Assigned_In_Use,Cr_Date,Cr_Emp_Id,Up_Date,Up_Emp_Id")] Application_Level_Assigned application_Level_Assigned)
+        public ActionResult Create([Bind(Include = "Application_Level_Assigned_Id,Application_Level_Id,Assigned_To_Emp_Id,Assigned_To_Manager_Type_Id,Assigned_In_Use,Cr_Date,Cr_Emp_Id,Up_Date,Up_Emp_Id")] Application_Level_Assigned application_Level_Assigned,int? AssignedEmp_Id)
         {
             if (ModelState.IsValid)
             {
+                application_Level_Assigned.Cr_Date = System.DateTime.Now;
+                application_Level_Assigned.Cr_Emp_Id = User.Identity.GetUserId();
+                application_Level_Assigned.Assigned_In_Use = true;
                 db.Application_Level_Assigned.Add(application_Level_Assigned);
                 db.SaveChanges();
-                return RedirectToAction("Index");
+            
             }
 
-            ViewBag.Application_Level_Assigned_Id = new SelectList(db.Application_Level_Assigned, "Application_Level_Assigned_Id", "Cr_Emp_Id", application_Level_Assigned.Application_Level_Assigned_Id);
-            ViewBag.Application_Level_Assigned_Id = new SelectList(db.Application_Level_Assigned, "Application_Level_Assigned_Id", "Cr_Emp_Id", application_Level_Assigned.Application_Level_Assigned_Id);
-            ViewBag.Application_Level_Id = new SelectList(db.Application_Levels, "Application_Level_Id", "Application_Level_Name", application_Level_Assigned.Application_Level_Id);
-            ViewBag.Cr_Emp_Id = new SelectList(db.AspNetUsers, "Id", "Email", application_Level_Assigned.Cr_Emp_Id);
-            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME", application_Level_Assigned.Assigned_To_Emp_Id);
-            return View(application_Level_Assigned);
+            ViewBag.Application_Level_Assigned_Id = new SelectList(db.Application_Level_Assigned, "Application_Level_Assigned_Id", "Cr_Emp_Id");
+
+            ViewBag.Application_Level_Id = new SelectList(db.Application_Levels, "Application_Level_Id", "Application_Level_Name");
+            ViewBag.Cr_Emp_Id = new SelectList(db.AspNetUsers, "Id", "Email");
+            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
+            ViewBag.LevelInfo = db.Application_Levels.Where(x => x.Application_Level_Id == application_Level_Assigned.Application_Level_Id).FirstOrDefault();
+            ViewBag.Application_Level_Assigned = db.Application_Level_Assigned.Where(x => x.Application_Level_Id == application_Level_Assigned.Application_Level_Id).Include(x=>x.Employe).ToList();
+            return PartialView("Index");
         }
 
         // GET: Application_Level_Assigned/Edit/5
@@ -131,14 +138,21 @@ namespace HRSys.Controllers
         }
 
         // POST: Application_Level_Assigned/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
+  
+
         public ActionResult DeleteConfirmed(int id)
         {
             Application_Level_Assigned application_Level_Assigned = db.Application_Level_Assigned.Find(id);
             db.Application_Level_Assigned.Remove(application_Level_Assigned);
             db.SaveChanges();
-            return RedirectToAction("Index");
+            ViewBag.Application_Level_Assigned_Id = new SelectList(db.Application_Level_Assigned, "Application_Level_Assigned_Id", "Cr_Emp_Id");
+
+            ViewBag.Application_Level_Id = new SelectList(db.Application_Levels, "Application_Level_Id", "Application_Level_Name");
+            ViewBag.Cr_Emp_Id = new SelectList(db.AspNetUsers, "Id", "Email");
+            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
+            ViewBag.LevelInfo = db.Application_Levels.Where(x => x.Application_Level_Id == application_Level_Assigned.Application_Level_Id).FirstOrDefault();
+            ViewBag.Application_Level_Assigned = db.Application_Level_Assigned.Where(x => x.Application_Level_Id == application_Level_Assigned.Application_Level_Id).Include(x => x.Employe).ToList();
+            return PartialView("Index");
         }
 
         protected override void Dispose(bool disposing)

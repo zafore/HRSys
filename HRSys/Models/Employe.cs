@@ -26,6 +26,7 @@ namespace HRSys.Models
             this.EMPLOYEMENTs = new HashSet<EMPLOYEMENT>();
             this.EMPLOYMENT_HISTORY = new HashSet<EMPLOYMENT_HISTORY>();
             this.LEAVE_PROCESS = new HashSet<LEAVE_PROCESS>();
+            this.Request_Level_Assigned = new HashSet<Request_Level_Assigned>();
             this.Requests = new HashSet<Request>();
             this.Request_Level = new HashSet<Request_Level>();
             this.Request_Level1 = new HashSet<Request_Level>();
@@ -92,6 +93,8 @@ namespace HRSys.Models
         public virtual ICollection<EMPLOYMENT_HISTORY> EMPLOYMENT_HISTORY { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<LEAVE_PROCESS> LEAVE_PROCESS { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Request_Level_Assigned> Request_Level_Assigned { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Request> Requests { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

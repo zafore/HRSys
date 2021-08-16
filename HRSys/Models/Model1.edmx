@@ -1025,7 +1025,7 @@ warning 6002: The table/view 'saudicor_HR.saudicor_admin.Emp_DEDUCTION_Temp' doe
             <PropertyRef Name="Request_Level_Assigned_Id" />
           </Key>
           <Property Name="Request_Level_Assigned_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Assigned_To_UserID" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="Assigned_To_UserID" Type="int" Nullable="false" />
           <Property Name="Request_Level_Id" Type="int" Nullable="false" />
           <Property Name="Application_Level_Id" Type="int" Nullable="false" />
         </EntityType>
@@ -2243,6 +2243,18 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Request_Emp">
+          <End Role="Employe" Type="Self.Employe" Multiplicity="1" />
+          <End Role="Request_Level_Assigned" Type="Self.Request_Level_Assigned" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employe">
+              <PropertyRef Name="Employe_Id" />
+            </Principal>
+            <Dependent Role="Request_Level_Assigned">
+              <PropertyRef Name="Assigned_To_UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Request_EMPINFO">
           <End Role="Employe" Type="Self.Employe" Multiplicity="0..1" />
           <End Role="Request" Type="Self.Request" Multiplicity="*" />
@@ -2267,27 +2279,15 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_Request_Level_Assigned_Application_Levels">
-          <End Role="Application_Levels" Type="Self.Application_Levels" Multiplicity="1" />
+        <Association Name="FK_Request_Level_Assigned_Request_Level">
+          <End Role="Request_Level" Type="Self.Request_Level" Multiplicity="1" />
           <End Role="Request_Level_Assigned" Type="Self.Request_Level_Assigned" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Application_Levels">
-              <PropertyRef Name="Application_Level_Id" />
+            <Principal Role="Request_Level">
+              <PropertyRef Name="Request_Level_Id" />
             </Principal>
             <Dependent Role="Request_Level_Assigned">
-              <PropertyRef Name="Application_Level_Id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Request_Level_Assigned_AspNetUsers">
-          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1" />
-          <End Role="Request_Level_Assigned" Type="Self.Request_Level_Assigned" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="AspNetUsers">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Request_Level_Assigned">
-              <PropertyRef Name="Assigned_To_UserID" />
+              <PropertyRef Name="Request_Level_Id" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2879,6 +2879,9 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <Parameter Name="DIVISIONID" Type="int" Mode="In" />
           <Parameter Name="EMPSTATUSID" Type="int" Mode="In" />
         </Function>
+        <Function Name="Pr_User_Inbox" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
+          <Parameter Name="UserId" Type="int" Mode="In" />
+        </Function>
         <Function Name="Pr_User_Roles" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
           <Parameter Name="Employe_Id" Type="int" Mode="In" />
         </Function>
@@ -3371,6 +3374,10 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             <End Role="Shared_Table" EntitySet="Shared_Table" />
             <End Role="Request_Details" EntitySet="Request_Details" />
           </AssociationSet>
+          <AssociationSet Name="FK_Request_Emp" Association="Self.FK_Request_Emp">
+            <End Role="Employe" EntitySet="Employe" />
+            <End Role="Request_Level_Assigned" EntitySet="Request_Level_Assigned" />
+          </AssociationSet>
           <AssociationSet Name="FK_Request_EMPINFO" Association="Self.FK_Request_EMPINFO">
             <End Role="Employe" EntitySet="Employe" />
             <End Role="Request" EntitySet="Request" />
@@ -3379,12 +3386,8 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             <End Role="Application_Levels" EntitySet="Application_Levels" />
             <End Role="Request_Level" EntitySet="Request_Level" />
           </AssociationSet>
-          <AssociationSet Name="FK_Request_Level_Assigned_Application_Levels" Association="Self.FK_Request_Level_Assigned_Application_Levels">
-            <End Role="Application_Levels" EntitySet="Application_Levels" />
-            <End Role="Request_Level_Assigned" EntitySet="Request_Level_Assigned" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Request_Level_Assigned_AspNetUsers" Association="Self.FK_Request_Level_Assigned_AspNetUsers">
-            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+          <AssociationSet Name="FK_Request_Level_Assigned_Request_Level" Association="Self.FK_Request_Level_Assigned_Request_Level">
+            <End Role="Request_Level" EntitySet="Request_Level" />
             <End Role="Request_Level_Assigned" EntitySet="Request_Level_Assigned" />
           </AssociationSet>
           <AssociationSet Name="FK_Request_Level_EMPINFO" Association="Self.FK_Request_Level_EMPINFO">
@@ -3637,6 +3640,9 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <FunctionImport Name="Pr_User_Roles" ReturnType="Collection(saudicor_HRModel.Pr_User_Roles_Result)">
           <Parameter Name="Employe_Id" Mode="In" Type="Int32" />
           </FunctionImport>
+          <FunctionImport Name="Pr_User_Inbox" ReturnType="Collection(saudicor_HRModel.Pr_User_Inbox_Result)">
+          <Parameter Name="UserId" Mode="In" Type="Int32" />
+          </FunctionImport>
           <EntitySet Name="C__MigrationHistory" EntityType="saudicor_HRModel.C__MigrationHistory" />
           <EntitySet Name="Application_Level_Assigned" EntityType="saudicor_HRModel.Application_Level_Assigned" />
           <EntitySet Name="Application_Levels" EntityType="saudicor_HRModel.Application_Levels" />
@@ -3751,10 +3757,6 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             <End Role="Application_Levels" EntitySet="Application_Levels" />
             <End Role="Request_Level" EntitySet="Request_Level" />
           </AssociationSet>
-          <AssociationSet Name="FK_Request_Level_Assigned_Application_Levels" Association="saudicor_HRModel.FK_Request_Level_Assigned_Application_Levels">
-            <End Role="Application_Levels" EntitySet="Application_Levels" />
-            <End Role="Request_Level_Assigned" EntitySet="Request_Level_Assigned" />
-          </AssociationSet>
           <AssociationSet Name="FK_Application_Requirement_Applications1" Association="saudicor_HRModel.FK_Application_Requirement_Applications1">
             <End Role="Application" EntitySet="Applications" />
             <End Role="Application_Requirement" EntitySet="Application_Requirement" />
@@ -3834,10 +3836,6 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <AssociationSet Name="FK_Emp_Privilege_Temp_AspNetUsers" Association="saudicor_HRModel.FK_Emp_Privilege_Temp_AspNetUsers">
             <End Role="AspNetUser" EntitySet="AspNetUsers" />
             <End Role="Emp_Privilege_Temp" EntitySet="Emp_Privilege_Temp" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Request_Level_Assigned_AspNetUsers" Association="saudicor_HRModel.FK_Request_Level_Assigned_AspNetUsers">
-            <End Role="AspNetUser" EntitySet="AspNetUsers" />
-            <End Role="Request_Level_Assigned" EntitySet="Request_Level_Assigned" />
           </AssociationSet>
           <AssociationSet Name="FK_BANK_ACCOUNT_BANK_ACCOUNT_TYPES" Association="saudicor_HRModel.FK_BANK_ACCOUNT_BANK_ACCOUNT_TYPES">
             <End Role="BANK_ACCOUNT_TYPES" EntitySet="BANK_ACCOUNT_TYPES" />
@@ -4047,6 +4045,10 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             <End Role="Employe" EntitySet="Employes" />
             <End Role="LEAVE_PROCESS" EntitySet="LEAVE_PROCESS" />
           </AssociationSet>
+          <AssociationSet Name="FK_Request_Emp" Association="saudicor_HRModel.FK_Request_Emp">
+            <End Role="Employe" EntitySet="Employes" />
+            <End Role="Request_Level_Assigned" EntitySet="Request_Level_Assigned" />
+          </AssociationSet>
           <AssociationSet Name="FK_Request_EMPINFO" Association="saudicor_HRModel.FK_Request_EMPINFO">
             <End Role="Employe" EntitySet="Employes" />
             <End Role="Request" EntitySet="Requests" />
@@ -4150,6 +4152,10 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <AssociationSet Name="FK_Request_Level_Request_Details_Status" Association="saudicor_HRModel.FK_Request_Level_Request_Details_Status">
             <End Role="Request_Details_Status" EntitySet="Request_Details_Status" />
             <End Role="Request_Level" EntitySet="Request_Level" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Request_Level_Assigned_Request_Level" Association="saudicor_HRModel.FK_Request_Level_Assigned_Request_Level">
+            <End Role="Request_Level" EntitySet="Request_Level" />
+            <End Role="Request_Level_Assigned" EntitySet="Request_Level_Assigned" />
           </AssociationSet>
           <AssociationSet Name="FK_SALARY_PROCESS_SALARY_PROCESS_TYPE" Association="saudicor_HRModel.FK_SALARY_PROCESS_SALARY_PROCESS_TYPE">
             <End Role="SALARY_PROCESS_TYPE" EntitySet="SALARY_PROCESS_TYPE" />
@@ -4720,6 +4726,31 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <Property Type="DateTime" Name="BIRTHDATE" Nullable="true" />
           <Property Type="Int32" Name="Employe_Id" Nullable="true" />
         </ComplexType>
+        <ComplexType Name="Pr_User_Inbox_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="Request_Level_Id" Nullable="true" />
+          <Property Type="Int32" Name="Application_Level_Id" Nullable="true" />
+          <Property Type="Int32" Name="Application_Id" Nullable="true" />
+          <Property Type="Int32" Name="Archives_master_Id" Nullable="true" />
+          <Property Type="String" Name="Application_Level_Name" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Application_Level_Index" Nullable="true" />
+          <Property Type="Boolean" Name="Can_Show_Attach" Nullable="true" />
+          <Property Type="Boolean" Name="Can_End_Request" Nullable="true" />
+          <Property Type="Boolean" Name="Can_Return" Nullable="true" />
+          <Property Type="Boolean" Name="Can_Reject" Nullable="true" />
+          <Property Type="Boolean" Name="Can_Conversion" Nullable="true" />
+          <Property Type="Boolean" Name="Application_Level_InUse" Nullable="true" />
+          <Property Type="DateTime" Name="Application_Level_Up_Date" Nullable="true" />
+          <Property Type="Int32" Name="Application_Level_Up_EmpId" Nullable="true" />
+          <Property Type="String" Name="Application_Name_Eng" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Application_Name_Ar" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Section_Id" Nullable="true" />
+          <Property Type="Boolean" Name="Application_In_Use" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="String" Name="Section_Name_Eng" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="DIVISIONID" Nullable="true" />
+        </ComplexType>
         <EntityType Name="C__MigrationHistory">
           <Key>
             <PropertyRef Name="MigrationId" />
@@ -4771,7 +4802,6 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <NavigationProperty Name="Archives_master" Relationship="saudicor_HRModel.FK_Application_Levels_Archives_master" FromRole="Application_Levels" ToRole="Archives_master" />
           <NavigationProperty Name="Application_Requirement" Relationship="saudicor_HRModel.FK_Application_Requirement_Application_Levels" FromRole="Application_Levels" ToRole="Application_Requirement" />
           <NavigationProperty Name="Request_Level" Relationship="saudicor_HRModel.FK_Request_Level_Application_Levels" FromRole="Application_Levels" ToRole="Request_Level" />
-          <NavigationProperty Name="Request_Level_Assigned" Relationship="saudicor_HRModel.FK_Request_Level_Assigned_Application_Levels" FromRole="Application_Levels" ToRole="Request_Level_Assigned" />
         </EntityType>
         <EntityType Name="Application_Requirement">
           <Key>
@@ -4901,7 +4931,6 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <NavigationProperty Name="Emp_DEDUCTION" Relationship="saudicor_HRModel.FK_Emp_DEDUCTION_AspNetUsers" FromRole="AspNetUser" ToRole="Emp_DEDUCTION" />
           <NavigationProperty Name="Emp_Privilege_Master" Relationship="saudicor_HRModel.FK_Emp_Privilege_Master_AspNetUsers" FromRole="AspNetUser" ToRole="Emp_Privilege_Master" />
           <NavigationProperty Name="Emp_Privilege_Temp" Relationship="saudicor_HRModel.FK_Emp_Privilege_Temp_AspNetUsers" FromRole="AspNetUser" ToRole="Emp_Privilege_Temp" />
-          <NavigationProperty Name="Request_Level_Assigned" Relationship="saudicor_HRModel.FK_Request_Level_Assigned_AspNetUsers" FromRole="AspNetUser" ToRole="Request_Level_Assigned" />
         </EntityType>
         <EntityType Name="BANK_ACCOUNT">
           <Key>
@@ -5344,6 +5373,7 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <NavigationProperty Name="EMPLOYEMENTs" Relationship="saudicor_HRModel.FK_EMPLOYEMENT_EMPINFO" FromRole="Employe" ToRole="EMPLOYEMENT" />
           <NavigationProperty Name="EMPLOYMENT_HISTORY" Relationship="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_EMPINFO" FromRole="Employe" ToRole="EMPLOYMENT_HISTORY" />
           <NavigationProperty Name="LEAVE_PROCESS" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_EMPINFO" FromRole="Employe" ToRole="LEAVE_PROCESS" />
+          <NavigationProperty Name="Request_Level_Assigned" Relationship="saudicor_HRModel.FK_Request_Emp" FromRole="Employe" ToRole="Request_Level_Assigned" />
           <NavigationProperty Name="Requests" Relationship="saudicor_HRModel.FK_Request_EMPINFO" FromRole="Employe" ToRole="Request" />
           <NavigationProperty Name="Request_Level" Relationship="saudicor_HRModel.FK_Request_Level_EMPINFO" FromRole="Employe" ToRole="Request_Level" />
           <NavigationProperty Name="Request_Level1" Relationship="saudicor_HRModel.FK_Request_Level_EMPINFO1" FromRole="Employe" ToRole="Request_Level" />
@@ -5690,6 +5720,7 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <NavigationProperty Name="Request_Details" Relationship="saudicor_HRModel.FK_Request_Details_Request_Level" FromRole="Request_Level" ToRole="Request_Details" />
           <NavigationProperty Name="Request_Details_Attach" Relationship="saudicor_HRModel.FK_Request_Details_Attach_Request_Level" FromRole="Request_Level" ToRole="Request_Details_Attach" />
           <NavigationProperty Name="Request_Details_Status" Relationship="saudicor_HRModel.FK_Request_Level_Request_Details_Status" FromRole="Request_Level" ToRole="Request_Details_Status" />
+          <NavigationProperty Name="Request_Level_Assigned" Relationship="saudicor_HRModel.FK_Request_Level_Assigned_Request_Level" FromRole="Request_Level" ToRole="Request_Level_Assigned" />
         </EntityType>
         <EntityType Name="Request_Status">
           <Key>
@@ -5924,11 +5955,11 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             <PropertyRef Name="Request_Level_Assigned_Id" />
           </Key>
           <Property Name="Request_Level_Assigned_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Assigned_To_UserID" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="Assigned_To_UserID" Type="Int32" Nullable="false" />
           <Property Name="Request_Level_Id" Type="Int32" Nullable="false" />
           <Property Name="Application_Level_Id" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="Application_Levels" Relationship="saudicor_HRModel.FK_Request_Level_Assigned_Application_Levels" FromRole="Request_Level_Assigned" ToRole="Application_Levels" />
-          <NavigationProperty Name="AspNetUser" Relationship="saudicor_HRModel.FK_Request_Level_Assigned_AspNetUsers" FromRole="Request_Level_Assigned" ToRole="AspNetUser" />
+          <NavigationProperty Name="Employe" Relationship="saudicor_HRModel.FK_Request_Emp" FromRole="Request_Level_Assigned" ToRole="Employe" />
+          <NavigationProperty Name="Request_Level" Relationship="saudicor_HRModel.FK_Request_Level_Assigned_Request_Level" FromRole="Request_Level_Assigned" ToRole="Request_Level" />
         </EntityType>
         <EntityType Name="Section">
           <Key>
@@ -6072,18 +6103,6 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
               <PropertyRef Name="Application_Level_Id" />
             </Principal>
             <Dependent Role="Request_Level">
-              <PropertyRef Name="Application_Level_Id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Request_Level_Assigned_Application_Levels">
-          <End Type="saudicor_HRModel.Application_Levels" Role="Application_Levels" Multiplicity="1" />
-          <End Type="saudicor_HRModel.Request_Level_Assigned" Role="Request_Level_Assigned" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Application_Levels">
-              <PropertyRef Name="Application_Level_Id" />
-            </Principal>
-            <Dependent Role="Request_Level_Assigned">
               <PropertyRef Name="Application_Level_Id" />
             </Dependent>
           </ReferentialConstraint>
@@ -6335,18 +6354,6 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             </Principal>
             <Dependent Role="Emp_Privilege_Temp">
               <PropertyRef Name="Cr_UserId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Request_Level_Assigned_AspNetUsers">
-          <End Type="saudicor_HRModel.AspNetUser" Role="AspNetUser" Multiplicity="1" />
-          <End Type="saudicor_HRModel.Request_Level_Assigned" Role="Request_Level_Assigned" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="AspNetUser">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Request_Level_Assigned">
-              <PropertyRef Name="Assigned_To_UserID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -6974,6 +6981,18 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Request_Emp">
+          <End Type="saudicor_HRModel.Employe" Role="Employe" Multiplicity="1" />
+          <End Type="saudicor_HRModel.Request_Level_Assigned" Role="Request_Level_Assigned" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employe">
+              <PropertyRef Name="Employe_Id" />
+            </Principal>
+            <Dependent Role="Request_Level_Assigned">
+              <PropertyRef Name="Assigned_To_UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Request_EMPINFO">
           <End Type="saudicor_HRModel.Employe" Role="Employe" Multiplicity="0..1" />
           <End Type="saudicor_HRModel.Request" Role="Request" Multiplicity="*" />
@@ -7283,6 +7302,18 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             </Principal>
             <Dependent Role="Request_Level">
               <PropertyRef Name="Request_Details_Status_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Request_Level_Assigned_Request_Level">
+          <End Type="saudicor_HRModel.Request_Level" Role="Request_Level" Multiplicity="1" />
+          <End Type="saudicor_HRModel.Request_Level_Assigned" Role="Request_Level_Assigned" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Request_Level">
+              <PropertyRef Name="Request_Level_Id" />
+            </Principal>
+            <Dependent Role="Request_Level_Assigned">
+              <PropertyRef Name="Request_Level_Id" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -7998,6 +8029,35 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
                 <ScalarProperty Name="EMAILADDRESS" ColumnName="EMAILADDRESS" />
                 <ScalarProperty Name="BIRTHDATE" ColumnName="BIRTHDATE" />
                 <ScalarProperty Name="Employe_Id" ColumnName="Employe_Id" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_User_Inbox" FunctionName="saudicor_HRModel.Store.Pr_User_Inbox">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_User_Inbox_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Request_Level_Id" ColumnName="Request_Level_Id" />
+                <ScalarProperty Name="Application_Level_Id" ColumnName="Application_Level_Id" />
+                <ScalarProperty Name="Application_Id" ColumnName="Application_Id" />
+                <ScalarProperty Name="Archives_master_Id" ColumnName="Archives_master_Id" />
+                <ScalarProperty Name="Application_Level_Name" ColumnName="Application_Level_Name" />
+                <ScalarProperty Name="Application_Level_Index" ColumnName="Application_Level_Index" />
+                <ScalarProperty Name="Can_Show_Attach" ColumnName="Can_Show_Attach" />
+                <ScalarProperty Name="Can_End_Request" ColumnName="Can_End_Request" />
+                <ScalarProperty Name="Can_Return" ColumnName="Can_Return" />
+                <ScalarProperty Name="Can_Reject" ColumnName="Can_Reject" />
+                <ScalarProperty Name="Can_Conversion" ColumnName="Can_Conversion" />
+                <ScalarProperty Name="Application_Level_InUse" ColumnName="Application_Level_InUse" />
+                <ScalarProperty Name="Application_Level_Up_Date" ColumnName="Application_Level_Up_Date" />
+                <ScalarProperty Name="Application_Level_Up_EmpId" ColumnName="Application_Level_Up_EmpId" />
+                <ScalarProperty Name="Application_Name_Eng" ColumnName="Application_Name_Eng" />
+                <ScalarProperty Name="Application_Name_Ar" ColumnName="Application_Name_Ar" />
+                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
+                <ScalarProperty Name="Application_In_Use" ColumnName="Application_In_Use" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Section_Name_Eng" ColumnName="Section_Name_Eng" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
+                <ScalarProperty Name="DIVISIONID" ColumnName="DIVISIONID" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>

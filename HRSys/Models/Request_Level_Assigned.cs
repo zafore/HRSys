@@ -15,11 +15,11 @@ namespace HRSys.Models
     public partial class Request_Level_Assigned
     {
         public int Request_Level_Assigned_Id { get; set; }
-        public string Assigned_To_UserID { get; set; }
+        public int Assigned_To_UserID { get; set; }
         public int Request_Level_Id { get; set; }
         public int Application_Level_Id { get; set; }
     
-        public virtual Application_Levels Application_Levels { get; set; }
-        public virtual AspNetUser AspNetUser { get; set; }
+        public virtual Employe Employe { get; set; }
+        public virtual Request_Level Request_Level { get; set; }
     }
 }

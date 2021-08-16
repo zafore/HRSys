@@ -1,6 +1,6 @@
 /**
  * tabletojson
- * jQuery plugin that reads an HTML table and returns a javascript object representing the values and columns of the table
+ * jQuery plugin that reads an HTML table and returns a javascript object reHRSysing the values and columns of the table
  *
  * @author Daniel White
  * @copyright Daniel White 2014

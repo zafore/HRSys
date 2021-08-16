@@ -1,23 +1,4 @@
-﻿function GetRequestList()
-{
-    var Dep = document.getElementById("Department_Id");
-    var DepId = Dep.value;
-    var ApplicationList = $.getJSON("../Requests/GetApplicationByDepId/" + DepId);
-    ApplicationList.done(function (data) {
-
-        var html = ' <select class="form-control" id="ddlRequest" name="ddlRequest" required ><option value="">--Select--</option>';
-
-        $.each(data, function (id,items) {
-            html += '<option  value="' + items.ApplicationId + ' " >' + items.ApplicationName + '</option>'
-        });
-       
-        html += '</select>';
-        $("#DivRequest").empty();
-        $("#DivRequest").append(html);
-    });
-
-
-}
+﻿
 function GetRequestApplication()
 {
     var application = document.getElementById("ddlRequest");

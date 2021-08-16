@@ -19,16 +19,16 @@ using System.Web.Mvc;
 using HRSys.Models;
 
 namespace WorkFlow.Controllers
-{
+{ 
    [Authorize]
         
     public class RequestsController : Controller
     {
-       
+
         private saudicor_HREntities db = new saudicor_HREntities();
 
         //  public SqlConnection myConnection = new SqlConnection("Data Source=.;Initial Catalog=WorkFlow;User ID=test;Password=123;");
-     
+
 
 
         public class FormPost
@@ -123,12 +123,9 @@ namespace WorkFlow.Controllers
         // GET: Requests
         public ActionResult My_Request()
         {
-            int UserId =      int.Parse( User.Identity.GetUserId());
-
-            int EmpId = UserId;
-
-                ///policy.GetUser().UserId;
-            var requests = db.Requests.Include(r => r.Request_Status).Include(r => r.Employe).Include(r => r.Application).Where(x=>x.Assigned_From_Emp_Id== EmpId && x.Is_End==false);
+           
+                int EmpId = int.Parse(User.Identity.GetUserId());
+                var requests = db.Requests.Include(r => r.Request_Status).Include(r => r.Application).Where(x=>x.Assigned_From_Emp_Id== EmpId && x.Is_End==false);
                 return View(requests.ToList());
           
         }
@@ -164,14 +161,13 @@ namespace WorkFlow.Controllers
                 return Json(model, JsonRequestBehavior.AllowGet);
            
         }
-        [HttpGet]
-        public ActionResult RequestForm()
+        
+        public PartialViewResult GetRequestForm(int ApplicationId)
         {
            
 
-                var appId = int.Parse(Session["appId"].ToString());
-            int UserId =      int.Parse( User.Identity.GetUserId());
-            var EmpId = UserId;
+                var appId = ApplicationId;
+                var EmpId = int.Parse(User.GetEmpId());
             var Emp_Full_Name = User.GetFullName();
                 var modelData = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == appId);
                 var model = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == appId)
@@ -185,8 +181,8 @@ namespace WorkFlow.Controllers
                            Application_Name_Ar = x.Application_Name_Ar,
                            Application_Name_Eng = x.Application_Name_Eng,
                            Department_Id = x.Department_Id,
-                           Department_Name_Ar = x.Application_Name_Ar,
-                           Department_Name_Eng = x.Application_Name_Eng
+                           Department_Name_Ar = x.Department.Department_Name_Ar,
+                           Department_Name_Eng = x.Department.Department_Name_Eng
                        }
 
                              ).ToList();
@@ -199,17 +195,16 @@ namespace WorkFlow.Controllers
 
                      
                 ViewBag.Application_Requirement = model;
-                return View(modelData.ToList());
+                return PartialView("RequestForm", modelData.ToList());
           
         }
         [HttpPost]
         public ActionResult RequestForm( List<FormPost>  collection)
         {
-           
 
             var appId = int.Parse(Session["appId"].ToString());
-            var EmpId =      int.Parse( User.Identity.GetUserId());
-            var Emp_Full_Name = User.GetFullName();
+            var EmpId = int.Parse(User.Identity.GetUserId());
+            var Emp_Full_Name = Session["Emp_Full_Name"].ToString();
             var modelData = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == appId);
             var model = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == appId)
                    .Select(x => new Application_Requirement
@@ -245,7 +240,7 @@ namespace WorkFlow.Controllers
 
 
                 int ApplicationId = int.Parse(Session["appId"].ToString());
-                int EmployeId =      int.Parse( User.Identity.GetUserId());
+                int EmployeId = int.Parse(User.Identity.GetUserId());
        
 
 
@@ -393,7 +388,7 @@ namespace WorkFlow.Controllers
         public ActionResult Create()
         {
             ViewBag.Request_Status_Id = new SelectList(db.Request_Status, "Request_Status_Id", "Request_Status_Eng");
-            ViewBag.Assigned_From_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
+            ViewBag.Assigned_From_Emp_Id = new SelectList(db.Employes, "Employe_Id", "Emp_F_Name");
             ViewBag.Application_Id = new SelectList(db.Applications, "Application_Id", "Application_Name_Eng");
             return View();
         }
@@ -415,7 +410,7 @@ namespace WorkFlow.Controllers
                 }
 
                 ViewBag.Request_Status_Id = new SelectList(db.Request_Status, "Request_Status_Id", "Request_Status_Eng", request.Request_Status_Id);
-                ViewBag.Assigned_From_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME", request.Assigned_From_Emp_Id);
+                ViewBag.Assigned_From_Emp_Id = new SelectList(db.Employes, "Employe_Id", "Emp_F_Name", request.Assigned_From_Emp_Id);
                 ViewBag.Application_Id = new SelectList(db.Applications, "Application_Id", "Application_Name_Eng", request.Application_Id);
                 return View(request);
             
@@ -435,7 +430,7 @@ namespace WorkFlow.Controllers
                     return HttpNotFound();
                 }
                 ViewBag.Request_Status_Id = new SelectList(db.Request_Status, "Request_Status_Id", "Request_Status_Eng", request.Request_Status_Id);
-                ViewBag.Assigned_From_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME", request.Assigned_From_Emp_Id);
+                ViewBag.Assigned_From_Emp_Id = new SelectList(db.Employes, "Employe_Id", "Emp_F_Name", request.Assigned_From_Emp_Id);
                 ViewBag.Application_Id = new SelectList(db.Applications, "Application_Id", "Application_Name_Eng", request.Application_Id);
                 return View(request);
            
@@ -455,7 +450,7 @@ namespace WorkFlow.Controllers
                 return RedirectToAction("Index");
             }
             ViewBag.Request_Status_Id = new SelectList(db.Request_Status, "Request_Status_Id", "Request_Status_Eng", request.Request_Status_Id);
-            ViewBag.Assigned_From_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME", request.Assigned_From_Emp_Id);
+            ViewBag.Assigned_From_Emp_Id = new SelectList(db.Employes, "Employe_Id", "Emp_F_Name", request.Assigned_From_Emp_Id);
             ViewBag.Application_Id = new SelectList(db.Applications, "Application_Id", "Application_Name_Eng", request.Application_Id);
             return View(request);
         }
@@ -506,7 +501,7 @@ namespace WorkFlow.Controllers
 
 
                 int ApplicationId = int.Parse(Session["appId"].ToString());
-                int EmployeId =      int.Parse( User.Identity.GetUserId());
+                int EmployeId = int.Parse(User.Identity.GetUserId());
                 //var returnCode = new SqlParameter();
                 //returnCode.ParameterName = "@ReturnCode";
                 //returnCode.SqlDbType = SqlDbType.Int;
@@ -641,16 +636,17 @@ namespace WorkFlow.Controllers
         [MVCDecryptFilter(secret = "mySecret")]
         public ActionResult My_Request_Details(int AppId)
         {
-            var request_Level = db.Request_Level.Where(x => x.Request_ID == AppId).Include(r => r.Application_Levels).Include(r => r.Employe).Include(r => r.Employe1).Include(r => r.Request);
+            var request_Level = db.Request_Level.Where(x => x.Request_ID == AppId).Include(r => r.Application_Levels).Include(r => r.Request);
             return View(request_Level.ToList());
         }
         public ActionResult My_Inbox()
         {
-
-            //  int EmpId =      int.Parse( User.Identity.GetUserId());
-            //var  requests = db.Fu_User_Inbox(EmpId);
-            //  return View(requests);
+           
+                int EmpId = int.Parse(User.GetEmpId());
+               var  requests = db.Pr_User_Inbox(EmpId);
+                return View(requests);
             return View();
+          
         }
         [MVCDecryptFilter(secret = "mySecret")]
         public ActionResult Request_Process(int ReqLevel ,int Request_ID)
@@ -734,7 +730,7 @@ namespace WorkFlow.Controllers
                                     var path = Path.Combine(Server.MapPath("~/Files"), FileName);
                                     file.SaveAs(path);
                                     db.Pr_Add_Request_Details_Attach(x.RequestID, Application_Requirement_Id, FileName, file.FileName, System.DateTime.Now, x.EmployeId, x.Request_Level_Id);
-                                db.SaveChanges();
+
 
                                 }
                             }

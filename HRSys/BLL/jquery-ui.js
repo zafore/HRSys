@@ -7387,7 +7387,7 @@ $.extend(Datepicker.prototype, {
 			selectedDay: 0, selectedMonth: 0, selectedYear: 0, // current selection
 			drawMonth: 0, drawYear: 0, // month being drawn
 			inline: inline, // is datepicker inline or not
-			dpDiv: (!inline ? this.dpDiv : // presentation div
+			dpDiv: (!inline ? this.dpDiv : // HRSysation div
 			bindHover($('<div class="' + this._inlineClass + ' ui-datepicker ui-widget ui-widget-content ui-helper-clearfix ui-corner-all"></div>')))};
 	},
 
@@ -11179,7 +11179,7 @@ $.widget( "ui.menu", {
 		// Don't refresh list items that are already adapted
 		menus.children( ":not(.ui-menu-item):has(a)" )
 			.addClass( "ui-menu-item" )
-			.attr( "role", "presentation" )
+			.attr( "role", "HRSysation" )
 			.children( "a" )
 				.uniqueId()
 				.addClass( "ui-corner-all" )
@@ -11707,7 +11707,7 @@ $.fn.position = function( options ) {
 		}
 
 		if ( options.using ) {
-			// adds feedback as second argument to using callback, if present
+			// adds feedback as second argument to using callback, if HRSys
 			using = function( props ) {
 				var left = targetOffset.left - position.left,
 					right = left + targetWidth - elemWidth,
@@ -13549,7 +13549,7 @@ $.widget( "ui.tabs", {
 			})
 			.addClass( "ui-tabs-anchor" )
 			.attr({
-				role: "presentation",
+				role: "HRSysation",
 				tabIndex: -1
 			});
 

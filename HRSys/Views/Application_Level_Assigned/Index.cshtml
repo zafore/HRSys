@@ -1,68 +1,106 @@
-﻿@model HRSys.Models.Application_Level_Assigned
-
-@using (Html.BeginForm()) 
-{
-    @Html.AntiForgeryToken()
-
-    <div class="card">
-        <div class="card-header"><span class="pull-right clickable close-icon" onclick="ShowHide('DivLevelDetails', 'DivmainApp');" data-effect="fadeOut"><i class="fa fa-times"></i></span></div>
-
-        <div class="card-body">
+﻿@{ Layout = null;}
+@model HRSys.Models.Application_Level_Assigned
+@{
+    List<HRSys.Models.Application_Level_Assigned> Application_Level_Assigned = ViewBag.Application_Level_Assigned as List<HRSys.Models.Application_Level_Assigned>;
+    HRSys.Models.Application_Levels LevelInfo = ViewBag.LevelInfo as HRSys.Models.Application_Levels;    }
 
 
-            <div id="showData" class="table"></div>
-            <div id="serviceCompaniesList"></div>
-            @using (@Html.BeginForm("Add_Level_Assigned", "Applications", FormMethod.Post))
+<div id="DivLevelAssig">
+
+    @using (Ajax.BeginForm("create", "Application_Level_Assigned", new AjaxOptions()
             {
+                HttpMethod = "POST",
+
+                InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
+                UpdateTargetId = "DivLevelAssig",
+                OnBegin = "StartLoader();",
+                OnComplete = "EndLoader();"
+            }, new { enctype = "multipart/form-data" }))
+            {
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Application_Level_Id" value="@LevelInfo.Application_Level_Id" />
+        <input type="hidden" name="Application_Id" value="@LevelInfo.Application_Id" />
+        <div class="card">
+            <div class="card-header"><span class="pull-right clickable close-icon" onclick="ShowHide('DivLevelDetails', 'DivmainApp');" data-effect="fadeOut"><i class="fa fa-times"></i></span></div>
+
+            <div class="card-body">
+
+
+
+
                 <div class="form-horizontal">
 
                     <input type="hidden" id="Application_Level_Id" name="Application_Level_Id" />
 
-                    
 
-                    
+
+
 
 
                     <div class="form-group">
                         <label class="col-md-4 control-label">Select Employee</label>
                         <div class="col-md-4 selectContainer">
                             <div class="input-group">
-                                <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                                <div id="DevEmpList"></div>
 
+
+                                <select id="Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" class="form-control"></select>
                             </div>
+
+
                         </div>
                     </div>
 
 
-                    
-                    
+
+
                 </div>
-                    <br />
-                    <div class="form-group">
-                        <label class="col-md-4 control-label"></label>
-                        <div class="col-md-4 selectContainer">
-                            <div class="input-group">
-                                <button type="submit" class="btn btn-warning">SUBMIT<span class="glyphicon glyphicon-send"></span></button>
-                            </div>
+                <br />
+                <div class="form-group">
+                    <label class="col-md-4 control-label"></label>
+                    <div class="col-md-4 selectContainer">
+                        <div class="input-group">
+                            <button type="submit" class="btn btn-warning">SUBMIT<span class="glyphicon glyphicon-send"></span></button>
                         </div>
                     </div>
-                    <br />
+                </div>
+                <br />
 
-            }
-            <table class="table table-bordered" id="TableLeveass"></table>
+
+                <table class="table table-bordered" id="TableLeveass">
+                    <thead>
+                        <tr>
+                            <td>First Name</td>
+                            <td>Last Name</td>
+                            <td>Employe No.</td>
+                            <td></td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Application_Level_Assigned)
+                        {
+                            <tr>
+                                <td>@item.Employe.FIRSTNAME</td>
+                                <td>@item.Employe.LASTNAME</td>
+                                <td>@item.Employe.EMPLOYEE_NO</td>
+                                <td><button type="button" class="btn btn-danger" onclick="DeleteLevelRequermentAssign(@item.Application_Level_Assigned_Id)">Delete</button></td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
         </div>
+    }
+    <script src="~/Scripts/jquery-1.10.2.js"></script>
+    @Html.Partial("_AppLevel");
+    <script>
 
-    </div>
-}
-<script src="~/Scripts/jquery-1.10.2.js"></script>
-@Html.Partial("_AppLevel");
-<script>
-
-    $(document).ready(function () {
+        $(document).ready(function () {
 
 
 
-        GetEmpByDep();
-    });
+            GetEmpByDep();
+        });
     </script>
+</div>

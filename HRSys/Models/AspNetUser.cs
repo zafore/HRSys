@@ -26,7 +26,6 @@ namespace HRSys.Models
             this.Emp_DEDUCTION = new HashSet<Emp_DEDUCTION>();
             this.Emp_Privilege_Master = new HashSet<Emp_Privilege_Master>();
             this.Emp_Privilege_Temp = new HashSet<Emp_Privilege_Temp>();
-            this.Request_Level_Assigned = new HashSet<Request_Level_Assigned>();
         }
     
         public string Id { get; set; }
@@ -63,7 +62,5 @@ namespace HRSys.Models
         public virtual ICollection<Emp_Privilege_Master> Emp_Privilege_Master { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Emp_Privilege_Temp> Emp_Privilege_Temp { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Request_Level_Assigned> Request_Level_Assigned { get; set; }
     }
 }

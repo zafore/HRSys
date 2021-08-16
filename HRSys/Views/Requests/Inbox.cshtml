@@ -1,8 +1,9 @@
-﻿@model IEnumerable<Present.Models.Fn_Get_leave_Requests_Result>
+﻿@model HRSys.Models.Fn_Get_leave_Requests_Result
 
 @{
     ViewBag.Title = "طلبات";
     Layout = "~/Views/Shared/_Layout.cshtml";
+    List<HRSys.Models.Fn_Get_leave_Requests_Result> listRequest = ViewBag.listRequest as List<HRSys.Models.Fn_Get_leave_Requests_Result>;
 }
 
 
@@ -55,7 +56,7 @@
                         </tr>
                     </thead>
                     <tbody>
-    @foreach (var item in Model)
+    @foreach (var item in listRequest)
 
     {
 
