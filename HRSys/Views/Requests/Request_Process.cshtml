@@ -122,18 +122,18 @@ else
 
                             @if (CurrentLevel.Tools_Id == 1)
                         {
-                                <input type="text" name="[@i].S_Value" required />
+                                <input type="text" class="form-control" name="[@i].S_Value" required />
 
                             }
 
                             @if (CurrentLevel.Tools_Id == 2)
                         {
-                                <input type="number" name="[@i].S_Value" CurrentLeveluired />
+                                <input type="number" class="form-control" name="[@i].S_Value" CurrentLeveluired />
 
                             }
                             @if (CurrentLevel.Tools_Id == 3)
                         {
-                                <input type="date" name="[@i].S_Date" CurrentLeveluired />
+                                <input type="date" class="form-control" name="[@i].S_Date" CurrentLeveluired />
 
 
                             }
@@ -179,7 +179,7 @@ else
                                 {
 
 
-                                    <label class="checkbox-inline"><input type="checkbox" name="[@i].Application_Req_Details_Id" id="CurrentLevel.Application_Requirement_Id" value="S_Details.Application_Req_Details_Id">S_Details.App_Req_D_Value</label>
+                                    <label class="checkbox-inline"><input class="form-control"  type="checkbox" name="[@i].Application_Req_Details_Id" id="CurrentLevel.Application_Requirement_Id" value="S_Details.Application_Req_Details_Id">S_Details.App_Req_D_Value</label>
 
 
                                 }
@@ -188,7 +188,7 @@ else
 
                             @if (CurrentLevel.Tools_Id == 7)
                             {///CheckBox From Data Base
-                                <input type="checkbox" name="[@i].S_Shared_Table_Id_Value" />
+                                <input class="form-control" type="checkbox" name="[@i].S_Shared_Table_Id_Value" />
 
                             }
 

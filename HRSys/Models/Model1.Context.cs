@@ -871,5 +871,18 @@ namespace HRSys.Models
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_User_Inbox_Result>("Pr_User_Inbox", userIdParameter);
         }
+    
+        public virtual ObjectResult<Pr_Level_Assign_Result> Pr_Level_Assign(Nullable<int> application_Level_Id, Nullable<int> request_Level_Id)
+        {
+            var application_Level_IdParameter = application_Level_Id.HasValue ?
+                new ObjectParameter("Application_Level_Id", application_Level_Id) :
+                new ObjectParameter("Application_Level_Id", typeof(int));
+    
+            var request_Level_IdParameter = request_Level_Id.HasValue ?
+                new ObjectParameter("Request_Level_Id", request_Level_Id) :
+                new ObjectParameter("Request_Level_Id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Level_Assign_Result>("Pr_Level_Assign", application_Level_IdParameter, request_Level_IdParameter);
+        }
     }
 }

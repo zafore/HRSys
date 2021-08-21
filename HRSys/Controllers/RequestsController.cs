@@ -18,7 +18,7 @@ using System.Web.Mvc;
 
 using HRSys.Models;
 
-namespace WorkFlow.Controllers
+namespace HRSys.Controllers
 { 
    [Authorize]
         
@@ -65,7 +65,7 @@ namespace WorkFlow.Controllers
 
         }
 
-        public class Application_Requirement
+        public class ApplicationData
         {
 
 
@@ -80,12 +80,32 @@ namespace WorkFlow.Controllers
             public Nullable<bool> Application_In_Use { get; set; }
             public string Department_Name_Ar { get; set; }
             public string Department_Name_Eng { get; set; }
- 
-    
-         
-         
-          public IEnumerable<ApplRequirement> Requerments { get; set; }
+            public List<ApplicationLevel> ApplicationLevels { get; set; }
 
+
+
+
+
+
+
+        }
+        public class ApplicationLevel
+        {
+            public int Application_Level_Id { get; set; }
+            public Nullable<int> Application_Id { get; set; }
+            public Nullable<int> Archives_master_Id { get; set; }
+            public string Application_Level_Name { get; set; }
+            public int Application_Level_Index { get; set; }
+            public bool Can_Show_Attach { get; set; }
+            public bool Can_End_Request { get; set; }
+            public bool Can_Return { get; set; }
+            public bool Can_Reject { get; set; }
+            public bool Can_Conversion { get; set; }
+            public Nullable<bool> Application_Level_InUse { get; set; }
+            public Nullable<System.DateTime> Application_Level_Up_Date { get; set; }
+            public Nullable<int> Application_Level_Up_EmpId { get; set; }
+            public List<LevelAssign> LevelAssigns { get; set; }
+            public List<ApplRequirement> Requerments { get; set; }
         }
         public class ApplRequirement
         {
@@ -113,6 +133,15 @@ namespace WorkFlow.Controllers
             public string Img_Url { get; set; }
             public Nullable<bool> Tool_In_Use { get; set; }
           
+        }
+        public class LevelAssign
+        {
+            public int Application_Level_Assigned_Id { get; set; }
+            public int Application_Level_Id { get; set; }
+            public Nullable<int> Assigned_To_Emp_Id { get; set; }
+     
+            public Nullable<bool> Assigned_In_Use { get; set; }
+    
         }
         public class Shared_Data
         {
@@ -166,48 +195,15 @@ namespace WorkFlow.Controllers
         {
            
 
-                var appId = ApplicationId;
+           
+            ViewBag.Application_Id = ApplicationId;
                 var EmpId = int.Parse(User.GetEmpId());
             var Emp_Full_Name = User.GetFullName();
-                var modelData = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == appId);
-                var model = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == appId)
-                       .Select(x => new Application_Requirement
-                       {
-
-                           Application_Id = x.Application_Id,
-                           Application_In_Use = x.Application_In_Use,
-                           FullName = Emp_Full_Name,
-                           EmpId = EmpId,
-                           Application_Name_Ar = x.Application_Name_Ar,
-                           Application_Name_Eng = x.Application_Name_Eng,
-                           Department_Id = x.Department_Id,
-                           Department_Name_Ar = x.Department.Department_Name_Ar,
-                           Department_Name_Eng = x.Department.Department_Name_Eng
-                       }
-
-                             ).ToList();
-
-
-                          
-
-                      
-
-
-                     
-                ViewBag.Application_Requirement = model;
-                return PartialView("RequestForm", modelData.ToList());
-          
-        }
-        [HttpPost]
-        public ActionResult RequestForm( List<FormPost>  collection)
-        {
-
-            var appId = int.Parse(Session["appId"].ToString());
-            var EmpId = int.Parse(User.Identity.GetUserId());
-            var Emp_Full_Name = Session["Emp_Full_Name"].ToString();
-            var modelData = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == appId);
-            var model = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == appId)
-                   .Select(x => new Application_Requirement
+                var modelData = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == ApplicationId);
+            var Level = db.Application_Levels.Where(x => x.Application_Id == ApplicationId && x.Application_Level_Index == 0 && x.Application_Level_InUse == true).First();
+      
+            var model = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == ApplicationId)
+                   .Select(x => new ApplicationData
                    {
 
                        Application_Id = x.Application_Id,
@@ -217,30 +213,90 @@ namespace WorkFlow.Controllers
                        Application_Name_Ar = x.Application_Name_Ar,
                        Application_Name_Eng = x.Application_Name_Eng,
                        Department_Id = x.Department_Id,
-                       Department_Name_Ar = x.Application_Name_Ar,
-                       Department_Name_Eng = x.Application_Name_Eng
+                       Department_Name_Ar = x.Department.Department_Name_Ar,
+                       Department_Name_Eng = x.Department.Department_Name_Eng,
+                       ApplicationLevels = db.Application_Levels.Where(l => l.Application_Id == x.Application_Id && l.Application_Level_Index == 0 && l.Application_Level_InUse == true).Select(l => new ApplicationLevel
+                       {
+                           Application_Id=l.Application_Id,Application_Level_Id=l.Application_Level_Id,Application_Level_Index=l.Application_Level_Index,Application_Level_InUse=l.Application_Level_InUse, Application_Level_Name=l.Application_Level_Name, Archives_master_Id=l.Archives_master_Id, Can_Conversion=l.Can_Conversion, Can_End_Request=l.Can_End_Request, Can_Reject=l.Can_Reject, Can_Return=l.Can_Return, Can_Show_Attach=l.Can_Show_Attach,
+
+                           Requerments = db.Application_Requirement.Where(r => r.Application_Level_Id == l.Application_Level_Id && r.In_Start == true && r.Application_Requirement_In_Use == true).Select(r => new ApplRequirement
+                           {
+                               Application_Requirement_Id = r.Application_Requirement_Id,
+                               Column_Name_Value = r.Column_Name_Value,
+                               Is_Required = r.Is_Required,
+                               Shared_Table_Id = r.Shared_Table_Id,
+                               Tools_Id = r.Tools_Id,
+
+                               Requerment_Details = db.Application_Requirement_Details.Where(d => d.Application_Requirement_Id == r.Application_Requirement_Id && d.Application_Req_Details_In_Use == true).Select(d => new Requerment_Detail
+                               {
+                                   Application_Requirement_Id = d.Application_Requirement_Id,
+                                   Application_Req_Details_Id = d.Application_Req_Details_Id,
+                                   App_Req_D_Value = d.App_Req_D_Value,
+
+
+                               } ).ToList()
+                           }).ToList(),
+
+                                LevelAssigns =db.Application_Level_Assigned.Where(s=>s.Application_Level_Id==l.Application_Level_Id && s.Assigned_In_Use==true).Select(s=> new LevelAssign { Application_Level_Assigned_Id=s.Application_Level_Assigned_Id, Application_Level_Id=s.Application_Level_Id, Assigned_In_Use=s.Assigned_In_Use, Assigned_To_Emp_Id=s.Assigned_To_Emp_Id }  ).ToList()
+                       }).ToList()
                    }
-
-                         ).ToList();
-
-
+               
+                             ).ToList();
 
 
+                          
+
+                      
+
+
+                     
+                ViewBag.ApplicationData = model;
+                return PartialView("RequestForm", modelData.ToList());
+          
+        }
+        [HttpPost]
+        public ActionResult RequestForm( List<FormPost>  collection, int Application_Id)
+        {
+
+          
+            var EmpId = int.Parse(User.GetEmpId());
+            var Emp_Full_Name = User.GetFullName();
+            var modelData = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == Application_Id);
+            //var model = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == Application_Id)
+            //       .Select(x => new Application_Requirement
+            //       {
+
+            //           Application_Id = x.Application_Id,
+            //           Application_In_Use = x.Application_In_Use,
+            //           FullName = Emp_Full_Name,
+            //           EmpId = EmpId,
+            //           Application_Name_Ar = x.Application_Name_Ar,
+            //           Application_Name_Eng = x.Application_Name_Eng,
+            //           Department_Id = x.Department_Id,
+            //           Department_Name_Ar = x.Application_Name_Ar,
+            //           Department_Name_Eng = x.Application_Name_Eng
+            //       }
+
+            //             ).ToList();
 
 
 
 
-            ViewBag.Application_Requirement = model;
+
+
+
+
+         //   ViewBag.Application_Requirement = model;
             SqlConnection myConnection = new SqlConnection(db.Database.Connection.ConnectionString);
             int RequestID;
             int Application_Requirement_Id;
             int applicationLevel;
-            if (Session["appId"] != null)
+            if (Application_Id != null)
             {
 
 
-                int ApplicationId = int.Parse(Session["appId"].ToString());
-                int EmployeId = int.Parse(User.Identity.GetUserId());
+              
+                int EmployeId = int.Parse(User.GetEmpId());
        
 
 
@@ -250,7 +306,7 @@ namespace WorkFlow.Controllers
                 SqlCommand cmdProc = new SqlCommand("Pr_Add_New_Request", myConnection);
                 cmdProc.CommandType = CommandType.StoredProcedure;
 
-                cmdProc.Parameters.AddWithValue("@appId", ApplicationId);
+                cmdProc.Parameters.AddWithValue("@appId", Application_Id);
                 cmdProc.Parameters.AddWithValue("@EmpId", EmployeId);
                 var returnParameter = cmdProc.Parameters.Add("@ReturnVal", SqlDbType.Int);
                 returnParameter.Direction = ParameterDirection.ReturnValue;
@@ -258,9 +314,10 @@ namespace WorkFlow.Controllers
                 RequestID = int.Parse(returnParameter.Value.ToString());
 
 
-                if (RequestID >= 150)
+              
+
                 {
-                    var appLevel = (from e in db.Application_Levels where e.Application_Id == ApplicationId && e.Application_Level_Index == 0 select e).First();
+                    var appLevel = (from e in db.Application_Levels where e.Application_Id == Application_Id && e.Application_Level_Index == 0 select e).First();
                     applicationLevel = appLevel.Application_Level_Id;
                     Request_Level AddRequestLevel = new Request_Level();
                     AddRequestLevel.Request_ID = RequestID;

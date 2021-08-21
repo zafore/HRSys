@@ -849,14 +849,6 @@
           <Property Name="version" Type="int" />
           <Property Name="definition" Type="varbinary(max)" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'saudicor_HR.dbo.TempStartDate' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="TempStartDate">
-          <Property Name="id" Type="nvarchar" MaxLength="50" />
-          <Property Name="EmpNumber" Type="nvarchar" MaxLength="50" />
-          <Property Name="Name" Type="nvarchar" MaxLength="50" />
-          <Property Name="StartDate" Type="date" />
-        </EntityType>-->
         <EntityType Name="Tools">
           <Key>
             <PropertyRef Name="Tools_Id" />
@@ -1049,12 +1041,6 @@ warning 6002: The table/view 'saudicor_HR.saudicor_admin.Emp_DEDUCTION_Temp' doe
           <Property Name="Social_status_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Social_status_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="Temp">
-          <Property Name="EmpNo" Type="nvarchar" MaxLength="50" />
-          <Property Name="CountDays" Type="nvarchar(max)" />
-        </EntityType>-->
         <Association Name="FK_Application_Level_Assigned_Application_Level_Assigned">
           <End Role="Application_Level_Assigned" Type="Self.Application_Level_Assigned" Multiplicity="1" />
           <End Role="Application_Level_Assigned1" Type="Self.Application_Level_Assigned" Multiplicity="0..1" />
@@ -2860,6 +2846,10 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <Parameter Name="DIVISIONID" Type="int" Mode="In" />
           <Parameter Name="EMPSTATUSID" Type="int" Mode="In" />
         </Function>
+        <Function Name="Pr_Level_Assign" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
+          <Parameter Name="Application_Level_Id" Type="int" Mode="In" />
+          <Parameter Name="Request_Level_Id" Type="int" Mode="In" />
+        </Function>
         <Function Name="Pr_Search_Emp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="saudicor_admin">
           <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
           <Parameter Name="MINISTRYCARDNO" Type="nvarchar(max)" Mode="In" />
@@ -4173,6 +4163,10 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             <End Role="Emp_Privilege_Master" EntitySet="Emp_Privilege_Master" />
             <End Role="Emp_Privilege_Master1" EntitySet="Emp_Privilege_Master" />
           </AssociationSet>
+          <FunctionImport Name="Pr_Level_Assign" ReturnType="Collection(saudicor_HRModel.Pr_Level_Assign_Result)">
+            <Parameter Name="Application_Level_Id" Mode="In" Type="Int32" />
+            <Parameter Name="Request_Level_Id" Mode="In" Type="Int32" />
+          </FunctionImport>
           </EntityContainer>
         <ComplexType Name="Fu_Application_Requirement_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
@@ -7365,6 +7359,32 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <ComplexType Name="Pr_Level_Assign_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="Request_ID" Nullable="true" />
+          <Property Type="Int32" Name="Request_Level_Id" Nullable="true" />
+          <Property Type="Int32" Name="Application_Level_Id" Nullable="true" />
+          <Property Type="Int32" Name="Application_Id" Nullable="true" />
+          <Property Type="Int32" Name="Archives_master_Id" Nullable="true" />
+          <Property Type="String" Name="Application_Level_Name" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Application_Level_Index" Nullable="true" />
+          <Property Type="Boolean" Name="Can_Show_Attach" Nullable="true" />
+          <Property Type="Boolean" Name="Can_End_Request" Nullable="true" />
+          <Property Type="Boolean" Name="Can_Return" Nullable="true" />
+          <Property Type="Boolean" Name="Can_Reject" Nullable="true" />
+          <Property Type="Boolean" Name="Can_Conversion" Nullable="true" />
+          <Property Type="Boolean" Name="Application_Level_InUse" Nullable="true" />
+          <Property Type="DateTime" Name="Application_Level_Up_Date" Nullable="true" />
+          <Property Type="Int32" Name="Application_Level_Up_EmpId" Nullable="true" />
+          <Property Type="String" Name="Application_Name_Eng" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Application_Name_Ar" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Section_Id" Nullable="true" />
+          <Property Type="Boolean" Name="Application_In_Use" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="String" Name="Section_Name_Eng" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="DIVISIONID" Nullable="true" />
+        </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -9164,6 +9184,36 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Level_Assign" FunctionName="saudicor_HRModel.Store.Pr_Level_Assign">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Level_Assign_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Request_ID" ColumnName="Request_ID" />
+                <ScalarProperty Name="Request_Level_Id" ColumnName="Request_Level_Id" />
+                <ScalarProperty Name="Application_Level_Id" ColumnName="Application_Level_Id" />
+                <ScalarProperty Name="Application_Id" ColumnName="Application_Id" />
+                <ScalarProperty Name="Archives_master_Id" ColumnName="Archives_master_Id" />
+                <ScalarProperty Name="Application_Level_Name" ColumnName="Application_Level_Name" />
+                <ScalarProperty Name="Application_Level_Index" ColumnName="Application_Level_Index" />
+                <ScalarProperty Name="Can_Show_Attach" ColumnName="Can_Show_Attach" />
+                <ScalarProperty Name="Can_End_Request" ColumnName="Can_End_Request" />
+                <ScalarProperty Name="Can_Return" ColumnName="Can_Return" />
+                <ScalarProperty Name="Can_Reject" ColumnName="Can_Reject" />
+                <ScalarProperty Name="Can_Conversion" ColumnName="Can_Conversion" />
+                <ScalarProperty Name="Application_Level_InUse" ColumnName="Application_Level_InUse" />
+                <ScalarProperty Name="Application_Level_Up_Date" ColumnName="Application_Level_Up_Date" />
+                <ScalarProperty Name="Application_Level_Up_EmpId" ColumnName="Application_Level_Up_EmpId" />
+                <ScalarProperty Name="Application_Name_Eng" ColumnName="Application_Name_Eng" />
+                <ScalarProperty Name="Application_Name_Ar" ColumnName="Application_Name_Ar" />
+                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
+                <ScalarProperty Name="Application_In_Use" ColumnName="Application_In_Use" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Section_Name_Eng" ColumnName="Section_Name_Eng" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
+                <ScalarProperty Name="DIVISIONID" ColumnName="DIVISIONID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
