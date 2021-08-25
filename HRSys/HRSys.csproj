@@ -589,6 +589,11 @@
     <Compile Include="Startup.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="assets\plugins\multipleselect\multi-select.js" />
+    <Content Include="assets\plugins\multipleselect\multiple-select-dark.css" />
+    <Content Include="assets\plugins\multipleselect\multiple-select.css" />
+    <Content Include="assets\plugins\multipleselect\multiple-select.js" />
+    <Content Include="assets\plugins\multipleselect\multiple-select.png" />
     <Content Include="bin\Antlr3.Runtime.dll" />
     <Content Include="bin\EntityFramework.dll" />
     <Content Include="bin\EntityFramework.SqlServer.dll" />
@@ -1304,7 +1309,6 @@
     <Folder Include="assets\css\" />
     <Folder Include="assets\js\" />
     <Folder Include="assets\media\" />
-    <Folder Include="assets\plugins\" />
     <Folder Include="Views\Request_Level\" />
   </ItemGroup>
   <ItemGroup>

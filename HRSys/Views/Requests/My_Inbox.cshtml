@@ -6,57 +6,59 @@
 }
 
 <h2>My Request</h2>
+<div class="card">
+    <table class="table table-bordered ">
+        <tr class="label-success">
+            <th>#</th>
+            <th> Request #</th>
 
-<table class="table table-bordered ">
-    <tr class="label-success">
-        <th>#</th>
-        <th> Request #</th>
-    
-     
-        <th>
-           <span> Request Name </span>
-        </th>
-        
-        <th>
-         
-            Request Level
-        </th>
-        <th>
-            Assigned Date
-        </th>
-        <th></th>
-    </tr>
-    @{ int i = 0 ; }
-@foreach (var item in Model.OrderByDescending(x => x.Request_ID))
+
+            <th>
+                <span> Request Name </span>
+            </th>
+
+            <th>
+
+                Request Level
+            </th>
+            @*<th>
+                    Assigned Date
+                </th>*@
+            <th></th>
+        </tr>
+        @{ int i = 0 ; }
+        @foreach (var item in Model.OrderByDescending(x => x.Request_ID))
 {
 
-    <tr>
-  
-        <td> @{ i ++;
-        }
-            @i
-       </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Request_ID)
-        </td>
-        
-      
-        <td>
-            @Html.DisplayFor(modelItem => item.Application_Name_Eng)
-        </td>
-     
-        <td>
-            @Html.DisplayFor(modelItem => item.Application_Level_Name)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Assigned_Date
-)        </td>
-        <td>
-       
-     <a href='@Url.ActionEnc("mySecret", "Request_Process", new {ReqLevel=item.Request_Level_Id , Request_ID = item.Request_ID })'>View</a> 
-        </td>
-     
-    </tr>
+            <tr>
+
+                <td>
+                    @{ i ++;
+                    }
+                    @i
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Request_ID)
+                </td>
+
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.Application_Name_Eng)
+                </td>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.Application_Level_Name)
+                </td>
+                @*<td>
+                                @Html.DisplayFor(modelItem => item.
+                    )        </td>*@
+                <td>
+
+                    <a href='@Url.ActionEnc("mySecret", "Request_Process", new {ReqLevel=item.Request_Level_Id , Request_ID = item.Request_ID })'>View</a>
+                </td>
+
+            </tr>
 }
 
-</table>
+    </table>
+</div>

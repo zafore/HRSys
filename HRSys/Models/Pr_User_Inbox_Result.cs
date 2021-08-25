@@ -14,6 +14,7 @@ namespace HRSys.Models
     public partial class Pr_User_Inbox_Result
     {
         public int id { get; set; }
+        public Nullable<int> Request_ID { get; set; }
         public Nullable<int> Request_Level_Id { get; set; }
         public Nullable<int> Application_Level_Id { get; set; }
         public Nullable<int> Application_Id { get; set; }

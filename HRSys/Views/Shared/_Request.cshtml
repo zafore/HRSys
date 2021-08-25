@@ -92,4 +92,36 @@
             );
 
     }
+    function LoadEmp() {
+   
+        var url = '@Url.Action("SearchJson", "Emp")';
+        var DropData = $.getJSON(url);
+        DropData.done(
+
+            function (data) {
+
+                var $NewSele = $("<select class='form-control select' id='Assigned_To_Emp_Id' name='Assigned_To_Emp_Id' required ></select>");
+                $("#divAssigned").html($NewSele);
+                var $select = document.getElementById('Assigned_To_Emp_Id');
+
+
+                $.each(data, function (i, DropD) {
+
+
+                    var $option = $("<option>", { value: DropD.EMPID, text: DropD.FIRSTNAME + ' ' + DropD.LASTNAME + '-' + DropD.EMPLOYEE_NO });
+                    $option.appendTo($select);
+                });
+                   
+
+                });
+        //$('#Assigned_To_Emp_Id').select2({
+        //    placeholder: "Select"
+        //});
+              
+            
+
+
+           
+
+    }
 </script>

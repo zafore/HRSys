@@ -55,7 +55,7 @@
                 <div class="card-body">
                     <div class="form-horizontal">
 
-                        @using (Ajax.BeginForm("RequestForm", "Requests", new AjaxOptions()
+                        @*@using (Ajax.BeginForm("RequestForm", "Requests", new AjaxOptions()
                         {
                             HttpMethod = "Post",
 
@@ -64,7 +64,10 @@
                             OnBegin = "StartLoader();",
                             OnComplete = "EndLoader();"
                         }, new { enctype = "multipart/form-data" }))
-                        {
+                        {*@
+
+                            @using (Html.BeginForm("RequestForm", "Requests",new {  enctype = "multipart/form-data" }))
+                            {
 
                     <input type="hidden" name="Application_Id" value="@ViewBag.Application_Id" />
 
@@ -82,7 +85,7 @@
 
                     <div class="form-group">
                         <label class="col-md-4 control-label">  @Req.Column_Name_Value</label>
-                        <div class="col-md-4 selectContainer">
+                        <div class="col-md-8 selectContainer">
                             <div class="input-group">
                                 <span class="input-group-addon"><i class="glyphicon glyphicon-pencil"></i></span>
 
@@ -224,21 +227,27 @@
 
 
                             }
-                            if (Level.LevelAssigns != null)
+                            if (Level.LevelAssigns.Count == 0)
                             {
-                                <input type="submit" value="Send Request" class="btn btn-success pull-right" />
+                                <label for="file1">Select Next Level Assigned To</label>
+                         <div id="divAssigned"></div>
+                                <script type="text/javascript">
+                                   LoadEmp();
+                                </script>
                             }
                             else
                             {
-                                <select class="form-control" >
-                                    <option>Select Emp</option>
-                                </select>
-
+                                <input type="hidden" value="@Level.LevelAssigns.First().Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" />
                             }
+                            <br />
+                            <br />
+                            <hr />
+
+                            <input type="submit" value="Send Request" class="btn btn-success pull-right" onclick="StartLoader();" />
 
                         }
-                       
-                        
+
+
                     </div>
                 </div>
 
@@ -256,3 +265,5 @@
 
 
 @Html.Partial("_Request")
+@*<link href="~/assets/plugins/multipleselect/multiple-select.css" rel="stylesheet" />
+<script src="~/assets/plugins/multipleselect/multiple-select.js"></script>*@

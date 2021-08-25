@@ -6,77 +6,77 @@
 }
 
 
+<div class="card">
+
+    <div class="form-horizontal">
 
 
-<div class="form-horizontal">
 
 
-
-
-    <table class="table table">
-        <thead class="label-danger">
-            <tr>
-                <th>Request #</th>
-                <th>Employee Name</th>
-                <th>Request Name</th>
-                <th>To Department</th>
-
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                @*<td>@Model.First().Request_ID</td>*@
-                @*<td>@Model.First().Request.Employee.Emp_Full_Name</td>
-                <td>@Model.First().Application_Levels.Application.Application_Name_Eng</td>
-                <td>@Model.First().Request.Application.Department.Department_Name_Eng</td>*@
-            </tr>
-        </tbody>
-    </table>
-
-
-    @foreach (var Req in Model)
-    {
-
-        <div class="box box-title">
-            <div class="box-header with-border label-primary ">
-                <h3 class="box-title ">@Req.Application_Levels.Application_Level_Name</h3><p class="pull-right">Level Name </p>
-
-            </div>
-
-
-            <table class="table table-bordered table-responsive">
+        <table class="table table">
+            <thead class="label-danger">
                 <tr>
-                    <td> Time </td>
-                    <td>Date</td>
-                    <td>Assigned To</td>
+                    <th>Request #</th>
+                    <th>Employee Name</th>
+                    <th>Request Name</th>
+                    <th>To Department</th>
+
                 </tr>
-                <tbody>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@Model.First().Request_ID</td>
+                    <td>@Model.First().Request.Employe.FIRSTNAME</td>
+                        <td>@Model.First().Application_Levels.Application.Application_Name_Eng</td>
+                        <td>@Model.First().Request.Application.Department.Department_Name_Eng</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+        @foreach (var Req in Model)
+        {
+
+            <div class="box box-title">
+                <div class="box-header with-border label-primary ">
+                    <h3 class="box-title ">@Req.Application_Levels.Application_Level_Name</h3><p class="pull-right">Level Name </p>
+
+                </div>
+
+
+                <table class="table table-bordered ">
                     <tr>
-
-                        <td> @((@Req.Assigned_Date - @Req.Assigned_Date).TotalHours)</td>
-                        <td>@Req.Assigned_Date</td>
-                        <td>@Req.Employee.Emp_Full_Name</td>
+                        <td> Time </td>
+                        <td>Date</td>
+                        <td>Assigned To</td>
                     </tr>
-                </tbody>
-            </table>
+                    <tbody>
+                        <tr>
 
-            <div class="form-horizontal">
-                @foreach (var Detail in Req.Request_Details)
+                            <td> @((@Req.Assigned_Date - @Req.Assigned_Date).Value.TotalHours)</td>
+                            <td>@Req.Assigned_Date</td>
+                            <td>@Req.Employe.FIRSTNAME</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="form-horizontal">
+                    @foreach (var Detail in Req.Request_Details)
                     {
-                    <div class="form-group">
-                        <label for="inputEmail" class="col-lg-2 control-label">@Detail.Application_Requirement.Column_Name_Value</label>
-                        <div class="col-lg-10">
-                            @if (Detail.Application_Requirement.Tools_Id == 3 || Detail.Application_Requirement.Tools_Id == 9)
-                            {
-                                <label class="form-control">@Detail.S_Date</label>
+                        <div class="form-group">
+                            <label for="inputEmail" class="col-lg-2 control-label">@Detail.Application_Requirement.Column_Name_Value</label>
+                            <div class="col-lg-10">
+                                @if (Detail.Application_Requirement.Tools_Id == 3 || Detail.Application_Requirement.Tools_Id == 9)
+                                {
+                                    <label class="form-control">@Detail.S_Date</label>
                                 }
                                 else
                                 {
-                                <label class="form-control">@Detail.S_Value</label>
+                                    <label class="form-control">@Detail.S_Value</label>
                                 }
 
+                            </div>
                         </div>
-                    </div>
 
 
 
@@ -85,10 +85,11 @@
 
 
                     }
+                </div>
+
+
             </div>
-
-
-        </div>
-    }
+        }
     </div>
 
+</div>

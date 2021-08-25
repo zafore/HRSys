@@ -44,7 +44,7 @@ namespace HRSys.Controllers
             
             public string Application_Requirement_Id { get; set; }
             public string S_Value { get; set; }
-            public int S_Shared_Table_Id_Value { get; set; }
+            public int? S_Shared_Table_Id_Value { get; set; }
             public string S_Date { get; set; }
             public string NewDrop { get; set; }
            
@@ -153,8 +153,8 @@ namespace HRSys.Controllers
         public ActionResult My_Request()
         {
            
-                int EmpId = int.Parse(User.Identity.GetUserId());
-                var requests = db.Requests.Include(r => r.Request_Status).Include(r => r.Application).Where(x=>x.Assigned_From_Emp_Id== EmpId && x.Is_End==false);
+                int EmpId = int.Parse(User.GetEmpId());
+            var requests = db.Requests.Include(r => r.Request_Status).Include(r => r.Application).Where(x=>x.Assigned_From_Emp_Id== EmpId && x.Is_End==false);
                 return View(requests.ToList());
           
         }
@@ -255,80 +255,54 @@ namespace HRSys.Controllers
           
         }
         [HttpPost]
-        public ActionResult RequestForm( List<FormPost>  collection, int Application_Id)
+        public ActionResult RequestForm( List<FormPost>  collection, int Application_Id,int Assigned_To_Emp_Id)
         {
 
-          
-            var EmpId = int.Parse(User.GetEmpId());
+            int EmployeId = int.Parse(User.GetEmpId());
+           
             var Emp_Full_Name = User.GetFullName();
             var modelData = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == Application_Id);
-            //var model = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == Application_Id)
-            //       .Select(x => new Application_Requirement
-            //       {
+            Request model = new Models.Request();
+            model.Application_Id = Application_Id;
+            model.Is_Complate = false;
+            model.Is_End = false;
+            model.Request_Date = System.DateTime.Now;
+            model.Request_Status_Id = 2;
+            model.Assigned_From_Emp_Id = EmployeId;
+            db.Requests.Add(model);
+            db.SaveChanges();
 
-            //           Application_Id = x.Application_Id,
-            //           Application_In_Use = x.Application_In_Use,
-            //           FullName = Emp_Full_Name,
-            //           EmpId = EmpId,
-            //           Application_Name_Ar = x.Application_Name_Ar,
-            //           Application_Name_Eng = x.Application_Name_Eng,
-            //           Department_Id = x.Department_Id,
-            //           Department_Name_Ar = x.Application_Name_Ar,
-            //           Department_Name_Eng = x.Application_Name_Eng
-            //       }
-
-            //             ).ToList();
-
-
-
-
-
-
-
-
-         //   ViewBag.Application_Requirement = model;
-            SqlConnection myConnection = new SqlConnection(db.Database.Connection.ConnectionString);
-            int RequestID;
+            int RequestID = model.Request_ID;
             int Application_Requirement_Id;
             int applicationLevel;
-            if (Application_Id != null)
-            {
+         
 
 
-              
-                int EmployeId = int.Parse(User.GetEmpId());
-       
-
-
-                if (myConnection.State != ConnectionState.Open)
-                    myConnection.Open();
-
-                SqlCommand cmdProc = new SqlCommand("Pr_Add_New_Request", myConnection);
-                cmdProc.CommandType = CommandType.StoredProcedure;
-
-                cmdProc.Parameters.AddWithValue("@appId", Application_Id);
-                cmdProc.Parameters.AddWithValue("@EmpId", EmployeId);
-                var returnParameter = cmdProc.Parameters.Add("@ReturnVal", SqlDbType.Int);
-                returnParameter.Direction = ParameterDirection.ReturnValue;
-                cmdProc.ExecuteNonQuery();
-                RequestID = int.Parse(returnParameter.Value.ToString());
-
-
-              
-
-                {
+             
+               
                     var appLevel = (from e in db.Application_Levels where e.Application_Id == Application_Id && e.Application_Level_Index == 0 select e).First();
                     applicationLevel = appLevel.Application_Level_Id;
                     Request_Level AddRequestLevel = new Request_Level();
                     AddRequestLevel.Request_ID = RequestID;
                     AddRequestLevel.Assigned_Date = System.DateTime.Now;
-                    AddRequestLevel.Request_Details_Status_Id = 8;
+                    AddRequestLevel.Request_Details_Status_Id = 5;
                     AddRequestLevel.Application_Level_Id = appLevel.Application_Level_Id;
                     AddRequestLevel.Assigned_To_Emp_Id = EmployeId;
-                    AddRequestLevel.In_Use = true;
+                    AddRequestLevel.In_Use = false;
                     db.Request_Level.Add(AddRequestLevel);
                     db.SaveChanges();
-                    int Request_Level_Id = AddRequestLevel.Request_Level_Id;
+            var NextLevel = db.Fu_Next_Level(Application_Id, 0).First();
+            Request_Level AddNextLevel = new Request_Level();
+            AddNextLevel.Request_ID = RequestID;
+            AddNextLevel.Assigned_Date = System.DateTime.Now;
+            AddNextLevel.Assigned_To_Emp_Id = Assigned_To_Emp_Id;
+            AddNextLevel.Request_Details_Status_Id = 8;
+            AddNextLevel.Application_Level_Id = NextLevel.Application_Level_Id;
+            AddNextLevel.In_Use = true;
+            db.Request_Level.Add(AddNextLevel);
+            db.SaveChanges();
+   
+            int Request_Level_Id = AddRequestLevel.Request_Level_Id;
                     var Requestmodel = (from e in db.Request_Level where e.Request_Level_Id == Request_Level_Id select e).First();
                     int Application_Level_Index = Requestmodel.Application_Levels.Application_Level_Index;
                     foreach (var x in collection)
@@ -338,7 +312,7 @@ namespace HRSys.Controllers
                         int? S_Shared_Table_Id_Value = null;
                         int? sharedTableId = null;
                         int? NewDrop = null;
-                        if (x.S_Shared_Table_Id_Value != 0)
+                       if (x.S_Shared_Table_Id_Value != null)
                         {
                             S_Shared_Table_Id_Value = x.S_Shared_Table_Id_Value;
                             sharedTableId = db.Application_Requirement.Where(m => m.Application_Requirement_Id == Application_Requirement_Id).First().Shared_Table.Shared_Table_Id;
@@ -401,27 +375,14 @@ namespace HRSys.Controllers
 
 
 
-                    db.Pr_Request_Level_Process(ApplicationId, RequestID, 0, applicationLevel, 5, Request_Level_Id, EmployeId);
+            //    db.Pr_Request_Level_Process(Application_Id, RequestID, 0, applicationLevel, 5, Request_Level_Id, EmployeId);
 
-                    ViewBag.Massage = "Request sent successfully";
-                    return View(modelData);
+            return RedirectToAction("My_Request");
 
-                }
-                else
-                {
-                    ViewBag.Massage = db.Error_message.Where(e => e.Error_Id == RequestID).First().Error_Text;
-   
-                    return View(modelData);
-                }
+       
 
-            }
-            else
-            {
-                ViewBag.Massage = "Application Id not Found !!";
-                return View(modelData);
-
-
-            }
+            
+            
 
 
         }
@@ -545,151 +506,151 @@ namespace HRSys.Controllers
             return Json(model, JsonRequestBehavior.AllowGet);
 
         }
-        [HttpPost]
-        //public ActionResult AddRequest(FormCollection collection)
-        public ActionResult AddRequest(List<FormPost> collection)
-        {
-            SqlConnection myConnection = new SqlConnection(db.Database.Connection.ConnectionString);
-            int RequestID;
-            int Application_Requirement_Id;
-            int applicationLevel;
-            if (Session["appId"] != null)
-            {
+        //[HttpPost]
+        ////public ActionResult AddRequest(FormCollection collection)
+        //public ActionResult AddRequest(List<FormPost> collection)
+        //{
+        //    SqlConnection myConnection = new SqlConnection(db.Database.Connection.ConnectionString);
+        //    int RequestID;
+        //    int Application_Requirement_Id;
+        //    int applicationLevel;
+        //    if (Session["appId"] != null)
+        //    {
 
 
-                int ApplicationId = int.Parse(Session["appId"].ToString());
-                int EmployeId = int.Parse(User.Identity.GetUserId());
-                //var returnCode = new SqlParameter();
-                //returnCode.ParameterName = "@ReturnCode";
-                //returnCode.SqlDbType = SqlDbType.Int;
-                //returnCode.Direction = ParameterDirection.Output;
+        //        int ApplicationId = int.Parse(Session["appId"].ToString());
+        //        int EmployeId = int.Parse(User.Identity.GetUserId());
+        //        //var returnCode = new SqlParameter();
+        //        //returnCode.ParameterName = "@ReturnCode";
+        //        //returnCode.SqlDbType = SqlDbType.Int;
+        //        //returnCode.Direction = ParameterDirection.Output;
 
 
-                if (myConnection.State != ConnectionState.Open)
-                    myConnection.Open();
+        //        if (myConnection.State != ConnectionState.Open)
+        //            myConnection.Open();
 
-                SqlCommand cmdProc = new SqlCommand("Pr_Add_New_Request", myConnection);
-                cmdProc.CommandType = CommandType.StoredProcedure;
+        //        SqlCommand cmdProc = new SqlCommand("Pr_Add_New_Request", myConnection);
+        //        cmdProc.CommandType = CommandType.StoredProcedure;
 
-                cmdProc.Parameters.AddWithValue("@appId", ApplicationId);
-                cmdProc.Parameters.AddWithValue("@EmpId", EmployeId);
-                var returnParameter = cmdProc.Parameters.Add("@ReturnVal", SqlDbType.Int);
-                returnParameter.Direction = ParameterDirection.ReturnValue;
-                cmdProc.ExecuteNonQuery();
-                 RequestID = int.Parse(returnParameter.Value.ToString());
+        //        cmdProc.Parameters.AddWithValue("@appId", ApplicationId);
+        //        cmdProc.Parameters.AddWithValue("@EmpId", EmployeId);
+        //        var returnParameter = cmdProc.Parameters.Add("@ReturnVal", SqlDbType.Int);
+        //        returnParameter.Direction = ParameterDirection.ReturnValue;
+        //        cmdProc.ExecuteNonQuery();
+        //         RequestID = int.Parse(returnParameter.Value.ToString());
              
                 
-                if (RequestID >= 150)
-                {
-                    var appLevel = (from e in db.Application_Levels where e.Application_Id == ApplicationId && e.Application_Level_Index == 0 select e).First();
-                    applicationLevel= appLevel.Application_Level_Id;
-                    Request_Level AddRequestLevel = new Request_Level();
-                    AddRequestLevel.Request_ID = RequestID;
-                    AddRequestLevel.Assigned_Date = System.DateTime.Now;
-                    AddRequestLevel.Request_Details_Status_Id = 8;
-                    AddRequestLevel.Application_Level_Id = appLevel.Application_Level_Id;
-                    AddRequestLevel.Assigned_To_Emp_Id = EmployeId;
-                    AddRequestLevel.In_Use = true;
-                    db.Request_Level.Add(AddRequestLevel);
-                    db.SaveChanges();
-                    int Request_Level_Id = AddRequestLevel.Request_Level_Id;
-                    var Requestmodel = (from e in db.Request_Level where e.Request_Level_Id == Request_Level_Id select e).First();
-                   int Application_Level_Index= Requestmodel.Application_Levels.Application_Level_Index;
-                    foreach (var x in collection)
-                    {
-                         Application_Requirement_Id = int.Parse(x.Application_Requirement_Id);
-                        int? Application_Req_Details_Id = null;
-                        int? S_Shared_Table_Id_Value = null;
-                        int? sharedTableId = null;
-                        int? NewDrop = null;
-                        if (x.S_Shared_Table_Id_Value != 0)
-                        {
-                            S_Shared_Table_Id_Value = x.S_Shared_Table_Id_Value;
-                            sharedTableId = db.Application_Requirement.Where(m => m.Application_Requirement_Id == Application_Requirement_Id).First().Shared_Table.Shared_Table_Id;
+        //        if (RequestID >= 150)
+        //        {
+        //            var appLevel = (from e in db.Application_Levels where e.Application_Id == ApplicationId && e.Application_Level_Index == 0 select e).First();
+        //            applicationLevel= appLevel.Application_Level_Id;
+        //            Request_Level AddRequestLevel = new Request_Level();
+        //            AddRequestLevel.Request_ID = RequestID;
+        //            AddRequestLevel.Assigned_Date = System.DateTime.Now;
+        //            AddRequestLevel.Request_Details_Status_Id = 8;
+        //            AddRequestLevel.Application_Level_Id = appLevel.Application_Level_Id;
+        //            AddRequestLevel.Assigned_To_Emp_Id = EmployeId;
+        //            AddRequestLevel.In_Use = true;
+        //            db.Request_Level.Add(AddRequestLevel);
+        //            db.SaveChanges();
+        //            int Request_Level_Id = AddRequestLevel.Request_Level_Id;
+        //            var Requestmodel = (from e in db.Request_Level where e.Request_Level_Id == Request_Level_Id select e).First();
+        //           int Application_Level_Index= Requestmodel.Application_Levels.Application_Level_Index;
+        //            foreach (var x in collection)
+        //            {
+        //                 Application_Requirement_Id = int.Parse(x.Application_Requirement_Id);
+        //                int? Application_Req_Details_Id = null;
+        //                int? S_Shared_Table_Id_Value = null;
+        //                int? sharedTableId = null;
+        //                int? NewDrop = null;
+        //                if (x.S_Shared_Table_Id_Value != 0)
+        //                {
+        //                    S_Shared_Table_Id_Value = x.S_Shared_Table_Id_Value;
+        //                    sharedTableId = db.Application_Requirement.Where(m => m.Application_Requirement_Id == Application_Requirement_Id).First().Shared_Table.Shared_Table_Id;
 
 
-                        }
-                        DateTime? S_Date = null;
-                        if (x.S_Date != null)
-                            S_Date = DateTime.Parse(x.S_Date);
-                        if (x.NewDrop != null)
-                            NewDrop = int.Parse(x.NewDrop);
+        //                }
+        //                DateTime? S_Date = null;
+        //                if (x.S_Date != null)
+        //                    S_Date = DateTime.Parse(x.S_Date);
+        //                if (x.NewDrop != null)
+        //                    NewDrop = int.Parse(x.NewDrop);
 
-                        db.Pr_Add_Request_Details(Application_Requirement_Id, RequestID, NewDrop, sharedTableId, x.S_Shared_Table_Id_Value.ToString(), x.S_Value, S_Date, Request_Level_Id);
+        //                db.Pr_Add_Request_Details(Application_Requirement_Id, RequestID, NewDrop, sharedTableId, x.S_Shared_Table_Id_Value.ToString(), x.S_Value, S_Date, Request_Level_Id);
 
-                        if (x.Application_Req_Details_Id != null)
-                        {
-                            foreach (var Details in x.Application_Req_Details_Id.Select((value, index) => new { value, index }))
-                            {
-                                // Details.value
-                                Check_List_Details CkD = new Check_List_Details();
-                                CkD.Application_Requirement_Id = Application_Requirement_Id;
-                                CkD.Check_List_Value = int.Parse(Details.value);
-                                CkD.Request_ID = RequestID;
-                                db.Check_List_Details.Add(CkD);
-                                db.SaveChanges();
+        //                if (x.Application_Req_Details_Id != null)
+        //                {
+        //                    foreach (var Details in x.Application_Req_Details_Id.Select((value, index) => new { value, index }))
+        //                    {
+        //                        // Details.value
+        //                        Check_List_Details CkD = new Check_List_Details();
+        //                        CkD.Application_Requirement_Id = Application_Requirement_Id;
+        //                        CkD.Check_List_Value = int.Parse(Details.value);
+        //                        CkD.Request_ID = RequestID;
+        //                        db.Check_List_Details.Add(CkD);
+        //                        db.SaveChanges();
 
-                            }
-
-
-                        }
-                        if (x.files != null)
-                        {
-                            foreach (var file in x.files)
-                            {
-                                if (file != null)
-                                {
-                                    if (file.ContentLength > 0)
-                                    {
-                                        var fileName = Path.GetFileName(file.FileName);
-                                        string time = DateTime.Now.Day.ToString() + DateTime.Now.Month.ToString() + DateTime.Now.Year.ToString() + DateTime.Now.Hour.ToString() + DateTime.Now.Minute.ToString() + DateTime.Now.Millisecond.ToString();
-
-                                        FileInfo fileInfo = new FileInfo(file.FileName);
-                                        var FileName = time + fileInfo;
-
-                                        var path = Path.Combine(Server.MapPath("~/Files"), FileName);
-                                        file.SaveAs(path);
-                                        db.Pr_Add_Request_Details_Attach(RequestID, Application_Requirement_Id, FileName, file.FileName, System.DateTime.Now, EmployeId, Request_Level_Id);
+        //                    }
 
 
-                                    }
-                                }
-                            }
-                        }
-                    }
+        //                }
+        //                if (x.files != null)
+        //                {
+        //                    foreach (var file in x.files)
+        //                    {
+        //                        if (file != null)
+        //                        {
+        //                            if (file.ContentLength > 0)
+        //                            {
+        //                                var fileName = Path.GetFileName(file.FileName);
+        //                                string time = DateTime.Now.Day.ToString() + DateTime.Now.Month.ToString() + DateTime.Now.Year.ToString() + DateTime.Now.Hour.ToString() + DateTime.Now.Minute.ToString() + DateTime.Now.Millisecond.ToString();
+
+        //                                FileInfo fileInfo = new FileInfo(file.FileName);
+        //                                var FileName = time + fileInfo;
+
+        //                                var path = Path.Combine(Server.MapPath("~/Files"), FileName);
+        //                                file.SaveAs(path);
+        //                                db.Pr_Add_Request_Details_Attach(RequestID, Application_Requirement_Id, FileName, file.FileName, System.DateTime.Now, EmployeId, Request_Level_Id);
 
 
-
+        //                            }
+        //                        }
+        //                    }
+        //                }
+        //            }
 
 
 
 
 
-                    db.Pr_Request_Level_Process(ApplicationId, RequestID,0 ,applicationLevel, 5, Request_Level_Id, EmployeId);
 
-                    ViewBag.Success = true;
-                    return Redirect(HttpContext.Request.UrlReferrer.AbsoluteUri);
-                    //return RedirectToAction("Success");
-                    // return RedirectToAction("My_Request");
-                }
-                else
-                {
-                    ViewBag.Massage = db.Error_message.Where(e => e.Error_Id == RequestID).First().Error_Text;
-                    return Redirect(HttpContext.Request.UrlReferrer.AbsoluteUri);
 
-                }
 
-            }
-            else
-            {
-                ViewBag.Massage = "Application Id not Found !!";
-                return Redirect(HttpContext.Request.UrlReferrer.AbsoluteUri);
+        //            db.Pr_Request_Level_Process(ApplicationId, RequestID,0 ,applicationLevel, 5, Request_Level_Id, EmployeId);
+
+        //            ViewBag.Success = true;
+        //            return Redirect(HttpContext.Request.UrlReferrer.AbsoluteUri);
+        //            //return RedirectToAction("Success");
+        //            // return RedirectToAction("My_Request");
+        //        }
+        //        else
+        //        {
+        //            ViewBag.Massage = db.Error_message.Where(e => e.Error_Id == RequestID).First().Error_Text;
+        //            return Redirect(HttpContext.Request.UrlReferrer.AbsoluteUri);
+
+        //        }
+
+        //    }
+        //    else
+        //    {
+        //        ViewBag.Massage = "Application Id not Found !!";
+        //        return Redirect(HttpContext.Request.UrlReferrer.AbsoluteUri);
 
                
-            }
+        //    }
 
         
-        }
+        //}
         [MVCDecryptFilter(secret = "mySecret")]
         public ActionResult My_Request_Details(int AppId)
         {
@@ -722,18 +683,20 @@ namespace HRSys.Controllers
            
         }
         [HttpPost]
-        public ActionResult Level_Post(List<FormPost> collection,int? ActionStatus)
+        public ActionResult Level_Post(List<FormPost> collection,int? ActionStatus,int Assigned_To_Emp_Id,int Request_Level_Id)
         {
          
 
 
                 int Application_Requirement_Id;
-                int? Request_Level_Id = null;
+          
                 int? Application_Req_Details_Id = null;
                 int? S_Shared_Table_Id_Value = null;
                 int? sharedTableId = null;
                 int? NewDrop = null;
                 int? EmployeId = null;
+            if (collection != null)
+            {
                 foreach (var x in collection)
                 {
                     Application_Requirement_Id = int.Parse(x.Application_Requirement_Id);
@@ -794,11 +757,29 @@ namespace HRSys.Controllers
                         }
                     }
                 }
-
+            }
                 var modelData = db.Request_Level.Where(x => x.Request_Level_Id == Request_Level_Id).First();
-                db.Pr_Request_Level_Process(modelData.Request.Application_Id, modelData.Request_ID, modelData.Application_Levels.Application_Level_Index, modelData.Application_Level_Id, ActionStatus, modelData.Request_Level_Id, EmployeId);
+            modelData.In_Use = false;
+            modelData.Action_Date = System.DateTime.Now;
+            modelData.Request_Details_Status_Id = ActionStatus;
+            db.SaveChanges();
+            var LevelData = db.Application_Levels.Where(x => x.Application_Level_Id == modelData.Application_Level_Id).FirstOrDefault();
+            //    db.Pr_Request_Level_Process(modelData.Request.Application_Id, modelData.Request_ID, modelData.Application_Levels.Application_Level_Index, modelData.Application_Level_Id, ActionStatus, modelData.Request_Level_Id, EmployeId);
+            var NextLevel = db.Fu_Next_Level(LevelData.Application_Id, LevelData.Application_Level_Index).FirstOrDefault();
 
-                return RedirectToAction("My_Inbox");
+            if (NextLevel != null)
+            {
+                Request_Level AddNextLevel = new Request_Level();
+                AddNextLevel.Request_ID = modelData.Request_ID;
+                AddNextLevel.Assigned_Date = System.DateTime.Now;
+                AddNextLevel.Assigned_To_Emp_Id = Assigned_To_Emp_Id;
+                AddNextLevel.Request_Details_Status_Id = 8;
+                AddNextLevel.Application_Level_Id = NextLevel.Application_Level_Id;
+                AddNextLevel.In_Use = true;
+                db.Request_Level.Add(AddNextLevel);
+                db.SaveChanges();
+            }
+            return RedirectToAction("My_Inbox");
            
         }
 

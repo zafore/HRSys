@@ -5,271 +5,282 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-
-@*@*<script src="~/Scripts/jquery-1.10.2.js"></script>
-<script src="~/BLL/JSRequest.js"></script>*@
 <script src="~/Scripts/jquery-1.10.2.js"></script>
-<script src="~/BLL/JSRequest.js"></script>
-<div class="form-horizontal">
+@Html.Partial("_Request")
+
+<div class="card">
+    <div class="form-horizontal">
 
 
 
 
-    <table class="table table">
-        <thead class="label-danger">
-            <tr>
-                <th>Request #</th>
-                <th>Employee Name</th>
-                <th>Request Name</th>
-                <th>To Department</th>
-
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>@Model.First().Request_ID</td>
-                <td>@Model.First().Request.Employee.Emp_Full_Name</td>
-                <td>@Model.First().Application_Levels.Application.Application_Name_Eng</td>
-                <td>@Model.First().Request.Application.Department.Department_Name_Eng</td>
-            </tr>
-        </tbody>
-    </table>
-
-
-    @foreach (var Req in Model)
-    {
-
-        <div class="box box-title">
-            <div class="box-header with-border label-primary ">
-                <h3 class="box-title ">@Req.Application_Levels.Application_Level_Name</h3><p class="pull-right">Level Name </p>
-
-            </div>
-
-
-            <table class="table table-bordered table-responsive">
+        <table class="table table">
+            <thead class="label-danger">
                 <tr>
-                    <td> Time </td>
-                    <td>Date</td>
-                    <td>Assigned To</td>
-                </tr>
-                <tbody>
-                    <tr>
+                    <th>Request #</th>
+                    <th>Employee Name</th>
+                    <th>Request Name</th>
+                    <th>To Department</th>
 
-                        <td> @((@Req.Assigned_Date - @Req.Assigned_Date).TotalHours)</td>
-                        <td>@Req.Assigned_Date</td>
-                        <td>@Req.Employee.Emp_Full_Name</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@Model.First().Request_ID</td>
+                    <td>@Model.First().Request.Employe.FIRSTNAME</td>
+                    <td>@Model.First().Application_Levels.Application.Application_Name_Eng</td>
+                    <td>@Model.First().Request.Application.Department.Department_Name_Eng</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+        @foreach (var Req in Model)
+        {
+
+            <div class="box box-title">
+                <div class="box-header with-border label-primary ">
+                    <h3 class="box-title ">@Req.Application_Levels.Application_Level_Name</h3><p class="pull-right">Level Name </p>
+
+                </div>
+
+
+                <table class="table table-bordered">
+                    <tr>
+                        <td> Time </td>
+                        <td>Date</td>
+                        <td>Assigned To</td>
+                    </tr>
+                    <tbody>
+                        <tr>
+
+                            <td> @((@Req.Assigned_Date - @Req.Assigned_Date).Value.TotalHours)</td>
+                            <td>@Req.Assigned_Date</td>
+                            <td>@Req.Employe.FIRSTNAME</td>
                     </tr>
                 </tbody>
             </table>
-@if (Req.Request_Level_Id != ViewBag.Request_Level_Id)
-{
-    //View Level
-            <div class="form-horizontal">
-              
-                @foreach (var Detail in Req.Request_Details)
-                {
-                    <div class="form-group">
-                        <label for="inputEmail" class="col-lg-2 control-label">@Detail.Application_Requirement.Column_Name_Value</label>
-                        <div class="col-lg-10">
-                            @if (Detail.Application_Requirement.Tools_Id == 3)
-                            {
-                                <label class="form-control">@Detail.S_Date</label>
-                            }
-                            else
-                            {
-                                <label class="form-control">@Detail.S_Value</label>
-                            }
-
-                        </div>
-                    </div>
-
-
-
-
-
-
-
-                }
-            </div>
-
-}
-else
-{
-    //current Level
-
-    @*<span> hi current Level</span>*@
-
-    <form action="/Requests/Level_Post" method="post" enctype="multipart/form-data">
-        <fieldset>
-            <br />
-            <hr />
-            @{int i = 0;}
-            @foreach (var CurrentLevel in Req.Application_Levels.Application_Requirement)
+            @if (Req.Request_Level_Id != ViewBag.Request_Level_Id)
             {
+                //View Level
+                <div class="form-horizontal">
 
-
-                @Html.Hidden("[" + i + "].Application_Requirement_Id", (int)Req.Application_Levels.Application_Requirement.First().Application_Requirement_Id)
-
-                @Html.Hidden("[" + i + "].RequestID", (int)Req.Request_ID)
-                @Html.Hidden("[" + i + "].Request_Level_Id", (int)Req.Request_Level_Id)
-                @Html.Hidden("[" + i + "].EmployeId", (int)Req.Assigned_To_Emp_Id)
-
-                <div class="form-group">
-                    <label class="col-md-4 control-label">  @CurrentLevel.Column_Name_Value </label>
-                    <div class="col-md-4 selectContainer">
-                        <div class="input-group">
-                            <span class="input-group-addon"><i class="glyphicon glyphicon-pencil"></i></span>
-
-                            @if (CurrentLevel.Tools_Id == 1)
-                        {
-                                <input type="text" class="form-control" name="[@i].S_Value" required />
-
-                            }
-
-                            @if (CurrentLevel.Tools_Id == 2)
-                        {
-                                <input type="number" class="form-control" name="[@i].S_Value" CurrentLeveluired />
-
-                            }
-                            @if (CurrentLevel.Tools_Id == 3)
-                        {
-                                <input type="date" class="form-control" name="[@i].S_Date" CurrentLeveluired />
-
-
-                            }
-                            @if (CurrentLevel.Tools_Id == 4)
-                            {
-                                if (CurrentLevel.Tool != null)
+                    @foreach (var Detail in Req.Request_Details)
+                    {
+                        <div class="form-group">
+                            <label for="inputEmail" class="col-lg-2 control-label">@Detail.Application_Requirement.Column_Name_Value</label>
+                            <div class="col-lg-10">
+                                @if (Detail.Application_Requirement.Tools_Id == 3)
                                 {
-                                    <select name="[@i].NewDrop" class="form-control" required>
-                                        <option value="">None</option>
-                                        @foreach (var Drop in CurrentLevel.Application_Requirement_Details)
-                                        {
-                                            <option value="Drop.Application_Req_Details_Id">Drop.App_Req_D_Value</option>
-                                        }
-                                    </select>
-
-
-
-
+                                    <label class="form-control">@Detail.S_Date</label>
+                                }
+                                else
+                                {
+                                    <label class="form-control">@Detail.S_Value</label>
                                 }
 
-
-                            }
-                            @if (CurrentLevel.Tools_Id == 5)
-                            {
-                                //FromDataBase
-
-                                if (CurrentLevel.Shared_Table_Id != null)
-                                {
-
-                                    <script type="text/javascript">
-                                        LoadSharedTable(@CurrentLevel.Application_Requirement_Id);
-                                    </script>
-                                    <select id="@CurrentLevel.Application_Requirement_Id" name="[@i].S_Shared_Table_Id_Value" class="form-control" required></select>
-
-
-
-
-                                }
-                            }
-                            @if (CurrentLevel.Tools_Id == 6)
-                            {///CheckBox New
-                                foreach (var S_Details in CurrentLevel.Application_Requirement_Details)
-                                {
-
-
-                                    <label class="checkbox-inline"><input class="form-control"  type="checkbox" name="[@i].Application_Req_Details_Id" id="CurrentLevel.Application_Requirement_Id" value="S_Details.Application_Req_Details_Id">S_Details.App_Req_D_Value</label>
-
-
-                                }
-                            }
-
-
-                            @if (CurrentLevel.Tools_Id == 7)
-                            {///CheckBox From Data Base
-                                <input class="form-control" type="checkbox" name="[@i].S_Shared_Table_Id_Value" />
-
-                            }
-
-                            @if (CurrentLevel.Tools_Id == 8)
-                            {///Upload
-
-                                <label for="file1">Filename:</label>
-                                <input type="file" name="[@i].files" id="file1" class="form-control" />
-
-                                        <label for="file2" class="form-control">Filename:</label>
-                                        <input type="file" name="[@i].files" id="file2" class="form-control" />
-
-                            }
+                            </div>
                         </div>
-                    </div>
+
+
+
+
+
+
+
+                    }
                 </div>
 
-                i++;
             }
-            <br />
-            <hr />
-            <div class="form-group label-success ">
-                <label class="col-md-4 control-label"> Decision </label>
-                <div class="col-md-4 selectContainer">
-                    <div class="input-group">
-                        <span class="input-group-addon"><i class="glyphicon glyphicon-pencil"></i></span>
-                    
-                        <select name="ActionStatus" id="ActionStatus" class="form-control">
-                            <option value="5">Complete</option>
-                            @foreach (var D in ViewBag.ActionR)
+            else
+            {
+                //current Level
+
+                @*<span> hi current Level</span>*@
+       
+                <form action="@Url.Action("Level_Post", "Requests")" method="post" enctype="multipart/form-data">
+
+                    <fieldset>
+                        <br />
+                        <hr />
+                        @{int i = 0;}
+                        @foreach (var CurrentLevel in Req.Application_Levels.Application_Requirement)
+                        {
+
+
+                            @Html.Hidden("[" + i + "].Application_Requirement_Id", (int)Req.Application_Levels.Application_Requirement.First().Application_Requirement_Id)
+
+                            @Html.Hidden("[" + i + "].RequestID", (int)Req.Request_ID)
+                            @Html.Hidden("[" + i + "].Request_Level_Id", (int)Req.Request_Level_Id)
+                            @Html.Hidden("[" + i + "].EmployeId", (int)Req.Assigned_To_Emp_Id)
+
+                            <div class="form-group">
+                                <label class="col-md-4 control-label">  @CurrentLevel.Column_Name_Value </label>
+                                <div class="col-md-4 selectContainer">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"><i class="glyphicon glyphicon-pencil"></i></span>
+
+                                        @if (CurrentLevel.Tools_Id == 1)
+                        {
+                                            <input type="text" class="form-control" name="[@i].S_Value" required />
+
+                                        }
+
+                                        @if (CurrentLevel.Tools_Id == 2)
+                        {
+                                            <input type="number" class="form-control" name="[@i].S_Value" CurrentLeveluired />
+
+                                        }
+                                        @if (CurrentLevel.Tools_Id == 3)
+                        {
+                                            <input type="date" class="form-control" name="[@i].S_Date" CurrentLeveluired />
+
+
+                                        }
+                                        @if (CurrentLevel.Tools_Id == 4)
+                                        {
+                                            if (CurrentLevel.Tool != null)
+                                            {
+                                                <select name="[@i].NewDrop" class="form-control" required>
+                                                    <option value="">None</option>
+                                                    @foreach (var Drop in CurrentLevel.Application_Requirement_Details)
+                                                    {
+                                                        <option value="Drop.Application_Req_Details_Id">Drop.App_Req_D_Value</option>
+                                                    }
+                                                </select>
+
+
+
+
+                                            }
+
+
+                                        }
+                                        @if (CurrentLevel.Tools_Id == 5)
+                                        {
+                                            //FromDataBase
+
+                                            if (CurrentLevel.Shared_Table_Id != null)
+                                            {
+
+                                                <script type="text/javascript">
+                                                    LoadSharedTable(@CurrentLevel.Application_Requirement_Id);
+                                                </script>
+                                                <select id="@CurrentLevel.Application_Requirement_Id" name="[@i].S_Shared_Table_Id_Value" class="form-control" required></select>
+
+
+
+
+                                            }
+                                        }
+                                        @if (CurrentLevel.Tools_Id == 6)
+                                        {///CheckBox New
+                                            foreach (var S_Details in CurrentLevel.Application_Requirement_Details)
+                                            {
+
+
+                                                <label class="checkbox-inline"><input class="form-control" type="checkbox" name="[@i].Application_Req_Details_Id" id="CurrentLevel.Application_Requirement_Id" value="S_Details.Application_Req_Details_Id">S_Details.App_Req_D_Value</label>
+
+
+                                            }
+                                        }
+
+
+                                        @if (CurrentLevel.Tools_Id == 7)
+                                        {///CheckBox From Data Base
+                                            <input class="form-control" type="checkbox" name="[@i].S_Shared_Table_Id_Value" />
+
+                                        }
+
+                                        @if (CurrentLevel.Tools_Id == 8)
+                                        {///Upload
+
+                                            <label for="file1">Filename:</label>
+                                            <input type="file" name="[@i].files" id="file1" class="form-control" />
+
+                                            <label for="file2" class="form-control">Filename:</label>
+                                            <input type="file" name="[@i].files" id="file2" class="form-control" />
+
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            i++;
+                        }
+                        <label for="file1">Select Next Level Assigned To</label>
+                        <div id="divAssigned"></div>
+                        <script type="text/javascript">
+                                   LoadEmp();
+                        </script>
+                        <br />
+                        <hr />
+                        <div class="form-group label-success ">
+                            <label class="col-md-4 control-label"> Decision </label>
+                            <div class="col-md-4 selectContainer">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i class="glyphicon glyphicon-pencil"></i></span>
+
+                                    <select name="ActionStatus" id="ActionStatus" class="form-control">
+                                        <option value="5">Complete</option>
+                                        @foreach (var D in ViewBag.ActionR)
                     {
 
 
                         if (D.Can_Return)
                         {
-                    <option value="1">Return</option>
+                                                <option value="1">Return</option>
 
-                        }
-
-
-
-
-                        if (D.Can_Reject)
-                        {
-                    <option value="6">Reject</option>
-
-                        }
-                        if (D.Can_End_Request)
-                        {
-                    <option value="4">End_Request</option>
-
-                        }
-
-                    }
-
-
-                        </select>
-                    </div>
-
-                   </div>
-                <input type="submit" value="Send Request" class="btn btn-primary " />
-                </div>
-              
+                                            }
 
 
 
 
+                                            if (D.Can_Reject)
+                                            {
+                                                <option value="6">Reject</option>
+
+                                            }
+                                            if (D.Can_End_Request)
+                                            {
+                                                <option value="4">End_Request</option>
+
+                                            }
+
+                                        }
 
 
-        </fieldset>
+                                    </select>
+                                </div>
 
-    </form>
+                            </div>
+                            <br />
+                            <br />
+                            <hr />
+                         <input type="hidden" name="Request_Level_Id" value="@ViewBag.Request_Level_Id" />
+                            <input type="submit" value="Send Request" class="btn btn-primary " />
+                        </div>
 
 
 
-                }
+
+
+
+
+                    </fieldset>
+
+                </form>
+
+
+
+                            }
 
 
         </div>
-    }
+                            }
+    </div>
 </div>
+
 <script>
     $('#upload').bind("change", function () {
         var formData = new FormData($("#form-upload")[0]);

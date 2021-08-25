@@ -13,7 +13,6 @@ namespace HRSys.Models
     
     public partial class Fu_Next_Level_Result
     {
-        public int id { get; set; }
         public Nullable<int> Application_Level_Id { get; set; }
         public Nullable<int> Application_Id { get; set; }
         public string Application_Level_Name { get; set; }

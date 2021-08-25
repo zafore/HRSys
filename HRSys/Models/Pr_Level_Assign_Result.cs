@@ -14,8 +14,7 @@ namespace HRSys.Models
     public partial class Pr_Level_Assign_Result
     {
         public int id { get; set; }
-        public Nullable<int> Request_ID { get; set; }
-        public Nullable<int> Request_Level_Id { get; set; }
+        public Nullable<int> Assigned_To_Emp_Id { get; set; }
         public Nullable<int> Application_Level_Id { get; set; }
         public Nullable<int> Application_Id { get; set; }
         public Nullable<int> Archives_master_Id { get; set; }

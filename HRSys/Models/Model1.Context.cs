@@ -676,6 +676,11 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Get_current__Salary_sumary_Result>("Pr_Get_current__Salary_sumary", monthParameter, yearParameter, nameParameter, mINISTRYCARDNOParameter, eMPLOYEE_NOParameter, dEPT_IDParameter, jOB_DESCRIPTION_IDParameter, nationality_IdParameter, fMINISTRYCARDNO_ExpireParameter, tMINISTRYCARDNO_ExpireParameter, mINISTRYCARDTYPE_IdParameter, userIdParameter, fEMPLOYMENT_DATEParameter, tEMPLOYMENT_DATEParameter, eMPIDParameter, gENDER_IDParameter, cOMPIDParameter, dIVISIONIDParameter, eMPSTATUSIDParameter);
         }
     
+        public virtual ObjectResult<Pr_Get_Department_Count_Result> Pr_Get_Department_Count()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Get_Department_Count_Result>("Pr_Get_Department_Count");
+        }
+    
         public virtual ObjectResult<Pr_Get_Emp_DEDUCTION_Result> Pr_Get_Emp_DEDUCTION(Nullable<int> eMPID)
         {
             var eMPIDParameter = eMPID.HasValue ?
@@ -776,6 +781,15 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Get_LEAVE_worthy_Result>("Pr_Get_LEAVE_worthy", nameParameter, mINISTRYCARDNOParameter, eMPLOYEE_NOParameter, dEPT_IDParameter, jOB_DESCRIPTION_IDParameter, nationality_IdParameter, fMINISTRYCARDNO_ExpireParameter, tMINISTRYCARDNO_ExpireParameter, mINISTRYCARDTYPE_IdParameter, userIdParameter, fEMPLOYMENT_DATEParameter, tEMPLOYMENT_DATEParameter, eMPIDParameter, gENDER_IDParameter, cOMPIDParameter, dIVISIONIDParameter, eMPSTATUSIDParameter);
         }
     
+        public virtual ObjectResult<Pr_Level_Assign_Result> Pr_Level_Assign(Nullable<int> application_Level_Id)
+        {
+            var application_Level_IdParameter = application_Level_Id.HasValue ?
+                new ObjectParameter("Application_Level_Id", application_Level_Id) :
+                new ObjectParameter("Application_Level_Id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Level_Assign_Result>("Pr_Level_Assign", application_Level_IdParameter);
+        }
+    
         public virtual ObjectResult<Pr_Search_Emp_Result> Pr_Search_Emp(string name, string mINISTRYCARDNO, string eMPLOYEE_NO, Nullable<int> dEPT_ID, Nullable<int> jOB_DESCRIPTION_ID, Nullable<int> nationality_Id, Nullable<System.DateTime> fMINISTRYCARDNO_Expire, Nullable<System.DateTime> tMINISTRYCARDNO_Expire, Nullable<int> mINISTRYCARDTYPE_Id, string userId, Nullable<System.DateTime> fEMPLOYMENT_DATE, Nullable<System.DateTime> tEMPLOYMENT_DATE, Nullable<int> eMPID, Nullable<int> gENDER_ID, Nullable<int> cOMPID, Nullable<int> dIVISIONID, Nullable<int> eMPSTATUSID)
         {
             var nameParameter = name != null ?
@@ -849,20 +863,6 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Search_Emp_Result>("Pr_Search_Emp", nameParameter, mINISTRYCARDNOParameter, eMPLOYEE_NOParameter, dEPT_IDParameter, jOB_DESCRIPTION_IDParameter, nationality_IdParameter, fMINISTRYCARDNO_ExpireParameter, tMINISTRYCARDNO_ExpireParameter, mINISTRYCARDTYPE_IdParameter, userIdParameter, fEMPLOYMENT_DATEParameter, tEMPLOYMENT_DATEParameter, eMPIDParameter, gENDER_IDParameter, cOMPIDParameter, dIVISIONIDParameter, eMPSTATUSIDParameter);
         }
     
-        public virtual ObjectResult<Pr_Get_Department_Count_Result> Pr_Get_Department_Count()
-        {
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Get_Department_Count_Result>("Pr_Get_Department_Count");
-        }
-    
-        public virtual ObjectResult<Pr_User_Roles_Result> Pr_User_Roles(Nullable<int> employe_Id)
-        {
-            var employe_IdParameter = employe_Id.HasValue ?
-                new ObjectParameter("Employe_Id", employe_Id) :
-                new ObjectParameter("Employe_Id", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_User_Roles_Result>("Pr_User_Roles", employe_IdParameter);
-        }
-    
         public virtual ObjectResult<Pr_User_Inbox_Result> Pr_User_Inbox(Nullable<int> userId)
         {
             var userIdParameter = userId.HasValue ?
@@ -872,17 +872,13 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_User_Inbox_Result>("Pr_User_Inbox", userIdParameter);
         }
     
-        public virtual ObjectResult<Pr_Level_Assign_Result> Pr_Level_Assign(Nullable<int> application_Level_Id, Nullable<int> request_Level_Id)
+        public virtual ObjectResult<Pr_User_Roles_Result> Pr_User_Roles(Nullable<int> employe_Id)
         {
-            var application_Level_IdParameter = application_Level_Id.HasValue ?
-                new ObjectParameter("Application_Level_Id", application_Level_Id) :
-                new ObjectParameter("Application_Level_Id", typeof(int));
+            var employe_IdParameter = employe_Id.HasValue ?
+                new ObjectParameter("Employe_Id", employe_Id) :
+                new ObjectParameter("Employe_Id", typeof(int));
     
-            var request_Level_IdParameter = request_Level_Id.HasValue ?
-                new ObjectParameter("Request_Level_Id", request_Level_Id) :
-                new ObjectParameter("Request_Level_Id", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Level_Assign_Result>("Pr_Level_Assign", application_Level_IdParameter, request_Level_IdParameter);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_User_Roles_Result>("Pr_User_Roles", employe_IdParameter);
         }
     }
 }
