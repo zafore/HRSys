@@ -129,92 +129,102 @@
 
                     </div>
                 </div>
-
-
-
                 <div class="row ">
-                    <div class="form-group">
-                        <label class="col-md-4 control-label"></label>
-                        <div class="col-md-4">
-                            <br>
-                            <button type="submit" class="btn btn-warning">SUBMIT </button>
-                        </div>
+                    <div class="parsley-input col-md-6" id="fnWrapper">
+
+                        <label>DisplayLink</label>
+                        <select id="DisplaylinkId" name="DisplaylinkId" class="form-control">
+                            <option value="True">Select</option>
+                        
+
+                        </select>
+                        
                     </div>
                 </div>
 
-            }
-            <div id="DivRequirment">
-                <table class="table">
-                    <tr class="label-primary">
-                        <th>
-                            @Html.DisplayName("Column Name")
-                        </th>
-                        <th>
-                            @Html.DisplayName("Tool")
-                        </th>
+                    <div class="row ">
+                        <div class="form-group">
+                            <label class="col-md-4 control-label"></label>
+                            <div class="col-md-4">
+                                <br>
+                                <button type="submit" class="btn btn-warning">SUBMIT </button>
+                            </div>
+                        </div>
+                    </div>
 
-
-                        <th>
-                            @Html.DisplayName("Is Required")
-                        </th>
-
-                        <th>
-                            @Html.DisplayName("In Use")
-                        </th>
-                        <th>
-                            Table
-                        </th>
-
-                    </tr>
-
-                    
-                    @foreach (var itemS in application_Requirement)
-                    {
-                        //Application_Requirement
-                    <tr>
-
-                        <td>
-                            @itemS.Column_Name_Value
-                        </td>
-                        <td>
-                            @itemS.Tool.Tool_Name
-                        </td>
-                        <td>
-                            @itemS.Is_Required
-                        </td>
-                        <td>
-                            @if (itemS.Application_Requirement_In_Use)
-                                {
-                                <button id="2" class="btn btn-danger" value="@itemS.Application_Requirement_Id" onclick="Change_ApplicationRequerment(value);">Disable</button>
-                                }
-                                else
-                                {
-                                <button id="2" class="btn btn-success" value="@itemS.Application_Requirement_Id" onclick="Change_ApplicationRequerment(value);">Enable</button>
-
-                                }
-                        </td>
-                        <td>
-
-                            @if (@itemS.Tools_Id == 4 || @itemS.Tools_Id == 6)
-                                {
-                                @*<button type="button" class="btn btn-danger" onclick="AddDropData(@item.Application_Level_Id)" value="@item.Application_Level_Id"  data-assigned-id="@item.Application_Level_Id" >Add Data</button>*@
-                                <button id="1" class="btn btn-danger" value="@itemS.Application_Requirement_Id" onclick="AddRequirementDataFormaster(@itemS.Application_Requirement_Id,'DivRequirment','DivRequirmentDetail')">Add Data</button>
-
-                                }
-                            @if (@itemS.Tools_Id == 5 || @itemS.Tools_Id == 7)
-                                {
-                                <button id="1" class="btn btn-danger" value="@itemS.Application_Requirement_Id" onclick="AddRequirementDataFormaster(@itemS.Application_Requirement_Id,'DivRequirment','DivRequirmentDetail')">Add Data</button>
-                                }
-
-                        </td>
-                    </tr>
                     }
+                    <div id="DivRequirment">
+                        <table class="table">
+                            <tr class="label-primary">
+                                <th>
+                                    @Html.DisplayName("Column Name")
+                                </th>
+                                <th>
+                                    @Html.DisplayName("Tool")
+                                </th>
 
 
-                </table>
+                                <th>
+                                    @Html.DisplayName("Is Required")
+                                </th>
 
-            </div>
-        </div>
+                                <th>
+                                    @Html.DisplayName("In Use")
+                                </th>
+                                <th>
+                                    Table
+                                </th>
+
+                            </tr>
+
+
+                            @foreach (var itemS in application_Requirement)
+                            {
+                                //Application_Requirement
+                                <tr>
+
+                                    <td>
+                                        @itemS.Column_Name_Value
+                                    </td>
+                                    <td>
+                                        @itemS.Tool.Tool_Name
+                                    </td>
+                                    <td>
+                                        @itemS.Is_Required
+                                    </td>
+                                    <td>
+                                        @if (itemS.Application_Requirement_In_Use)
+                                        {
+                                            <button id="2" class="btn btn-danger" value="@itemS.Application_Requirement_Id" onclick="Change_ApplicationRequerment(value);">Disable</button>
+                                        }
+                                        else
+                                        {
+                                            <button id="2" class="btn btn-success" value="@itemS.Application_Requirement_Id" onclick="Change_ApplicationRequerment(value);">Enable</button>
+
+                                        }
+                                    </td>
+                                    <td>
+
+                                        @if (@itemS.Tools_Id == 4 || @itemS.Tools_Id == 6)
+                                        {
+                                            @*<button type="button" class="btn btn-danger" onclick="AddDropData(@item.Application_Level_Id)" value="@item.Application_Level_Id"  data-assigned-id="@item.Application_Level_Id" >Add Data</button>*@
+                                            <button id="1" class="btn btn-danger" value="@itemS.Application_Requirement_Id" onclick="AddRequirementDataFormaster(@itemS.Application_Requirement_Id,'DivRequirment','DivRequirmentDetail')">Add Data</button>
+
+                                        }
+                                        @if (@itemS.Tools_Id == 5 || @itemS.Tools_Id == 7)
+                                        {
+                                            <button id="1" class="btn btn-danger" value="@itemS.Application_Requirement_Id" onclick="AddRequirementDataFormaster(@itemS.Application_Requirement_Id,'DivRequirment','DivRequirmentDetail')">Add Data</button>
+                                        }
+
+                                    </td>
+                                </tr>
+                            }
+
+
+                        </table>
+
+                    </div>
+                </div>
         <div id="DivRequirmentDetail"></div>
     </div>
 
@@ -410,3 +420,8 @@
 
 @Html.Partial("__ApplicationRequermentDetails")
 @Html.Partial("_AppLevel")
+<script>
+    $(document).ready(function () {
+        GetDesplayLinkData();
+    });
+</script>

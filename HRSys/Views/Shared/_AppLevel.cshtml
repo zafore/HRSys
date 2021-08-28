@@ -95,4 +95,34 @@
 
 
     }
+    function GetDesplayLinkData() {
+
+        var url = '@Url.Action("DisplayLink", "Application_Requirement")';
+
+        var Depdata = $.getJSON(url);
+
+
+        Depdata.done(function (data) {
+            var html = '   <option value="0">--Select--</option>';
+
+
+
+            $.each(data, function (i, Depv) {
+                html +=
+                     '  <option value=" ' + Depv.DisplaylinkId + '"> ' + Depv.DisplaylinkName + '  </option>'
+            });
+
+
+
+
+            $('#DisplaylinkId').empty();
+            $('#DisplaylinkId').append(html);
+        }
+
+    );
+
+
+
+    }
+  
 </script>

@@ -93,7 +93,7 @@
 
     }
     function LoadEmp() {
-   
+
         var url = '@Url.Action("SearchJson", "Emp")';
         var DropData = $.getJSON(url);
         DropData.done(
@@ -111,17 +111,71 @@
                     var $option = $("<option>", { value: DropD.EMPID, text: DropD.FIRSTNAME + ' ' + DropD.LASTNAME + '-' + DropD.EMPLOYEE_NO });
                     $option.appendTo($select);
                 });
-                   
+
 
                 });
         //$('#Assigned_To_Emp_Id').select2({
         //    placeholder: "Select"
         //});
-              
-            
 
 
+
+
+
+
+    }
+    function EmpLeaves(empId, DivId)
+    {
+        try
+        {
+
+            var EMPID = empId;
+              var Url = '@Url.Action("Get_LEAVE_worthy", "LEAVE_PROCESS")';
+            $.getJSON(Url, { EMPID }, function (result) {
+                var DivUl= "#" + DivId
+                TbLEAVE_worthy(result, DivUl);
+
+            });
+
+
+
+        }
+        catch(ex)
+        {
+            alert(ex);
+        }
+    }
+    function TbLEAVE_worthy(data, DivUl) {
+        try {
+
+            var html = "";
+            html += "<table class='table table-separate table-head-custom table-checkable' id='tbLEAVEworthy' width='100%'> <thead> <tr>";
+            html += '<th> Empoloyment Date </th>';
+            html += '<th> Return From leave  </th>';
+            html += '<th> vacation balance </th>';
+
+
+            html += " </tr> </thead>";
+            html += "<tbody>";
+            $.each(data, function (key, v) {
+
+                html += "<tr>";
+                html += "<td>" + moment(v.EMPLOYMENT_DATE).format("YYYY-MM-DD") + "</td>";
+                html += "<td>" + v.LastReturn + "</td>";
+                html += "<td>" + v.worthydays + "</td>";
+                html += "</tr>";
+            }
+            );
+
+
+            html += "</tbody></table>";
+            $(DivUl).empty();
+            $(DivUl).append(html);
            
 
+        }
+        catch (e) {
+            alert(e);
+        }
     }
 </script>

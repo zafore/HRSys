@@ -36,7 +36,12 @@ namespace HRSys.Controllers
             }
             return View(application_Requirement);
         }
+        public JsonResult DisplayLink()
+        {
+            var model = db.DisplayLinks.Where(x=>x.DisplaylinkInUse==true).Select(x=> new {x.DisplayFunction,x.DisplaylinkName,x.DisplaylinkId }).ToList();
+            return Json(model, JsonRequestBehavior.AllowGet);
 
+        }
         // GET: Application_Requirement/Create
         public PartialViewResult Create(int Application_Level_Id)
         {

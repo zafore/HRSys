@@ -98,6 +98,7 @@ namespace HRSys.Models
         public virtual DbSet<UNIT> UNITS { get; set; }
         public virtual DbSet<USERACCOUNT> USERACCOUNTs { get; set; }
         public virtual DbSet<Archives_master> Archives_master { get; set; }
+        public virtual DbSet<DisplayLink> DisplayLinks { get; set; }
         public virtual DbSet<Emp_Privilege_Master> Emp_Privilege_Master { get; set; }
         public virtual DbSet<Emp_Privilege_Temp> Emp_Privilege_Temp { get; set; }
         public virtual DbSet<Family_Members> Family_Members { get; set; }

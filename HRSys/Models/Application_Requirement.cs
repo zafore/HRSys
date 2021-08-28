@@ -36,12 +36,14 @@ namespace HRSys.Models
         public Nullable<int> Up_Emp_Id { get; set; }
         public Nullable<bool> In_Start { get; set; }
         public Nullable<int> Application_Level_Id { get; set; }
+        public Nullable<int> DisplaylinkId { get; set; }
     
         public virtual Application_Levels Application_Levels { get; set; }
         public virtual Application Application { get; set; }
         public virtual Archives_master Archives_master { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application_Requirement_Details> Application_Requirement_Details { get; set; }
+        public virtual DisplayLink DisplayLink { get; set; }
         public virtual Shared_Table Shared_Table { get; set; }
         public virtual Tool Tool { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

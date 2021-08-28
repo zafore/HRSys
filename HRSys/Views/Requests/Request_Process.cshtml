@@ -3,6 +3,10 @@
 @{
     ViewBag.Title = "My_Request_Details";
     Layout = "~/Views/Shared/_Layout.cshtml";
+    List<HRSys.Models.Application_Level_Assigned> NextLeveleAssgin = ViewBag.NextLeveleAssgin as List<HRSys.Models.Application_Level_Assigned>;
+    HRSys.Models.Fu_Next_Level_Result NextLevel = ViewBag.NextLevel as HRSys.Models.Fu_Next_Level_Result;
+    HRSys.Models.Request_Level FirstLevel = ViewBag.FirstLevel as HRSys.Models.Request_Level;
+
 }
 
 <script src="~/Scripts/jquery-1.10.2.js"></script>
@@ -21,7 +25,7 @@
                     <th>Employee Name</th>
                     <th>Request Name</th>
                     <th>To Department</th>
-
+          
                 </tr>
             </thead>
             <tbody>
@@ -30,6 +34,7 @@
                     <td>@Model.First().Request.Employe.FIRSTNAME</td>
                     <td>@Model.First().Application_Levels.Application.Application_Name_Eng</td>
                     <td>@Model.First().Request.Application.Department.Department_Name_Eng</td>
+              
                 </tr>
             </tbody>
         </table>
@@ -50,6 +55,7 @@
                         <td> Time </td>
                         <td>Date</td>
                         <td>Assigned To</td>
+                        <td>Decision</td>
                     </tr>
                     <tbody>
                         <tr>
@@ -57,15 +63,16 @@
                             <td> @((@Req.Assigned_Date - @Req.Assigned_Date).Value.TotalHours)</td>
                             <td>@Req.Assigned_Date</td>
                             <td>@Req.Employe.FIRSTNAME</td>
+                            <td>@Req.Request_Details_Status.Request_Details_Status_Eng</td>
                     </tr>
                 </tbody>
             </table>
-            @if (Req.Request_Level_Id != ViewBag.Request_Level_Id)
+            @if (FirstLevel != null)
             {
                 //View Level
                 <div class="form-horizontal">
 
-                    @foreach (var Detail in Req.Request_Details)
+                    @foreach (var Detail in FirstLevel.Request_Details)
                     {
                         <div class="form-group">
                             <label for="inputEmail" class="col-lg-2 control-label">@Detail.Application_Requirement.Column_Name_Value</label>
@@ -78,7 +85,20 @@
                                 {
                                     <label class="form-control">@Detail.S_Value</label>
                                 }
+                                @if (Detail.Application_Requirement.Tools_Id == 10)
+                                {
 
+                                    <div id="@Detail.Application_Requirement.Application_Requirement_Id"></div>
+                                            <script>
+
+        var Functionname = '@Detail.Application_Requirement.DisplayLink.DisplayFunction';
+        var Emp = '@Detail.Request.Employe.Employe_Id';
+        var DivId = '@Detail.Application_Requirement_Id';
+
+        // Call function:
+        window[Functionname](Emp, DivId);
+                                            </script>
+                                }
                             </div>
                         </div>
 
@@ -92,8 +112,7 @@
                 </div>
 
             }
-            else
-            {
+         
                 //current Level
 
                 @*<span> hi current Level</span>*@
@@ -144,7 +163,7 @@
                                                 <select name="[@i].NewDrop" class="form-control" required>
                                                     <option value="">None</option>
                                                     @foreach (var Drop in CurrentLevel.Application_Requirement_Details)
-                                                    {
+                                {
                                                         <option value="Drop.Application_Req_Details_Id">Drop.App_Req_D_Value</option>
                                                     }
                                                 </select>
@@ -202,78 +221,123 @@
                                             <input type="file" name="[@i].files" id="file2" class="form-control" />
 
                                         }
+                                        @if (CurrentLevel.Tools_Id == 10)
+                                        {
+
+                                            <div id="@CurrentLevel.Application_Requirement_Id"></div>
+                                            <script>
+
+        var Functionname = '@CurrentLevel.DisplayLink.DisplayFunction';
+        var Emp = '@Req.Employe.Employe_Id';
+        var DivId = '@CurrentLevel.Application_Requirement_Id';
+
+        // Call function:
+        window[Functionname](Emp, DivId);
+                                            </script>
+                                        }
                                     </div>
                                 </div>
                             </div>
 
                             i++;
+
                         }
-                        <label for="file1">Select Next Level Assigned To</label>
-                        <div id="divAssigned"></div>
-                        <script type="text/javascript">
-                                   LoadEmp();
-                        </script>
-                        <br />
-                        <hr />
-                        <div class="form-group label-success ">
-                            <label class="col-md-4 control-label"> Decision </label>
-                            <div class="col-md-4 selectContainer">
-                                <div class="input-group">
-                                    <span class="input-group-addon"><i class="glyphicon glyphicon-pencil"></i></span>
-
-                                    <select name="ActionStatus" id="ActionStatus" class="form-control">
-                                        <option value="5">Complete</option>
-                                        @foreach (var D in ViewBag.ActionR)
-                    {
-
-
-                        if (D.Can_Return)
+                        @if (NextLevel != null)
                         {
-                                                <option value="1">Return</option>
-
-                                            }
-
-
+                            <div class="form-group">
+                                <label class="control-label col-md-2">Next Level Name</label>
+                                <div class="col-md-10">
 
 
-                                            if (D.Can_Reject)
-                                            {
-                                                <option value="6">Reject</option>
 
-                                            }
-                                            if (D.Can_End_Request)
-                                            {
-                                                <option value="4">End_Request</option>
-
-                                            }
-
-                                        }
-
-
-                                    </select>
+                                    <label class="form-control"> @NextLevel.Application_Level_Name </label>
                                 </div>
-
                             </div>
-                            <br />
-                            <br />
-                            <hr />
-                         <input type="hidden" name="Request_Level_Id" value="@ViewBag.Request_Level_Id" />
-                            <input type="submit" value="Send Request" class="btn btn-primary " />
-                        </div>
+                            if (NextLeveleAssgin.Count == 0)
+                            {
+                                <label for="file1">Select Next Level Assigned To</label>
+
+                                <div id="divAssigned"></div>
+
+                                <script type="text/javascript">
+                                    LoadEmp();
+                                </script>
+                                                                                        <br />
+                            }
+                            else
+                            {
+                                <div class="form-group">
+                                    <label class="control-label col-md-2">Next Level Assigned To</label>
+                                    <div class="col-md-10">
+
+                                        <label class="form-control">@NextLeveleAssgin.First().Employe.FIRSTNAME  @NextLeveleAssgin.First().Employe.LASTNAME  @NextLeveleAssgin.First().Employe.EMPLOYEE_NO </label>
+                                        <input type="hidden" name="Assigned_To_Emp_Id" value="@NextLeveleAssgin.First().Assigned_To_Emp_Id" />
+                                    </div>
+                                </div>
+                            }
+
+
+
+            <hr />
+            <div class="form-group label-success ">
+                <label class="col-md-4 control-label"> Decision </label>
+                <div class="col-md-4 selectContainer">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="glyphicon glyphicon-pencil"></i></span>
+
+                        <select name="ActionStatus" id="ActionStatus" class="form-control">
+                            <option value="5">Complete</option>
+                            @foreach (var D in ViewBag.ActionR)
+                            {
+
+
+                                if (D.Can_Return)
+                                {
+                                    <option value="1">Return</option>
+
+                                }
+
+
+
+
+                                if (D.Can_Reject)
+                                {
+                                    <option value="6">Reject</option>
+
+                                }
+                                if (D.Can_End_Request)
+                                {
+                                    <option value="4">End_Request</option>
+
+                                }
+
+                            }
+
+
+                        </select>
+                    </div>
+
+                </div>
+                <br />
+                <br />
+                <hr />
+                <input type="hidden" name="Request_Level_Id" value="@ViewBag.Request_Level_Id" />
+                <input type="submit" value="Send Request" class="btn btn-primary " />
+            </div>
 
 
 
 
 
+                        }
 
-
-                    </fieldset>
-
+    </fieldset>
+                       
                 </form>
 
 
 
-                            }
+                            
 
 
         </div>

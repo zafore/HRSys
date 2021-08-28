@@ -78,12 +78,16 @@
             $('#DivSTable :input').attr('disabled', true);
 
         }
+        if (ToolId === "10")
+        {
+            GetDesplayLinkData();
+        }
 
 
 
 
     }
-
+   
     function GetDep() {
         var html = ' <div class="form-group" id="SelectEmp"><label class="col-md-4 control-label">Select Department</label><div class="col-md-4 selectContainer"> <div class="input-group">' +
                             '<span class="input-group-addon"><i class="glyphicon glyphicon-search"></i></span>' +

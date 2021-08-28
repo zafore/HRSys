@@ -319,6 +319,9 @@
     <Compile Include="Models\Department_Manager.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\DisplayLink.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\DIVISION.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>

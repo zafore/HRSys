@@ -117,8 +117,18 @@ namespace HRSys.Controllers
             public int? Shared_Table_Id { get; set; }
             public string Tool_Name { get; set; }
             public string Column_Name_Value { get; set; }
+            
+            public Displaylink Displaylinks { get; set; }
             public IEnumerable<Requerment_Detail> Requerment_Details { get; set; }
             public IEnumerable<Shared_Data> Shared_Datas { get; set; }
+        }
+        public class Displaylink
+        {
+
+
+            public int DisplaylinkId { get; set; }
+            public string DisplaylinkName { get; set; }
+            public string DisplayFunction { get; set; }
         }
         public class Requerment_Detail
         {
@@ -198,6 +208,7 @@ namespace HRSys.Controllers
            
             ViewBag.Application_Id = ApplicationId;
                 var EmpId = int.Parse(User.GetEmpId());
+            ViewBag.EmpId = EmpId;
             var Emp_Full_Name = User.GetFullName();
                 var modelData = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == ApplicationId);
             var Level = db.Application_Levels.Where(x => x.Application_Id == ApplicationId && x.Application_Level_Index == 0 && x.Application_Level_InUse == true).First();
@@ -226,7 +237,7 @@ namespace HRSys.Controllers
                                Is_Required = r.Is_Required,
                                Shared_Table_Id = r.Shared_Table_Id,
                                Tools_Id = r.Tools_Id,
-
+                               Displaylinks =db.DisplayLinks.Where(t=>t.DisplaylinkId==r.DisplaylinkId).Select(t=> new Displaylink { DisplayFunction=t.DisplayFunction,DisplaylinkId=t.DisplaylinkId,DisplaylinkName=t.DisplaylinkName}).FirstOrDefault(),
                                Requerment_Details = db.Application_Requirement_Details.Where(d => d.Application_Requirement_Id == r.Application_Requirement_Id && d.Application_Req_Details_In_Use == true).Select(d => new Requerment_Detail
                                {
                                    Application_Requirement_Id = d.Application_Requirement_Id,
@@ -671,14 +682,19 @@ namespace HRSys.Controllers
         {
 
      
-                var Request_Level_View = db.Request_Level.Where(x => x.Request_ID == Request_ID).Include(r => r.Application_Levels).Include(r => r.Employe).Include(r => r.Employe1).Include(r => r.Request);
+                var Request_Level_View = db.Request_Level.Where(x => x.Request_Level_Id == ReqLevel).Include(r => r.Application_Levels).Include(r => r.Employe).Include(r => r.Employe1).Include(r => r.Request);
                 var Application_Level_Id = Request_Level_View.First().Application_Level_Id;
                 var ActionR = db.Application_Levels.Where(x => x.Application_Level_Id == Application_Level_Id);
-                ViewBag.ActionR = ActionR;
+            var nextLevelIndex = ActionR.First().Application_Level_Index ;
+            var NexLevel = db.Fu_Next_Level(ActionR.First().Application_Id, nextLevelIndex).FirstOrDefault();
+             ViewBag.NextLevel = NexLevel;
+            var NextLeveleAssgin = db.Application_Level_Assigned.Where(x => x.Application_Level_Id == NexLevel.Application_Level_Id && x.Assigned_In_Use == true).ToList();
+            ViewBag.NextLeveleAssgin = NextLeveleAssgin;
+            ViewBag.ActionR = ActionR;
          ViewBag.Request_Level_Id = ReqLevel;
-
-
-                return View(Request_Level_View);
+           ViewBag.FirstLevel= db.Request_Level.Where(x => x.Request_ID == Request_ID ).Include(r => r.Application_Levels).Include(r => r.Employe).Include(r => r.Employe1).Include(r => r.Request).FirstOrDefault();
+            var Request_Level = db.Request_Level.Where(x => x.Request_ID == Request_ID).Include(r => r.Application_Levels).Include(r => r.Employe).Include(r => r.Employe1).Include(r => r.Request);
+            return View(Request_Level_View);
          
            
         }

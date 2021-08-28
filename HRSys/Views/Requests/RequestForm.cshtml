@@ -214,6 +214,20 @@
                                 <input type="file" name="[@i].files" id="file2" class="form-control" />
 
                                 }
+@if (Req.Tools_Id == 10)
+{
+
+    <div id="@Req.Application_Requirement_Id"></div>
+    <script>
+
+        var Functionname = '@Req.Displaylinks.DisplayFunction';
+        var Emp = '@item.EmpId';
+        var DivId = '@Req.Application_Requirement_Id';
+
+        // Call function:
+        window[Functionname](Emp, DivId);
+    </script>
+}
                             </div>
                         </div>
                     </div>

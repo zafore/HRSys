@@ -37,5 +37,14 @@ namespace HRSys.Models
         public string Section_Name_Eng { get; set; }
         public string Department_Name_Eng { get; set; }
         public Nullable<int> DIVISIONID { get; set; }
+        public Nullable<int> Assigned_From_Emp_Id { get; set; }
+        public string FIRSTNAME { get; set; }
+        public string MIDDLENAME { get; set; }
+        public string LASTNAME { get; set; }
+        public string EMPLOYEE_NO { get; set; }
+        public Nullable<int> JOB_DESCRIPTION_ID { get; set; }
+        public Nullable<int> DEPT_ID { get; set; }
+        public string empDepartment { get; set; }
+        public string JOB_DESCRIPTION { get; set; }
     }
 }

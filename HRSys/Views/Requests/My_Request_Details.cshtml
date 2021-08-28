@@ -5,7 +5,7 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-
+@Html.Partial("_Request")
 <div class="card">
 
     <div class="form-horizontal">
@@ -74,7 +74,20 @@
                                 {
                                     <label class="form-control">@Detail.S_Value</label>
                                 }
+                                @if (Detail.Application_Requirement.Tools_Id == 10)
+                                {
 
+                                    <div id="@Detail.Application_Requirement.Application_Requirement_Id"></div>
+                                            <script>
+
+        var Functionname = '@Detail.Application_Requirement.DisplayLink.DisplayFunction';
+        var Emp = '@Req.Employe.Employe_Id';
+        var DivId = '@Detail.Application_Requirement.Application_Requirement_Id';
+
+        // Call function:
+        window[Functionname](Emp, DivId);
+                                            </script>
+                                }
                             </div>
                         </div>
 
