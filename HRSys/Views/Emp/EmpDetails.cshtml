@@ -8,7 +8,7 @@
 <input type="hidden" id="EMPID" name="EMPID" value="@Model.Employe_Id" />
 
 <div class="card card-custom">
-    <div class="d-flex align-items-center  mt-5">
+    <div class="d-flex align-items-center  mt-10">
         <div class="symbol symbol-100 mr-5">
             <div class="symbol-label" >
         
@@ -18,7 +18,7 @@
                 }
                 else
                 {
-                    <img src="@Url.Content("~/Imgs/12.jpg")" />
+                    <img src="@Url.Content("~/Imgs/12.jpg")" width="100" height="100" />
 
                 }
             </div>
@@ -96,7 +96,7 @@
 <br />
 
     <div class="card card-custom">
-        <div class="card-header card-header-tabs-line">
+        <div class="card-header  bold h4 card-header-tabs-line">
             <div class="card-toolbar">
                 <ul class="nav nav-tabs nav-bold nav-tabs-line  ">
 
@@ -104,50 +104,50 @@
                     <li class="nav-item">
                         <a class="nav-link active" data-toggle="tab" href="#Employe">
                             <span class="nav-icon"><i class="flaticon2-user"></i></span>
-                            <span class="nav-text">Personal</span>
+                            <span class="nav-text  h5">Personal</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link " data-toggle="tab" href="#Employement">
                             <span class="nav-icon"><i class="icon-xl la la-sitemap"></i></span>
-                            <span class="nav-text">Employement</span>
+                            <span class="nav-text h5">Employement</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link " data-toggle="tab" href="#Privileges">
                             <span class="nav-icon"><i class="icon-xl la la-money"></i></span>
-                            <span class="nav-text">Privileges</span>
+                            <span class="nav-text h5">Privileges</span>
                         </a>
                     </li>
                     
                     <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#Deduction">
                             <span class="nav-icon"><i class="icon-xl la la-money-bill"></i></span>
-                            <span class="nav-text">Deduction</span>
+                            <span class="nav-text h5">Deduction</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#Vacations">
                             <span class="nav-icon"><i class="icon-xl la la-plane-departure"></i></span>
-                            <span class="nav-text">Vacations</span>
+                            <span class="nav-text h5">Vacations</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#Bank">
                             <span class="nav-icon"><i class="icon-xl la la-bank"></i></span>
-                            <span class="nav-text">Bank</span>
+                            <span class="nav-text h5">Bank</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#Family">
                             <span class="nav-icon"><i class="icon-xl la la-group"></i></span>
-                            <span class="nav-text">Family</span>
+                            <span class="nav-text h5">Family</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#Documents">
                             <span class="nav-icon"><i class="icon-xl la la-folder-open"></i></span>
-                            <span class="nav-text">Documents</span>
+                            <span class="nav-text h5">Documents</span>
                         </a>
                     </li>
 
@@ -291,8 +291,28 @@
                        <div class="form-horizontal">
                       
                            <hr />
+
                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
                 
+                           <div class="form-group">
+                               <span class="control-label col-md-2">Operation type</span>
+                               <div class="col-md-10">
+                                   <select class="form-control" id="DEDUCTIONType" onchange="DEDUCTIONType()" required>
+                                       <option value="0">Select</option>
+                                       <option value="1">Monthly</option>
+                                       <option value="2">specific month</option>
+                                   </select>
+
+                               </div>
+                           </div>
+                           <div class="form-group" id="divDEDUCTIONMonth">
+                               <span class="control-label col-md-2">For Month</span>
+                               <div class="col-md-10">
+
+                                   <input type="date" id="DEDUCTIONForMonth" class="form-control" />
+
+                               </div>
+                           </div> 
 
                            <div class="form-group">
                                @Html.LabelFor(model => model.Emp_DEDUCTION.FirstOrDefault().DEDUCTION_MAST_Id, htmlAttributes: new { @class = "control-label col-md-2" })
@@ -359,7 +379,7 @@
                 </div>
                 
                 <div class="tab-pane fade" id="Documents" role="tabpanel" aria-labelledby="Documents">
-                    Documents
+                    <div id="DivAttach"></div>
                 </div>
 
             </div>
@@ -383,7 +403,7 @@
                 GetBankLCreate();
                 GetBankList();
                 LoadFamily();
-             
+                GetEmpAttach();
             }
             catch(e)
             {
@@ -471,7 +491,17 @@
         });
 
     }
-    
+    function GetEmpAttach() {
+        var EMPID = document.getElementById("EMPID").value;
+        var url = '@Url.Action("Index", "Employe_Info_Attach")';
+        var Result = $.get(url, {id: EMPID });
+        Result.done(function (data) {
+            $("#DivAttach").empty();
+            $("#DivAttach").append(data);
+
+        });
+
+    }
     function GetBankLCreate() {
         var EMPID = document.getElementById("EMPID").value;
         var url = '@Url.Action("Create", "EMP_BANK_ACCOUNT")';
@@ -718,8 +748,10 @@
             var DEDUCTION_MAST_Id = document.getElementById("DEDUCTION_MAST_Id").value;
             var DED_AMOUNT = document.getElementById("DED_AMOUNT").value;
             var EMPID = document.getElementById("EMPID").value;
+            var DEDUCTIONType = document.getElementById("DEDUCTIONType").value;
+            var DEDUCTIONForMonth = document.getElementById("DEDUCTIONForMonth").value
             var Url = '@Url.Action("AddEmpDEDUCTION", "Emp_DEDUCTION")';
-            $.getJSON(Url, { DEDUCTION_MAST_Id, DED_AMOUNT, EMPID }, function (result) {
+            $.getJSON(Url, { DEDUCTION_MAST_Id, DED_AMOUNT, EMPID, DEDUCTIONType, DEDUCTIONForMonth }, function (result) {
 
                 TbDeduction(result);
 

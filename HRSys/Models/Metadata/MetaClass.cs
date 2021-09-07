@@ -204,7 +204,9 @@ namespace HRSys.Models
     [MetadataType(typeof(Emp_DEDUCTIONMeta))]
     public partial class Emp_DEDUCTION
     {
-
+        [Display(Name = "DEDUCTION Type")]
+        public bool DEDUCTIONType { get; set; }
+        public DateTime? DEDUCTIONForMonth { get; set; }
 
     }
     public class Emp_DEDUCTIONMeta
@@ -286,6 +288,32 @@ namespace HRSys.Models
         [Display(Name = "Privilege")]
         public string PRIVILEGE_NAME { get; set; }
     }
+
+    [MetadataType(typeof(Emp_Privilege_MasterMeta))]
+    public partial class Emp_Privilege_Master
+    {
+
+
+    }
+    public class Emp_Privilege_MasterMeta
+    {
+        [Display(Name = "Privilege")]
+        public int PRIVILEGE_ID { get; set; }
+        [Display(Name = "Privilege")]
+        public int Emp_Privilege_Id { get; set; }
+        [Display(Name = "Emplyee")]
+        public int EMPID { get; set; }
+        [Display(Name = "Amount")]
+        public decimal Privilege_AMOUNT { get; set; }
+        [Display(Name = "Date")]
+        public System.DateTime Cr_Date { get; set; }
+        [Display(Name = "In Use")]
+        public bool Emp_Privilege_InUse { get; set; }
+        [Display(Name = "User")]
+        public string Cr_UserId { get; set; }
+
+    }
+    
     [MetadataType(typeof(Archives_masterMeta))]
     public partial class Archives_master
     {
@@ -313,8 +341,35 @@ namespace HRSys.Models
         [Display(Name = "update Date")]
         public Nullable<System.DateTime> up_Date { get; set; }
     }
-    
-          [MetadataType(typeof(Application_Requirement_DetailsMeta))]
+    [MetadataType(typeof(Employe_Info_AttachMeta))]
+    public partial class Employe_Info_Attach
+    {
+
+
+    }
+    public class Employe_Info_AttachMeta
+    {
+        [Display(Name = "Attached")]
+        public int Employe_Info_Attach_Id { get; set; }
+        [Display(Name = "Employee")]
+        public int Employe_Id { get; set; }
+        [Display(Name = "Attached Name")]
+        public string Attach_Name { get; set; }
+        [Display(Name = "Attached File")]
+        public string Attach_Path { get; set; }
+
+        public string Note { get; set; }
+        [Display(Name = "User")]
+        public int Cr_EmpId { get; set; }
+        [Display(Name = "Date")]
+        public System.DateTime Cr_Date { get; set; }
+        public Nullable<int> Up_EmpId { get; set; }
+        public Nullable<System.DateTime> Up_Date { get; set; }
+        [Display(Name = "Attached Type")]
+        public Nullable<int> AttachTypeId { get; set; }
+    }
+
+        [MetadataType(typeof(Application_Requirement_DetailsMeta))]
     public partial class Application_Requirement_Details
     {
 
@@ -370,15 +425,7 @@ namespace HRSys.Models
         [Display(Name = "Level")]
         public Nullable<int> Application_Level_Id { get; set; }
     }
-    [MetadataType(typeof(Emp_Privilege_MasterMeta))]
-    public partial class Emp_Privilege_Master
-    {
-
-
-    }
-    public class Emp_Privilege_MasterMeta
-    {
-    }
+ 
 
         [MetadataType(typeof(NationalityMeta))]
     public partial class Nationality

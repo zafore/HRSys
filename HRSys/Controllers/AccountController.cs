@@ -63,10 +63,35 @@ namespace HRSys.Controllers
 
           
         }
-        public ActionResult UserRoles(int EmpId)
+        public ActionResult addRole()
         {
+            return View();
+        }
+        public ActionResult UserRoles(int EmpId)
+        { var emp = db.Employes.Where(x => x.Employe_Id == EmpId).First();
             var model = db.Pr_User_Roles(EmpId).ToList();
-            return View(model);
+            ViewBag.UserId = emp.AspNetUsers.First().Id;
+            ViewBag.RoleId = new SelectList(db.AspNetRoles, "Id", "Name");
+            ViewBag.EmpId = EmpId;
+            ViewBag.RoleList = model;
+            return View();
+        }
+        [HttpPost]
+        public ActionResult UserRoles(AspNetUserRole AspNetUserRole, int EmpId)
+        {
+
+            AspNetUserRole add = new Models.AspNetUserRole();
+            add.UserId = AspNetUserRole.UserId;
+            add.RoleId = AspNetUserRole.RoleId;
+            db.AspNetUserRoles.Add(add);
+            db.SaveChanges();
+            var emp = db.Employes.Where(x => x.Employe_Id ==  EmpId).First();
+            var model = db.Pr_User_Roles(EmpId).ToList();
+            ViewBag.UserId = emp.AspNetUsers.First().Id;
+            ViewBag.RoleId = new SelectList(db.AspNetRoles, "Id", "Name");
+            ViewBag.EmpId = EmpId;
+            ViewBag.RoleList = model;
+            return View();
         }
         public AccountController(ApplicationUserManager userManager, ApplicationSignInManager signInManager )
         {
@@ -285,30 +310,34 @@ namespace HRSys.Controllers
 
         //
         // GET: /Account/ResetPassword
-        [AllowAnonymous]
-        public ActionResult ResetPassword(string code)
+       [Authorize]
+        public ActionResult ResetPassword()
         {
-            return code == null ? View("Error") : View();
+            var userid = User.Identity.GetUserId();
+            var model = db.AspNetUsers.Where(x=>x.Id== userid).Select(x => new ResetPasswordViewModel {Email=x.Email }).First();
+
+
+            return View(model);
         }
 
         //
         // POST: /Account/ResetPassword
         [HttpPost]
-        [AllowAnonymous]
-        [ValidateAntiForgeryToken]
+    
         public async Task<ActionResult> ResetPassword(ResetPasswordViewModel model)
         {
             if (!ModelState.IsValid)
             {
                 return View(model);
             }
-            var user = await UserManager.FindByNameAsync(model.Email);
+            var userid = User.Identity.GetUserId();
+            var user =  UserManager.FindById(userid);
             if (user == null)
             {
                 // Don't reveal that the user does not exist
                 return RedirectToAction("ResetPasswordConfirmation", "Account");
             }
-            var result = await UserManager.ResetPasswordAsync(user.Id, model.Code, model.Password);
+            var result =  UserManager.ChangePassword(user.Id,model.CurrentPassword, model.Password);
             if (result.Succeeded)
             {
                 return RedirectToAction("ResetPasswordConfirmation", "Account");

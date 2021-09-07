@@ -88,13 +88,13 @@
 
     }
    
-    function GetDep() {
+    @*function GetDep() {
         var html = ' <div class="form-group" id="SelectEmp"><label class="col-md-4 control-label">Select Department</label><div class="col-md-4 selectContainer"> <div class="input-group">' +
                             '<span class="input-group-addon"><i class="glyphicon glyphicon-search"></i></span>' +
      '@Html.DropDownList("Department_Id", null, "--Select Department--",new { onchange = "GetEmpByDep();", @class = "form-control" } )' + '</div></div> </div>'
         $("#DevDepartment").empty();
         ("#DevDepartment").append(html);
-    }
+    }*@
 
     function GetAssagendType() {
         var e = document.getElementById("dropAssTo");
@@ -319,7 +319,9 @@
 
     }
     function Change_ApplicationStatus(Application_Id) {
-        var url = "../Applications/change_Application_status";
+
+       
+        var url = "@Url.Action("change_Application_status", "Applications")";
         var request = $.getJSON(url + '/' + Application_Id);
         request.done(function (Data) {
             var Fdata = Data;

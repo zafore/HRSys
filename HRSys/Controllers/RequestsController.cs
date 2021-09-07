@@ -238,7 +238,7 @@ namespace HRSys.Controllers
                                Shared_Table_Id = r.Shared_Table_Id,
                                Tools_Id = r.Tools_Id,
                                Displaylinks =db.DisplayLinks.Where(t=>t.DisplaylinkId==r.DisplaylinkId).Select(t=> new Displaylink { DisplayFunction=t.DisplayFunction,DisplaylinkId=t.DisplaylinkId,DisplaylinkName=t.DisplaylinkName}).FirstOrDefault(),
-                               Requerment_Details = db.Application_Requirement_Details.Where(d => d.Application_Requirement_Id == r.Application_Requirement_Id && d.Application_Req_Details_In_Use == true).Select(d => new Requerment_Detail
+                               Requerment_Details = db.Application_Requirement_Details.Where(d => d.Application_Requirement_Id == r.Application_Requirement_Id ).Select(d => new Requerment_Detail
                                {
                                    Application_Requirement_Id = d.Application_Requirement_Id,
                                    Application_Req_Details_Id = d.Application_Req_Details_Id,
@@ -330,6 +330,7 @@ namespace HRSys.Controllers
 
 
                         }
+
                         DateTime? S_Date = null;
                         if (x.S_Date != null)
                             S_Date = DateTime.Parse(x.S_Date);
@@ -688,12 +689,21 @@ namespace HRSys.Controllers
             var nextLevelIndex = ActionR.First().Application_Level_Index ;
             var NexLevel = db.Fu_Next_Level(ActionR.First().Application_Id, nextLevelIndex).FirstOrDefault();
              ViewBag.NextLevel = NexLevel;
-            var NextLeveleAssgin = db.Application_Level_Assigned.Where(x => x.Application_Level_Id == NexLevel.Application_Level_Id && x.Assigned_In_Use == true).ToList();
-            ViewBag.NextLeveleAssgin = NextLeveleAssgin;
+            if (NexLevel != null)
+            {
+                var NextLeveleAssgin = db.Application_Level_Assigned.Where(x => x.Application_Level_Id == NexLevel.Application_Level_Id && x.Assigned_In_Use == true).ToList();
+                ViewBag.NextLeveleAssgin = NextLeveleAssgin;
+            }
+            else
+            {
+                ViewBag.NextLeveleAssgin = null;
+            }
+           
+         
             ViewBag.ActionR = ActionR;
          ViewBag.Request_Level_Id = ReqLevel;
-           ViewBag.FirstLevel= db.Request_Level.Where(x => x.Request_ID == Request_ID ).Include(r => r.Application_Levels).Include(r => r.Employe).Include(r => r.Employe1).Include(r => r.Request).FirstOrDefault();
-            var Request_Level = db.Request_Level.Where(x => x.Request_ID == Request_ID).Include(r => r.Application_Levels).Include(r => r.Employe).Include(r => r.Employe1).Include(r => r.Request);
+           ViewBag.FirstLevel= db.Request_Level.Where(x => x.Request_ID == Request_ID ).Include(r => r.Application_Levels).Include(r => r.Employe).Include(r => r.Employe1).Include(r => r.Request).ToList();
+            var Request_Level = db.Request_Level.Where(x => x.Request_ID == Request_ID).Include(r => r.Application_Levels).Include(r => r.Employe).Include(r => r.Employe1).Include(r => r.Request).ToList();
             return View(Request_Level_View);
          
            

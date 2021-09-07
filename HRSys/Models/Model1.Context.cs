@@ -79,10 +79,8 @@ namespace HRSys.Models
         public virtual DbSet<LOANS_TYPE> LOANS_TYPE { get; set; }
         public virtual DbSet<Manager_Types> Manager_Types { get; set; }
         public virtual DbSet<Marital_status> Marital_status { get; set; }
-        public virtual DbSet<Nationality> Nationalities { get; set; }
         public virtual DbSet<PRIVILEGE_AMOUNT> PRIVILEGE_AMOUNT { get; set; }
         public virtual DbSet<PROCESSSTATU> PROCESSSTATUS { get; set; }
-        public virtual DbSet<Religion> Religions { get; set; }
         public virtual DbSet<Request> Requests { get; set; }
         public virtual DbSet<Request_Details> Request_Details { get; set; }
         public virtual DbSet<Request_Details_Attach> Request_Details_Attach { get; set; }
@@ -98,14 +96,15 @@ namespace HRSys.Models
         public virtual DbSet<UNIT> UNITS { get; set; }
         public virtual DbSet<USERACCOUNT> USERACCOUNTs { get; set; }
         public virtual DbSet<Archives_master> Archives_master { get; set; }
+        public virtual DbSet<AttachmentsType> AttachmentsTypes { get; set; }
         public virtual DbSet<DisplayLink> DisplayLinks { get; set; }
         public virtual DbSet<Emp_Privilege_Master> Emp_Privilege_Master { get; set; }
         public virtual DbSet<Emp_Privilege_Temp> Emp_Privilege_Temp { get; set; }
         public virtual DbSet<Family_Members> Family_Members { get; set; }
         public virtual DbSet<GENDER> GENDERs { get; set; }
         public virtual DbSet<MINISTRYCARDTYPE> MINISTRYCARDTYPEs { get; set; }
-        public virtual DbSet<Nationality1> Nationality1 { get; set; }
-        public virtual DbSet<Religion1> Religions1 { get; set; }
+        public virtual DbSet<Nationality> Nationalities { get; set; }
+        public virtual DbSet<Religion> Religions { get; set; }
         public virtual DbSet<Request_Level_Assigned> Request_Level_Assigned { get; set; }
         public virtual DbSet<Section> Sections { get; set; }
         public virtual DbSet<Social_status> Social_status { get; set; }

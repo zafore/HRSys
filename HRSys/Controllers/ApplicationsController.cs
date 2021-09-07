@@ -203,13 +203,15 @@ namespace WorkFlow.Controllers
                 App_R.Application_Requirement_In_Use =true ;
                 App_R.In_Start = true;
                 App_R.Cr_Emp_Id = int.Parse(EmpId);
-                if (App_R.Tools_Id !=5 && App_R.Tools_Id !=7)
+                if (App_R.Tools_Id != 5 && App_R.Tools_Id != 7)
                     App_R.Shared_Table_Id = null;
+                if (App_R.Tools_Id !=10)
+                    App_R.DisplaylinkId = null;
                 db.Application_Requirement.Add(App_R);
                 db.SaveChanges();
 
             }
-
+      
 
             return RedirectToAction("Edit",new { AppId = App_R.Application_Id});
         }
@@ -558,17 +560,19 @@ namespace WorkFlow.Controllers
             }
             else
             {
-              var levelCount = db.Fu_level_Not_Assigned(id).ToList();
-                if (levelCount.Count == 0)
-                {
-                    model.Application_In_Use = true;
-                    Msg = "Done";
-                }
-                else
-                {
-                    Msg = " there Level Not assigned to anyone !!!";
-                    
-                }
+                model.Application_In_Use = true;
+                Msg = "Done";
+                //var levelCount = db.Fu_level_Not_Assigned(id).ToList();
+                //  if (levelCount.Count == 0)
+                //  {
+                //      model.Application_In_Use = true;
+                //      Msg = "Done";
+                //  }
+                //  else
+                //  {
+                //      Msg = " there Level Not assigned to anyone !!!";
+
+                //  }
 
             }
             db.SaveChanges();

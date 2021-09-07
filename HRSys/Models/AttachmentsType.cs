@@ -12,18 +12,19 @@ namespace HRSys.Models
     using System;
     using System.Collections.Generic;
     
-    public partial class Nationality1
+    public partial class AttachmentsType
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public Nationality1()
+        public AttachmentsType()
         {
-            this.Employes = new HashSet<Employe>();
+            this.Employe_Info_Attach = new HashSet<Employe_Info_Attach>();
         }
     
-        public int Nationality_Id { get; set; }
-        public string Nationality_Name { get; set; }
+        public int AttachTypeId { get; set; }
+        public string AttachTypeName { get; set; }
+        public bool InUse { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Employe> Employes { get; set; }
+        public virtual ICollection<Employe_Info_Attach> Employe_Info_Attach { get; set; }
     }
 }

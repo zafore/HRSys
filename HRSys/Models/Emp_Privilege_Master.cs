@@ -23,6 +23,7 @@ namespace HRSys.Models
         public string Cr_UserId { get; set; }
     
         public virtual AspNetUser AspNetUser { get; set; }
+        public virtual Employe Employe { get; set; }
         public virtual Emp_Privilege_Master Emp_Privilege_Master1 { get; set; }
         public virtual Emp_Privilege_Master Emp_Privilege_Master2 { get; set; }
     }

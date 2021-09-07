@@ -134,9 +134,10 @@
                                     if (Req.Requerment_Details != null)
                                     {
                                 <select name="[@i].NewDrop" class="form-control" required=@Req.Is_Required>
-                                    <option value=""> None </option>
+                                   
                                     @foreach (var Drop in Req.Requerment_Details)
                                     {
+                                      
                                                 <option value="@Drop.Application_Req_Details_Id"> @Drop.App_Req_D_Value </option>
                                     }
                                 </select>

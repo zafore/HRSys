@@ -23,5 +23,9 @@ namespace HRSys.Models
         public System.DateTime Cr_Date { get; set; }
         public Nullable<int> Up_EmpId { get; set; }
         public Nullable<System.DateTime> Up_Date { get; set; }
+        public Nullable<int> AttachTypeId { get; set; }
+    
+        public virtual Employe Employe { get; set; }
+        public virtual AttachmentsType AttachmentsType { get; set; }
     }
 }

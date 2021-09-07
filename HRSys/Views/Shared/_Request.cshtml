@@ -92,6 +92,40 @@
             );
 
     }
+
+    function LoadSharedTableSelected(SharedTableId,Svalue) {
+        var ShareId = SharedTableId;
+        var url = '@Url.Action("GetSharedTable", "Requests")';
+        var DropData = $.getJSON(url + "/" + SharedTableId);
+        DropData.done(
+
+            function (data) {
+                var html = '';
+                $.each(data, function (i, DropD) {
+                    var tes = DropD.Drop_Name;
+                    if (Svalue = DropD.Drop_Id) {
+                        html += '<option  value="' + DropD.Drop_Id + ' "  selected >' + DropD.Drop_Name + '</option>'
+                    }
+                    else
+                    {
+                        html += '<option  value="' + DropD.Drop_Id + ' " >' + DropD.Drop_Name + '</option>'
+                    }
+
+                }
+
+                );
+                //html += '</select>';
+                var Div = "#" + ShareId;
+                $(Div).empty();
+                $(Div).append(html);
+
+
+            }
+
+
+            );
+
+    }
     function LoadEmp() {
 
         var url = '@Url.Action("SearchJson", "Emp")';

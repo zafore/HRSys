@@ -4,7 +4,7 @@
     ViewBag.Title = "My_Request_Details";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-
+<script src="~/Scripts/jquery-1.10.2.js"></script>
 @Html.Partial("_Request")
 <div class="card">
 
@@ -55,7 +55,7 @@
 
                             <td> @((@Req.Assigned_Date - @Req.Assigned_Date).Value.TotalHours)</td>
                             <td>@Req.Assigned_Date</td>
-                            <td>@Req.Employe.FIRSTNAME</td>
+                            <td>@Req.Employe.FIRSTNAME  @Req.Employe.LASTNAME - @Req.Employe.EMPLOYEE_NO</td>
                         </tr>
                     </tbody>
                 </table>
@@ -66,27 +66,100 @@
                         <div class="form-group">
                             <label for="inputEmail" class="col-lg-2 control-label">@Detail.Application_Requirement.Column_Name_Value</label>
                             <div class="col-lg-10">
-                                @if (Detail.Application_Requirement.Tools_Id == 3 || Detail.Application_Requirement.Tools_Id == 9)
+                                @if (Detail.Application_Requirement.Tools_Id == 1)
+                                {
+                                    <label  class="form-control"  >@Detail.S_Value</label>
+
+                                }
+
+                                @if (Detail.Application_Requirement.Tools_Id == 2)
+                                {
+                                    <label class="form-control"   >@Detail.S_Value</label>
+
+                                }
+                                @if (Detail.Application_Requirement.Tools_Id == 3)
                                 {
                                     <label class="form-control">@Detail.S_Date</label>
                                 }
-                                else
+                                @if (Detail.Application_Requirement.Tools_Id == 4)
                                 {
-                                    <label class="form-control">@Detail.S_Value</label>
+                                 
+                                        <select class="form-control" required>
+                                            <option value="">None</option>
+                                            @foreach (var Drop in Detail.Application_Requirement.Application_Requirement_Details)
+                                            {
+                                                <option value="Drop.Application_Req_Details_Id" selected="">Drop.App_Req_D_Value</option>
+                                            }
+                                        </select>
+
+
+
+
+                                    
+
+
+                                }
+                                @if (Detail.Application_Requirement.Tools_Id == 5)
+                                {
+                                    //FromDataBase
+
+                                    if (Detail.Application_Requirement.Shared_Table_Id != null)
+                                    {
+
+                                        <script type="text/javascript">
+                                            var Id = '@Detail.Application_Requirement.Application_Requirement_Id';
+                                            var SelecteV=@Detail.S_Shared_Table_Id_Value
+                                            LoadSharedTableSelected(Id, SelecteV);
+                                        </script>
+                                        <select id='@Detail.Application_Requirement.Application_Requirement_Id' class="form-control"   ></select>
+
+
+
+
+                                    }
+                                }
+                                @if (Detail.Application_Requirement.Tools_Id == 6)
+                                {///CheckBox New
+                                    foreach (var S_Details in Detail.Application_Requirement.Application_Requirement_Details)
+                                    {
+
+                                        <label class="form-control">@S_Details.App_Req_D_Value</label>
+                                        @*<label class="checkbox-inline"><input class="form-control" type="checkbox" id="CurrentLevel.Application_Requirement_Id" value="S_Details.Application_Req_Details_Id">S_Details.App_Req_D_Value</label>*@
+
+
+                                    }
+                                }
+
+
+                                @if (Detail.Application_Requirement.Tools_Id == 7)
+                                {///CheckBox From Data Base
+                                <input class="form-control" type="checkbox" />
+
+                                }
+
+                                @if (Detail.Application_Requirement.Tools_Id == 8)
+                                {///Upload
+                                    <a href="@Url.Content("../" + Detail.S_Value )" target="_blank">open</a>
+                                @*<label for="file1">Filename:</label>
+                                    <input type="file" id="file1" class="form-control" />
+
+                                            <label for="file2" class="form-control">Filename:</label>
+                                            <input type="file" id="file2" class="form-control" />*@
+
                                 }
                                 @if (Detail.Application_Requirement.Tools_Id == 10)
                                 {
 
                                     <div id="@Detail.Application_Requirement.Application_Requirement_Id"></div>
-                                            <script>
+                                    <script>
 
         var Functionname = '@Detail.Application_Requirement.DisplayLink.DisplayFunction';
-        var Emp = '@Req.Employe.Employe_Id';
-        var DivId = '@Detail.Application_Requirement.Application_Requirement_Id';
+        var Emp = '@Detail.Request.Employe.Employe_Id';
+        var DivId = '@Detail.Application_Requirement_Id';
 
         // Call function:
         window[Functionname](Emp, DivId);
-                                            </script>
+                                    </script>
                                 }
                             </div>
                         </div>

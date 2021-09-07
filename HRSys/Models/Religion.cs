@@ -14,8 +14,16 @@ namespace HRSys.Models
     
     public partial class Religion
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Religion()
+        {
+            this.Employes = new HashSet<Employe>();
+        }
+    
         public int Religion_Id { get; set; }
-        public string Religion_Name_Eng { get; set; }
-        public string Religion_Name_Ar { get; set; }
+        public string Religion_Name { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Employe> Employes { get; set; }
     }
 }

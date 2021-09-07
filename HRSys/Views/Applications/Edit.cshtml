@@ -61,12 +61,13 @@
             </table>
 
 
+@using (Html.BeginForm("Add_AppReq", "Applications"))
+{
 
 
 
 
-
-            @using (Ajax.BeginForm("Add_AppReq", "Applications", new AjaxOptions()
+            @*@using (Ajax.BeginForm("Add_AppReq", "Applications", new AjaxOptions()
             {
                 HttpMethod = "POST",
 
@@ -75,7 +76,7 @@
                 OnBegin = "StartLoader();",
                 OnComplete = "EndLoader();"
             }, new { enctype = "multipart/form-data" }))
-            {
+            {*@
 
                 <input type="hidden" name="Application_Level_Id" value="@ViewBag.Application_Level_Id" />
                             <!-- Form Name -->

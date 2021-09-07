@@ -11,7 +11,14 @@ namespace HRSys.Controllers
     {
         public ActionResult Index()
         {
-            return View();
+            if (Request.IsAuthenticated && User.IsInRole("Admin") && (User.IsInRole("ReportManager")))
+            {
+
+                return View();
+            }
+            else
+                return RedirectToAction("MyDetails", "Emp");
+            
         }
 
         public ActionResult About()

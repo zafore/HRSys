@@ -14,6 +14,7 @@ using System.IO;
 
 namespace HRSys.Controllers
 {
+    [Authorize]
     public class EmpController : Controller
     {
         private saudicor_HREntities db = new saudicor_HREntities();
@@ -82,6 +83,25 @@ namespace HRSys.Controllers
     
 
         }
+        public ActionResult Contact()
+        {
+            var UserId = int.Parse(User.GetEmpId());
+            var model = db.Employes.Where(x => x.Employe_Id == UserId).FirstOrDefault();
+            ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name", model.Social_status_Id);
+            return View(model);
+        }
+        [HttpPost]
+        public ActionResult Contact(Employe emp)
+        {
+            var model = db.Employes.Where(x => x.Employe_Id == emp.Employe_Id).FirstOrDefault();
+            model.EMAILADDRESS = emp.EMAILADDRESS;
+            model.TELEPHONE = emp.TELEPHONE;
+            model.Social_status_Id = emp.Social_status_Id;
+            db.SaveChanges();
+            ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name", model.Social_status_Id);
+            return View(model);
+        }
+
         public JsonResult AddJobDescription()
         {
 
@@ -111,6 +131,24 @@ namespace HRSys.Controllers
           
             return View(Employe);
           
+        }
+        [Authorize]
+        public ActionResult MyDetails()
+        {
+
+           var id = int.Parse(User.GetEmpId());
+            ViewBag.GENDER_ID = new SelectList(db.GENDERs, "GENDER_ID", "GENDER_Name_ar");
+            ViewBag.MINISTRYCARDTYPE_Id = new SelectList(db.MINISTRYCARDTYPEs, "MINISTRYCARDTYPE_Id", "MINISTRYCARDTYPE_Name");
+            ViewBag.Nationality_Id = new SelectList(db.Nationalities, "Nationality_Id", "Nationality_Name");
+            ViewBag.BLOODTYPEID = new SelectList(db.BLOODTYPEs, "BLOODTYPEID", "BLOODTYPE1");
+            ViewBag.eMPLOYEMENTs = db.EMPLOYEMENTs.Where(x => x.EMPID == id).Include(e => e.Department).Include(e => e.Employe).Include(e => e.GRADE_LEVEL).Include(e => e.GRADE_LEVEL1).Include(e => e.JOB_DESCRIPTION).ToList();
+            ViewBag.DEPT_ID = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng");
+            ViewBag.JOB_DESCRIPTION_ID = new SelectList(db.JOB_DESCRIPTION, "JOB_DESCRIPTION_ID", "JOB_TITLE");
+            ViewBag.PRIVILEGE_ID = new SelectList(db.LEVEL_PRIVILEGES, "PRIVILEGE_ID", "PRIVILEGE_NAME");
+            ViewBag.DEDUCTION_MAST_Id = new SelectList(db.DEDUCTION_MAST, "DEDUCTION_MAST_Id", "DEDUCTION_MAST_NAME");
+            var Employe = db.Employes.Find(id);
+            return View(Employe);
+
         }
         [HttpPost]
         [ValidateAntiForgeryToken]

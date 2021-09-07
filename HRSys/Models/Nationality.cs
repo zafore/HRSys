@@ -14,8 +14,16 @@ namespace HRSys.Models
     
     public partial class Nationality
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Nationality()
+        {
+            this.Employes = new HashSet<Employe>();
+        }
+    
         public int Nationality_Id { get; set; }
-        public string Nationality_Name_Eng { get; set; }
-        public string Nationality_Name_Ar { get; set; }
+        public string Nationality_Name { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Employe> Employes { get; set; }
     }
 }

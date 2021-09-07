@@ -123,7 +123,8 @@ function GetEmpByDep()
 {
     var GetDepId = document.getElementById("Department_Id");
     var index = GetDepId.options[GetDepId.selectedIndex].value;
-    var Depdata = $.getJSON("../Applications/GetEmpByDep/" + index);
+    var url='@Url.Action("GetEmpByDep", "Applications")';
+    var Depdata = $.getJSON(url+"/" + index);
     var html = ' <select id="Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" class="form-control">  <option value="0">--Select Emp--</option>';
 
         Depdata.done(function(data) {
@@ -350,18 +351,18 @@ function Change_Level_Requerment(item)
     });
     
 }
-function Change_ApplicationStatus(Application_Id)
-{
-    var url = "../Applications/change_Application_status";
-    var request = $.getJSON(url + '/' + Application_Id);
-    request.done(function (Data) {
-        var Fdata = Data;
-         alert(Data);
-       location.reload();
-    });
+//function Change_ApplicationStatus(Application_Id)
+//{
+//    var url = "../Applications/change_Application_status";
+//    var request = $.getJSON(url + '/' + Application_Id);
+//    request.done(function (Data) {
+//        var Fdata = Data;
+//         alert(Data);
+//       location.reload();
+//    });
 
 
-}
+//}
 function Change_ApplicationRequerment(Application_Requirement_Id) {
     var url = "../Applications/Requirment_Satus";
     var request = $.getJSON(url + '/' + Application_Requirement_Id);

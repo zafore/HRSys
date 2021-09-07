@@ -76,6 +76,27 @@
 
 
     }
+    function DEDUCTIONType() {
+        try {
+            var DEDUCTIONType = document.getElementById("DEDUCTIONType").value;
+            if (DEDUCTIONType == 1) {
+                $('#divDEDUCTIONMonth').hide();
+                $('#divDEDUCTIONMonth').hide();
+            } else if (DEDUCTIONType == 2) {
+                $('#divDEDUCTIONMonth').show();
+                $('#divDEDUCTIONMonth').show();
+
+            }
+
+
+        }
+        catch (ex) {
+            alert(ex);
+        }
+
+
+
+    }
     function AddPriveleges() {
         try {
 

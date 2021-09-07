@@ -123,9 +123,9 @@
         </EntityType>
         <EntityType Name="AspNetUserRoles">
           <Key>
-            <PropertyRef Name="UserId" />
-            <PropertyRef Name="RoleId" />
+            <PropertyRef Name="UserRoleId" />
           </Key>
+          <Property Name="UserRoleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="UserId" Type="nvarchar" MaxLength="128" Nullable="false" />
           <Property Name="RoleId" Type="nvarchar" MaxLength="128" Nullable="false" />
         </EntityType>
@@ -518,13 +518,14 @@
           </Key>
           <Property Name="Employe_Info_Attach_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Employe_Id" Type="int" Nullable="false" />
-          <Property Name="Attach_Name" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="Attach_Path" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Attach_Name" Type="varchar(max)" Nullable="false" />
+          <Property Name="Attach_Path" Type="varchar(max)" Nullable="false" />
           <Property Name="Note" Type="text" />
           <Property Name="Cr_EmpId" Type="int" Nullable="false" />
           <Property Name="Cr_Date" Type="datetime" Nullable="false" />
           <Property Name="Up_EmpId" Type="int" />
           <Property Name="Up_Date" Type="datetime" />
+          <Property Name="AttachTypeId" Type="int" />
         </EntityType>
         <EntityType Name="EMPLOYEMENT">
           <Key>
@@ -687,14 +688,6 @@
           <Property Name="Marital_status_Eng" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="Marital_status_Ar" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
-        <EntityType Name="Nationality">
-          <Key>
-            <PropertyRef Name="Nationality_Id" />
-          </Key>
-          <Property Name="Nationality_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Nationality_Name_Eng" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="Nationality_Name_Ar" Type="varchar" MaxLength="50" Nullable="false" />
-        </EntityType>
         <EntityType Name="PRIVILEGE_AMOUNT">
           <Key>
             <PropertyRef Name="PRIVILEGE_AMOUNT_ID" />
@@ -717,14 +710,6 @@
           </Key>
           <Property Name="PROCESSSTATUSID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="STATUS" Type="varchar" MaxLength="50" />
-        </EntityType>
-        <EntityType Name="Religions">
-          <Key>
-            <PropertyRef Name="Religion_Id" />
-          </Key>
-          <Property Name="Religion_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Religion_Name_Eng" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="Religion_Name_Ar" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="Request">
           <Key>
@@ -927,6 +912,14 @@ warning 6013: The table/view 'saudicor_HR.dbo.TempStartDate' does not have a pri
           <Property Name="Up_UserId" Type="nvarchar" MaxLength="128" />
           <Property Name="up_Date" Type="datetime" />
         </EntityType>
+        <EntityType Name="AttachmentsType">
+          <Key>
+            <PropertyRef Name="AttachTypeId" />
+          </Key>
+          <Property Name="AttachTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AttachTypeName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="InUse" Type="bit" Nullable="false" />
+        </EntityType>
         <EntityType Name="DisplayLink">
           <Key>
             <PropertyRef Name="DisplaylinkId" />
@@ -1016,7 +1009,7 @@ warning 6002: The table/view 'saudicor_HR.saudicor_admin.Emp_DEDUCTION_Temp' doe
           <Property Name="MINISTRYCARDTYPE_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="MINISTRYCARDTYPE_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
-        <EntityType Name="Nationality1">
+        <EntityType Name="Nationality">
           <Key>
             <PropertyRef Name="Nationality_Id" />
           </Key>
@@ -1282,6 +1275,18 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             </Principal>
             <Dependent Role="Archives_master">
               <PropertyRef Name="Department_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AspNetUserRoles_AspNetRoles">
+          <End Role="AspNetRoles" Type="Self.AspNetRoles" Multiplicity="1" />
+          <End Role="AspNetUserRoles" Type="Self.AspNetUserRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetRoles">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserRoles">
+              <PropertyRef Name="RoleId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1771,6 +1776,18 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Emp_Privilege_Master_Employe">
+          <End Role="Employe" Type="Self.Employe" Multiplicity="1" />
+          <End Role="Emp_Privilege_Master" Type="Self.Emp_Privilege_Master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employe">
+              <PropertyRef Name="Employe_Id" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Master">
+              <PropertyRef Name="EMPID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Emp_Privilege_Temp_AspNetUsers">
           <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1" />
           <End Role="Emp_Privilege_Temp" Type="Self.Emp_Privilege_Temp" Multiplicity="*" />
@@ -1867,11 +1884,35 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Employe_Info_Attach_AttachmentsType">
+          <End Role="AttachmentsType" Type="Self.AttachmentsType" Multiplicity="0..1" />
+          <End Role="Employe_Info_Attach" Type="Self.Employe_Info_Attach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AttachmentsType">
+              <PropertyRef Name="AttachTypeId" />
+            </Principal>
+            <Dependent Role="Employe_Info_Attach">
+              <PropertyRef Name="AttachTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employe_Info_Attach_Employe">
+          <End Role="Employe" Type="Self.Employe" Multiplicity="1" />
+          <End Role="Employe_Info_Attach" Type="Self.Employe_Info_Attach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employe">
+              <PropertyRef Name="Employe_Id" />
+            </Principal>
+            <Dependent Role="Employe_Info_Attach">
+              <PropertyRef Name="Employe_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Employe_Nationality">
-          <End Role="Nationality1" Type="Self.Nationality1" Multiplicity="0..1" />
+          <End Role="Nationality" Type="Self.Nationality" Multiplicity="0..1" />
           <End Role="Employe" Type="Self.Employe" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Nationality1">
+            <Principal Role="Nationality">
               <PropertyRef Name="Nationality_Id" />
             </Principal>
             <Dependent Role="Employe">
@@ -2962,10 +3003,8 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <EntitySet Name="LOANS_TYPE" EntityType="Self.LOANS_TYPE" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Manager_Types" EntityType="Self.Manager_Types" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Marital_status" EntityType="Self.Marital_status" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Nationality" EntityType="Self.Nationality" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PRIVILEGE_AMOUNT" EntityType="Self.PRIVILEGE_AMOUNT" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PROCESSSTATUS" EntityType="Self.PROCESSSTATUS" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Religions" EntityType="Self.Religions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Request" EntityType="Self.Request" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Request_Details" EntityType="Self.Request_Details" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Request_Details_Attach" EntityType="Self.Request_Details_Attach" Schema="dbo" store:Type="Tables" />
@@ -2981,13 +3020,14 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <EntitySet Name="UNITS" EntityType="Self.UNITS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="USERACCOUNT" EntityType="Self.USERACCOUNT" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Archives_master" EntityType="Self.Archives_master" Schema="saudicor_admin" store:Type="Tables" />
+          <EntitySet Name="AttachmentsType" EntityType="Self.AttachmentsType" Schema="saudicor_admin" store:Type="Tables" />
           <EntitySet Name="DisplayLink" EntityType="Self.DisplayLink" Schema="saudicor_admin" store:Type="Tables" />
           <EntitySet Name="Emp_Privilege_Master" EntityType="Self.Emp_Privilege_Master" Schema="saudicor_admin" store:Type="Tables" />
           <EntitySet Name="Emp_Privilege_Temp" EntityType="Self.Emp_Privilege_Temp" Schema="saudicor_admin" store:Type="Tables" />
           <EntitySet Name="Family_Members" EntityType="Self.Family_Members" Schema="saudicor_admin" store:Type="Tables" />
           <EntitySet Name="GENDER" EntityType="Self.GENDER" Schema="saudicor_admin" store:Type="Tables" />
           <EntitySet Name="MINISTRYCARDTYPE" EntityType="Self.MINISTRYCARDTYPE" Schema="saudicor_admin" store:Type="Tables" />
-          <EntitySet Name="Nationality1" EntityType="Self.Nationality1" Schema="saudicor_admin" Table="Nationality" store:Type="Tables" />
+          <EntitySet Name="Nationality" EntityType="Self.Nationality" Schema="saudicor_admin" store:Type="Tables" />
           <EntitySet Name="Religion" EntityType="Self.Religion" Schema="saudicor_admin" store:Type="Tables" />
           <EntitySet Name="Request_Level_Assigned" EntityType="Self.Request_Level_Assigned" Schema="saudicor_admin" store:Type="Tables" />
           <EntitySet Name="Section" EntityType="Self.Section" Schema="saudicor_admin" store:Type="Tables" />
@@ -3078,6 +3118,10 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <AssociationSet Name="FK_Archives_master_Department" Association="Self.FK_Archives_master_Department">
             <End Role="Department" EntitySet="Department" />
             <End Role="Archives_master" EntitySet="Archives_master" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AspNetUserRoles_AspNetRoles" Association="Self.FK_AspNetUserRoles_AspNetRoles">
+            <End Role="AspNetRoles" EntitySet="AspNetRoles" />
+            <End Role="AspNetUserRoles" EntitySet="AspNetUserRoles" />
           </AssociationSet>
           <AssociationSet Name="FK_AspNetUsers_Employe" Association="Self.FK_AspNetUsers_Employe">
             <End Role="Employe" EntitySet="Employe" />
@@ -3239,6 +3283,10 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             <End Role="Emp_Privilege_Master" EntitySet="Emp_Privilege_Master" />
             <End Role="Emp_Privilege_Master1" EntitySet="Emp_Privilege_Master" />
           </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Master_Employe" Association="Self.FK_Emp_Privilege_Master_Employe">
+            <End Role="Employe" EntitySet="Employe" />
+            <End Role="Emp_Privilege_Master" EntitySet="Emp_Privilege_Master" />
+          </AssociationSet>
           <AssociationSet Name="FK_Emp_Privilege_Temp_AspNetUsers" Association="Self.FK_Emp_Privilege_Temp_AspNetUsers">
             <End Role="AspNetUsers" EntitySet="AspNetUsers" />
             <End Role="Emp_Privilege_Temp" EntitySet="Emp_Privilege_Temp" />
@@ -3271,8 +3319,16 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             <End Role="Social_status" EntitySet="Social_status" />
             <End Role="Employe" EntitySet="Employe" />
           </AssociationSet>
+          <AssociationSet Name="FK_Employe_Info_Attach_AttachmentsType" Association="Self.FK_Employe_Info_Attach_AttachmentsType">
+            <End Role="AttachmentsType" EntitySet="AttachmentsType" />
+            <End Role="Employe_Info_Attach" EntitySet="Employe_Info_Attach" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employe_Info_Attach_Employe" Association="Self.FK_Employe_Info_Attach_Employe">
+            <End Role="Employe" EntitySet="Employe" />
+            <End Role="Employe_Info_Attach" EntitySet="Employe_Info_Attach" />
+          </AssociationSet>
           <AssociationSet Name="FK_Employe_Nationality" Association="Self.FK_Employe_Nationality">
-            <End Role="Nationality1" EntitySet="Nationality1" />
+            <End Role="Nationality" EntitySet="Nationality" />
             <End Role="Employe" EntitySet="Employe" />
           </AssociationSet>
           <AssociationSet Name="FK_EMPLOYEMENT_DEPARTMENT" Association="Self.FK_EMPLOYEMENT_DEPARTMENT">
@@ -3727,10 +3783,8 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <EntitySet Name="LOANS_TYPE" EntityType="saudicor_HRModel.LOANS_TYPE" />
           <EntitySet Name="Manager_Types" EntityType="saudicor_HRModel.Manager_Types" />
           <EntitySet Name="Marital_status" EntityType="saudicor_HRModel.Marital_status" />
-          <EntitySet Name="Nationalities" EntityType="saudicor_HRModel.Nationality" />
           <EntitySet Name="PRIVILEGE_AMOUNT" EntityType="saudicor_HRModel.PRIVILEGE_AMOUNT" />
           <EntitySet Name="PROCESSSTATUS" EntityType="saudicor_HRModel.PROCESSSTATU" />
-          <EntitySet Name="Religions" EntityType="saudicor_HRModel.Religion" />
           <EntitySet Name="Requests" EntityType="saudicor_HRModel.Request" />
           <EntitySet Name="Request_Details" EntityType="saudicor_HRModel.Request_Details" />
           <EntitySet Name="Request_Details_Attach" EntityType="saudicor_HRModel.Request_Details_Attach" />
@@ -3746,14 +3800,15 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <EntitySet Name="UNITS" EntityType="saudicor_HRModel.UNIT" />
           <EntitySet Name="USERACCOUNTs" EntityType="saudicor_HRModel.USERACCOUNT" />
           <EntitySet Name="Archives_master" EntityType="saudicor_HRModel.Archives_master" />
+          <EntitySet Name="AttachmentsTypes" EntityType="saudicor_HRModel.AttachmentsType" />
           <EntitySet Name="DisplayLinks" EntityType="saudicor_HRModel.DisplayLink" />
           <EntitySet Name="Emp_Privilege_Master" EntityType="saudicor_HRModel.Emp_Privilege_Master" />
           <EntitySet Name="Emp_Privilege_Temp" EntityType="saudicor_HRModel.Emp_Privilege_Temp" />
           <EntitySet Name="Family_Members" EntityType="saudicor_HRModel.Family_Members" />
           <EntitySet Name="GENDERs" EntityType="saudicor_HRModel.GENDER" />
           <EntitySet Name="MINISTRYCARDTYPEs" EntityType="saudicor_HRModel.MINISTRYCARDTYPE" />
-          <EntitySet Name="Nationality1" EntityType="saudicor_HRModel.Nationality1" />
-          <EntitySet Name="Religions1" EntityType="saudicor_HRModel.Religion1" />
+          <EntitySet Name="Nationalities" EntityType="saudicor_HRModel.Nationality" />
+          <EntitySet Name="Religions" EntityType="saudicor_HRModel.Religion" />
           <EntitySet Name="Request_Level_Assigned" EntityType="saudicor_HRModel.Request_Level_Assigned" />
           <EntitySet Name="Sections" EntityType="saudicor_HRModel.Section" />
           <EntitySet Name="Social_status" EntityType="saudicor_HRModel.Social_status" />
@@ -3841,6 +3896,10 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <AssociationSet Name="FK_Request_Applications" Association="saudicor_HRModel.FK_Request_Applications">
             <End Role="Application" EntitySet="Applications" />
             <End Role="Request" EntitySet="Requests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AspNetUserRoles_AspNetRoles" Association="saudicor_HRModel.FK_AspNetUserRoles_AspNetRoles">
+            <End Role="AspNetRole" EntitySet="AspNetRoles" />
+            <End Role="AspNetUserRole" EntitySet="AspNetUserRoles" />
           </AssociationSet>
           <AssociationSet Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" Association="saudicor_HRModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
             <End Role="AspNetUser" EntitySet="AspNetUsers" />
@@ -4050,6 +4109,10 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             <End Role="SALARY_PROCESS" EntitySet="SALARY_PROCESS" />
             <End Role="EMP_SALARY_PROCESS" EntitySet="EMP_SALARY_PROCESS" />
           </AssociationSet>
+          <AssociationSet Name="FK_Emp_Privilege_Master_Employe" Association="saudicor_HRModel.FK_Emp_Privilege_Master_Employe">
+            <End Role="Employe" EntitySet="Employes" />
+            <End Role="Emp_Privilege_Master" EntitySet="Emp_Privilege_Master" />
+          </AssociationSet>
           <AssociationSet Name="FK_EMPINFO_GENDER" Association="saudicor_HRModel.FK_EMPINFO_GENDER">
             <End Role="GENDER" EntitySet="GENDERs" />
             <End Role="Employe" EntitySet="Employes" />
@@ -4059,15 +4122,19 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             <End Role="Employe" EntitySet="Employes" />
           </AssociationSet>
           <AssociationSet Name="FK_EMPINFO_Religion" Association="saudicor_HRModel.FK_EMPINFO_Religion">
-            <End Role="Religion1" EntitySet="Religions1" />
+            <End Role="Religion" EntitySet="Religions" />
             <End Role="Employe" EntitySet="Employes" />
           </AssociationSet>
           <AssociationSet Name="FK_EMPINFO_Social_status" Association="saudicor_HRModel.FK_EMPINFO_Social_status">
             <End Role="Social_status" EntitySet="Social_status" />
             <End Role="Employe" EntitySet="Employes" />
           </AssociationSet>
+          <AssociationSet Name="FK_Employe_Info_Attach_Employe" Association="saudicor_HRModel.FK_Employe_Info_Attach_Employe">
+            <End Role="Employe" EntitySet="Employes" />
+            <End Role="Employe_Info_Attach" EntitySet="Employe_Info_Attach" />
+          </AssociationSet>
           <AssociationSet Name="FK_Employe_Nationality" Association="saudicor_HRModel.FK_Employe_Nationality">
-            <End Role="Nationality1" EntitySet="Nationality1" />
+            <End Role="Nationality" EntitySet="Nationalities" />
             <End Role="Employe" EntitySet="Employes" />
           </AssociationSet>
           <AssociationSet Name="FK_EMPLOYEMENT_EMPINFO" Association="saudicor_HRModel.FK_EMPLOYEMENT_EMPINFO">
@@ -4097,6 +4164,10 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <AssociationSet Name="FK_Request_Level_EMPINFO1" Association="saudicor_HRModel.FK_Request_Level_EMPINFO1">
             <End Role="Employe" EntitySet="Employes" />
             <End Role="Request_Level" EntitySet="Request_Level" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employe_Info_Attach_AttachmentsType" Association="saudicor_HRModel.FK_Employe_Info_Attach_AttachmentsType">
+            <End Role="AttachmentsType" EntitySet="AttachmentsTypes" />
+            <End Role="Employe_Info_Attach" EntitySet="Employe_Info_Attach" />
           </AssociationSet>
           <AssociationSet Name="FK_EMPLOYEMENT_GRADE_LEVEL" Association="saudicor_HRModel.FK_EMPLOYEMENT_GRADE_LEVEL">
             <End Role="GRADE_LEVEL" EntitySet="GRADE_LEVEL" />
@@ -4210,7 +4281,7 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             <End Role="Emp_Privilege_Master" EntitySet="Emp_Privilege_Master" />
             <End Role="Emp_Privilege_Master1" EntitySet="Emp_Privilege_Master" />
           </AssociationSet>
-        </EntityContainer>
+          </EntityContainer>
         <ComplexType Name="Fu_Application_Requirement_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
           <Property Type="Int32" Name="Application_Requirement_Id" Nullable="true" />
@@ -4945,6 +5016,7 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           </Key>
           <Property Name="Id" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="Name" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AspNetUserRoles" Relationship="saudicor_HRModel.FK_AspNetUserRoles_AspNetRoles" FromRole="AspNetRole" ToRole="AspNetUserRole" />
         </EntityType>
         <EntityType Name="AspNetUserClaim">
           <Key>
@@ -4969,11 +5041,12 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
         </EntityType>
         <EntityType Name="AspNetUserRole">
           <Key>
-            <PropertyRef Name="UserId" />
-            <PropertyRef Name="RoleId" />
+            <PropertyRef Name="UserRoleId" />
           </Key>
+          <Property Name="UserRoleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="UserId" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="RoleId" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AspNetRole" Relationship="saudicor_HRModel.FK_AspNetUserRoles_AspNetRoles" FromRole="AspNetUserRole" ToRole="AspNetRole" />
           <NavigationProperty Name="AspNetUser" Relationship="saudicor_HRModel.FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId" FromRole="AspNetUserRole" ToRole="AspNetUser" />
         </EntityType>
         <EntityType Name="AspNetUser">
@@ -5438,11 +5511,13 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <NavigationProperty Name="EMP_BANK_ACCOUNT" Relationship="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_EMPINFO" FromRole="Employe" ToRole="EMP_BANK_ACCOUNT" />
           <NavigationProperty Name="EMP_CERTIFICATE" Relationship="saudicor_HRModel.FK_EMP_CERTIFICATE_EMPINFO" FromRole="Employe" ToRole="EMP_CERTIFICATE" />
           <NavigationProperty Name="Emp_DEDUCTION" Relationship="saudicor_HRModel.FK_Emp_DEDUCTION_Employe" FromRole="Employe" ToRole="Emp_DEDUCTION" />
+          <NavigationProperty Name="Emp_Privilege_Master" Relationship="saudicor_HRModel.FK_Emp_Privilege_Master_Employe" FromRole="Employe" ToRole="Emp_Privilege_Master" />
           <NavigationProperty Name="GENDER" Relationship="saudicor_HRModel.FK_EMPINFO_GENDER" FromRole="Employe" ToRole="GENDER" />
           <NavigationProperty Name="MINISTRYCARDTYPE" Relationship="saudicor_HRModel.FK_EMPINFO_MINISTRYCARDTYPE" FromRole="Employe" ToRole="MINISTRYCARDTYPE" />
-          <NavigationProperty Name="Religion" Relationship="saudicor_HRModel.FK_EMPINFO_Religion" FromRole="Employe" ToRole="Religion1" />
+          <NavigationProperty Name="Religion" Relationship="saudicor_HRModel.FK_EMPINFO_Religion" FromRole="Employe" ToRole="Religion" />
           <NavigationProperty Name="Social_status" Relationship="saudicor_HRModel.FK_EMPINFO_Social_status" FromRole="Employe" ToRole="Social_status" />
-          <NavigationProperty Name="Nationality1" Relationship="saudicor_HRModel.FK_Employe_Nationality" FromRole="Employe" ToRole="Nationality1" />
+          <NavigationProperty Name="Employe_Info_Attach" Relationship="saudicor_HRModel.FK_Employe_Info_Attach_Employe" FromRole="Employe" ToRole="Employe_Info_Attach" />
+          <NavigationProperty Name="Nationality" Relationship="saudicor_HRModel.FK_Employe_Nationality" FromRole="Employe" ToRole="Nationality" />
           <NavigationProperty Name="EMPLOYEMENTs" Relationship="saudicor_HRModel.FK_EMPLOYEMENT_EMPINFO" FromRole="Employe" ToRole="EMPLOYEMENT" />
           <NavigationProperty Name="EMPLOYMENT_HISTORY" Relationship="saudicor_HRModel.FK_EMPLOYMENT_HISTORY_EMPINFO" FromRole="Employe" ToRole="EMPLOYMENT_HISTORY" />
           <NavigationProperty Name="LEAVE_PROCESS" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_EMPINFO" FromRole="Employe" ToRole="LEAVE_PROCESS" />
@@ -5457,13 +5532,16 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           </Key>
           <Property Name="Employe_Info_Attach_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Employe_Id" Type="Int32" Nullable="false" />
-          <Property Name="Attach_Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Attach_Path" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Attach_Name" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Attach_Path" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="Note" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
           <Property Name="Cr_EmpId" Type="Int32" Nullable="false" />
           <Property Name="Cr_Date" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="Up_EmpId" Type="Int32" />
           <Property Name="Up_Date" Type="DateTime" Precision="3" />
+          <Property Name="AttachTypeId" Type="Int32" />
+          <NavigationProperty Name="Employe" Relationship="saudicor_HRModel.FK_Employe_Info_Attach_Employe" FromRole="Employe_Info_Attach" ToRole="Employe" />
+          <NavigationProperty Name="AttachmentsType" Relationship="saudicor_HRModel.FK_Employe_Info_Attach_AttachmentsType" FromRole="Employe_Info_Attach" ToRole="AttachmentsType" />
         </EntityType>
         <EntityType Name="EMPLOYEMENT">
           <Key>
@@ -5663,14 +5741,6 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <Property Name="Marital_status_Eng" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Marital_status_Ar" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
-        <EntityType Name="Nationality">
-          <Key>
-            <PropertyRef Name="Nationality_Id" />
-          </Key>
-          <Property Name="Nationality_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Nationality_Name_Eng" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Nationality_Name_Ar" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
         <EntityType Name="PRIVILEGE_AMOUNT">
           <Key>
             <PropertyRef Name="PRIVILEGE_AMOUNT_ID" />
@@ -5696,14 +5766,6 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           </Key>
           <Property Name="PROCESSSTATUSID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="STATUS" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-        </EntityType>
-        <EntityType Name="Religion">
-          <Key>
-            <PropertyRef Name="Religion_Id" />
-          </Key>
-          <Property Name="Religion_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Religion_Name_Eng" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Religion_Name_Ar" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="Request">
           <Key>
@@ -5948,6 +6010,15 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <NavigationProperty Name="AspNetUser" Relationship="saudicor_HRModel.FK_Archives_master_AspNetUsers" FromRole="Archives_master" ToRole="AspNetUser" />
           <NavigationProperty Name="Department" Relationship="saudicor_HRModel.FK_Archives_master_Department" FromRole="Archives_master" ToRole="Department" />
         </EntityType>
+        <EntityType Name="AttachmentsType">
+          <Key>
+            <PropertyRef Name="AttachTypeId" />
+          </Key>
+          <Property Name="AttachTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AttachTypeName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="InUse" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Employe_Info_Attach" Relationship="saudicor_HRModel.FK_Employe_Info_Attach_AttachmentsType" FromRole="AttachmentsType" ToRole="Employe_Info_Attach" />
+        </EntityType>
         <EntityType Name="DisplayLink">
           <Key>
             <PropertyRef Name="DisplaylinkId" />
@@ -5970,6 +6041,7 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <Property Name="Emp_Privilege_InUse" Type="Boolean" Nullable="false" />
           <Property Name="Cr_UserId" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="AspNetUser" Relationship="saudicor_HRModel.FK_Emp_Privilege_Master_AspNetUsers" FromRole="Emp_Privilege_Master" ToRole="AspNetUser" />
+          <NavigationProperty Name="Employe" Relationship="saudicor_HRModel.FK_Emp_Privilege_Master_Employe" FromRole="Emp_Privilege_Master" ToRole="Employe" />
           <NavigationProperty Name="Emp_Privilege_Master1" Relationship="saudicor_HRModel.FK_Emp_Privilege_Master_Emp_Privilege_Master" FromRole="Emp_Privilege_Master" ToRole="Emp_Privilege_Master1" />
           <NavigationProperty Name="Emp_Privilege_Master2" Relationship="saudicor_HRModel.FK_Emp_Privilege_Master_Emp_Privilege_Master" FromRole="Emp_Privilege_Master1" ToRole="Emp_Privilege_Master" />
         </EntityType>
@@ -6017,21 +6089,21 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <Property Name="MINISTRYCARDTYPE_Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Employes" Relationship="saudicor_HRModel.FK_EMPINFO_MINISTRYCARDTYPE" FromRole="MINISTRYCARDTYPE" ToRole="Employe" />
         </EntityType>
-        <EntityType Name="Nationality1">
+        <EntityType Name="Nationality">
           <Key>
             <PropertyRef Name="Nationality_Id" />
           </Key>
           <Property Name="Nationality_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Nationality_Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Employes" Relationship="saudicor_HRModel.FK_Employe_Nationality" FromRole="Nationality1" ToRole="Employe" />
+          <NavigationProperty Name="Employes" Relationship="saudicor_HRModel.FK_Employe_Nationality" FromRole="Nationality" ToRole="Employe" />
         </EntityType>
-        <EntityType Name="Religion1">
+        <EntityType Name="Religion">
           <Key>
             <PropertyRef Name="Religion_Id" />
           </Key>
           <Property Name="Religion_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Religion_Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Employes" Relationship="saudicor_HRModel.FK_EMPINFO_Religion" FromRole="Religion1" ToRole="Employe" />
+          <NavigationProperty Name="Employes" Relationship="saudicor_HRModel.FK_EMPINFO_Religion" FromRole="Religion" ToRole="Employe" />
         </EntityType>
         <EntityType Name="Request_Level_Assigned">
           <Key>
@@ -6347,6 +6419,18 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             </Principal>
             <Dependent Role="Request">
               <PropertyRef Name="Application_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AspNetUserRoles_AspNetRoles">
+          <End Type="saudicor_HRModel.AspNetRole" Role="AspNetRole" Multiplicity="1" />
+          <End Type="saudicor_HRModel.AspNetUserRole" Role="AspNetUserRole" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetRole">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserRole">
+              <PropertyRef Name="RoleId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -6980,6 +7064,18 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Emp_Privilege_Master_Employe">
+          <End Type="saudicor_HRModel.Employe" Role="Employe" Multiplicity="1" />
+          <End Type="saudicor_HRModel.Emp_Privilege_Master" Role="Emp_Privilege_Master" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employe">
+              <PropertyRef Name="Employe_Id" />
+            </Principal>
+            <Dependent Role="Emp_Privilege_Master">
+              <PropertyRef Name="EMPID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_EMPINFO_GENDER">
           <End Type="saudicor_HRModel.GENDER" Role="GENDER" Multiplicity="0..1" />
           <End Type="saudicor_HRModel.Employe" Role="Employe" Multiplicity="*" />
@@ -7005,10 +7101,10 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_EMPINFO_Religion">
-          <End Type="saudicor_HRModel.Religion1" Role="Religion1" Multiplicity="0..1" />
+          <End Type="saudicor_HRModel.Religion" Role="Religion" Multiplicity="0..1" />
           <End Type="saudicor_HRModel.Employe" Role="Employe" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Religion1">
+            <Principal Role="Religion">
               <PropertyRef Name="Religion_Id" />
             </Principal>
             <Dependent Role="Employe">
@@ -7028,11 +7124,23 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Employe_Info_Attach_Employe">
+          <End Type="saudicor_HRModel.Employe" Role="Employe" Multiplicity="1" />
+          <End Type="saudicor_HRModel.Employe_Info_Attach" Role="Employe_Info_Attach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employe">
+              <PropertyRef Name="Employe_Id" />
+            </Principal>
+            <Dependent Role="Employe_Info_Attach">
+              <PropertyRef Name="Employe_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Employe_Nationality">
-          <End Type="saudicor_HRModel.Nationality1" Role="Nationality1" Multiplicity="0..1" />
+          <End Type="saudicor_HRModel.Nationality" Role="Nationality" Multiplicity="0..1" />
           <End Type="saudicor_HRModel.Employe" Role="Employe" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Nationality1">
+            <Principal Role="Nationality">
               <PropertyRef Name="Nationality_Id" />
             </Principal>
             <Dependent Role="Employe">
@@ -7121,6 +7229,18 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             </Principal>
             <Dependent Role="Request_Level">
               <PropertyRef Name="Conversion_To_Emp_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employe_Info_Attach_AttachmentsType">
+          <End Type="saudicor_HRModel.AttachmentsType" Role="AttachmentsType" Multiplicity="0..1" />
+          <End Type="saudicor_HRModel.Employe_Info_Attach" Role="Employe_Info_Attach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AttachmentsType">
+              <PropertyRef Name="AttachTypeId" />
+            </Principal>
+            <Dependent Role="Employe_Info_Attach">
+              <PropertyRef Name="AttachTypeId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -8321,6 +8441,7 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
               <MappingFragment StoreEntitySet="AspNetUserRoles">
                 <ScalarProperty Name="RoleId" ColumnName="RoleId" />
                 <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="UserRoleId" ColumnName="UserRoleId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -8737,6 +8858,7 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <EntitySetMapping Name="Employe_Info_Attach">
             <EntityTypeMapping TypeName="saudicor_HRModel.Employe_Info_Attach">
               <MappingFragment StoreEntitySet="Employe_Info_Attach">
+                <ScalarProperty Name="AttachTypeId" ColumnName="AttachTypeId" />
                 <ScalarProperty Name="Up_Date" ColumnName="Up_Date" />
                 <ScalarProperty Name="Up_EmpId" ColumnName="Up_EmpId" />
                 <ScalarProperty Name="Cr_Date" ColumnName="Cr_Date" />
@@ -8924,15 +9046,6 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Nationalities">
-            <EntityTypeMapping TypeName="saudicor_HRModel.Nationality">
-              <MappingFragment StoreEntitySet="Nationality">
-                <ScalarProperty Name="Nationality_Name_Ar" ColumnName="Nationality_Name_Ar" />
-                <ScalarProperty Name="Nationality_Name_Eng" ColumnName="Nationality_Name_Eng" />
-                <ScalarProperty Name="Nationality_Id" ColumnName="Nationality_Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="PRIVILEGE_AMOUNT">
             <EntityTypeMapping TypeName="saudicor_HRModel.PRIVILEGE_AMOUNT">
               <MappingFragment StoreEntitySet="PRIVILEGE_AMOUNT">
@@ -8955,15 +9068,6 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
               <MappingFragment StoreEntitySet="PROCESSSTATUS">
                 <ScalarProperty Name="STATUS" ColumnName="STATUS" />
                 <ScalarProperty Name="PROCESSSTATUSID" ColumnName="PROCESSSTATUSID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Religions">
-            <EntityTypeMapping TypeName="saudicor_HRModel.Religion">
-              <MappingFragment StoreEntitySet="Religions">
-                <ScalarProperty Name="Religion_Name_Ar" ColumnName="Religion_Name_Ar" />
-                <ScalarProperty Name="Religion_Name_Eng" ColumnName="Religion_Name_Eng" />
-                <ScalarProperty Name="Religion_Id" ColumnName="Religion_Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -9175,6 +9279,15 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="AttachmentsTypes">
+            <EntityTypeMapping TypeName="saudicor_HRModel.AttachmentsType">
+              <MappingFragment StoreEntitySet="AttachmentsType">
+                <ScalarProperty Name="InUse" ColumnName="InUse" />
+                <ScalarProperty Name="AttachTypeName" ColumnName="AttachTypeName" />
+                <ScalarProperty Name="AttachTypeId" ColumnName="AttachTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="DisplayLinks">
             <EntityTypeMapping TypeName="saudicor_HRModel.DisplayLink">
               <MappingFragment StoreEntitySet="DisplayLink">
@@ -9243,16 +9356,16 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Nationality1">
-            <EntityTypeMapping TypeName="saudicor_HRModel.Nationality1">
-              <MappingFragment StoreEntitySet="Nationality1">
+          <EntitySetMapping Name="Nationalities">
+            <EntityTypeMapping TypeName="saudicor_HRModel.Nationality">
+              <MappingFragment StoreEntitySet="Nationality">
                 <ScalarProperty Name="Nationality_Name" ColumnName="Nationality_Name" />
                 <ScalarProperty Name="Nationality_Id" ColumnName="Nationality_Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Religions1">
-            <EntityTypeMapping TypeName="saudicor_HRModel.Religion1">
+          <EntitySetMapping Name="Religions">
+            <EntityTypeMapping TypeName="saudicor_HRModel.Religion">
               <MappingFragment StoreEntitySet="Religion">
                 <ScalarProperty Name="Religion_Name" ColumnName="Religion_Name" />
                 <ScalarProperty Name="Religion_Id" ColumnName="Religion_Id" />
@@ -9308,7 +9421,7 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-        </EntityContainerMapping>
+          </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
   </edmx:Runtime>
