@@ -19,6 +19,7 @@ namespace HRSys.Models
         {
             this.Departments = new HashSet<Department>();
             this.JOB_DESCRIPTION = new HashSet<JOB_DESCRIPTION>();
+            this.StructureManagers = new HashSet<StructureManager>();
         }
     
         public int DIVISIONID { get; set; }
@@ -34,5 +35,7 @@ namespace HRSys.Models
         public virtual USERACCOUNT USERACCOUNT { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<JOB_DESCRIPTION> JOB_DESCRIPTION { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<StructureManager> StructureManagers { get; set; }
     }
 }

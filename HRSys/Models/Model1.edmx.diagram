@@ -204,6 +204,13 @@
         <AssociationConnector Association="saudicor_HRModel.FK_TRAINERS_USERACCOUNT" />
         <AssociationConnector Association="saudicor_HRModel.FK_TRAINERS_USERACCOUNT1" />
         <AssociationConnector Association="saudicor_HRModel.FK_Emp_Privilege_Master_Emp_Privilege_Master" />
+        <EntityTypeShape EntityType="saudicor_HRModel.StructureManager" Width="1.5" PointX="11.25" PointY="56.125" />
+        <AssociationConnector Association="saudicor_HRModel.FK_StructureManager_COMPANYPROFILE" />
+        <AssociationConnector Association="saudicor_HRModel.FK_StructureManager_Department" />
+        <AssociationConnector Association="saudicor_HRModel.FK_StructureManager_DIVISION" />
+        <AssociationConnector Association="saudicor_HRModel.FK_StructureManager_CrUserId" />
+        <AssociationConnector Association="saudicor_HRModel.FK_StructureManager_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_StructureManager_ManagerId" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -23,6 +23,7 @@ namespace HRSys.Models
             this.JOB_DESCRIPTION = new HashSet<JOB_DESCRIPTION>();
             this.Sections = new HashSet<Section>();
             this.UNITS = new HashSet<UNIT>();
+            this.StructureManagers = new HashSet<StructureManager>();
         }
     
         public int Department_Id { get; set; }
@@ -46,5 +47,7 @@ namespace HRSys.Models
         public virtual ICollection<Section> Sections { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UNIT> UNITS { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<StructureManager> StructureManagers { get; set; }
     }
 }

@@ -32,6 +32,9 @@ namespace HRSys.Models
             this.Requests = new HashSet<Request>();
             this.Request_Level = new HashSet<Request_Level>();
             this.Request_Level1 = new HashSet<Request_Level>();
+            this.StructureManagers = new HashSet<StructureManager>();
+            this.StructureManagers1 = new HashSet<StructureManager>();
+            this.StructureManagers2 = new HashSet<StructureManager>();
         }
     
         public int Employe_Id { get; set; }
@@ -107,5 +110,11 @@ namespace HRSys.Models
         public virtual ICollection<Request_Level> Request_Level { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Request_Level> Request_Level1 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<StructureManager> StructureManagers { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<StructureManager> StructureManagers1 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<StructureManager> StructureManagers2 { get; set; }
     }
 }

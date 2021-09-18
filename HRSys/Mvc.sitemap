@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<mvcSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0"
+            xsi:schemaLocation="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0 MvcSiteMapSchema.xsd">
+   <mvcSiteMapNode id="dd" title="DT Apps" controller="Home" action="Index">
+  <mvcSiteMapNode id="dd" title="HR" controller="Home" action="Index">
+    <mvcSiteMapNode title="About" controller="Home" action="About"/>
+    <mvcSiteMapNode title="My Details" controller="Emp" action="MyDetails"/>
+  </mvcSiteMapNode>
+       <mvcSiteMapNode title="HR" controller="Emp" action="Index" >
+  <mvcSiteMapNode title="Add Employee" controller="Emp" action="Index"/>
+    <mvcSiteMapNode title="Search Employee" controller="Emp" action="SearhEmp"/>
+
+ 
+
+    <mvcSiteMapNode title="payroll Search" controller="Salary" action="Index">
+      <mvcSiteMapNode title="Search Employee" controller="Salary" action="SearhEmp"/>
+
+    </mvcSiteMapNode>
+    <mvcSiteMapNode title="WorkFlow" controller="Requests" action="New_Request">
+      <mvcSiteMapNode title="My Inbox" controller="Requests" action="My_Inbox"/>
+
+
+    </mvcSiteMapNode>
+    </mvcSiteMapNode>
+         </mvcSiteMapNode>
+</mvcSiteMap>

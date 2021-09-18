@@ -109,6 +109,7 @@ namespace HRSys.Models
         public virtual DbSet<Section> Sections { get; set; }
         public virtual DbSet<Social_status> Social_status { get; set; }
         public virtual DbSet<Emp_DEDUCTION_Temp> Emp_DEDUCTION_Temp { get; set; }
+        public virtual DbSet<StructureManager> StructureManagers { get; set; }
     
         public virtual int Add_Request_Level(Nullable<int> application_Level_Id, Nullable<int> request_ID, Nullable<int> assigned_To_Emp_Id, Nullable<int> request_Details_Status_Id)
         {

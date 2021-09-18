@@ -27,6 +27,7 @@ namespace HRSys.Models
             this.EMP_CERTIFICATE = new HashSet<EMP_CERTIFICATE>();
             this.GRADE_LEVEL = new HashSet<GRADE_LEVEL>();
             this.PRIVILEGE_AMOUNT = new HashSet<PRIVILEGE_AMOUNT>();
+            this.StructureManagers = new HashSet<StructureManager>();
         }
     
         public int COMPID { get; set; }
@@ -64,5 +65,7 @@ namespace HRSys.Models
         public virtual ICollection<GRADE_LEVEL> GRADE_LEVEL { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PRIVILEGE_AMOUNT> PRIVILEGE_AMOUNT { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<StructureManager> StructureManagers { get; set; }
     }
 }

@@ -1052,6 +1052,20 @@ warning 6002: The table/view 'saudicor_HR.saudicor_admin.Emp_DEDUCTION_Temp' doe
           <Property Name="Social_status_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Social_status_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
+        <EntityType Name="StructureManager">
+          <Key>
+            <PropertyRef Name="StructureManagerId" />
+          </Key>
+          <Property Name="StructureManagerId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="COMPID" Type="int" />
+          <Property Name="DIVISIONID" Type="int" />
+          <Property Name="Department_Id" Type="int" />
+          <Property Name="Employe_Id" Type="int" />
+          <Property Name="ManagerId" Type="int" Nullable="false" />
+          <Property Name="StructureManagerInUse" Type="bit" Nullable="false" />
+          <Property Name="CrDate" Type="datetime" Nullable="false" />
+          <Property Name="CrUserId" Type="int" />
+        </EntityType>
         <!--Errors Found During Generation:
 warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
         <EntityType Name="Temp">
@@ -2438,6 +2452,78 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_StructureManager_COMPANYPROFILE">
+          <End Role="COMPANYPROFILE" Type="Self.COMPANYPROFILE" Multiplicity="0..1" />
+          <End Role="StructureManager" Type="Self.StructureManager" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMPANYPROFILE">
+              <PropertyRef Name="COMPID" />
+            </Principal>
+            <Dependent Role="StructureManager">
+              <PropertyRef Name="COMPID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StructureManager_CrUserId">
+          <End Role="Employe" Type="Self.Employe" Multiplicity="0..1" />
+          <End Role="StructureManager" Type="Self.StructureManager" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employe">
+              <PropertyRef Name="Employe_Id" />
+            </Principal>
+            <Dependent Role="StructureManager">
+              <PropertyRef Name="CrUserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StructureManager_Department">
+          <End Role="Department" Type="Self.Department" Multiplicity="0..1" />
+          <End Role="StructureManager" Type="Self.StructureManager" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Department">
+              <PropertyRef Name="Department_Id" />
+            </Principal>
+            <Dependent Role="StructureManager">
+              <PropertyRef Name="Department_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StructureManager_DIVISION">
+          <End Role="DIVISION" Type="Self.DIVISION" Multiplicity="0..1" />
+          <End Role="StructureManager" Type="Self.StructureManager" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIVISION">
+              <PropertyRef Name="DIVISIONID" />
+            </Principal>
+            <Dependent Role="StructureManager">
+              <PropertyRef Name="DIVISIONID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StructureManager_Employe">
+          <End Role="Employe" Type="Self.Employe" Multiplicity="0..1" />
+          <End Role="StructureManager" Type="Self.StructureManager" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employe">
+              <PropertyRef Name="Employe_Id" />
+            </Principal>
+            <Dependent Role="StructureManager">
+              <PropertyRef Name="Employe_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StructureManager_ManagerId">
+          <End Role="Employe" Type="Self.Employe" Multiplicity="1" />
+          <End Role="StructureManager" Type="Self.StructureManager" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employe">
+              <PropertyRef Name="Employe_Id" />
+            </Principal>
+            <Dependent Role="StructureManager">
+              <PropertyRef Name="ManagerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_TRAINERS_USERACCOUNT">
           <End Role="USERACCOUNT" Type="Self.USERACCOUNT" Multiplicity="0..1" />
           <End Role="TRAINERS" Type="Self.TRAINERS" Multiplicity="*" />
@@ -3032,6 +3118,7 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <EntitySet Name="Request_Level_Assigned" EntityType="Self.Request_Level_Assigned" Schema="saudicor_admin" store:Type="Tables" />
           <EntitySet Name="Section" EntityType="Self.Section" Schema="saudicor_admin" store:Type="Tables" />
           <EntitySet Name="Social_status" EntityType="Self.Social_status" Schema="saudicor_admin" store:Type="Tables" />
+          <EntitySet Name="StructureManager" EntityType="Self.StructureManager" Schema="saudicor_admin" store:Type="Tables" />
           <EntitySet Name="Emp_DEDUCTION_Temp" EntityType="Self.Emp_DEDUCTION_Temp" store:Type="Tables" store:Schema="saudicor_admin">
             <DefiningQuery>SELECT 
     [Emp_DEDUCTION_Temp].[Emp_DEDUCTION_Temp_Id] AS [Emp_DEDUCTION_Temp_Id], 
@@ -3502,6 +3589,30 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <AssociationSet Name="FK_Section_DEPARTMENT" Association="Self.FK_Section_DEPARTMENT">
             <End Role="Department" EntitySet="Department" />
             <End Role="Section" EntitySet="Section" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StructureManager_COMPANYPROFILE" Association="Self.FK_StructureManager_COMPANYPROFILE">
+            <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILE" />
+            <End Role="StructureManager" EntitySet="StructureManager" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StructureManager_CrUserId" Association="Self.FK_StructureManager_CrUserId">
+            <End Role="Employe" EntitySet="Employe" />
+            <End Role="StructureManager" EntitySet="StructureManager" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StructureManager_Department" Association="Self.FK_StructureManager_Department">
+            <End Role="Department" EntitySet="Department" />
+            <End Role="StructureManager" EntitySet="StructureManager" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StructureManager_DIVISION" Association="Self.FK_StructureManager_DIVISION">
+            <End Role="DIVISION" EntitySet="DIVISION" />
+            <End Role="StructureManager" EntitySet="StructureManager" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StructureManager_Employe" Association="Self.FK_StructureManager_Employe">
+            <End Role="Employe" EntitySet="Employe" />
+            <End Role="StructureManager" EntitySet="StructureManager" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StructureManager_ManagerId" Association="Self.FK_StructureManager_ManagerId">
+            <End Role="Employe" EntitySet="Employe" />
+            <End Role="StructureManager" EntitySet="StructureManager" />
           </AssociationSet>
           <AssociationSet Name="FK_TRAINERS_USERACCOUNT" Association="Self.FK_TRAINERS_USERACCOUNT">
             <End Role="USERACCOUNT" EntitySet="USERACCOUNT" />
@@ -4280,6 +4391,31 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <AssociationSet Name="FK_Emp_Privilege_Master_Emp_Privilege_Master" Association="saudicor_HRModel.FK_Emp_Privilege_Master_Emp_Privilege_Master">
             <End Role="Emp_Privilege_Master" EntitySet="Emp_Privilege_Master" />
             <End Role="Emp_Privilege_Master1" EntitySet="Emp_Privilege_Master" />
+          </AssociationSet>
+          <EntitySet Name="StructureManagers" EntityType="saudicor_HRModel.StructureManager" />
+          <AssociationSet Name="FK_StructureManager_COMPANYPROFILE" Association="saudicor_HRModel.FK_StructureManager_COMPANYPROFILE">
+            <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILEs" />
+            <End Role="StructureManager" EntitySet="StructureManagers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StructureManager_Department" Association="saudicor_HRModel.FK_StructureManager_Department">
+            <End Role="Department" EntitySet="Departments" />
+            <End Role="StructureManager" EntitySet="StructureManagers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StructureManager_DIVISION" Association="saudicor_HRModel.FK_StructureManager_DIVISION">
+            <End Role="DIVISION" EntitySet="DIVISIONs" />
+            <End Role="StructureManager" EntitySet="StructureManagers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StructureManager_CrUserId" Association="saudicor_HRModel.FK_StructureManager_CrUserId">
+            <End Role="Employe" EntitySet="Employes" />
+            <End Role="StructureManager" EntitySet="StructureManagers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StructureManager_Employe" Association="saudicor_HRModel.FK_StructureManager_Employe">
+            <End Role="Employe" EntitySet="Employes" />
+            <End Role="StructureManager" EntitySet="StructureManagers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StructureManager_ManagerId" Association="saudicor_HRModel.FK_StructureManager_ManagerId">
+            <End Role="Employe" EntitySet="Employes" />
+            <End Role="StructureManager" EntitySet="StructureManagers" />
           </AssociationSet>
           </EntityContainer>
         <ComplexType Name="Fu_Application_Requirement_Result">
@@ -5185,6 +5321,7 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <NavigationProperty Name="EMP_CERTIFICATE" Relationship="saudicor_HRModel.FK_EMP_CERTIFICATE_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="EMP_CERTIFICATE" />
           <NavigationProperty Name="GRADE_LEVEL" Relationship="saudicor_HRModel.FK_GRADE_LEVEL_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="GRADE_LEVEL" />
           <NavigationProperty Name="PRIVILEGE_AMOUNT" Relationship="saudicor_HRModel.FK_PRIVILEGE_AMOUNT_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="PRIVILEGE_AMOUNT" />
+          <NavigationProperty Name="StructureManagers" Relationship="saudicor_HRModel.FK_StructureManager_COMPANYPROFILE" FromRole="COMPANYPROFILE" ToRole="StructureManager" />
         </EntityType>
         <EntityType Name="CONFIRMED_SALARIES">
           <Key>
@@ -5290,6 +5427,7 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <NavigationProperty Name="JOB_DESCRIPTION" Relationship="saudicor_HRModel.FK_JOB_DESCRIPTION_DEPARTMENT" FromRole="Department" ToRole="JOB_DESCRIPTION" />
           <NavigationProperty Name="Sections" Relationship="saudicor_HRModel.FK_Section_DEPARTMENT" FromRole="Department" ToRole="Section" />
           <NavigationProperty Name="UNITS" Relationship="saudicor_HRModel.FK_UNITS_DEPARTMENT" FromRole="Department" ToRole="UNIT" />
+          <NavigationProperty Name="StructureManagers" Relationship="saudicor_HRModel.FK_StructureManager_Department" FromRole="Department" ToRole="StructureManager" />
         </EntityType>
         <EntityType Name="Department_Manager">
           <Key>
@@ -5319,6 +5457,7 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <NavigationProperty Name="Departments" Relationship="saudicor_HRModel.FK_DEPARTMENT_DIVISION" FromRole="DIVISION" ToRole="Department" />
           <NavigationProperty Name="USERACCOUNT" Relationship="saudicor_HRModel.FK_DIVISION_USERACCOUNT" FromRole="DIVISION" ToRole="USERACCOUNT" />
           <NavigationProperty Name="JOB_DESCRIPTION" Relationship="saudicor_HRModel.FK_JOB_DESCRIPTION_DIVISION" FromRole="DIVISION" ToRole="JOB_DESCRIPTION" />
+          <NavigationProperty Name="StructureManagers" Relationship="saudicor_HRModel.FK_StructureManager_DIVISION" FromRole="DIVISION" ToRole="StructureManager" />
         </EntityType>
         <EntityType Name="EMP_BANK_ACCOUNT">
           <Key>
@@ -5525,6 +5664,9 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
           <NavigationProperty Name="Requests" Relationship="saudicor_HRModel.FK_Request_EMPINFO" FromRole="Employe" ToRole="Request" />
           <NavigationProperty Name="Request_Level" Relationship="saudicor_HRModel.FK_Request_Level_EMPINFO" FromRole="Employe" ToRole="Request_Level" />
           <NavigationProperty Name="Request_Level1" Relationship="saudicor_HRModel.FK_Request_Level_EMPINFO1" FromRole="Employe" ToRole="Request_Level" />
+          <NavigationProperty Name="StructureManagers" Relationship="saudicor_HRModel.FK_StructureManager_CrUserId" FromRole="Employe" ToRole="StructureManager" />
+          <NavigationProperty Name="StructureManagers1" Relationship="saudicor_HRModel.FK_StructureManager_Employe" FromRole="Employe" ToRole="StructureManager" />
+          <NavigationProperty Name="StructureManagers2" Relationship="saudicor_HRModel.FK_StructureManager_ManagerId" FromRole="Employe" ToRole="StructureManager" />
         </EntityType>
         <EntityType Name="Employe_Info_Attach">
           <Key>
@@ -7580,6 +7722,98 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="StructureManager">
+          <Key>
+            <PropertyRef Name="StructureManagerId" />
+          </Key>
+          <Property Name="StructureManagerId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="COMPID" Type="Int32" />
+          <Property Name="DIVISIONID" Type="Int32" />
+          <Property Name="Department_Id" Type="Int32" />
+          <Property Name="Employe_Id" Type="Int32" />
+          <Property Name="ManagerId" Type="Int32" Nullable="false" />
+          <Property Name="StructureManagerInUse" Type="Boolean" Nullable="false" />
+          <Property Name="CrDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CrUserId" Type="Int32" />
+          <NavigationProperty Name="COMPANYPROFILE" Relationship="saudicor_HRModel.FK_StructureManager_COMPANYPROFILE" FromRole="StructureManager" ToRole="COMPANYPROFILE" />
+          <NavigationProperty Name="Department" Relationship="saudicor_HRModel.FK_StructureManager_Department" FromRole="StructureManager" ToRole="Department" />
+          <NavigationProperty Name="DIVISION" Relationship="saudicor_HRModel.FK_StructureManager_DIVISION" FromRole="StructureManager" ToRole="DIVISION" />
+          <NavigationProperty Name="Employe" Relationship="saudicor_HRModel.FK_StructureManager_CrUserId" FromRole="StructureManager" ToRole="Employe" />
+          <NavigationProperty Name="Employe1" Relationship="saudicor_HRModel.FK_StructureManager_Employe" FromRole="StructureManager" ToRole="Employe" />
+          <NavigationProperty Name="Employe2" Relationship="saudicor_HRModel.FK_StructureManager_ManagerId" FromRole="StructureManager" ToRole="Employe" />
+        </EntityType>
+        <Association Name="FK_StructureManager_COMPANYPROFILE">
+          <End Type="saudicor_HRModel.COMPANYPROFILE" Role="COMPANYPROFILE" Multiplicity="0..1" />
+          <End Type="saudicor_HRModel.StructureManager" Role="StructureManager" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMPANYPROFILE">
+              <PropertyRef Name="COMPID" />
+            </Principal>
+            <Dependent Role="StructureManager">
+              <PropertyRef Name="COMPID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StructureManager_Department">
+          <End Type="saudicor_HRModel.Department" Role="Department" Multiplicity="0..1" />
+          <End Type="saudicor_HRModel.StructureManager" Role="StructureManager" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Department">
+              <PropertyRef Name="Department_Id" />
+            </Principal>
+            <Dependent Role="StructureManager">
+              <PropertyRef Name="Department_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StructureManager_DIVISION">
+          <End Type="saudicor_HRModel.DIVISION" Role="DIVISION" Multiplicity="0..1" />
+          <End Type="saudicor_HRModel.StructureManager" Role="StructureManager" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIVISION">
+              <PropertyRef Name="DIVISIONID" />
+            </Principal>
+            <Dependent Role="StructureManager">
+              <PropertyRef Name="DIVISIONID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StructureManager_CrUserId">
+          <End Type="saudicor_HRModel.Employe" Role="Employe" Multiplicity="0..1" />
+          <End Type="saudicor_HRModel.StructureManager" Role="StructureManager" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employe">
+              <PropertyRef Name="Employe_Id" />
+            </Principal>
+            <Dependent Role="StructureManager">
+              <PropertyRef Name="CrUserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StructureManager_Employe">
+          <End Type="saudicor_HRModel.Employe" Role="Employe" Multiplicity="0..1" />
+          <End Type="saudicor_HRModel.StructureManager" Role="StructureManager" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employe">
+              <PropertyRef Name="Employe_Id" />
+            </Principal>
+            <Dependent Role="StructureManager">
+              <PropertyRef Name="Employe_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StructureManager_ManagerId">
+          <End Type="saudicor_HRModel.Employe" Role="Employe" Multiplicity="1" />
+          <End Type="saudicor_HRModel.StructureManager" Role="StructureManager" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employe">
+              <PropertyRef Name="Employe_Id" />
+            </Principal>
+            <Dependent Role="StructureManager">
+              <PropertyRef Name="ManagerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -9418,6 +9652,21 @@ warning 6013: The table/view 'saudicor_HR.saudicor_admin.Temp' does not have a p
                 <ScalarProperty Name="EMPID" ColumnName="EMPID" />
                 <ScalarProperty Name="DEDUCTION_MAST_Id" ColumnName="DEDUCTION_MAST_Id" />
                 <ScalarProperty Name="Emp_DEDUCTION_Temp_Id" ColumnName="Emp_DEDUCTION_Temp_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StructureManagers">
+            <EntityTypeMapping TypeName="saudicor_HRModel.StructureManager">
+              <MappingFragment StoreEntitySet="StructureManager">
+                <ScalarProperty Name="CrUserId" ColumnName="CrUserId" />
+                <ScalarProperty Name="CrDate" ColumnName="CrDate" />
+                <ScalarProperty Name="StructureManagerInUse" ColumnName="StructureManagerInUse" />
+                <ScalarProperty Name="ManagerId" ColumnName="ManagerId" />
+                <ScalarProperty Name="Employe_Id" ColumnName="Employe_Id" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="DIVISIONID" ColumnName="DIVISIONID" />
+                <ScalarProperty Name="COMPID" ColumnName="COMPID" />
+                <ScalarProperty Name="StructureManagerId" ColumnName="StructureManagerId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
