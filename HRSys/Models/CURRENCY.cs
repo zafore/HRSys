@@ -14,14 +14,22 @@ namespace HRSys.Models
     
     public partial class CURRENCY
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public CURRENCY()
+        {
+            this.CovenantMasters = new HashSet<CovenantMaster>();
+        }
+    
         public int CURRENCY_ID { get; set; }
         public string CUR_NAME { get; set; }
-        public int CUR_Value { get; set; }
+        public decimal CUR_Value { get; set; }
         public Nullable<bool> Is_Valid { get; set; }
         public Nullable<int> COMPID { get; set; }
         public Nullable<System.DateTime> Cr_Date { get; set; }
         public Nullable<int> Cr_UserId { get; set; }
     
         public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CovenantMaster> CovenantMasters { get; set; }
     }
 }

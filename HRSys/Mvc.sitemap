@@ -6,6 +6,9 @@
   <mvcSiteMapNode id="dd" title="HR" controller="Home" action="Index">
     <mvcSiteMapNode title="About" controller="Home" action="About"/>
     <mvcSiteMapNode title="My Details" controller="Emp" action="MyDetails"/>
+    <mvcSiteMapNode title="Resignation Report" controller="EMP_RESIGNATION" action="Report"/>
+    <mvcSiteMapNode title="Add Resignation" controller="EMP_RESIGNATION" action="Add"/>
+    <mvcSiteMapNode title="Add Covenant" controller="CovenantMasters" action="Add"/>
   </mvcSiteMapNode>
        <mvcSiteMapNode title="HR" controller="Emp" action="Index" >
   <mvcSiteMapNode title="Add Employee" controller="Emp" action="Index"/>
@@ -21,6 +24,8 @@
       <mvcSiteMapNode title="My Inbox" controller="Requests" action="My_Inbox"/>
 
 
+
+  
     </mvcSiteMapNode>
     </mvcSiteMapNode>
          </mvcSiteMapNode>

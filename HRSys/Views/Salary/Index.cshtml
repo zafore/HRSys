@@ -393,8 +393,8 @@
             var FEMPLOYMENT_DATE = document.getElementById("FEMPLOYMENT_DATE").value;
             var TEMPLOYMENT_DATE = document.getElementById("TEMPLOYMENT_DATE").value;
             var Nationality_Id = document.getElementById("Nationality_Id").value;
-
-            var Data = { Name, MINISTRYCARDNO, Employe_NO, DEPT_ID, JOB_DESCRIPTION_ID, FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id, GENDER_ID, FEMPLOYMENT_DATE, TEMPLOYMENT_DATE, Nationality_Id };
+            var EMPSTATUSID = 1;
+            var Data = { Name, MINISTRYCARDNO, Employe_NO, DEPT_ID, JOB_DESCRIPTION_ID, FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id, GENDER_ID, FEMPLOYMENT_DATE, TEMPLOYMENT_DATE, Nationality_Id,EMPSTATUSID };
             $.getJSON(Url, Data, function (Result) {
                 DataList(Result);
             }

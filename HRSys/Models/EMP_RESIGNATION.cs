@@ -20,7 +20,11 @@ namespace HRSys.Models
         public string Reason { get; set; }
         public string Cr_date { get; set; }
         public Nullable<int> Cr_UserId { get; set; }
+        public Nullable<int> Request_Id { get; set; }
+        public Nullable<int> AttachmentId { get; set; }
     
+        public virtual AttachmentMaster AttachmentMaster { get; set; }
         public virtual EMPLOYEMENT EMPLOYEMENT { get; set; }
+        public virtual Request Request { get; set; }
     }
 }

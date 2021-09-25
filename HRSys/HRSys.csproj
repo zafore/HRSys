@@ -230,6 +230,7 @@
     <Compile Include="Controllers\Application_Requirement_DetailsController.cs" />
     <Compile Include="Controllers\Archives_masterController.cs" />
     <Compile Include="Controllers\BANKsController.cs" />
+    <Compile Include="Controllers\CovenantMastersController.cs" />
     <Compile Include="Controllers\DashboardController.cs" />
     <Compile Include="Controllers\DEDUCTION_MASTController.cs" />
     <Compile Include="Controllers\EmpController.cs" />
@@ -238,6 +239,7 @@
     <Compile Include="Controllers\EMP_BANK_ACCOUNTController.cs" />
     <Compile Include="Controllers\Emp_DEDUCTIONController.cs" />
     <Compile Include="Controllers\Emp_Privilege_MasterController.cs" />
+    <Compile Include="Controllers\EMP_RESIGNATIONController.cs" />
     <Compile Include="Controllers\Family_MembersController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\LEAVE_PROCESSController.cs" />
@@ -285,6 +287,12 @@
     <Compile Include="Models\AspNetUserRole.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\AttachmentDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AttachmentMaster.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\AttachmentsType.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -319,6 +327,12 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\COURSE_NAME.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CovenantMaster.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CovenantType.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\CURRENCY.cs">
@@ -397,6 +411,12 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Family_Members.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FnEmpInfoEmpId_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\FnEmpInfoUserId_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Fn_Emp_Info_Result.cs">
@@ -1340,6 +1360,14 @@
     <Content Include="Views\Shared\DisplayTemplates\MetaRobotsHelperModel.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\MenuHelperModel.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\CanonicalHelperModel.cshtml" />
+    <Content Include="Views\EMP_RESIGNATION\Index.cshtml" />
+    <Content Include="Views\EMP_RESIGNATION\Create.cshtml" />
+    <Content Include="Views\EMP_RESIGNATION\Report.cshtml" />
+    <Content Include="Views\EMP_RESIGNATION\Add.cshtml" />
+    <Content Include="Views\CovenantMasters\Create.cshtml" />
+    <Content Include="Views\CovenantMasters\Index.cshtml" />
+    <Content Include="Views\CovenantMasters\Add.cshtml" />
+    <Content Include="Views\CovenantMasters\List.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

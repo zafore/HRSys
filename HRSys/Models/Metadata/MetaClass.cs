@@ -596,6 +596,49 @@ namespace HRSys.Models
 
 
     }
+    
+         [MetadataType(typeof(CovenantMasterMetaData))]
+    public partial class CovenantMaster
+    {
+
+
+    }
+    public class CovenantMasterMetaData
+    {
+        [Display(Name = "Covenant")]
+        public int CovenantMasterId { get; set; }
+        [Display(Name = "Covenant Type")]
+        public int CovenantTypeId { get; set; }
+        [Display(Name = "Covenant Name")]
+        public string CovenantName { get; set; }
+        [Display(Name = "Receive Date")]
+        public System.DateTime ReceivedDate { get; set; }
+        [Display(Name = "Return Date")]
+        public Nullable<System.DateTime> ReturnDate { get; set; }
+        [Display(Name = "Return")]
+        public Nullable<bool> IsReturn { get; set; }
+        [Display(Name = "Item Value")]
+        public Nullable<decimal> Cashvalue { get; set; }
+        [Display(Name = "Item Count")]
+        public Nullable<int> ItemCount { get; set; }
+        [Display(Name = "Employee")]
+        public Nullable<int> CovenantToEmp { get; set; }
+        [Display(Name = "Date")]
+        public Nullable<System.DateTime> CrDate { get; set; }
+        [Display(Name = "User")]
+        public Nullable<int> CrEmpId { get; set; }
+        [Display(Name = "Note")]
+        public string CovenantNote { get; set; }
+        [Display(Name = "Return Note")]
+        public string ReturnNote { get; set; }
+        [Display(Name = "Item Serial No.")]
+        public string ItemSerialNo { get; set; }
+        [Display(Name = "Currency")]
+        public Nullable<int> CURRENCY_ID { get; set; }
+        [Display(Name = "Request No.")]
+        public Nullable<int> RequestId { get; set; }
+
+    }
     [MetadataType(typeof(ReligionMetaData))]
     public partial class Religion
     {
@@ -1121,8 +1164,36 @@ namespace HRSys.Models
     }
 
 
+    
+    [MetadataType(typeof(EMP_RESIGNATIONMetaData))]
+    public partial class EMP_RESIGNATION
+    {
 
 
+    }
+    public class EMP_RESIGNATIONMetaData
+    {
+        [Display(Name = "RESIGNATIONID")]
+        public int EMP_RESIGNATION_ID { get; set; }
+        [Display(Name = "Employee Name")]
+        public Nullable<int> EMPLOYEMENT_ID { get; set; }
+        [Display(Name = "Resignation Date")]
+        public Nullable<System.DateTime> Resignation_Date { get; set; }
+        [Display(Name = "Reason")]
+        public string Reason { get; set; }
+        [Display(Name = "Date")]
+        public string Cr_date { get; set; }
+        [Display(Name = "User")]
+        public Nullable<int> Cr_UserId { get; set; }
+        [Display(Name = "Request No.")]
+        public Nullable<int> Request_Id { get; set; }
+        [Display(Name = "Attachment")]
+        public Nullable<int> AttachmentId { get; set; }
+
+
+    }
+    //public class MachineMetaData
+    //{
     ///arabic
     ///
     //[MetadataType(typeof(MachineMetaData))]

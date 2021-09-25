@@ -96,7 +96,11 @@ namespace HRSys.Models
         public virtual DbSet<UNIT> UNITS { get; set; }
         public virtual DbSet<USERACCOUNT> USERACCOUNTs { get; set; }
         public virtual DbSet<Archives_master> Archives_master { get; set; }
+        public virtual DbSet<AttachmentDetail> AttachmentDetails { get; set; }
+        public virtual DbSet<AttachmentMaster> AttachmentMasters { get; set; }
         public virtual DbSet<AttachmentsType> AttachmentsTypes { get; set; }
+        public virtual DbSet<CovenantMaster> CovenantMasters { get; set; }
+        public virtual DbSet<CovenantType> CovenantTypes { get; set; }
         public virtual DbSet<DisplayLink> DisplayLinks { get; set; }
         public virtual DbSet<Emp_Privilege_Master> Emp_Privilege_Master { get; set; }
         public virtual DbSet<Emp_Privilege_Temp> Emp_Privilege_Temp { get; set; }
@@ -108,8 +112,8 @@ namespace HRSys.Models
         public virtual DbSet<Request_Level_Assigned> Request_Level_Assigned { get; set; }
         public virtual DbSet<Section> Sections { get; set; }
         public virtual DbSet<Social_status> Social_status { get; set; }
-        public virtual DbSet<Emp_DEDUCTION_Temp> Emp_DEDUCTION_Temp { get; set; }
         public virtual DbSet<StructureManager> StructureManagers { get; set; }
+        public virtual DbSet<Emp_DEDUCTION_Temp> Emp_DEDUCTION_Temp { get; set; }
     
         public virtual int Add_Request_Level(Nullable<int> application_Level_Id, Nullable<int> request_ID, Nullable<int> assigned_To_Emp_Id, Nullable<int> request_Details_Status_Id)
         {
@@ -384,6 +388,26 @@ namespace HRSys.Models
         public virtual IQueryable<Fn_User_Info_Result> Fn_User_Info()
         {
             return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fn_User_Info_Result>("[saudicor_HREntities].[Fn_User_Info]()");
+        }
+    
+        [DbFunction("saudicor_HREntities", "FnEmpInfoEmpId")]
+        public virtual IQueryable<FnEmpInfoEmpId_Result> FnEmpInfoEmpId(Nullable<int> eMPID)
+        {
+            var eMPIDParameter = eMPID.HasValue ?
+                new ObjectParameter("EMPID", eMPID) :
+                new ObjectParameter("EMPID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<FnEmpInfoEmpId_Result>("[saudicor_HREntities].[FnEmpInfoEmpId](@EMPID)", eMPIDParameter);
+        }
+    
+        [DbFunction("saudicor_HREntities", "FnEmpInfoUserId")]
+        public virtual IQueryable<FnEmpInfoUserId_Result> FnEmpInfoUserId(string userId)
+        {
+            var userIdParameter = userId != null ?
+                new ObjectParameter("UserId", userId) :
+                new ObjectParameter("UserId", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<FnEmpInfoUserId_Result>("[saudicor_HREntities].[FnEmpInfoUserId](@UserId)", userIdParameter);
         }
     
         public virtual ObjectResult<Pr_Add_Emp_DEDUCTION_Result> Pr_Add_Emp_DEDUCTION(Nullable<int> eMPID, Nullable<int> dEDUCTION_MAST_Id, string cR_USERID, Nullable<decimal> dED_AMOUNT)
@@ -791,7 +815,7 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Level_Assign_Result>("Pr_Level_Assign", application_Level_IdParameter);
         }
     
-        public virtual ObjectResult<Pr_Search_Emp_Result> Pr_Search_Emp(string name, string mINISTRYCARDNO, string eMPLOYEE_NO, Nullable<int> dEPT_ID, Nullable<int> jOB_DESCRIPTION_ID, Nullable<int> nationality_Id, Nullable<System.DateTime> fMINISTRYCARDNO_Expire, Nullable<System.DateTime> tMINISTRYCARDNO_Expire, Nullable<int> mINISTRYCARDTYPE_Id, string userId, Nullable<System.DateTime> fEMPLOYMENT_DATE, Nullable<System.DateTime> tEMPLOYMENT_DATE, Nullable<int> eMPID, Nullable<int> gENDER_ID, Nullable<int> cOMPID, Nullable<int> dIVISIONID, Nullable<int> eMPSTATUSID)
+        public virtual ObjectResult<Pr_Search_Emp_Result> Pr_Search_Emp(string name, string mINISTRYCARDNO, string eMPLOYEE_NO, Nullable<int> dEPT_ID, Nullable<int> jOB_DESCRIPTION_ID, Nullable<int> nationality_Id, Nullable<System.DateTime> fMINISTRYCARDNO_Expire, Nullable<System.DateTime> tMINISTRYCARDNO_Expire, Nullable<int> mINISTRYCARDTYPE_Id, string userId, Nullable<System.DateTime> fEMPLOYMENT_DATE, Nullable<System.DateTime> tEMPLOYMENT_DATE, Nullable<int> eMPID, Nullable<int> gENDER_ID, Nullable<int> cOMPID, Nullable<int> dIVISIONID, string eMPSTATUSID)
         {
             var nameParameter = name != null ?
                 new ObjectParameter("Name", name) :
@@ -857,9 +881,9 @@ namespace HRSys.Models
                 new ObjectParameter("DIVISIONID", dIVISIONID) :
                 new ObjectParameter("DIVISIONID", typeof(int));
     
-            var eMPSTATUSIDParameter = eMPSTATUSID.HasValue ?
+            var eMPSTATUSIDParameter = eMPSTATUSID != null ?
                 new ObjectParameter("EMPSTATUSID", eMPSTATUSID) :
-                new ObjectParameter("EMPSTATUSID", typeof(int));
+                new ObjectParameter("EMPSTATUSID", typeof(string));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Search_Emp_Result>("Pr_Search_Emp", nameParameter, mINISTRYCARDNOParameter, eMPLOYEE_NOParameter, dEPT_IDParameter, jOB_DESCRIPTION_IDParameter, nationality_IdParameter, fMINISTRYCARDNO_ExpireParameter, tMINISTRYCARDNO_ExpireParameter, mINISTRYCARDTYPE_IdParameter, userIdParameter, fEMPLOYMENT_DATEParameter, tEMPLOYMENT_DATEParameter, eMPIDParameter, gENDER_IDParameter, cOMPIDParameter, dIVISIONIDParameter, eMPSTATUSIDParameter);
         }
@@ -880,6 +904,35 @@ namespace HRSys.Models
                 new ObjectParameter("Employe_Id", typeof(int));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_User_Roles_Result>("Pr_User_Roles", employe_IdParameter);
+        }
+    
+        public virtual int PrAddEMPRESIGNATION(Nullable<int> eMPLOYEMENTID, Nullable<System.DateTime> resignation_Date, string reason, Nullable<int> crEmpId, Nullable<int> request_Id, Nullable<int> attachmentId)
+        {
+            var eMPLOYEMENTIDParameter = eMPLOYEMENTID.HasValue ?
+                new ObjectParameter("EMPLOYEMENTID", eMPLOYEMENTID) :
+                new ObjectParameter("EMPLOYEMENTID", typeof(int));
+    
+            var resignation_DateParameter = resignation_Date.HasValue ?
+                new ObjectParameter("Resignation_Date", resignation_Date) :
+                new ObjectParameter("Resignation_Date", typeof(System.DateTime));
+    
+            var reasonParameter = reason != null ?
+                new ObjectParameter("Reason", reason) :
+                new ObjectParameter("Reason", typeof(string));
+    
+            var crEmpIdParameter = crEmpId.HasValue ?
+                new ObjectParameter("CrEmpId", crEmpId) :
+                new ObjectParameter("CrEmpId", typeof(int));
+    
+            var request_IdParameter = request_Id.HasValue ?
+                new ObjectParameter("Request_Id", request_Id) :
+                new ObjectParameter("Request_Id", typeof(int));
+    
+            var attachmentIdParameter = attachmentId.HasValue ?
+                new ObjectParameter("AttachmentId", attachmentId) :
+                new ObjectParameter("AttachmentId", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("PrAddEMPRESIGNATION", eMPLOYEMENTIDParameter, resignation_DateParameter, reasonParameter, crEmpIdParameter, request_IdParameter, attachmentIdParameter);
         }
     }
 }

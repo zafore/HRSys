@@ -17,6 +17,8 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Request()
         {
+            this.EMP_RESIGNATION = new HashSet<EMP_RESIGNATION>();
+            this.CovenantMasters = new HashSet<CovenantMaster>();
             this.Request_Details = new HashSet<Request_Details>();
             this.Request_Level = new HashSet<Request_Level>();
         }
@@ -32,7 +34,11 @@ namespace HRSys.Models
         public Nullable<System.DateTime> Complate_Date { get; set; }
     
         public virtual Application Application { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<EMP_RESIGNATION> EMP_RESIGNATION { get; set; }
         public virtual Employe Employe { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CovenantMaster> CovenantMasters { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Request_Details> Request_Details { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
