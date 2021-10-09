@@ -25,7 +25,7 @@ namespace HRSys.Models
         public Nullable<System.DateTime> Up_Date { get; set; }
         public Nullable<int> AttachTypeId { get; set; }
     
-        public virtual Employe Employe { get; set; }
         public virtual AttachmentsType AttachmentsType { get; set; }
+        public virtual Employe Employe { get; set; }
     }
 }

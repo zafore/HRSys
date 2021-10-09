@@ -22,7 +22,7 @@ namespace HRSys.Models
         public Nullable<System.DateTime> CrDate { get; set; }
         public Nullable<int> Cr_EmpId { get; set; }
     
-        public virtual Employe Employe { get; set; }
         public virtual AttachmentMaster AttachmentMaster { get; set; }
+        public virtual Employe Employe { get; set; }
     }
 }

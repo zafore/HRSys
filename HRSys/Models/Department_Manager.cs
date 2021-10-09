@@ -23,5 +23,6 @@ namespace HRSys.Models
         public System.DateTime Cr_Date { get; set; }
         public Nullable<int> Up_Emp_Id { get; set; }
         public Nullable<System.DateTime> Up_Date { get; set; }
+        public Nullable<System.DateTime> EffictiveDate { get; set; }
     }
 }

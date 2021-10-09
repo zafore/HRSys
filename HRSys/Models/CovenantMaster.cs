@@ -31,10 +31,10 @@ namespace HRSys.Models
         public Nullable<int> CURRENCY_ID { get; set; }
         public Nullable<int> RequestId { get; set; }
     
+        public virtual CovenantType CovenantType { get; set; }
         public virtual CURRENCY CURRENCY { get; set; }
         public virtual Employe Employe { get; set; }
         public virtual Employe Employe1 { get; set; }
         public virtual Request Request { get; set; }
-        public virtual CovenantType CovenantType { get; set; }
     }
 }

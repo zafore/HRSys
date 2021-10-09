@@ -19,14 +19,14 @@ namespace HRSys.Models
         {
             this.Application_Level_Assigned = new HashSet<Application_Level_Assigned>();
             this.AspNetUsers = new HashSet<AspNetUser>();
+            this.AttachmentDetails = new HashSet<AttachmentDetail>();
+            this.AttachmentMasters = new HashSet<AttachmentMaster>();
             this.BANK_ACCOUNT = new HashSet<BANK_ACCOUNT>();
+            this.CovenantMasters = new HashSet<CovenantMaster>();
+            this.CovenantMasters1 = new HashSet<CovenantMaster>();
             this.EMP_BANK_ACCOUNT = new HashSet<EMP_BANK_ACCOUNT>();
             this.EMP_CERTIFICATE = new HashSet<EMP_CERTIFICATE>();
             this.Emp_DEDUCTION = new HashSet<Emp_DEDUCTION>();
-            this.AttachmentDetails = new HashSet<AttachmentDetail>();
-            this.AttachmentMasters = new HashSet<AttachmentMaster>();
-            this.CovenantMasters = new HashSet<CovenantMaster>();
-            this.CovenantMasters1 = new HashSet<CovenantMaster>();
             this.Emp_Privilege_Master = new HashSet<Emp_Privilege_Master>();
             this.Employe_Info_Attach = new HashSet<Employe_Info_Attach>();
             this.EMPLOYEMENTs = new HashSet<EMPLOYEMENT>();
@@ -85,21 +85,21 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AspNetUser> AspNetUsers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<AttachmentDetail> AttachmentDetails { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<AttachmentMaster> AttachmentMasters { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<BANK_ACCOUNT> BANK_ACCOUNT { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CovenantMaster> CovenantMasters { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CovenantMaster> CovenantMasters1 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMP_BANK_ACCOUNT> EMP_BANK_ACCOUNT { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMP_CERTIFICATE> EMP_CERTIFICATE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Emp_DEDUCTION> Emp_DEDUCTION { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<AttachmentDetail> AttachmentDetails { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<AttachmentMaster> AttachmentMasters { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<CovenantMaster> CovenantMasters { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<CovenantMaster> CovenantMasters1 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Emp_Privilege_Master> Emp_Privilege_Master { get; set; }
         public virtual GENDER GENDER { get; set; }

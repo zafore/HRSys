@@ -17,8 +17,8 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public AttachmentMaster()
         {
-            this.EMP_RESIGNATION = new HashSet<EMP_RESIGNATION>();
             this.AttachmentDetails = new HashSet<AttachmentDetail>();
+            this.EMP_RESIGNATION = new HashSet<EMP_RESIGNATION>();
         }
     
         public int AttachmentId { get; set; }
@@ -27,9 +27,9 @@ namespace HRSys.Models
         public string Note { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<EMP_RESIGNATION> EMP_RESIGNATION { get; set; }
+        public virtual ICollection<AttachmentDetail> AttachmentDetails { get; set; }
         public virtual Employe Employe { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<AttachmentDetail> AttachmentDetails { get; set; }
+        public virtual ICollection<EMP_RESIGNATION> EMP_RESIGNATION { get; set; }
     }
 }
