@@ -175,10 +175,15 @@
             <ul class="nav nav-tabs nav-bold nav-tabs-line  ">
 
 
-           
+                <li class="nav-item">
+                    <a class="nav-link active " data-toggle="tab" href="#EmpPrint">
+                        <span class="nav-icon"><i class="icon-xl la la-user"></i></span>
+                        <span class="nav-text h5">Emp Info</span>
+                    </a>
+                </li>
             
                 <li class="nav-item">
-                    <a class="nav-link active " data-toggle="tab" href="#Privileges">
+                    <a class="nav-link  " data-toggle="tab" href="#Privileges">
                         <span class="nav-icon"><i class="icon-xl la la-money"></i></span>
                         <span class="nav-text h5">Privileges</span>
                     </a>
@@ -215,6 +220,13 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" href="#Payslips">
+                        <span class="nav-icon"><i class="icon-xl la la-clipboard-list"></i></span>
+                        <span class="nav-text h5">Payslips</span>
+                    </a>
+                </li>
+                
+                <li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#Documents">
                         <span class="nav-icon"><i class="icon-xl la la-folder-open"></i></span>
                         <span class="nav-text h5">Documents</span>
@@ -228,10 +240,16 @@
     <div class="card-body">
         <div class="tab-content">
       
+            
+            <div class="tab-pane fade  show active" id="EmpPrint" role="tabpanel" aria-labelledby="EmpPrint">
 
 
+            
+                    <div id="DivEmpPrint"></div>
+            
+            </div>
 
-            <div class="tab-pane fade  show active" id="Privileges" role="tabpanel" aria-labelledby="Privileges">
+            <div class="tab-pane fade  " id="Privileges" role="tabpanel" aria-labelledby="Privileges">
                 
               
                 <div class="card-body">
@@ -273,6 +291,10 @@
             <div class="tab-pane fade" id="Covenant" role="tabpanel" aria-labelledby="Covenant">
                 <div id="DivCovenant"></div>
             </div>
+            <div class="tab-pane fade" id="Payslips" role="tabpanel" aria-labelledby="Payslips">
+                <div id="DivPayslips"></div>
+            </div>
+            
             <div class="tab-pane fade" id="Documents" role="tabpanel" aria-labelledby="Documents">
             <div id="DivAttach"></div>
             </div>
@@ -289,7 +311,8 @@
             {
 
         
-             
+                GetEmpPrint();
+                GetPayslip();
                 GetPrivileges();
                 GetDeduction();
                 Get_LEAVE_worthy();
@@ -300,7 +323,7 @@
                 LoadFamily();
                 GetCovenant();
                 GetEmpAttach();
-
+   
             }
             catch(e)
             {
@@ -418,6 +441,28 @@
         Result.done(function (data) {
             $("#DivCovenant").empty();
             $("#DivCovenant").append(data);
+
+        });
+
+    }
+    function GetEmpPrint() {
+        var EmpId = document.getElementById("EMPID").value;
+        var url = '@Url.Action("EmpPrint")';
+        var Result = $.get(url, { EmpId: EmpId });
+        Result.done(function (data) {
+            $("#DivEmpPrint").empty();
+            $("#DivEmpPrint").append(data);
+
+        });
+
+    }
+    function GetPayslip() {
+        var EmpId = document.getElementById("EMPID").value;
+        var url = '@Url.Action("Payslips")';
+        var Result = $.get(url, { EmpId: EmpId });
+        Result.done(function (data) {
+            $("#DivPayslips").empty();
+            $("#DivPayslips").append(data);
 
         });
 

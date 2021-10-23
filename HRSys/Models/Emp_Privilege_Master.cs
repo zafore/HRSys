@@ -14,15 +14,23 @@ namespace HRSys.Models
     
     public partial class Emp_Privilege_Master
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Emp_Privilege_Master()
+        {
+            this.CONFIRMED_SALARIES = new HashSet<CONFIRMED_SALARIES>();
+        }
+    
         public int Emp_Privilege_Id { get; set; }
         public int PRIVILEGE_ID { get; set; }
         public int EMPID { get; set; }
         public decimal Privilege_AMOUNT { get; set; }
-        public System.DateTime Cr_Date { get; set; }
+        public Nullable<System.DateTime> Cr_Date { get; set; }
         public bool Emp_Privilege_InUse { get; set; }
         public string Cr_UserId { get; set; }
     
         public virtual AspNetUser AspNetUser { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CONFIRMED_SALARIES> CONFIRMED_SALARIES { get; set; }
         public virtual Emp_Privilege_Master Emp_Privilege_Master1 { get; set; }
         public virtual Emp_Privilege_Master Emp_Privilege_Master2 { get; set; }
         public virtual Employe Employe { get; set; }

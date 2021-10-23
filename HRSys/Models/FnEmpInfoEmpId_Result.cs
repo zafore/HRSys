@@ -19,7 +19,7 @@ namespace HRSys.Models
         public string LASTNAME { get; set; }
         public string TELEPHONE { get; set; }
         public string EMAILADDRESS { get; set; }
-        public Nullable<System.DateTime> BIRTHDATE { get; set; }
+        public string BIRTHDATE { get; set; }
         public Nullable<System.DateTime> CRDATE { get; set; }
         public string UserId { get; set; }
         public Nullable<int> BLOODTYPEID { get; set; }
@@ -28,7 +28,7 @@ namespace HRSys.Models
         public Nullable<int> MINISTRYCARDTYPE_Id { get; set; }
         public string EMPLOYEE_NO { get; set; }
         public Nullable<int> CompId { get; set; }
-        public Nullable<System.DateTime> MINISTRYCARDNO_Expire { get; set; }
+        public string MINISTRYCARDNO_Expire { get; set; }
         public string MINISTRYCARDNO_From { get; set; }
         public Nullable<int> Nationality_Id { get; set; }
         public string Relative_Person_One_Name { get; set; }
@@ -41,7 +41,7 @@ namespace HRSys.Models
         public Nullable<bool> IS_USED { get; set; }
         public Nullable<int> EMPLOYMENT_STATUS_ID { get; set; }
         public Nullable<int> JOB_DESCRIPTION_ID { get; set; }
-        public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
+        public string EMPLOYMENT_DATE { get; set; }
         public Nullable<int> Department_Id { get; set; }
         public Nullable<int> DIVISIONID { get; set; }
         public string DEPT_NAME { get; set; }
@@ -56,5 +56,31 @@ namespace HRSys.Models
         public Nullable<bool> HEAD_OF_OFFICE { get; set; }
         public Nullable<int> age { get; set; }
         public string Mobile { get; set; }
+        public string GOSINo { get; set; }
+        public string Identity_Profession { get; set; }
+        public Nullable<decimal> Credit { get; set; }
+        public Nullable<decimal> debit { get; set; }
+        public Nullable<decimal> Total { get; set; }
+        public Nullable<int> BANK_ID { get; set; }
+        public string Emp_IBAN { get; set; }
+        public string EMP_ACCOUNT_NO { get; set; }
+        public string BANK_NAME { get; set; }
+        public string BankShortName { get; set; }
+        public string Class_Description { get; set; }
+        public string Class_ID { get; set; }
+        public string Contract_No { get; set; }
+        public string InsuranceDetailId { get; set; }
+        public string InsuranceId { get; set; }
+        public string InsuranceNo { get; set; }
+        public string Member_Effective_Date { get; set; }
+        public string POLICY_NO { get; set; }
+        public Nullable<int> membersCount { get; set; }
+        public string Passport_No { get; set; }
+        public string Passport_End_Date { get; set; }
+        public Nullable<int> CountDays { get; set; }
+        public Nullable<int> Countmonth { get; set; }
+        public string LastReturn { get; set; }
+        public Nullable<int> Remaining_Days { get; set; }
+        public Nullable<int> worthydays { get; set; }
     }
 }

@@ -14,6 +14,13 @@ namespace HRSys.Models
     
     public partial class Emp_DEDUCTION
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Emp_DEDUCTION()
+        {
+            this.CONFIRMED_SALARIES = new HashSet<CONFIRMED_SALARIES>();
+            this.Installments = new HashSet<Installment>();
+        }
+    
         public int DEDUCTION_AMOUNT_ID { get; set; }
         public int EMPID { get; set; }
         public int DEDUCTION_MAST_Id { get; set; }
@@ -23,7 +30,11 @@ namespace HRSys.Models
         public decimal DED_AMOUNT { get; set; }
     
         public virtual AspNetUser AspNetUser { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CONFIRMED_SALARIES> CONFIRMED_SALARIES { get; set; }
         public virtual DEDUCTION_MAST DEDUCTION_MAST { get; set; }
         public virtual Employe Employe { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Installment> Installments { get; set; }
     }
 }

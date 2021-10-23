@@ -24,6 +24,7 @@ namespace HRSys.Models
     
         public int BANK_ID { get; set; }
         public string BANK_NAME { get; set; }
+        public string BankShortName { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<BANK_ACCOUNT> BANK_ACCOUNT { get; set; }

@@ -14,12 +14,6 @@ namespace HRSys.Models
     
     public partial class EMP_LOANS
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public EMP_LOANS()
-        {
-            this.CONFIRMED_SALARIES = new HashSet<CONFIRMED_SALARIES>();
-        }
-    
         public int LOANS_ID { get; set; }
         public int EMPLOYEMENT_ID { get; set; }
         public decimal LOANS_AMOUNT { get; set; }
@@ -34,8 +28,6 @@ namespace HRSys.Models
         public Nullable<System.DateTime> CR_DATE { get; set; }
         public Nullable<int> LOANS_TYPE_ID { get; set; }
     
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<CONFIRMED_SALARIES> CONFIRMED_SALARIES { get; set; }
         public virtual EMPLOYEMENT EMPLOYEMENT { get; set; }
         public virtual EMPLOYEMENT EMPLOYEMENT1 { get; set; }
         public virtual LOANS_TYPE LOANS_TYPE { get; set; }

@@ -14,18 +14,9 @@ namespace HRSys.Models
     
     public partial class SALARY_PROCESS_TYPE
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public SALARY_PROCESS_TYPE()
-        {
-            this.SALARY_PROCESS = new HashSet<SALARY_PROCESS>();
-        }
-    
         public int SALARY_PROCESS_TYPE_ID { get; set; }
         public string SALARY_PROCESS_NAME { get; set; }
         public Nullable<bool> CREDIT_OR_DEBIT { get; set; }
         public Nullable<int> TAX { get; set; }
-    
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<SALARY_PROCESS> SALARY_PROCESS { get; set; }
     }
 }

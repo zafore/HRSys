@@ -27,7 +27,7 @@ namespace HRSys.Controllers
             ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name");
             ViewBag.CompId = new SelectList(db.COMPANYPROFILEs, "COMPID", "COMPNAME");
             ViewBag.DIVISIONID = new SelectList(db.DIVISIONs, "DIVISIONID", "DIVISION_NAME");
-           var sALARY_PROCESS = db.SALARY_PROCESS.Include(s => s.SALARY_PROCESS_TYPE);
+           //var sALARY_PROCESS = db.SALARY_PROCESS.Include(s => s.SALARY_PROCESS_TYPE);
             return View();
         }
         public JsonResult SearchJson(string Name, string MINISTRYCARDNO, string Employe_NO, int? DEPT_ID, int? JOB_DESCRIPTION_ID, int? Nationality_Id, DateTime? FMINISTRYCARDNO_Expire, DateTime? TMINISTRYCARDNO_Expire, int? MINISTRYCARDTYPE_Id, string UserId, DateTime? FEMPLOYMENT_DATE, DateTime? TEMPLOYMENT_DATE, int? EMPID, int? GENDER_ID, int? COMPID, int? DIVISIONID, int? EMPSTATUSID)
@@ -78,7 +78,7 @@ namespace HRSys.Controllers
                 return RedirectToAction("Index");
             }
 
-            ViewBag.SALARY_PROCESS_TYPE_ID = new SelectList(db.SALARY_PROCESS_TYPE, "SALARY_PROCESS_TYPE_ID", "SALARY_PROCESS_NAME", sALARY_PROCESS.SALARY_PROCESS_TYPE_ID);
+            //ViewBag.SALARY_PROCESS_TYPE_ID = new SelectList(db.SALARY_PROCESS_TYPE, "SALARY_PROCESS_TYPE_ID", "SALARY_PROCESS_NAME", sALARY_PROCESS.SALARY_PROCESS_TYPE_ID);
             return View(sALARY_PROCESS);
         }
 
@@ -94,7 +94,7 @@ namespace HRSys.Controllers
             {
                 return HttpNotFound();
             }
-            ViewBag.SALARY_PROCESS_TYPE_ID = new SelectList(db.SALARY_PROCESS_TYPE, "SALARY_PROCESS_TYPE_ID", "SALARY_PROCESS_NAME", sALARY_PROCESS.SALARY_PROCESS_TYPE_ID);
+            //ViewBag.SALARY_PROCESS_TYPE_ID = new SelectList(db.SALARY_PROCESS_TYPE, "SALARY_PROCESS_TYPE_ID", "SALARY_PROCESS_NAME", sALARY_PROCESS.SALARY_PROCESS_TYPE_ID);
             return View(sALARY_PROCESS);
         }
 
@@ -111,7 +111,7 @@ namespace HRSys.Controllers
                 db.SaveChanges();
                 return RedirectToAction("Index");
             }
-            ViewBag.SALARY_PROCESS_TYPE_ID = new SelectList(db.SALARY_PROCESS_TYPE, "SALARY_PROCESS_TYPE_ID", "SALARY_PROCESS_NAME", sALARY_PROCESS.SALARY_PROCESS_TYPE_ID);
+            //ViewBag.SALARY_PROCESS_TYPE_ID = new SelectList(db.SALARY_PROCESS_TYPE, "SALARY_PROCESS_TYPE_ID", "SALARY_PROCESS_NAME", sALARY_PROCESS.SALARY_PROCESS_TYPE_ID);
             return View(sALARY_PROCESS);
         }
 

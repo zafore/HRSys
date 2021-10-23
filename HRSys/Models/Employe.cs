@@ -22,6 +22,7 @@ namespace HRSys.Models
             this.AttachmentDetails = new HashSet<AttachmentDetail>();
             this.AttachmentMasters = new HashSet<AttachmentMaster>();
             this.BANK_ACCOUNT = new HashSet<BANK_ACCOUNT>();
+            this.CONFIRMED_SALARIES = new HashSet<CONFIRMED_SALARIES>();
             this.CovenantMasters = new HashSet<CovenantMaster>();
             this.CovenantMasters1 = new HashSet<CovenantMaster>();
             this.EMP_BANK_ACCOUNT = new HashSet<EMP_BANK_ACCOUNT>();
@@ -31,6 +32,7 @@ namespace HRSys.Models
             this.Employe_Info_Attach = new HashSet<Employe_Info_Attach>();
             this.EMPLOYEMENTs = new HashSet<EMPLOYEMENT>();
             this.EMPLOYMENT_HISTORY = new HashSet<EMPLOYMENT_HISTORY>();
+            this.InsuranceDetails = new HashSet<InsuranceDetail>();
             this.LEAVE_PROCESS = new HashSet<LEAVE_PROCESS>();
             this.Request_Level_Assigned = new HashSet<Request_Level_Assigned>();
             this.Requests = new HashSet<Request>();
@@ -79,6 +81,7 @@ namespace HRSys.Models
         public Nullable<System.DateTime> Identity_Card_End_Date { get; set; }
         public Nullable<int> Religion_Id { get; set; }
         public string Mobile { get; set; }
+        public string GOSINo { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application_Level_Assigned> Application_Level_Assigned { get; set; }
@@ -90,6 +93,8 @@ namespace HRSys.Models
         public virtual ICollection<AttachmentMaster> AttachmentMasters { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<BANK_ACCOUNT> BANK_ACCOUNT { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CONFIRMED_SALARIES> CONFIRMED_SALARIES { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CovenantMaster> CovenantMasters { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -113,6 +118,8 @@ namespace HRSys.Models
         public virtual ICollection<EMPLOYEMENT> EMPLOYEMENTs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMPLOYMENT_HISTORY> EMPLOYMENT_HISTORY { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<InsuranceDetail> InsuranceDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<LEAVE_PROCESS> LEAVE_PROCESS { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

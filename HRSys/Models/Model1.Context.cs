@@ -81,6 +81,9 @@ namespace HRSys.Models
         public virtual DbSet<Family_Members> Family_Members { get; set; }
         public virtual DbSet<GENDER> GENDERs { get; set; }
         public virtual DbSet<GRADE_LEVEL> GRADE_LEVEL { get; set; }
+        public virtual DbSet<Installment> Installments { get; set; }
+        public virtual DbSet<Insurance> Insurances { get; set; }
+        public virtual DbSet<InsuranceDetail> InsuranceDetails { get; set; }
         public virtual DbSet<JOB_DESCRIPTION> JOB_DESCRIPTION { get; set; }
         public virtual DbSet<JOB_TITLE> JOB_TITLE { get; set; }
         public virtual DbSet<JobTitle> JobTitles { get; set; }
@@ -168,16 +171,6 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fn_User_Info_Result>("[saudicor_HREntities].[Fn_User_Info]()");
         }
     
-        [DbFunction("saudicor_HREntities", "FnEmpInfoEmpId")]
-        public virtual IQueryable<FnEmpInfoEmpId_Result> FnEmpInfoEmpId(Nullable<int> eMPID)
-        {
-            var eMPIDParameter = eMPID.HasValue ?
-                new ObjectParameter("EMPID", eMPID) :
-                new ObjectParameter("EMPID", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<FnEmpInfoEmpId_Result>("[saudicor_HREntities].[FnEmpInfoEmpId](@EMPID)", eMPIDParameter);
-        }
-    
         [DbFunction("saudicor_HREntities", "FnEmpInfoUserId")]
         public virtual IQueryable<FnEmpInfoUserId_Result> FnEmpInfoUserId(string userId)
         {
@@ -186,6 +179,16 @@ namespace HRSys.Models
                 new ObjectParameter("UserId", typeof(string));
     
             return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<FnEmpInfoUserId_Result>("[saudicor_HREntities].[FnEmpInfoUserId](@UserId)", userIdParameter);
+        }
+    
+        [DbFunction("saudicor_HREntities", "FnEmpMasterSalary")]
+        public virtual IQueryable<FnEmpMasterSalary_Result> FnEmpMasterSalary(Nullable<int> empID)
+        {
+            var empIDParameter = empID.HasValue ?
+                new ObjectParameter("EmpID", empID) :
+                new ObjectParameter("EmpID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<FnEmpMasterSalary_Result>("[saudicor_HREntities].[FnEmpMasterSalary](@EmpID)", empIDParameter);
         }
     
         [DbFunction("saudicor_HREntities", "Fu_Application_Requirement")]
@@ -256,27 +259,6 @@ namespace HRSys.Models
                 new ObjectParameter("Current_Index", typeof(int));
     
             return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<Fu_Next_Level_Result>("[saudicor_HREntities].[Fu_Next_Level](@Application_Id, @Current_Index)", application_IdParameter, current_IndexParameter);
-        }
-    
-        public virtual ObjectResult<Pr_Add_Emp_DEDUCTION_Result> Pr_Add_Emp_DEDUCTION(Nullable<int> eMPID, Nullable<int> dEDUCTION_MAST_Id, string cR_USERID, Nullable<decimal> dED_AMOUNT)
-        {
-            var eMPIDParameter = eMPID.HasValue ?
-                new ObjectParameter("EMPID", eMPID) :
-                new ObjectParameter("EMPID", typeof(int));
-    
-            var dEDUCTION_MAST_IdParameter = dEDUCTION_MAST_Id.HasValue ?
-                new ObjectParameter("DEDUCTION_MAST_Id", dEDUCTION_MAST_Id) :
-                new ObjectParameter("DEDUCTION_MAST_Id", typeof(int));
-    
-            var cR_USERIDParameter = cR_USERID != null ?
-                new ObjectParameter("CR_USERID", cR_USERID) :
-                new ObjectParameter("CR_USERID", typeof(string));
-    
-            var dED_AMOUNTParameter = dED_AMOUNT.HasValue ?
-                new ObjectParameter("DED_AMOUNT", dED_AMOUNT) :
-                new ObjectParameter("DED_AMOUNT", typeof(decimal));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Add_Emp_DEDUCTION_Result>("Pr_Add_Emp_DEDUCTION", eMPIDParameter, dEDUCTION_MAST_IdParameter, cR_USERIDParameter, dED_AMOUNTParameter);
         }
     
         public virtual ObjectResult<Pr_Add_EMPLOYEMENT_Result> Pr_Add_EMPLOYEMENT(Nullable<int> jOB_DESCRIPTION_ID, Nullable<int> dEPT_ID, Nullable<System.DateTime> eMPLOYMENT_DATE, Nullable<int> eMPID, string userId)
@@ -933,6 +915,37 @@ namespace HRSys.Models
         public virtual int sp_upgraddiagrams()
         {
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_upgraddiagrams");
+        }
+    
+        public virtual ObjectResult<Pr_Add_Emp_DEDUCTION_Result> Pr_Add_Emp_DEDUCTION(Nullable<int> eMPID, Nullable<int> dEDUCTION_MAST_Id, string cR_USERID, Nullable<decimal> dED_AMOUNT)
+        {
+            var eMPIDParameter = eMPID.HasValue ?
+                new ObjectParameter("EMPID", eMPID) :
+                new ObjectParameter("EMPID", typeof(int));
+    
+            var dEDUCTION_MAST_IdParameter = dEDUCTION_MAST_Id.HasValue ?
+                new ObjectParameter("DEDUCTION_MAST_Id", dEDUCTION_MAST_Id) :
+                new ObjectParameter("DEDUCTION_MAST_Id", typeof(int));
+    
+            var cR_USERIDParameter = cR_USERID != null ?
+                new ObjectParameter("CR_USERID", cR_USERID) :
+                new ObjectParameter("CR_USERID", typeof(string));
+    
+            var dED_AMOUNTParameter = dED_AMOUNT.HasValue ?
+                new ObjectParameter("DED_AMOUNT", dED_AMOUNT) :
+                new ObjectParameter("DED_AMOUNT", typeof(decimal));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Add_Emp_DEDUCTION_Result>("Pr_Add_Emp_DEDUCTION", eMPIDParameter, dEDUCTION_MAST_IdParameter, cR_USERIDParameter, dED_AMOUNTParameter);
+        }
+    
+        [DbFunction("saudicor_HREntities", "FnEmpInfoEmpId")]
+        public virtual IQueryable<FnEmpInfoEmpId_Result> FnEmpInfoEmpId(Nullable<int> eMPID)
+        {
+            var eMPIDParameter = eMPID.HasValue ?
+                new ObjectParameter("EMPID", eMPID) :
+                new ObjectParameter("EMPID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<FnEmpInfoEmpId_Result>("[saudicor_HREntities].[FnEmpInfoEmpId](@EMPID)", eMPIDParameter);
         }
     }
 }

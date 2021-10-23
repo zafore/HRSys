@@ -20,7 +20,6 @@ namespace HRSys.Models
             this.BANK_ACCOUNT = new HashSet<BANK_ACCOUNT>();
             this.BANK_ACCOUNT_TYPES = new HashSet<BANK_ACCOUNT_TYPES>();
             this.CERTIFICATE_TYPE = new HashSet<CERTIFICATE_TYPE>();
-            this.CONFIRMED_SALARIES = new HashSet<CONFIRMED_SALARIES>();
             this.COURSE_DETAILS = new HashSet<COURSE_DETAILS>();
             this.CURRENCies = new HashSet<CURRENCY>();
             this.DIVISIONs = new HashSet<DIVISION>();
@@ -51,8 +50,6 @@ namespace HRSys.Models
         public virtual ICollection<BANK_ACCOUNT_TYPES> BANK_ACCOUNT_TYPES { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CERTIFICATE_TYPE> CERTIFICATE_TYPE { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<CONFIRMED_SALARIES> CONFIRMED_SALARIES { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<COURSE_DETAILS> COURSE_DETAILS { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

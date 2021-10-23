@@ -90,6 +90,11 @@ namespace HRSys.Controllers
             ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name", model.Social_status_Id);
             return View(model);
         }
+        public PartialViewResult Payslips(int EMPID)
+        {
+            var model = db.Pr_Get_current__Salary_Details(System.DateTime.Now.Month, System.DateTime.Now.Year, null, null, null, null, null, null, null, null, null, null, null, null, EMPID, null, null, null, null).ToList();
+            return PartialView (model);
+        }
         [HttpPost]
         public ActionResult Contact(Employe emp)
         {
@@ -100,6 +105,11 @@ namespace HRSys.Controllers
             db.SaveChanges();
             ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name", model.Social_status_Id);
             return View(model);
+        }
+        public ActionResult EmpPrint(int EmpId)
+        {
+            ViewBag.EmpInfo = db.FnEmpInfoEmpId(EmpId).First();
+            return View();
         }
 
         public JsonResult AddJobDescription()

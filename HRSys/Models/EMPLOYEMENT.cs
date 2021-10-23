@@ -17,7 +17,6 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public EMPLOYEMENT()
         {
-            this.CONFIRMED_SALARIES = new HashSet<CONFIRMED_SALARIES>();
             this.EMP_COURSE = new HashSet<EMP_COURSE>();
             this.EMP_LOANS = new HashSet<EMP_LOANS>();
             this.EMP_LOANS1 = new HashSet<EMP_LOANS>();
@@ -39,8 +38,6 @@ namespace HRSys.Models
         public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
         public Nullable<int> DEPT_ID { get; set; }
     
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<CONFIRMED_SALARIES> CONFIRMED_SALARIES { get; set; }
         public virtual Department Department { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMP_COURSE> EMP_COURSE { get; set; }

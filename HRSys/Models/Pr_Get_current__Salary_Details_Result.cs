@@ -62,5 +62,7 @@ namespace HRSys.Models
         public Nullable<int> Action_Temp_Id { get; set; }
         public Nullable<int> DEDUCTION_MAST_Id { get; set; }
         public string Note { get; set; }
+        public Nullable<int> Emp_Privilege_Temp_Id { get; set; }
+        public Nullable<int> Emp_DEDUCTION_Temp_Id { get; set; }
     }
 }

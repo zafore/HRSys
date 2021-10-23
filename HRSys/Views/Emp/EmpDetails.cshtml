@@ -164,10 +164,15 @@
         <div class="card-header  bold h4 card-header-tabs-line">
             <div class="card-toolbar">
                 <ul class="nav nav-tabs nav-bold nav-tabs-line  ">
-
+                    <li class="nav-item">
+                        <a class="nav-link active " data-toggle="tab" href="#EmpPrint">
+                            <span class="nav-icon"><i class="icon-xl la la-user"></i></span>
+                            <span class="nav-text h5">Emp Info</span>
+                        </a>
+                    </li>
 
                     <li class="nav-item">
-                        <a class="nav-link active" data-toggle="tab" href="#Employe">
+                        <a class="nav-link " data-toggle="tab" href="#Employe">
                             <span class="nav-icon"><i class="flaticon2-user"></i></span>
                             <span class="nav-text  h5">Personal</span>
                         </a>
@@ -178,6 +183,7 @@
                             <span class="nav-text h5">Employement</span>
                         </a>
                     </li>
+
                     <li class="nav-item">
                         <a class="nav-link " data-toggle="tab" href="#Privileges">
                             <span class="nav-icon"><i class="icon-xl la la-money"></i></span>
@@ -222,6 +228,12 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link" data-toggle="tab" href="#Payslips">
+                            <span class="nav-icon"><i class="icon-xl la la-clipboard-list"></i></span>
+                            <span class="nav-text h5">Payslips</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#Documents">
                             <span class="nav-icon"><i class="icon-xl la la-folder-open"></i></span>
                             <span class="nav-text h5">Documents</span>
@@ -234,7 +246,15 @@
         </div>
         <div class="card-body">
             <div class="tab-content">
-                <div class="tab-pane fade show active" id="Employe" role="tabpanel" aria-labelledby="Employe">
+
+                <div class="tab-pane fade  show active" id="EmpPrint" role="tabpanel" aria-labelledby="EmpPrint">
+
+
+
+                    <div id="DivEmpPrint"></div>
+
+                </div>
+                <div class="tab-pane fade " id="Employe" role="tabpanel" aria-labelledby="Employe">
                  
         <div id="EmpEdit"></div>
                 </div>
@@ -455,17 +475,21 @@
                     <div id="DivFamily"></div>
                 </div>
                     
-                <div class="tab-pane fade" id="Resignation" role="tabpanel" aria-labelledby="Resignation">
+                <div class="tab-pane fade" id="Resignation"  aria-labelledby="Resignation">
                     <div id="DivResignation"></div>
                 </div>
-                <div class="tab-pane fade" id="Covenant" role="tabpanel" aria-labelledby="Covenant">
+                <div class="tab-pane fade" id="Covenant"  aria-labelledby="Covenant">
                     <div id="DivCovenant"></div>
                 </div>
-
+                <div class="tab-pane fade" id="Payslips"  aria-labelledby="Payslips">
+                    <div id="DivPayslips"></div>
+                </div>
                 
-                <div class="tab-pane fade" id="Documents" role="tabpanel" aria-labelledby="Documents">
+                <div class="tab-pane fade" id="Documents"  aria-labelledby="Documents">
                     <div id="DivAttach"></div>
                 </div>
+                
+                
 
             </div>
         </div>
@@ -477,7 +501,8 @@
         $(document).ready(function () {
             try
             {
-             
+                GetEmpPrint();
+                GetPayslip();
                 GetEmployment();
                 Load_EmpEdit();
                 GetPrivileges();
@@ -491,6 +516,7 @@
                 GetResignation();
                 GetCovenant();
                 GetEmpAttach();
+             
             }
             catch(e)
             {
@@ -623,7 +649,7 @@
 
     }
 
-   
+
     function GetCovenant() {
         var EMPID = document.getElementById("EMPID").value;
             var url = '@Url.Action("Index", "CovenantMasters")';
@@ -636,7 +662,30 @@
 
         }
 
-    
+    function GetEmpPrint() {
+        var EmpId = document.getElementById("EMPID").value;
+        var url = '@Url.Action("EmpPrint")';
+        var Result = $.get(url, { EmpId: EmpId });
+        Result.done(function (data) {
+            $("#DivEmpPrint").empty();
+            $("#DivEmpPrint").append(data);
+
+        });
+
+    }
+
+    function GetPayslip() {
+        var EmpId = document.getElementById("EMPID").value;
+        var url = '@Url.Action("Payslips")';
+        var Result = $.get(url, { EmpId: EmpId });
+        Result.done(function (data) {
+            $("#DivPayslips").empty();
+            $("#DivPayslips").append(data);
+
+        });
+
+    }
+
 </script>
     <script>
 

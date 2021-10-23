@@ -14,10 +14,22 @@ namespace HRSys.Models
     
     public partial class Family_Members
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Family_Members()
+        {
+            this.InsuranceDetails = new HashSet<InsuranceDetail>();
+        }
+    
         public int Family_member_Id { get; set; }
         public string FullName { get; set; }
         public int EMPID { get; set; }
         public string IdCardNo { get; set; }
         public string Relative_Relation { get; set; }
+        public Nullable<System.DateTime> Birth_Date { get; set; }
+        public Nullable<int> GenderId { get; set; }
+        public Nullable<System.DateTime> ID_Expiry_Date { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<InsuranceDetail> InsuranceDetails { get; set; }
     }
 }

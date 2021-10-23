@@ -14,28 +14,26 @@ namespace HRSys.Models
     
     public partial class CONFIRMED_SALARIES
     {
-        public int CONFIRMED_SALARIES_ID { get; set; }
-        public Nullable<int> EMPLOYEMENT_ID { get; set; }
+        public int SalaryConfirmId { get; set; }
+        public int Employe_Id { get; set; }
+        public int SALARY_PROCESS_ID { get; set; }
         public string TNAME { get; set; }
-        public Nullable<int> FOR_MONTH { get; set; }
-        public Nullable<int> FOR_YEAR { get; set; }
-        public Nullable<int> PRIVILEGE_AMOUNT_ID { get; set; }
+        public int Month { get; set; }
+        public int Year { get; set; }
+        public Nullable<int> Emp_Privilege_Id { get; set; }
         public Nullable<int> DEDUCTION_AMOUNT_ID { get; set; }
-        public Nullable<int> SALARY_PROCESS_ID { get; set; }
-        public Nullable<decimal> FOR_CR { get; set; }
-        public Nullable<decimal> FOR_DR { get; set; }
-        public Nullable<decimal> AMOUNT_SPENT { get; set; }
-        public Nullable<System.DateTime> SPENT_DATE { get; set; }
-        public Nullable<int> SPENT_USERID { get; set; }
-        public Nullable<System.DateTime> CR_DATE { get; set; }
-        public Nullable<int> CR_USERID { get; set; }
+        public decimal Credit { get; set; }
+        public decimal Debit { get; set; }
+        public System.DateTime Cr_Date { get; set; }
+        public int Cr_EmpId { get; set; }
         public Nullable<int> LOANS_ID { get; set; }
-        public Nullable<int> BANK_ACCOUNT_ID { get; set; }
-        public Nullable<int> COMPANY_ID { get; set; }
+        public int BANK_ACCOUNT_ID { get; set; }
+        public Nullable<int> Emp_Privilege_Temp_Id { get; set; }
+        public Nullable<int> Emp_DEDUCTION_Temp_Id { get; set; }
     
-        public virtual BANK_ACCOUNT BANK_ACCOUNT { get; set; }
-        public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }
-        public virtual EMP_LOANS EMP_LOANS { get; set; }
-        public virtual EMPLOYEMENT EMPLOYEMENT { get; set; }
+        public virtual Emp_DEDUCTION Emp_DEDUCTION { get; set; }
+        public virtual Emp_Privilege_Master Emp_Privilege_Master { get; set; }
+        public virtual Employe Employe { get; set; }
+        public virtual SALARY_PROCESS SALARY_PROCESS { get; set; }
     }
 }

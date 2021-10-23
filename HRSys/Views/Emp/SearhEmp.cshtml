@@ -223,13 +223,11 @@
 
 <br />
 <br />
-<div class="row">
-    <div class="card">
-        <div class="card-body">
-            <div class="main-content-label mg-b-5">
 
-            </div>
-            <div id="DivEmpList">
+    <div class="card">
+        <div class="card-body" style="width:100%">
+         
+            <div id="DivEmpList"  >
                 @*<div id="m_datatable_latest_orders">
                     <div class="table-responsive">
                         <table class="table text-md-nowrap " id="example1">
@@ -376,7 +374,7 @@
         </div>
     </div>
 
-</div>
+
 <script src="~/Scripts/jquery-1.10.2.js"></script>
 
 <script>
@@ -420,7 +418,7 @@
         {
             var UrlEdit = '@Url.Action("EmpDetails")';
             var html="";
-            html += "<table class='table table-separate table-head-custom table-checkable' id='example1'> <thead> <tr>";
+            html += "<table class='table table-separate table-head-custom table-checkable' id='example1' style='width:100%'> <thead> <tr>";
                             
             html +=  '<th>@Html.DisplayNameFor(model => model.FIRSTNAME)  </th>';
             html += '<th>@Html.DisplayNameFor(model => model.LASTNAME)  </th>';
@@ -429,7 +427,7 @@
             html += '<th>@Html.DisplayNameFor(model => model.EMAILADDRESS)  </th>';*@        
             html += '<th>@Html.DisplayNameFor(model => model.MINISTRYCARDNO)  </th>';             
             html += '<th>@Html.DisplayNameFor(model => model.EMPLOYMENT_DATE)  </th>';        
-            html += '<th>@Html.DisplayNameFor(model => model.MINISTRYCARDTYPE_Name)  </th>';  
+            @*html += '<th>@Html.DisplayNameFor(model => model.MINISTRYCARDTYPE_Name)  </th>';*@  
             html += '<th>@Html.DisplayNameFor(model => model.Nationality_Name)  </th>';  
             html += '<th>@Html.DisplayNameFor(model => model.MINISTRYCARDNO_Expire)  </th>';
             html += '<th>@Html.DisplayNameFor(model => model.EMPSTATUSNAME)  </th>';
@@ -448,7 +446,7 @@
                 //html += "<td>" + v.EMAILADDRESS + "</td>";
                 html += "<td>" + v.MINISTRYCARDNO + "</td>";
                 html += "<td>" +moment(v.EMPLOYMENT_DATE).format("YYYY-MM-DD")  + "</td>";
-                html += "<td>" + v.MINISTRYCARDTYPE_Name + "</td>";
+                //html += "<td>" + v.MINISTRYCARDTYPE_Name + "</td>";
                 html += "<td>" + v.Nationality_Name + "</td>";
                 html += "<td>" + moment(v.MINISTRYCARDNO_Expire).format("YYYY-MM-DD") + "</td>";
                 html += "<td>" + v.EMPSTATUSNAME + "</td>";

@@ -17,25 +17,20 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public SALARY_PROCESS()
         {
+            this.CONFIRMED_SALARIES = new HashSet<CONFIRMED_SALARIES>();
             this.EMP_SALARY_PROCESS = new HashSet<EMP_SALARY_PROCESS>();
         }
     
         public int SALARY_PROCESS_ID { get; set; }
-        public Nullable<int> SALARY_PROCESS_TYPE_ID { get; set; }
-        public Nullable<decimal> DEBIT { get; set; }
-        public Nullable<bool> MONTHLE { get; set; }
-        public Nullable<int> FOR_MONTH { get; set; }
-        public Nullable<int> FOR_YEAR { get; set; }
-        public Nullable<System.DateTime> CREATED_DATE { get; set; }
-        public Nullable<int> CREATED_USERID { get; set; }
-        public Nullable<System.DateTime> UPDATE_DATE { get; set; }
-        public Nullable<int> UPDATE_USERID { get; set; }
-        public Nullable<decimal> CREDIT { get; set; }
-        public Nullable<bool> IS_ACTIVE { get; set; }
-        public string DESCRIPTION { get; set; }
+        public int Month { get; set; }
+        public int Year { get; set; }
+        public System.DateTime Cr_Date { get; set; }
+        public int Cr_EmpId { get; set; }
+        public string Note { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CONFIRMED_SALARIES> CONFIRMED_SALARIES { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMP_SALARY_PROCESS> EMP_SALARY_PROCESS { get; set; }
-        public virtual SALARY_PROCESS_TYPE SALARY_PROCESS_TYPE { get; set; }
     }
 }

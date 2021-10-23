@@ -14,12 +14,6 @@ namespace HRSys.Models
     
     public partial class BANK_ACCOUNT
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public BANK_ACCOUNT()
-        {
-            this.CONFIRMED_SALARIES = new HashSet<CONFIRMED_SALARIES>();
-        }
-    
         public int BANK_ACCOUNT_ID { get; set; }
         public Nullable<int> BANK_ID { get; set; }
         public Nullable<int> BANK_BRANCH_ID { get; set; }
@@ -39,7 +33,5 @@ namespace HRSys.Models
         public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }
         public virtual Employe Employe { get; set; }
         public virtual USERACCOUNT USERACCOUNT { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<CONFIRMED_SALARIES> CONFIRMED_SALARIES { get; set; }
     }
 }
