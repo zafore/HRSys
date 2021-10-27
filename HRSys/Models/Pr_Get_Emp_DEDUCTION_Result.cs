@@ -13,13 +13,13 @@ namespace HRSys.Models
     
     public partial class Pr_Get_Emp_DEDUCTION_Result
     {
-        public int DEDUCTION_AMOUNT_ID { get; set; }
-        public int EMPID { get; set; }
-        public int DEDUCTION_MAST_Id { get; set; }
-        public bool IS_USED { get; set; }
-        public System.DateTime CR_DATE { get; set; }
+        public Nullable<int> DEDUCTION_AMOUNT_ID { get; set; }
+        public Nullable<int> EMPID { get; set; }
+        public Nullable<int> DEDUCTION_MAST_Id { get; set; }
+        public Nullable<bool> IS_USED { get; set; }
+        public Nullable<System.DateTime> CR_DATE { get; set; }
         public string CR_USERID { get; set; }
-        public decimal DED_AMOUNT { get; set; }
+        public Nullable<decimal> DED_AMOUNT { get; set; }
         public string FullName { get; set; }
         public string UserName { get; set; }
         public string FIRSTNAME { get; set; }
@@ -30,5 +30,7 @@ namespace HRSys.Models
         public string DEDUCTION_MAST_NAME { get; set; }
         public string DEDUCTION_MAST_DESC { get; set; }
         public Nullable<bool> DEDUCTION_MAST_STATUS_ID { get; set; }
+        public Nullable<int> For_Month { get; set; }
+        public Nullable<int> For_year { get; set; }
     }
 }

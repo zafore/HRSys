@@ -33,12 +33,21 @@ namespace HRSys.Controllers
                 return Json(ex.Message, JsonRequestBehavior.AllowGet);
             }
         }
-        public JsonResult AddEmpDEDUCTION(Emp_DEDUCTION emp_DEDUCTION)
+        public JsonResult AddEmpDEDUCTION(Emp_DEDUCTION emp_DEDUCTION,int DEDUCTIONType,DateTime? DEDUCTIONForMonth )
         {
             try
             {
-                var model = db.Pr_Add_Emp_DEDUCTION(emp_DEDUCTION.EMPID, emp_DEDUCTION.DEDUCTION_MAST_Id, User.Identity.GetUserId(), emp_DEDUCTION.DED_AMOUNT).ToList();
-                return Json(model, JsonRequestBehavior.AllowGet);
+                if (DEDUCTIONType == 1)
+                {
+                    var model = db.Pr_Add_Emp_DEDUCTION(emp_DEDUCTION.EMPID, emp_DEDUCTION.DEDUCTION_MAST_Id, User.Identity.GetUserId(), emp_DEDUCTION.DED_AMOUNT).ToList();
+                }
+                else
+                {
+                    var getDate = DateTime.Parse(DEDUCTIONForMonth.ToString());
+                    db.Pr_Add_Emp_DEDUCTION_Temp(emp_DEDUCTION.EMPID, emp_DEDUCTION.DEDUCTION_MAST_Id, User.Identity.GetUserId(), emp_DEDUCTION.DED_AMOUNT, getDate.Month, getDate.Year, null);
+                }
+                    var Rmodel = db.Pr_Get_Emp_DEDUCTION(emp_DEDUCTION.EMPID).ToList();
+                return Json(Rmodel, JsonRequestBehavior.AllowGet);
             }
             catch (Exception ex)
             {

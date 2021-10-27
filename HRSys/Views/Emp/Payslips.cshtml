@@ -11,35 +11,45 @@
     decimal? total = 0;
 
     <table class="table table-striped dataTable no-footer" id="tableWithExportOptions" role="grid" aria-describedby="tableWithExportOptions_info">
+        <thead>
+            <tr class="gradeA odd" role="row">
+                <td style="font-weight: bold; width: 25%"></td>
+                <td style="width: 5%"></td>
+                <td style="width: 30%;font-weight: bold; text-align: left">Earnings</td>
+                <td style="width: 30%;font-weight: bold; text-align: left">Deductions</td>
+                <td style="width: 5%;font-weight: bold; text-align: left"></td>
+            </tr>
+        </thead>
         <tbody>
             @foreach (var item in Model)
             {
 
-            <tr class="gradeA odd" role="row">
+<tr class="gradeA odd" role="row">
                 <td style="font-weight: bold; width: 25%">@item.ActionName</td>
                 <td style="width: 5%">|</td>
-                <td style="width: 35%; text-align: left">
-                    @item.Credit 
+                <td style="width: 30%; text-align: left">
+                   @string.Format("{0:0,0.00}", item.Credit)
                 </td>
-                <td style="width: 35%; text-align: left">
-                    @item.debit
+                <td style="width: 30%; text-align: left">
+                   @string.Format("{0:0,0.00}", item.debit)
                 </td>
+    <td style="width: 5%;font-weight: bold; text-align: left"></td>
             </tr>
 
                 Credit += item.Credit;
-                debit += debit + item.debit;
+                debit += item.debit;
                 total = Credit - debit;
             }
 
             </tbody>
         <tfoot>
-            <tr style=" font-weight: bold;">
+            <tr style="font-weight: bold;">
           
-                <td style="width: 25%"></td>
+                <td style="width: 25%">Total</td>
                 <td style="width: 5%"></td>
-                <td style="width: 30%; text-align: left">@Credit</td>
-                <td style="width: 30%; text-align: left">@debit</td>
-                <td style="width: 10%; text-align: left">@total</td>
+                <td style="width: 30%; text-align: left">   @string.Format("{0:0,0.00}", Credit)</td>
+                <td style="width: 30%; text-align: left"> @string.Format("{0:0,0.00}", debit)</td>
+                <td style="width: 10%; text-align: left"> @string.Format("{0:0,0.00}", total)</td>
 </tr>
         </tfoot>
         

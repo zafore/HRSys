@@ -402,16 +402,23 @@ namespace HRSys.Controllers
                     {
                         if (file.ContentLength > 0)
                         {
+                            //var fileName = Path.GetFileName(file.FileName);
+                            //string time = DateTime.Now.Day.ToString() + DateTime.Now.Month.ToString() + DateTime.Now.Year.ToString() + DateTime.Now.Hour.ToString() + DateTime.Now.Minute.ToString() + DateTime.Now.Millisecond.ToString();
+
+                            //FileInfo fileInfo = new FileInfo(file.FileName);
+                            //var FileName = time + fileInfo;
+                            //var path = Path.Combine(Server.MapPath("~/Files"), FileName);
+                            //file.SaveAs(path);
+                            //Employe.PHOTO = "~/Files/"+ FileName;
+
+                            string path = Server.MapPath("~/Files/");
                             var fileName = Path.GetFileName(file.FileName);
-                            string time = DateTime.Now.Day.ToString() + DateTime.Now.Month.ToString() + DateTime.Now.Year.ToString() + DateTime.Now.Hour.ToString() + DateTime.Now.Minute.ToString() + DateTime.Now.Millisecond.ToString();
-
                             FileInfo fileInfo = new FileInfo(file.FileName);
-                            var FileName = time + fileInfo;
-                            var path = Path.Combine(Server.MapPath("~/Files"), FileName);
-                            file.SaveAs(path);
-                            Employe.PHOTO = "~/Files/"+ FileName;
+                            var Savepath = Path.Combine(path, fileInfo.ToString());
+                            file.SaveAs(Savepath);
 
-
+                            Employe.PHOTO = "/Files/" + fileInfo.ToString();
+                      
                         }
                     }
                 }

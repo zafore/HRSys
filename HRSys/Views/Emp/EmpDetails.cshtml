@@ -6,159 +6,161 @@
 
 }
 <input type="hidden" id="EMPID" name="EMPID" value="@Model.Employe_Id" />
+<div class="" style="background-color:#2eaa6e">
+    <br />
+    <label style="color :white; font-size:x-large">Update Employee Info </label>
+    <div class="card card-custom">
+        <div class="card-body">
 
-<div class="card card-custom">
-    <div class="card-body">
-
-        <div class="mr-1"><a href="#" class="font-weight-bold font-size-h6 text-dark-75 text-hover-primary">@Model.FIRSTNAME &nbsp; @Model.LASTNAME   </a></div>
-    
-
-
-    <div class="row ">
-        <div class="col-xl-2 ">
-            @*symbol symbol-100 mr-5*@
-
-
-            <div class="symbol-label mt-6 ">
+            <div class="mr-1"><a href="#" class="font-weight-bold font-size-h6 text-dark-75 text-hover-primary">@Model.FIRSTNAME &nbsp; @Model.LASTNAME   </a></div>
 
 
 
-                @*<div class="symbol symbol-md bg-light-primary mr-6 flex-shrink-2">
+            <div class="row ">
+                <div class="col-xl-2 ">
+                    @*symbol symbol-100 mr-5*@
 
-                </div>*@
 
-                @if (Model.PHOTO != null)
+                    <div class="symbol-label mt-6 ">
+
+
+
+                        @*<div class="symbol symbol-md bg-light-primary mr-6 flex-shrink-2">
+
+                            </div>*@
+
+                        @if (Model.PHOTO != null)
                         {
-                    <img src="@Url.Content("../" + Model.PHOTO)" width="100" height="100" onclick="openfile()" alt="" />
+                            <img src="@Url.Content("../" + Model.PHOTO)" width="100" height="100" onclick="openfile()" alt="" />
                         }
                         else
                         {
-                    <img src="@Url.Content("~/Imgs/12.jpg")" width="100" height="100" onclick="openfile()" alt="" />
+                            <img src="@Url.Content("~/Imgs/12.jpg")" width="100" height="100" onclick="openfile()" alt="" />
 
                         }
 
 
 
 
-            </div>
-            <i class="symbol-badge bg-success"></i>
-        </div>
-        <div class="col-xl-4" >
-            <div class="d-flex flex-column">
-
-                <div class="navi ">
-                    <a href="#" class="navi-item">
-
-                        <span class="navi-link p-0 pb-2 mt-4">
-                            <span class="navi-icon mr-1">
-                                <span class="svg-icon svg-icon-lg svg-icon-primary">
-                                    <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Mail-notification.svg-->
-
-                                    <i class="icon-2x text-dark-50 flaticon-map" style="color:#8950FC !important;"></i>
-
-
-
-                                    <!--end::Svg Icon-->
-                                </span>
-                            </span>
-                            <span class="navi-text text-muted text-hover-primary">@EmpInfo.DEPT_NAME</span>
-                        </span>
-
-                        <span class="navi-link p-0 pb-2 mt-4">
-                            <span class="navi-icon mr-1 ">
-                                <span class="svg-icon svg-icon-lg svg-icon-primary">
-                                    <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Mail-notification.svg-->
-
-                                    <i class="icon-2x text-dark-50 flaticon-users-1" style="color:#8950FC !important;"></i>
-
-
-
-                                    <!--end::Svg Icon-->
-                                </span>
-                            </span>
-                            <span class="navi-text text-muted text-hover-primary">Direct Manager</span>
-                        </span>
-
-                        <span class="navi-link p-0 pb-2 mt-4">
-                            <span class="navi-icon mr-1">
-                                <span class="svg-icon svg-icon-lg svg-icon-primary">
-                                    <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Mail-notification.svg-->
-
-                                    <i class="icon-2x text-dark-50 flaticon2-sheet" style="color:#8950FC !important;"></i>
-
-
-
-                                    <!--end::Svg Icon-->
-                                </span>
-                            </span>
-                            <span class="navi-text text-muted text-hover-primary">@EmpInfo.JOB_DESCRIPTION</span>
-                        </span>
-                    </a>
-
+                    </div>
+                    <i class="symbol-badge bg-success"></i>
                 </div>
-            </div>
-        </div>
+                <div class="col-xl-4">
+                    <div class="d-flex flex-column">
+
+                        <div class="navi ">
+                            <a href="#" class="navi-item">
+
+                                <span class="navi-link p-0 pb-2 mt-4">
+                                    <span class="navi-icon mr-1">
+                                        <span class="svg-icon svg-icon-lg svg-icon-primary">
+                                            <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Mail-notification.svg-->
+
+                                            <i class="icon-2x text-dark-50 flaticon-map" style="color:#8950FC !important;"></i>
 
 
-        <div class="col-xl-4">
-       
 
-                @*<div class="text-muted mt-1">@Model.EMPLOYEMENTs.Where(x=>x.IS_USED==true && x.EMPID == Model.Employe_Id).FirstOrDefault().JOB_DESCRIPTION.JOB_TITLE </div>*@
-                <div class="navi ">
-                    <a href="#" class="navi-item">
+                                            <!--end::Svg Icon-->
+                                        </span>
+                                    </span>
+                                    <span class="navi-text text-muted text-hover-primary">@EmpInfo.DEPT_NAME</span>
+                                </span>
 
-                        <span class="navi-link p-0 pb-2 mt-4">
-                 
-                            <i class="icon-2x text-dark-50 flaticon2-user" style="color:#8950FC !important;"></i>
-                            <span class="navi-text text-muted text-hover-primary">@Model.EMPLOYEE_NO</span>
-                        </span>
+                                <span class="navi-link p-0 pb-2 mt-4">
+                                    <span class="navi-icon mr-1 ">
+                                        <span class="svg-icon svg-icon-lg svg-icon-primary">
+                                            <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Mail-notification.svg-->
 
-                        <span class="navi-link p-0 pb-2 ">
-                            <span class="navi-icon mr-1">
-                                <i class="icon-xl fas fa-phone-alt" style="color:#8950FC !important;"></i>
+                                            <i class="icon-2x text-dark-50 flaticon-users-1" style="color:#8950FC !important;"></i>
+
+
+
+                                            <!--end::Svg Icon-->
+                                        </span>
+                                    </span>
+                                    <span class="navi-text text-muted text-hover-primary">Direct Manager</span>
+                                </span>
+
+                                <span class="navi-link p-0 pb-2 mt-4">
+                                    <span class="navi-icon mr-1">
+                                        <span class="svg-icon svg-icon-lg svg-icon-primary">
+                                            <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Mail-notification.svg-->
+
+                                            <i class="icon-2x text-dark-50 flaticon2-sheet" style="color:#8950FC !important;"></i>
+
+
+
+                                            <!--end::Svg Icon-->
+                                        </span>
+                                    </span>
+                                    <span class="navi-text text-muted text-hover-primary">@EmpInfo.JOB_DESCRIPTION</span>
+                                </span>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-xl-4">
+
+
+                    @*<div class="text-muted mt-1">@Model.EMPLOYEMENTs.Where(x=>x.IS_USED==true && x.EMPID == Model.Employe_Id).FirstOrDefault().JOB_DESCRIPTION.JOB_TITLE </div>*@
+                    <div class="navi ">
+                        <a href="#" class="navi-item">
+
+                            <span class="navi-link p-0 pb-2 mt-4">
+
+                                <i class="icon-2x text-dark-50 flaticon2-user" style="color:#8950FC !important;"></i>
+                                <span class="navi-text text-muted text-hover-primary">@Model.EMPLOYEE_NO</span>
                             </span>
-                            <span class="navi-text text-muted text-hover-primary">@Model.TELEPHONE</span>
-                        </span>
-                        <span class="navi-link p-0 pb-2 ">
-                            <span class="navi-icon mr-1">
-                                
+
+                            <span class="navi-link p-0 pb-2 ">
+                                <span class="navi-icon mr-1">
+                                    <i class="icon-xl fas fa-phone-alt" style="color:#8950FC !important;"></i>
+                                </span>
+                                <span class="navi-text text-muted text-hover-primary">@Model.TELEPHONE</span>
+                            </span>
+                            <span class="navi-link p-0 pb-2 ">
+                                <span class="navi-icon mr-1">
+
                                     <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Mail-notification.svg-->
                                     <i class="icon-xl mt-4 fas fa-mobile-alt" style="color:#8950FC !important;"></i>
                                     <!--end::Svg Icon-->
-                           
-                            </span>
-                            <span class="navi-text text-muted text-hover-primary">@Model.Mobile</span>
-                        </span>
-                        <span class="navi-link p-0 pb-2 ">
-                            <span class="navi-icon mr-1">
-                                <span class="svg-icon svg-icon-lg svg-icon-primary">
-                                    <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Mail-notification.svg-->
-                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
-                                        <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                                            <rect x="0" y="0" width="50" height="24"></rect>
-                                            <path d="M21,12.0829584 C20.6747915,12.0283988 20.3407122,12 20,12 C16.6862915,12 14,14.6862915 14,18 C14,18.3407122 14.0283988,18.6747915 14.0829584,19 L5,19 C3.8954305,19 3,18.1045695 3,17 L3,8 C3,6.8954305 3.8954305,6 5,6 L19,6 C20.1045695,6 21,6.8954305 21,8 L21,12.0829584 Z M18.1444251,7.83964668 L12,11.1481833 L5.85557487,7.83964668 C5.4908718,7.6432681 5.03602525,7.77972206 4.83964668,8.14442513 C4.6432681,8.5091282 4.77972206,8.96397475 5.14442513,9.16035332 L11.6444251,12.6603533 C11.8664074,12.7798822 12.1335926,12.7798822 12.3555749,12.6603533 L18.8555749,9.16035332 C19.2202779,8.96397475 19.3567319,8.5091282 19.1603533,8.14442513 C18.9639747,7.77972206 18.5091282,7.6432681 18.1444251,7.83964668 Z" fill="#000000"></path>
-                                            <circle fill="#000000" opacity="0.3" cx="19.5" cy="17.5" r="2.5"></circle>
-                                        </g>
-                                    </svg>
-                                    <!--end::Svg Icon-->
+
                                 </span>
+                                <span class="navi-text text-muted text-hover-primary">@Model.Mobile</span>
                             </span>
-                            <span class="navi-text text-muted text-hover-primary">@Model.EMAILADDRESS</span>
-                        </span>
+                            <span class="navi-link p-0 pb-2 ">
+                                <span class="navi-icon mr-1">
+                                    <span class="svg-icon svg-icon-lg svg-icon-primary">
+                                        <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Mail-notification.svg-->
+                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                                            <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                                                <rect x="0" y="0" width="50" height="24"></rect>
+                                                <path d="M21,12.0829584 C20.6747915,12.0283988 20.3407122,12 20,12 C16.6862915,12 14,14.6862915 14,18 C14,18.3407122 14.0283988,18.6747915 14.0829584,19 L5,19 C3.8954305,19 3,18.1045695 3,17 L3,8 C3,6.8954305 3.8954305,6 5,6 L19,6 C20.1045695,6 21,6.8954305 21,8 L21,12.0829584 Z M18.1444251,7.83964668 L12,11.1481833 L5.85557487,7.83964668 C5.4908718,7.6432681 5.03602525,7.77972206 4.83964668,8.14442513 C4.6432681,8.5091282 4.77972206,8.96397475 5.14442513,9.16035332 L11.6444251,12.6603533 C11.8664074,12.7798822 12.1335926,12.7798822 12.3555749,12.6603533 L18.8555749,9.16035332 C19.2202779,8.96397475 19.3567319,8.5091282 19.1603533,8.14442513 C18.9639747,7.77972206 18.5091282,7.6432681 18.1444251,7.83964668 Z" fill="#000000"></path>
+                                                <circle fill="#000000" opacity="0.3" cx="19.5" cy="17.5" r="2.5"></circle>
+                                            </g>
+                                        </svg>
+                                        <!--end::Svg Icon-->
+                                    </span>
+                                </span>
+                                <span class="navi-text text-muted text-hover-primary">@Model.EMAILADDRESS</span>
+                            </span>
 
-                    </a>
+                        </a>
 
+                    </div>
                 </div>
             </div>
+
+
+
         </div>
-
-
-
-    </div>
     </div>
 
 
-<br />
+    <br />
 
     <div class="card card-custom">
         <div class="card-header  bold h4 card-header-tabs-line">
@@ -190,7 +192,7 @@
                             <span class="nav-text h5">Privileges</span>
                         </a>
                     </li>
-                    
+
                     <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#Deduction">
                             <span class="nav-icon"><i class="icon-xl la la-money-bill"></i></span>
@@ -242,7 +244,7 @@
 
                 </ul>
             </div>
-            
+
         </div>
         <div class="card-body">
             <div class="tab-content">
@@ -255,8 +257,8 @@
 
                 </div>
                 <div class="tab-pane fade " id="Employe" role="tabpanel" aria-labelledby="Employe">
-                 
-        <div id="EmpEdit"></div>
+
+                    <div id="EmpEdit"></div>
                 </div>
 
 
@@ -267,8 +269,8 @@
 
 
                             <div class="form-horizontal">
-                            
-                           
+
+
                                 @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
 
@@ -320,7 +322,7 @@
                         <div class="form-horizontal">
 
                             @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-                            <div class="form-group" >
+                            <div class="form-group">
                                 <span class="control-label col-md-2">Operation type</span>
                                 <div class="col-md-10">
                                     <select class="form-control" id="privilegeopertaionType" onchange="PrivilegeType()" required>
@@ -330,51 +332,51 @@
                                     </select>
 
                                 </div>
-                            </div> 
-                            <div class="form-group" id="divprivilegMonth" >
+                            </div>
+                            <div class="form-group" id="divprivilegMonth">
                                 <span class="control-label col-md-2">For Month</span>
                                 <div class="col-md-10">
-                                 
+
                                     <input type="date" id="privilegForMonth" class="form-control" />
 
                                 </div>
-                            </div> 
-                                <div class="form-group">
-                                    @Html.LabelFor(model => model.Emp_Privilege_Master.First().PRIVILEGE_ID, htmlAttributes: new { @class = "control-label col-md-2" })
-                                    <div class="col-md-10">
-                                        @Html.DropDownList("PRIVILEGE_ID", null, "Select", htmlAttributes: new { @class = "form-control", required = "required" })
-                                        @Html.ValidationMessageFor(model => model.Emp_Privilege_Master.First().PRIVILEGE_ID, "", new { @class = "text-danger" })
-                                    </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Emp_Privilege_Master.First().PRIVILEGE_ID, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.DropDownList("PRIVILEGE_ID", null, "Select", htmlAttributes: new { @class = "form-control", required = "required" })
+                                    @Html.ValidationMessageFor(model => model.Emp_Privilege_Master.First().PRIVILEGE_ID, "", new { @class = "text-danger" })
                                 </div>
+                            </div>
 
 
 
-                                <div class="form-group">
-                                    @Html.LabelFor(model => model.Emp_Privilege_Master.FirstOrDefault().Privilege_AMOUNT, htmlAttributes: new { @class = "control-label col-md-2" })
-                                    <div class="col-md-10">
-                                        <input id=Privilege_AMOUNT type="number" class="form-control" required />
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Emp_Privilege_Master.FirstOrDefault().Privilege_AMOUNT, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    <input id=Privilege_AMOUNT type="number" class="form-control" required />
 
-                                        @Html.ValidationMessageFor(model => model.Emp_Privilege_Master.First().Privilege_AMOUNT, "", new { @class = "text-danger" })
-                                    </div>
+                                    @Html.ValidationMessageFor(model => model.Emp_Privilege_Master.First().Privilege_AMOUNT, "", new { @class = "text-danger" })
                                 </div>
+                            </div>
 
 
                             <div class="form-group" id="divPrivilegeNote">
                                 <span class="control-label col-md-2">Note</span>
                                 <div class="col-md-10">
                                     @*<textarea rows="4" id="PrivilegeNote"  class="form-control"  />*@
-                                    <textarea type="text" id="PrivilegeNote" name="PrivilegeNote" class="form-control" ></textarea>
-</div>
-                            </div>
-                            
-
-
-                                <div class="form-group">
-                                    <div class="col-md-offset-2 col-md-10">
-                                        <input type="button" value="Save" class="btn btn-success" onclick="AddPriveleges()" />
-                                    </div>
+                                    <textarea type="text" id="PrivilegeNote" name="PrivilegeNote" class="form-control"></textarea>
                                 </div>
                             </div>
+
+
+
+                            <div class="form-group">
+                                <div class="col-md-offset-2 col-md-10">
+                                    <input type="button" value="Save" class="btn btn-success" onclick="AddPriveleges()" />
+                                </div>
+                            </div>
+                        </div>
 
 
                     </div>
@@ -384,73 +386,73 @@
                     </div>
                 </div>
                 <div class="tab-pane fade " id="Deduction" role="tabpanel" aria-labelledby="Deduction">
-                   <div class="card">
-                       <div class="form-horizontal">
-                      
-                           <hr />
+                    <div class="card">
+                        <div class="form-horizontal">
 
-                           @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-                
-                           <div class="form-group">
-                               <span class="control-label col-md-2">Operation type</span>
-                               <div class="col-md-10">
-                                   <select class="form-control" id="DEDUCTIONType" onchange="DEDUCTIONType()" required>
-                                       <option value="0">Select</option>
-                                       <option value="1">Monthly</option>
-                                       <option value="2">specific month</option>
-                                   </select>
+                            <hr />
 
-                               </div>
-                           </div>
-                           <div class="form-group" id="divDEDUCTIONMonth">
-                               <span class="control-label col-md-2">For Month</span>
-                               <div class="col-md-10">
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
-                                   <input type="date" id="DEDUCTIONForMonth" class="form-control" />
+                            <div class="form-group">
+                                <span class="control-label col-md-2">Operation type</span>
+                                <div class="col-md-10">
+                                    <select class="form-control" id="DEDUCTIONType" onchange="DEDUCTIONType()" required>
+                                        <option value="0">Select</option>
+                                        <option value="1">Monthly</option>
+                                        <option value="2">specific month</option>
+                                    </select>
 
-                               </div>
-                           </div> 
+                                </div>
+                            </div>
+                            <div class="form-group" id="divDEDUCTIONMonth">
+                                <span class="control-label col-md-2">For Month</span>
+                                <div class="col-md-10">
 
-                           <div class="form-group">
-                               @Html.LabelFor(model => model.Emp_DEDUCTION.FirstOrDefault().DEDUCTION_MAST_Id, htmlAttributes: new { @class = "control-label col-md-2" })
-                               <div class="col-md-10">
-                                   @Html.DropDownList("DEDUCTION_MAST_Id", null, htmlAttributes: new { @class = "form-control" })
-                                   @Html.ValidationMessageFor(model => model.Emp_DEDUCTION.FirstOrDefault().DEDUCTION_MAST_Id, "", new { @class = "text-danger" })
-                               </div>
-                           </div>
+                                    <input type="date" id="DEDUCTIONForMonth" class="form-control" />
 
-             
+                                </div>
+                            </div>
 
-                  
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Emp_DEDUCTION.FirstOrDefault().DEDUCTION_MAST_Id, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.DropDownList("DEDUCTION_MAST_Id", null, htmlAttributes: new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Emp_DEDUCTION.FirstOrDefault().DEDUCTION_MAST_Id, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
 
-                       
 
-                           <div class="form-group">
-                               @Html.LabelFor(model =>model.Emp_DEDUCTION.FirstOrDefault().DED_AMOUNT, htmlAttributes: new { @class = "control-label col-md-2" })
-                               <div class="col-md-10">
-                        <input id=DED_AMOUNT type="number" class="form-control" required />
-                                  
-                               </div>
-                           </div>
 
-                           <div class="form-group">
-                               <div class="col-md-offset-2 col-md-10">
-                                   <input type="submit" value="Save" class="btn btn-success" onclick="Adddeduction()" />
-                               </div>
-                           </div>
-                       </div>
-                   </div>
+
+
+
+
+                            <div class="form-group">
+                                @Html.LabelFor(model =>model.Emp_DEDUCTION.FirstOrDefault().DED_AMOUNT, htmlAttributes: new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    <input id=DED_AMOUNT type="number" class="form-control" required />
+
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="col-md-offset-2 col-md-10">
+                                    <input type="submit" value="Save" class="btn btn-success" onclick="Adddeduction()" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <br />
                     <div class="card">
                         <div id="DivDEDUCTIONList"></div>
                     </div>
                 </div>
 
-                
+
                 <div class="tab-pane fade " id="Vacations" role="tabpanel" aria-labelledby="Vacations">
                     <div class="card">
                         <div id="DivLEAVE_worthy"></div>
-                        
+
                     </div>
                     <br />
                     <div id="CrateVacations">
@@ -458,15 +460,15 @@
                     <br />
                     <div id="VacationsList">
                     </div>
-                    </div>
+                </div>
                 <div class="tab-pane fade " id="Bank" role="tabpanel" aria-labelledby="Bank">
                     <div class="card">
                         <div id="DivBank"></div>
 
                     </div>
                     <br />
-                 
-                
+
+
                     <div id="BankList">
                     </div>
                 </div>
@@ -474,27 +476,28 @@
                 <div class="tab-pane fade" id="Family" role="tabpanel" aria-labelledby="Family">
                     <div id="DivFamily"></div>
                 </div>
-                    
-                <div class="tab-pane fade" id="Resignation"  aria-labelledby="Resignation">
+
+                <div class="tab-pane fade" id="Resignation" aria-labelledby="Resignation">
                     <div id="DivResignation"></div>
                 </div>
-                <div class="tab-pane fade" id="Covenant"  aria-labelledby="Covenant">
+                <div class="tab-pane fade" id="Covenant" aria-labelledby="Covenant">
                     <div id="DivCovenant"></div>
                 </div>
-                <div class="tab-pane fade" id="Payslips"  aria-labelledby="Payslips">
+                <div class="tab-pane fade" id="Payslips" aria-labelledby="Payslips">
                     <div id="DivPayslips"></div>
                 </div>
-                
-                <div class="tab-pane fade" id="Documents"  aria-labelledby="Documents">
+
+                <div class="tab-pane fade" id="Documents" aria-labelledby="Documents">
                     <div id="DivAttach"></div>
                 </div>
-                
-                
+
+
 
             </div>
         </div>
     </div>
-
+    <br />
+</div>
     <link rel="shortcut icon" href="~/assets/media/logos/favicon.ico" />
     <script src="~/Scripts/jquery-1.10.2.js"></script>
     <script>
@@ -803,19 +806,19 @@
 
                 html += "<tr>";
                 html += "<td>" + v.PRIVILEGE_NAME + "</td>";
-                html += "<td>" + v.Privilege_AMOUNT + "</td>";
+                html += "<td>" + v.Privilege_AMOUNT.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</td>";
                 html += "<td>" + v.opertationType + "</td>";
                 html += "<td>" + v.ForMonth + "</td>";
                 html += "<td>" + v.ForYear + "</td>";
                 html += "<td>" + v.Emp_Privilege_Temp_Note + "</td>";
                 html += "</tr>";
-                Total +=  v.Privilege_AMOUNT;
+                Total += v.Privilege_AMOUNT;
             }
             );
             html += " <tfoot>";
             html += "<tr>";
             html += "<td><span class='class=text-info h3 bold'>Total</span></td>";
-            html += "<td><span class='class=text-info h4 bold'>" + Total + "</span></td>";
+            html += "<td><span class='class=text-info h4 bold'>" + Total.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</span></td>";
             html +="</tr></tfoot>";
 
             html += "</tbody></table>";
@@ -941,8 +944,8 @@
 
             html += '<th> @Html.DisplayNameFor(model => model.Emp_DEDUCTION.FirstOrDefault().DEDUCTION_MAST_Id)  </th>';
             html += '<th> Deduction AMOUNT </th>';
-
-
+            html += '<th>  For Month </th>';
+            html += '<th>  For Year </th>';
 
             html += " </tr> </thead>";
             html += "<tbody>";
@@ -951,8 +954,10 @@
 
                 html += "<tr>";
                 html += "<td>" + v.DEDUCTION_MAST_NAME + "</td>";
-                html += "<td>" + v.DED_AMOUNT + "</td>";
-
+            
+                html += "<td>" + v.DED_AMOUNT.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</td>";
+                html += "<td>" + v.For_Month + "</td>";
+                html += "<td>" + v.For_year + "</td>";
 
                 html += "</tr>";
                 Total += v.DED_AMOUNT;
@@ -961,7 +966,7 @@
             html += " <tfoot>";
             html += "<tr>";
             html += "<td><span class='class=text-info h3 bold'>Total</span></td>";
-            html += "<td><span class='class=text-info h4 bold'>" + Total + "</span></td>";
+            html += "<td><span class='class=text-info h4 bold'>" + Total.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</span></td>";
             html += "</tr></tfoot>";
 
             html += "</tbody></table>";

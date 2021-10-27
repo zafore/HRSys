@@ -447,9 +447,9 @@
                 html += "<td>" + v.MINISTRYCARDTYPE_Name + "</td>";
                 html += "<td>" + v.Nationality_Name + "</td>";
             
-                html += "<td>" + v.Credit + "</td>";
-                html += "<td>" + v.debit + "</td>";
-                html += "<td>" + v.Total + "</td>";
+                html += "<td>" + v.Credit.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</td>";
+                html += "<td>" + v.debit.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</td>";
+                html += "<td>" + v.Total.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,'); + "</td>";
                 html += "<td> <a href=" + Url + " class='btn btn-info'>Details</a></td>";
                 html += "</tr>";
             }

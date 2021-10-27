@@ -1794,42 +1794,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_EMP_BANK_ACCOUNT_BANKS">
-          <End Role="BANKS" Type="Self.BANKS" Multiplicity="0..1" />
-          <End Role="EMP_BANK_ACCOUNT" Type="Self.EMP_BANK_ACCOUNT" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="BANKS">
-              <PropertyRef Name="BANK_ID" />
-            </Principal>
-            <Dependent Role="EMP_BANK_ACCOUNT">
-              <PropertyRef Name="BANK_ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_EMP_BANK_ACCOUNT_EMPINFO">
-          <End Role="Employe" Type="Self.Employe" Multiplicity="0..1" />
-          <End Role="EMP_BANK_ACCOUNT" Type="Self.EMP_BANK_ACCOUNT" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Employe">
-              <PropertyRef Name="Employe_Id" />
-            </Principal>
-            <Dependent Role="EMP_BANK_ACCOUNT">
-              <PropertyRef Name="EMPID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_EMP_BANK_ACCOUNT_USERACCOUNT">
-          <End Role="USERACCOUNT" Type="Self.USERACCOUNT" Multiplicity="0..1" />
-          <End Role="EMP_BANK_ACCOUNT" Type="Self.EMP_BANK_ACCOUNT" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="USERACCOUNT">
-              <PropertyRef Name="USERID" />
-            </Principal>
-            <Dependent Role="EMP_BANK_ACCOUNT">
-              <PropertyRef Name="UP_USERID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_EMP_CERTIFICATE_COMPANYPROFILE">
           <End Role="COMPANYPROFILE" Type="Self.COMPANYPROFILE" Multiplicity="0..1" />
           <End Role="EMP_CERTIFICATE" Type="Self.EMP_CERTIFICATE" Multiplicity="*" />
@@ -3252,6 +3216,15 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Parameter Name="CR_USERID" Type="nvarchar" Mode="In" />
           <Parameter Name="DED_AMOUNT" Type="money" Mode="In" />
         </Function>
+        <Function Name="Pr_Add_Emp_DEDUCTION_Temp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="EMPID" Type="int" Mode="In" />
+          <Parameter Name="DEDUCTION_MAST_Id" Type="int" Mode="In" />
+          <Parameter Name="CR_USERID" Type="nvarchar" Mode="In" />
+          <Parameter Name="DED_AMOUNT" Type="money" Mode="In" />
+          <Parameter Name="For_Month" Type="int" Mode="In" />
+          <Parameter Name="For_year" Type="int" Mode="In" />
+          <Parameter Name="Emp_DEDUCTION_Temp_Note" Type="nvarchar(max)" Mode="In" />
+        </Function>
         <Function Name="Pr_Add_EMPLOYEMENT" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="JOB_DESCRIPTION_ID" Type="int" Mode="In" />
           <Parameter Name="DEPT_ID" Type="int" Mode="In" />
@@ -3747,18 +3720,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <AssociationSet Name="FK_DIVISION_USERACCOUNT" Association="Self.FK_DIVISION_USERACCOUNT">
             <End Role="USERACCOUNT" EntitySet="USERACCOUNT" />
             <End Role="DIVISION" EntitySet="DIVISION" />
-          </AssociationSet>
-          <AssociationSet Name="FK_EMP_BANK_ACCOUNT_BANKS" Association="Self.FK_EMP_BANK_ACCOUNT_BANKS">
-            <End Role="BANKS" EntitySet="BANKS" />
-            <End Role="EMP_BANK_ACCOUNT" EntitySet="EMP_BANK_ACCOUNT" />
-          </AssociationSet>
-          <AssociationSet Name="FK_EMP_BANK_ACCOUNT_EMPINFO" Association="Self.FK_EMP_BANK_ACCOUNT_EMPINFO">
-            <End Role="Employe" EntitySet="Employe" />
-            <End Role="EMP_BANK_ACCOUNT" EntitySet="EMP_BANK_ACCOUNT" />
-          </AssociationSet>
-          <AssociationSet Name="FK_EMP_BANK_ACCOUNT_USERACCOUNT" Association="Self.FK_EMP_BANK_ACCOUNT_USERACCOUNT">
-            <End Role="USERACCOUNT" EntitySet="USERACCOUNT" />
-            <End Role="EMP_BANK_ACCOUNT" EntitySet="EMP_BANK_ACCOUNT" />
           </AssociationSet>
           <AssociationSet Name="FK_EMP_CERTIFICATE_COMPANYPROFILE" Association="Self.FK_EMP_CERTIFICATE_COMPANYPROFILE">
             <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILE" />
@@ -4824,27 +4785,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             <Parameter Name="Application_Level_Id" Mode="In" Type="Int32" />
             <Parameter Name="EmpId" Mode="In" Type="Int32" />
           </FunctionImport>
-          <FunctionImport Name="Pr_Get_current__Salary_Details" ReturnType="Collection(saudicor_HRModel.Pr_Get_current__Salary_Details_Result)">
-            <Parameter Name="Month" Mode="In" Type="Int32" />
-            <Parameter Name="Year" Mode="In" Type="Int32" />
-            <Parameter Name="Name" Mode="In" Type="String" />
-            <Parameter Name="MINISTRYCARDNO" Mode="In" Type="String" />
-            <Parameter Name="EMPLOYEE_NO" Mode="In" Type="String" />
-            <Parameter Name="DEPT_ID" Mode="In" Type="Int32" />
-            <Parameter Name="JOB_DESCRIPTION_ID" Mode="In" Type="Int32" />
-            <Parameter Name="Nationality_Id" Mode="In" Type="Int32" />
-            <Parameter Name="FMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
-            <Parameter Name="TMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
-            <Parameter Name="MINISTRYCARDTYPE_Id" Mode="In" Type="Int32" />
-            <Parameter Name="UserId" Mode="In" Type="String" />
-            <Parameter Name="FEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
-            <Parameter Name="TEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
-            <Parameter Name="EMPID" Mode="In" Type="Int32" />
-            <Parameter Name="GENDER_ID" Mode="In" Type="Int32" />
-            <Parameter Name="COMPID" Mode="In" Type="Int32" />
-            <Parameter Name="DIVISIONID" Mode="In" Type="Int32" />
-            <Parameter Name="EMPSTATUSID" Mode="In" Type="Int32" />
-          </FunctionImport>
           <FunctionImport Name="Pr_Get_current__Salary_sumary" ReturnType="Collection(saudicor_HRModel.Pr_Get_current__Salary_sumary_Result)">
             <Parameter Name="Month" Mode="In" Type="Int32" />
             <Parameter Name="Year" Mode="In" Type="Int32" />
@@ -4867,9 +4807,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             <Parameter Name="EMPSTATUSID" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Pr_Get_Department_Count" ReturnType="Collection(saudicor_HRModel.Pr_Get_Department_Count_Result)" />
-          <FunctionImport Name="Pr_Get_Emp_DEDUCTION" ReturnType="Collection(saudicor_HRModel.Pr_Get_Emp_DEDUCTION_Result)">
-          <Parameter Name="EMPID" Mode="In" Type="Int32" />
-          </FunctionImport>
           <FunctionImport Name="Pr_Get_Emp_Privilege_Master" ReturnType="Collection(saudicor_HRModel.Pr_Get_Emp_Privilege_Master_Result)">
           <Parameter Name="EMPID" Mode="In" Type="Int32" />
           </FunctionImport>
@@ -4953,6 +4890,39 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             <Parameter Name="DED_AMOUNT" Mode="In" Type="Decimal" />
           </FunctionImport>
           <FunctionImport Name="FnEmpInfoEmpId" IsComposable="true" ReturnType="Collection(saudicor_HRModel.FnEmpInfoEmpId_Result)">
+          <Parameter Name="EMPID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Get_current__Salary_Details" ReturnType="Collection(saudicor_HRModel.Pr_Get_current__Salary_Details_Result)">
+            <Parameter Name="Month" Mode="In" Type="Int32" />
+            <Parameter Name="Year" Mode="In" Type="Int32" />
+            <Parameter Name="Name" Mode="In" Type="String" />
+            <Parameter Name="MINISTRYCARDNO" Mode="In" Type="String" />
+            <Parameter Name="EMPLOYEE_NO" Mode="In" Type="String" />
+            <Parameter Name="DEPT_ID" Mode="In" Type="Int32" />
+            <Parameter Name="JOB_DESCRIPTION_ID" Mode="In" Type="Int32" />
+            <Parameter Name="Nationality_Id" Mode="In" Type="Int32" />
+            <Parameter Name="FMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="TMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="MINISTRYCARDTYPE_Id" Mode="In" Type="Int32" />
+            <Parameter Name="UserId" Mode="In" Type="String" />
+            <Parameter Name="FEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="TEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+            <Parameter Name="GENDER_ID" Mode="In" Type="Int32" />
+            <Parameter Name="COMPID" Mode="In" Type="Int32" />
+            <Parameter Name="DIVISIONID" Mode="In" Type="Int32" />
+            <Parameter Name="EMPSTATUSID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Add_Emp_DEDUCTION_Temp">
+            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+            <Parameter Name="DEDUCTION_MAST_Id" Mode="In" Type="Int32" />
+            <Parameter Name="CR_USERID" Mode="In" Type="String" />
+            <Parameter Name="DED_AMOUNT" Mode="In" Type="Decimal" />
+            <Parameter Name="For_Month" Mode="In" Type="Int32" />
+            <Parameter Name="For_year" Mode="In" Type="Int32" />
+            <Parameter Name="Emp_DEDUCTION_Temp_Note" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Get_Emp_DEDUCTION" ReturnType="Collection(saudicor_HRModel.Pr_Get_Emp_DEDUCTION_Result)">
             <Parameter Name="EMPID" Mode="In" Type="Int32" />
           </FunctionImport>
         </EntityContainer>
@@ -8358,59 +8328,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Type="Int32" Name="ForYear" Nullable="true" />
           <Property Type="String" Name="Emp_Privilege_Temp_Note" Nullable="true" />
         </ComplexType>
-        <ComplexType Name="Pr_Get_current__Salary_Details_Result">
-          <Property Type="Int32" Name="EMPID" Nullable="true" />
-          <Property Type="String" Name="FIRSTNAME" Nullable="true" />
-          <Property Type="String" Name="MIDDLENAME" Nullable="true" />
-          <Property Type="String" Name="LASTNAME" Nullable="true" />
-          <Property Type="String" Name="TELEPHONE" Nullable="true" />
-          <Property Type="String" Name="EMAILADDRESS" Nullable="true" />
-          <Property Type="DateTime" Name="BIRTHDATE" Nullable="true" />
-          <Property Type="DateTime" Name="CRDATE" Nullable="true" />
-          <Property Type="String" Name="UserId" Nullable="true" />
-          <Property Type="Int32" Name="BLOODTYPEID" Nullable="true" />
-          <Property Type="String" Name="PHOTO" Nullable="true" />
-          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" />
-          <Property Type="Int32" Name="MINISTRYCARDTYPE_Id" Nullable="true" />
-          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" />
-          <Property Type="Int32" Name="CompId" Nullable="true" />
-          <Property Type="DateTime" Name="MINISTRYCARDNO_Expire" Nullable="true" />
-          <Property Type="String" Name="MINISTRYCARDNO_From" Nullable="true" />
-          <Property Type="Int32" Name="Nationality_Id" Nullable="true" />
-          <Property Type="String" Name="Relative_Person_One_Name" Nullable="true" />
-          <Property Type="String" Name="Relative_Person_Two_Name" Nullable="true" />
-          <Property Type="String" Name="Relative_Person_One_Tel" Nullable="true" />
-          <Property Type="String" Name="Relative_Person_Two_Tel" Nullable="true" />
-          <Property Type="Int32" Name="GENDER_ID" Nullable="true" />
-          <Property Type="Int32" Name="EMPLOYEMENT_ID" Nullable="true" />
-          <Property Type="String" Name="ACNO" Nullable="true" />
-          <Property Type="Boolean" Name="IS_USED" Nullable="true" />
-          <Property Type="Int32" Name="EMPLOYMENT_STATUS_ID" Nullable="true" />
-          <Property Type="Int32" Name="JOB_DESCRIPTION_ID" Nullable="true" />
-          <Property Type="DateTime" Name="EMPLOYMENT_DATE" Nullable="true" />
-          <Property Type="Int32" Name="DEPT_ID" Nullable="true" />
-          <Property Type="Int32" Name="DIVISIONID" Nullable="true" />
-          <Property Type="String" Name="DEPT_NAME" Nullable="true" />
-          <Property Type="String" Name="BLOODTYPE" Nullable="true" />
-          <Property Type="String" Name="GENDER_Name_ar" Nullable="true" />
-          <Property Type="String" Name="GENDER_Name" Nullable="true" />
-          <Property Type="String" Name="EMPSTATUSNAME" Nullable="true" />
-          <Property Type="String" Name="Nationality_Name" Nullable="true" />
-          <Property Type="String" Name="MINISTRYCARDTYPE_Name" Nullable="true" />
-          <Property Type="String" Name="JOB_TITLE" Nullable="true" />
-          <Property Type="String" Name="JOB_DESCRIPTION" Nullable="true" />
-          <Property Type="Boolean" Name="HEAD_OF_OFFICE" Nullable="true" />
-          <Property Type="Int32" Name="age" Nullable="true" />
-          <Property Type="String" Name="ActionName" Nullable="true" />
-          <Property Type="Int32" Name="ActionID" Nullable="true" />
-          <Property Type="Decimal" Name="Credit" Nullable="true" Precision="19" />
-          <Property Type="Decimal" Name="debit" Nullable="true" Precision="19" />
-          <Property Type="Int32" Name="Action_Temp_Id" Nullable="true" />
-          <Property Type="Int32" Name="DEDUCTION_MAST_Id" Nullable="true" />
-          <Property Type="String" Name="Note" Nullable="true" />
-          <Property Type="Int32" Name="Emp_Privilege_Temp_Id" Nullable="true" />
-          <Property Type="Int32" Name="Emp_DEDUCTION_Temp_Id" Nullable="true" />
-        </ComplexType>
         <ComplexType Name="Pr_Get_current__Salary_sumary_Result">
           <Property Type="Int32" Name="EMPID" Nullable="true" />
           <Property Type="String" Name="FIRSTNAME" Nullable="true" />
@@ -8462,25 +8379,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Type="Int32" Name="ID" Nullable="false" />
           <Property Type="String" Name="DEPT_NAME" Nullable="true" />
           <Property Type="Int32" Name="countEmp" Nullable="true" />
-        </ComplexType>
-        <ComplexType Name="Pr_Get_Emp_DEDUCTION_Result">
-          <Property Type="Int32" Name="DEDUCTION_AMOUNT_ID" Nullable="false" />
-          <Property Type="Int32" Name="EMPID" Nullable="false" />
-          <Property Type="Int32" Name="DEDUCTION_MAST_Id" Nullable="false" />
-          <Property Type="Boolean" Name="IS_USED" Nullable="false" />
-          <Property Type="DateTime" Name="CR_DATE" Nullable="false" Precision="23" />
-          <Property Type="String" Name="CR_USERID" Nullable="false" MaxLength="128" />
-          <Property Type="Decimal" Name="DED_AMOUNT" Nullable="false" Precision="19" />
-          <Property Type="String" Name="FullName" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="UserName" Nullable="true" MaxLength="256" />
-          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="MIDDLENAME" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="LASTNAME" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="DEDUCTION_MAST_NAME" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="DEDUCTION_MAST_DESC" Nullable="true" MaxLength="50" />
-          <Property Type="Boolean" Name="DEDUCTION_MAST_STATUS_ID" Nullable="true" />
         </ComplexType>
         <ComplexType Name="Pr_Get_Emp_Privilege_Master_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
@@ -8726,6 +8624,80 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Type="String" Name="LastReturn" Nullable="true" />
           <Property Type="Int32" Name="Remaining_Days" Nullable="true" />
           <Property Type="Int32" Name="worthydays" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Get_current__Salary_Details_Result">
+          <Property Type="Int32" Name="EMPID" Nullable="true" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" />
+          <Property Type="String" Name="TELEPHONE" Nullable="true" />
+          <Property Type="String" Name="EMAILADDRESS" Nullable="true" />
+          <Property Type="DateTime" Name="BIRTHDATE" Nullable="true" />
+          <Property Type="DateTime" Name="CRDATE" Nullable="true" />
+          <Property Type="String" Name="UserId" Nullable="true" />
+          <Property Type="Int32" Name="BLOODTYPEID" Nullable="true" />
+          <Property Type="String" Name="PHOTO" Nullable="true" />
+          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" />
+          <Property Type="Int32" Name="MINISTRYCARDTYPE_Id" Nullable="true" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" />
+          <Property Type="Int32" Name="CompId" Nullable="true" />
+          <Property Type="DateTime" Name="MINISTRYCARDNO_Expire" Nullable="true" />
+          <Property Type="String" Name="MINISTRYCARDNO_From" Nullable="true" />
+          <Property Type="Int32" Name="Nationality_Id" Nullable="true" />
+          <Property Type="String" Name="Relative_Person_One_Name" Nullable="true" />
+          <Property Type="String" Name="Relative_Person_Two_Name" Nullable="true" />
+          <Property Type="String" Name="Relative_Person_One_Tel" Nullable="true" />
+          <Property Type="String" Name="Relative_Person_Two_Tel" Nullable="true" />
+          <Property Type="Int32" Name="GENDER_ID" Nullable="true" />
+          <Property Type="Int32" Name="EMPLOYEMENT_ID" Nullable="true" />
+          <Property Type="String" Name="ACNO" Nullable="true" />
+          <Property Type="Boolean" Name="IS_USED" Nullable="true" />
+          <Property Type="Int32" Name="EMPLOYMENT_STATUS_ID" Nullable="true" />
+          <Property Type="Int32" Name="JOB_DESCRIPTION_ID" Nullable="true" />
+          <Property Type="DateTime" Name="EMPLOYMENT_DATE" Nullable="true" />
+          <Property Type="Int32" Name="DEPT_ID" Nullable="true" />
+          <Property Type="Int32" Name="DIVISIONID" Nullable="true" />
+          <Property Type="String" Name="DEPT_NAME" Nullable="true" />
+          <Property Type="String" Name="BLOODTYPE" Nullable="true" />
+          <Property Type="String" Name="GENDER_Name_ar" Nullable="true" />
+          <Property Type="String" Name="GENDER_Name" Nullable="true" />
+          <Property Type="String" Name="EMPSTATUSNAME" Nullable="true" />
+          <Property Type="String" Name="Nationality_Name" Nullable="true" />
+          <Property Type="String" Name="MINISTRYCARDTYPE_Name" Nullable="true" />
+          <Property Type="String" Name="JOB_TITLE" Nullable="true" />
+          <Property Type="String" Name="JOB_DESCRIPTION" Nullable="true" />
+          <Property Type="Boolean" Name="HEAD_OF_OFFICE" Nullable="true" />
+          <Property Type="Int32" Name="age" Nullable="true" />
+          <Property Type="String" Name="ActionName" Nullable="true" />
+          <Property Type="Int32" Name="ActionID" Nullable="true" />
+          <Property Type="Decimal" Name="Credit" Nullable="true" Precision="19" />
+          <Property Type="Decimal" Name="debit" Nullable="true" Precision="19" />
+          <Property Type="Int32" Name="Action_Temp_Id" Nullable="true" />
+          <Property Type="Int32" Name="DEDUCTION_MAST_Id" Nullable="true" />
+          <Property Type="String" Name="Note" Nullable="true" />
+          <Property Type="Int32" Name="Emp_Privilege_Temp_Id" Nullable="true" />
+          <Property Type="Int32" Name="Emp_DEDUCTION_Temp_Id" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Get_Emp_DEDUCTION_Result">
+          <Property Type="Int32" Name="DEDUCTION_AMOUNT_ID" Nullable="true" />
+          <Property Type="Int32" Name="EMPID" Nullable="true" />
+          <Property Type="Int32" Name="DEDUCTION_MAST_Id" Nullable="true" />
+          <Property Type="Boolean" Name="IS_USED" Nullable="true" />
+          <Property Type="DateTime" Name="CR_DATE" Nullable="true" Precision="23" />
+          <Property Type="String" Name="CR_USERID" Nullable="true" />
+          <Property Type="Decimal" Name="DED_AMOUNT" Nullable="true" Precision="19" />
+          <Property Type="String" Name="FullName" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="UserName" Nullable="true" MaxLength="256" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="DEDUCTION_MAST_NAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="DEDUCTION_MAST_DESC" Nullable="true" MaxLength="50" />
+          <Property Type="Boolean" Name="DEDUCTION_MAST_STATUS_ID" Nullable="true" />
+          <Property Type="Int32" Name="For_Month" Nullable="true" />
+          <Property Type="Int32" Name="For_year" Nullable="true" />
         </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
@@ -10353,63 +10325,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <FunctionImportMapping FunctionImportName="Pr_Add_Request_Details_Attach" FunctionName="saudicor_HRModel.Store.Pr_Add_Request_Details_Attach" />
           <FunctionImportMapping FunctionImportName="Pr_Add_return" FunctionName="saudicor_HRModel.Store.Pr_Add_return" />
           <FunctionImportMapping FunctionImportName="Pr_Check_Manager_Available" FunctionName="saudicor_HRModel.Store.Pr_Check_Manager_Available" />
-          <FunctionImportMapping FunctionImportName="Pr_Get_current__Salary_Details" FunctionName="saudicor_HRModel.Store.Pr_Get_current__Salary_Details">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Get_current__Salary_Details_Result">
-                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
-                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
-                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
-                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
-                <ScalarProperty Name="TELEPHONE" ColumnName="TELEPHONE" />
-                <ScalarProperty Name="EMAILADDRESS" ColumnName="EMAILADDRESS" />
-                <ScalarProperty Name="BIRTHDATE" ColumnName="BIRTHDATE" />
-                <ScalarProperty Name="CRDATE" ColumnName="CRDATE" />
-                <ScalarProperty Name="UserId" ColumnName="UserId" />
-                <ScalarProperty Name="BLOODTYPEID" ColumnName="BLOODTYPEID" />
-                <ScalarProperty Name="PHOTO" ColumnName="PHOTO" />
-                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
-                <ScalarProperty Name="MINISTRYCARDTYPE_Id" ColumnName="MINISTRYCARDTYPE_Id" />
-                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
-                <ScalarProperty Name="CompId" ColumnName="CompId" />
-                <ScalarProperty Name="MINISTRYCARDNO_Expire" ColumnName="MINISTRYCARDNO_Expire" />
-                <ScalarProperty Name="MINISTRYCARDNO_From" ColumnName="MINISTRYCARDNO_From" />
-                <ScalarProperty Name="Nationality_Id" ColumnName="Nationality_Id" />
-                <ScalarProperty Name="Relative_Person_One_Name" ColumnName="Relative_Person_One_Name" />
-                <ScalarProperty Name="Relative_Person_Two_Name" ColumnName="Relative_Person_Two_Name" />
-                <ScalarProperty Name="Relative_Person_One_Tel" ColumnName="Relative_Person_One_Tel" />
-                <ScalarProperty Name="Relative_Person_Two_Tel" ColumnName="Relative_Person_Two_Tel" />
-                <ScalarProperty Name="GENDER_ID" ColumnName="GENDER_ID" />
-                <ScalarProperty Name="EMPLOYEMENT_ID" ColumnName="EMPLOYEMENT_ID" />
-                <ScalarProperty Name="ACNO" ColumnName="ACNO" />
-                <ScalarProperty Name="IS_USED" ColumnName="IS_USED" />
-                <ScalarProperty Name="EMPLOYMENT_STATUS_ID" ColumnName="EMPLOYMENT_STATUS_ID" />
-                <ScalarProperty Name="JOB_DESCRIPTION_ID" ColumnName="JOB_DESCRIPTION_ID" />
-                <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
-                <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
-                <ScalarProperty Name="DIVISIONID" ColumnName="DIVISIONID" />
-                <ScalarProperty Name="DEPT_NAME" ColumnName="DEPT_NAME" />
-                <ScalarProperty Name="BLOODTYPE" ColumnName="BLOODTYPE" />
-                <ScalarProperty Name="GENDER_Name_ar" ColumnName="GENDER_Name_ar" />
-                <ScalarProperty Name="GENDER_Name" ColumnName="GENDER_Name" />
-                <ScalarProperty Name="EMPSTATUSNAME" ColumnName="EMPSTATUSNAME" />
-                <ScalarProperty Name="Nationality_Name" ColumnName="Nationality_Name" />
-                <ScalarProperty Name="MINISTRYCARDTYPE_Name" ColumnName="MINISTRYCARDTYPE_Name" />
-                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
-                <ScalarProperty Name="JOB_DESCRIPTION" ColumnName="JOB_DESCRIPTION" />
-                <ScalarProperty Name="HEAD_OF_OFFICE" ColumnName="HEAD_OF_OFFICE" />
-                <ScalarProperty Name="age" ColumnName="age" />
-                <ScalarProperty Name="ActionName" ColumnName="ActionName" />
-                <ScalarProperty Name="ActionID" ColumnName="ActionID" />
-                <ScalarProperty Name="Credit" ColumnName="Credit" />
-                <ScalarProperty Name="debit" ColumnName="debit" />
-                <ScalarProperty Name="Action_Temp_Id" ColumnName="Action_Temp_Id" />
-                <ScalarProperty Name="DEDUCTION_MAST_Id" ColumnName="DEDUCTION_MAST_Id" />
-                <ScalarProperty Name="Note" ColumnName="Note" />
-                <ScalarProperty Name="Emp_Privilege_Temp_Id" ColumnName="Emp_Privilege_Temp_Id" />
-                <ScalarProperty Name="Emp_DEDUCTION_Temp_Id" ColumnName="Emp_DEDUCTION_Temp_Id" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="Pr_Get_current__Salary_sumary" FunctionName="saudicor_HRModel.Store.Pr_Get_current__Salary_sumary">
             <ResultMapping>
               <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Get_current__Salary_sumary_Result">
@@ -10467,29 +10382,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="DEPT_NAME" ColumnName="DEPT_NAME" />
                 <ScalarProperty Name="countEmp" ColumnName="countEmp" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Pr_Get_Emp_DEDUCTION" FunctionName="saudicor_HRModel.Store.Pr_Get_Emp_DEDUCTION">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Get_Emp_DEDUCTION_Result">
-                <ScalarProperty Name="DEDUCTION_AMOUNT_ID" ColumnName="DEDUCTION_AMOUNT_ID" />
-                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
-                <ScalarProperty Name="DEDUCTION_MAST_Id" ColumnName="DEDUCTION_MAST_Id" />
-                <ScalarProperty Name="IS_USED" ColumnName="IS_USED" />
-                <ScalarProperty Name="CR_DATE" ColumnName="CR_DATE" />
-                <ScalarProperty Name="CR_USERID" ColumnName="CR_USERID" />
-                <ScalarProperty Name="DED_AMOUNT" ColumnName="DED_AMOUNT" />
-                <ScalarProperty Name="FullName" ColumnName="FullName" />
-                <ScalarProperty Name="UserName" ColumnName="UserName" />
-                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
-                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
-                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
-                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
-                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
-                <ScalarProperty Name="DEDUCTION_MAST_NAME" ColumnName="DEDUCTION_MAST_NAME" />
-                <ScalarProperty Name="DEDUCTION_MAST_DESC" ColumnName="DEDUCTION_MAST_DESC" />
-                <ScalarProperty Name="DEDUCTION_MAST_STATUS_ID" ColumnName="DEDUCTION_MAST_STATUS_ID" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
@@ -10776,6 +10668,89 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
                 <ScalarProperty Name="LastReturn" ColumnName="LastReturn" />
                 <ScalarProperty Name="Remaining_Days" ColumnName="Remaining_Days" />
                 <ScalarProperty Name="worthydays" ColumnName="worthydays" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Get_current__Salary_Details" FunctionName="saudicor_HRModel.Store.Pr_Get_current__Salary_Details">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Get_current__Salary_Details_Result">
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="TELEPHONE" ColumnName="TELEPHONE" />
+                <ScalarProperty Name="EMAILADDRESS" ColumnName="EMAILADDRESS" />
+                <ScalarProperty Name="BIRTHDATE" ColumnName="BIRTHDATE" />
+                <ScalarProperty Name="CRDATE" ColumnName="CRDATE" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="BLOODTYPEID" ColumnName="BLOODTYPEID" />
+                <ScalarProperty Name="PHOTO" ColumnName="PHOTO" />
+                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
+                <ScalarProperty Name="MINISTRYCARDTYPE_Id" ColumnName="MINISTRYCARDTYPE_Id" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="CompId" ColumnName="CompId" />
+                <ScalarProperty Name="MINISTRYCARDNO_Expire" ColumnName="MINISTRYCARDNO_Expire" />
+                <ScalarProperty Name="MINISTRYCARDNO_From" ColumnName="MINISTRYCARDNO_From" />
+                <ScalarProperty Name="Nationality_Id" ColumnName="Nationality_Id" />
+                <ScalarProperty Name="Relative_Person_One_Name" ColumnName="Relative_Person_One_Name" />
+                <ScalarProperty Name="Relative_Person_Two_Name" ColumnName="Relative_Person_Two_Name" />
+                <ScalarProperty Name="Relative_Person_One_Tel" ColumnName="Relative_Person_One_Tel" />
+                <ScalarProperty Name="Relative_Person_Two_Tel" ColumnName="Relative_Person_Two_Tel" />
+                <ScalarProperty Name="GENDER_ID" ColumnName="GENDER_ID" />
+                <ScalarProperty Name="EMPLOYEMENT_ID" ColumnName="EMPLOYEMENT_ID" />
+                <ScalarProperty Name="ACNO" ColumnName="ACNO" />
+                <ScalarProperty Name="IS_USED" ColumnName="IS_USED" />
+                <ScalarProperty Name="EMPLOYMENT_STATUS_ID" ColumnName="EMPLOYMENT_STATUS_ID" />
+                <ScalarProperty Name="JOB_DESCRIPTION_ID" ColumnName="JOB_DESCRIPTION_ID" />
+                <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
+                <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
+                <ScalarProperty Name="DIVISIONID" ColumnName="DIVISIONID" />
+                <ScalarProperty Name="DEPT_NAME" ColumnName="DEPT_NAME" />
+                <ScalarProperty Name="BLOODTYPE" ColumnName="BLOODTYPE" />
+                <ScalarProperty Name="GENDER_Name_ar" ColumnName="GENDER_Name_ar" />
+                <ScalarProperty Name="GENDER_Name" ColumnName="GENDER_Name" />
+                <ScalarProperty Name="EMPSTATUSNAME" ColumnName="EMPSTATUSNAME" />
+                <ScalarProperty Name="Nationality_Name" ColumnName="Nationality_Name" />
+                <ScalarProperty Name="MINISTRYCARDTYPE_Name" ColumnName="MINISTRYCARDTYPE_Name" />
+                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
+                <ScalarProperty Name="JOB_DESCRIPTION" ColumnName="JOB_DESCRIPTION" />
+                <ScalarProperty Name="HEAD_OF_OFFICE" ColumnName="HEAD_OF_OFFICE" />
+                <ScalarProperty Name="age" ColumnName="age" />
+                <ScalarProperty Name="ActionName" ColumnName="ActionName" />
+                <ScalarProperty Name="ActionID" ColumnName="ActionID" />
+                <ScalarProperty Name="Credit" ColumnName="Credit" />
+                <ScalarProperty Name="debit" ColumnName="debit" />
+                <ScalarProperty Name="Action_Temp_Id" ColumnName="Action_Temp_Id" />
+                <ScalarProperty Name="DEDUCTION_MAST_Id" ColumnName="DEDUCTION_MAST_Id" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="Emp_Privilege_Temp_Id" ColumnName="Emp_Privilege_Temp_Id" />
+                <ScalarProperty Name="Emp_DEDUCTION_Temp_Id" ColumnName="Emp_DEDUCTION_Temp_Id" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Add_Emp_DEDUCTION_Temp" FunctionName="saudicor_HRModel.Store.Pr_Add_Emp_DEDUCTION_Temp" />
+          <FunctionImportMapping FunctionImportName="Pr_Get_Emp_DEDUCTION" FunctionName="saudicor_HRModel.Store.Pr_Get_Emp_DEDUCTION">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Get_Emp_DEDUCTION_Result">
+                <ScalarProperty Name="DEDUCTION_AMOUNT_ID" ColumnName="DEDUCTION_AMOUNT_ID" />
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="DEDUCTION_MAST_Id" ColumnName="DEDUCTION_MAST_Id" />
+                <ScalarProperty Name="IS_USED" ColumnName="IS_USED" />
+                <ScalarProperty Name="CR_DATE" ColumnName="CR_DATE" />
+                <ScalarProperty Name="CR_USERID" ColumnName="CR_USERID" />
+                <ScalarProperty Name="DED_AMOUNT" ColumnName="DED_AMOUNT" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
+                <ScalarProperty Name="DEDUCTION_MAST_NAME" ColumnName="DEDUCTION_MAST_NAME" />
+                <ScalarProperty Name="DEDUCTION_MAST_DESC" ColumnName="DEDUCTION_MAST_DESC" />
+                <ScalarProperty Name="DEDUCTION_MAST_STATUS_ID" ColumnName="DEDUCTION_MAST_STATUS_ID" />
+                <ScalarProperty Name="For_Month" ColumnName="For_Month" />
+                <ScalarProperty Name="For_year" ColumnName="For_year" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>

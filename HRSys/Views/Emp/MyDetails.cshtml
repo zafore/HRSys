@@ -584,7 +584,7 @@
 
                 html += "<tr>";
                 html += "<td>" + v.PRIVILEGE_NAME + "</td>";
-                html += "<td>" + v.Privilege_AMOUNT + "</td>";
+                html += "<td>" + v.Privilege_AMOUNT.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</td>";
                 html += "<td>" + v.opertationType + "</td>";
                 html += "<td>" + v.ForMonth + "</td>";
                 html += "<td>" + v.ForYear + "</td>";
@@ -596,7 +596,7 @@
             html += " <tfoot>";
             html += "<tr>";
             html += "<td><span class='class=text-info h3 bold'>Total</span></td>";
-            html += "<td><span class='class=text-info h4 bold'>" + Total + "</span></td>";
+            html += "<td><span class='class=text-info h4 bold'>" + Total.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</span></td>";
             html += "</tr></tfoot>";
 
 
@@ -731,7 +731,7 @@
 
                 html += "<tr>";
                 html += "<td>" + v.DEDUCTION_MAST_NAME + "</td>";
-                html += "<td>" + v.DED_AMOUNT + "</td>";
+                html += "<td>" + v.DED_AMOUNT.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</td>";
 
 
                 html += "</tr>";
@@ -741,7 +741,7 @@
             html += " <tfoot>";
             html += "<tr>";
             html += "<td><span class='class=text-info h3 bold'>Total</span></td>";
-            html += "<td><span class='class=text-info h4 bold'>" + Total + "</span></td>";
+            html += "<td><span class='class=text-info h4 bold'>" + Total.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</span></td>";
             html += "</tr></tfoot>";
 
 

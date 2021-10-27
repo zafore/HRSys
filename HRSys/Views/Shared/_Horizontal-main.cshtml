@@ -2,17 +2,17 @@
     <div class="container ">
         <!--begin::Header Menu-->
 
-        <div id="kt_header_menu" class="header-menu header-menu-left header-menu-mobile header-menu-layout-default header-menu-root-arrow" >
+        <div id="kt_header_menu" class="header-menu header-menu-left " >
             <!--begin::Header Nav-->
             <ul class="menu-nav" style="background-color:#16a05d;">
-                <li class="menu-item menu-item-open menu-item-here menu-item-submenu menu-item-rel menu-item-open menu-item-here" data-menu-toggle="click" aria-haspopup="true">
+                <li class="menu-item menu-item-submenu menu-item-rel" data-menu-toggle="click" aria-haspopup="true" id="Home" >
                     <a href="javascript:;" class="menu-link menu-toggle">
                         <span class="menu-text">Home</span>
                         <i class="menu-arrow"></i>
                     </a>
                     <div class="menu-submenu menu-submenu-classic menu-submenu-left">
                         <ul class="menu-subnav">
-                            <li class="menu-item" aria-haspopup="true">
+                            <li class="menu-item" aria-haspopup="true"  id="Home-MyDetails">
                                 <a href="@Url.Action("MyDetails", "Emp")" class="menu-link">
                                     <span class="menu-text">My Info</span>
                                     <span class="menu-desc"></span>
@@ -24,7 +24,7 @@
                 </li>
 @if (Request.IsAuthenticated && (User.IsInRole("Admin") || User.IsInRole("ReportManager")))
 {
-                <li class="menu-item menu-item-submenu menu-item-rel" data-menu-toggle="click" aria-haspopup="true">
+                <li class="menu-item menu-item-submenu menu-item-rel" data-menu-toggle="click" aria-haspopup="true" id="liDashboard">
                     <a href="javascript:;" class="menu-link menu-toggle">
                         <span class="menu-text">Dashboard</span>
                         <i class="menu-arrow"></i>
@@ -49,7 +49,7 @@
 }
 @if (Request.IsAuthenticated && (User.IsInRole("Admin") || User.IsInRole("HRAdmin")))
 {
-                <li class="menu-item menu-item-submenu menu-item-rel" data-menu-toggle="click" aria-haspopup="true">
+                <li class="menu-item menu-item-submenu menu-item-rel" data-menu-toggle="click" aria-haspopup="true" id="liHR">
                     <a href="javascript:;" class="menu-link menu-toggle">
                         <span class="menu-text">HR</span>
                         <span class="menu-desc"></span>
@@ -393,7 +393,7 @@
                 
 @if (Request.IsAuthenticated &&  (User.IsInRole("Admin") || User.IsInRole("ArchiveAdmin") || User.IsInRole("ArchiveAttach")))
 {
-                <li class="menu-item menu-item-submenu menu-item-rel" data-menu-toggle="click" aria-haspopup="true">
+                <li class="menu-item menu-item-submenu menu-item-rel" data-menu-toggle="click" aria-haspopup="true" id="liArchive">
                     <a href="javascript:;" class="menu-link menu-toggle">
                         <span class="menu-text">Archive</span>
                         <span class="menu-desc"></span>
@@ -505,6 +505,60 @@
     </div>
 </div>
 
+<script>
+    $(document).ready(function () {
+        try {
+            // EndLoader();
+    
+            let Path = getCookie('Path');
+            
+
+            if (Path != "") {
+                //$('#li').addClass('menu-item menu-item-open');
+                jQuery('#' + Path).addClass('menu-item menu-item-open menu-item-here menu-item-submenu menu-item-rel menu-item-open menu-item-here');
+                //document.getElementById(Path).classList.add('menu-item menu-item-open menu-item-here menu-item-submenu menu-item-rel menu-item-open menu-item-here');
+                //document.getElementById(Path).addClass('menu-item menu-item-open menu-item-here menu-item-submenu menu-item-rel menu-item-open menu-item-here');
+            }
+        }
+        catch (ex)
+        { alert(ex)}
+    });
+
+    function getCookie(cname) {
+        let name = cname + "=";
+        let decodedCookie = decodeURIComponent(document.cookie);
+        let ca = decodedCookie.split(';');
+        for (let i = 0; i < ca.length; i++) {
+            let c = ca[i];
+            while (c.charAt(0) == ' ') {
+                c = c.substring(1);
+            }
+            if (c.indexOf(name) == 0) {
+                return c.substring(name.length, c.length);
+            }
+        }
+        return "";
+    }
+    $('li').click(function () {
+        document.cookie = "Path=" + this.id;
+ 
+        jQuery('#' + this.id).addClass('menu-item menu-item-open menu-item-here menu-item-submenu menu-item-rel menu-item-open menu-item-here');
+
+
+        //else
+        //{
+          
+        //    setCookie("Path", this.id, 10);
+            
+        //    $('#li').addClass('menu-item menu-item-open');
+        //    $(this.id).addClass('menu-item menu-item-open menu-item-here menu-item-submenu menu-item-rel menu-item-open menu-item-here');
+
+        //}
+    });
+    function getSecondPart(str) {
+        return str.split('-')[1];
+    }
+</script>
 
 
  

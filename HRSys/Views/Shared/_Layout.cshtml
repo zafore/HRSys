@@ -653,7 +653,7 @@ License: You must have a valid license purchased only from themeforest(the above
                                         <a href="#" class="btn btn-light-primary btn-sm font-weight-bold mr-2" id="kt_dashboard_daterangepicker" data-toggle="tooltip" title="Select dashboard daterange" data-placement="left">
                                             <span class="opacity-60 font-weight-bold mr-2" id="kt_dashboard_daterangepicker_title">Today</span>
 
-                                            <span class="font-weight-bold" id="kt_dashboard_daterangepicker_date">@System.DateTime.Today.ToString("dd-MMM")</span>
+                                            <span class="font-weight-bold" id="kt_dashboard_daterangepicker_date">@System.DateTime.Today.ToString("dd-MMM-yyyy")</span>
                                         </a>
                                         <!--end::Daterange-->
                                         <!--begin::Dropdown-->
@@ -1777,15 +1777,4 @@ License: You must have a valid license purchased only from themeforest(the above
 <!--end::Body-->
 </html>
 <script src="~/BLL/Loader.js"></script>
-<script>
-    $(document).ready(function () {
-        try {
-           // EndLoader();
-        }
-        catch (ex)
-        { }
-    });
-    $('li').click(function () {
-        $(this).addClass('menu-item menu-item-open menu-item-here menu-item-submenu menu-item-rel menu-item-open menu-item-here');
-    });
-</script>
+

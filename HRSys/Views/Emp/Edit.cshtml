@@ -26,6 +26,8 @@
     }, new { enctype = "multipart/form-data" }))
     {
         <input type="hidden"  name="EMPID" value="@Model.Employe_Id" />
+        <input type="hidden" name="Employe_Id" value="@Model.Employe_Id" />
+        <input type="hidden" name="PHOTO" value="@Model.PHOTO" />
     @Html.AntiForgeryToken()
     <div class="card">
         @*<div class="card-headr">
@@ -175,7 +177,7 @@
 
                             @Html.LabelFor(model => model.PHOTO, htmlAttributes: new { @class = "" })
 
-                   <input type="file" name="files" class= "form-control"  accept="image/png, image/jpeg"  />
+                   <input type="file" name="files" class= "form-control" value="@Model.PHOTO"  accept="image/png, image/jpeg"  />
                             @Html.ValidationMessageFor(model => model.PHOTO, "", new { @class = "text-danger" })
 
 
