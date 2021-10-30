@@ -775,15 +775,6 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Shared_Tabel_Data_Result>("Pr_Shared_Tabel_Data");
         }
     
-        public virtual int Pr_User_Inbox(Nullable<int> userId)
-        {
-            var userIdParameter = userId.HasValue ?
-                new ObjectParameter("UserId", userId) :
-                new ObjectParameter("UserId", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_User_Inbox", userIdParameter);
-        }
-    
         public virtual ObjectResult<Pr_User_Roles_Result> Pr_User_Roles(Nullable<int> employe_Id)
         {
             var employe_IdParameter = employe_Id.HasValue ?
@@ -979,6 +970,15 @@ namespace HRSys.Models
                 new ObjectParameter("EMPID", typeof(int));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Get_Emp_DEDUCTION_Result>("Pr_Get_Emp_DEDUCTION", eMPIDParameter);
+        }
+    
+        public virtual ObjectResult<Pr_User_Inbox_Result> Pr_User_Inbox(Nullable<int> userId)
+        {
+            var userIdParameter = userId.HasValue ?
+                new ObjectParameter("UserId", userId) :
+                new ObjectParameter("UserId", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_User_Inbox_Result>("Pr_User_Inbox", userIdParameter);
         }
     }
 }

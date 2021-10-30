@@ -281,7 +281,7 @@
                 </li>
 }
 
-                @*<li class="menu-item menu-item-submenu menu-item-rel" data-menu-toggle="click" aria-haspopup="true">
+                <li class="menu-item menu-item-submenu menu-item-rel" data-menu-toggle="click" aria-haspopup="true" id="liWorkFlow">
                     <a href="javascript:;" class="menu-link menu-toggle">
                         <span class="menu-text">Work Flow</span>
                         <span class="menu-desc"></span>
@@ -389,7 +389,7 @@
 
                         </ul>
                     </div>
-                </li>*@
+                </li>
                 
 @if (Request.IsAuthenticated &&  (User.IsInRole("Admin") || User.IsInRole("ArchiveAdmin") || User.IsInRole("ArchiveAttach")))
 {

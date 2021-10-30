@@ -570,6 +570,9 @@
     <Compile Include="Models\Pr_Shared_Tabel_Data_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Pr_User_Inbox_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Pr_User_Roles_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>

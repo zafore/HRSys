@@ -164,7 +164,7 @@ namespace HRSys.Controllers
         {
            
                 int EmpId = int.Parse(User.GetEmpId());
-            var requests = db.Requests.Include(r => r.Request_Status).Include(r => r.Application).Where(x=>x.Assigned_From_Emp_Id== EmpId && x.Is_End==false);
+            var requests = db.Requests.Include(r => r.Request_Status).Include(r => r.Application).Where(x=>x.Assigned_From_Emp_Id== EmpId );
                 return View(requests.ToList());
           
         }
@@ -678,6 +678,16 @@ namespace HRSys.Controllers
             return View();
           
         }
+
+        public JsonResult InboxCount()
+        {
+
+            int EmpId = int.Parse(User.GetEmpId());
+            var requests = db.Pr_User_Inbox(EmpId).Count();
+            return Json(new{CountRequest=requests},JsonRequestBehavior.AllowGet);
+           
+
+        }
         [MVCDecryptFilter(secret = "mySecret")]
         public ActionResult Request_Process(int ReqLevel ,int Request_ID)
         {
@@ -709,7 +719,7 @@ namespace HRSys.Controllers
            
         }
         [HttpPost]
-        public ActionResult Level_Post(List<FormPost> collection,int? ActionStatus,int Assigned_To_Emp_Id,int Request_Level_Id)
+        public ActionResult Level_Post(List<FormPost> collection,int? ActionStatus,int? Assigned_To_Emp_Id,int Request_Level_Id)
         {
          
 
@@ -803,6 +813,13 @@ namespace HRSys.Controllers
                 AddNextLevel.Application_Level_Id = NextLevel.Application_Level_Id;
                 AddNextLevel.In_Use = true;
                 db.Request_Level.Add(AddNextLevel);
+                db.SaveChanges();
+            }
+            else
+            {
+                var Request = db.Requests.Where(x => x.Request_ID == modelData.Request_ID).First();
+                Request.Is_End = true;
+                Request.Request_Status_Id = 5;
                 db.SaveChanges();
             }
             return RedirectToAction("My_Inbox");

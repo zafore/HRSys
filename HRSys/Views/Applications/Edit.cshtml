@@ -304,7 +304,7 @@
                             <th></th>
                         </tr>
                         <tbody class="connectedSortable">
-                            @foreach (var itemL in Model.Application_Levels.Where(x => x.Application_Level_Index != 0).OrderBy(x => x.Application_Level_Index))
+                            @foreach (var itemL in Model.Application_Levels.OrderBy(x => x.Application_Level_Index))
                         {
                             //Application_Requirement
 

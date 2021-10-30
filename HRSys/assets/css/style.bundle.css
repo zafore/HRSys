@@ -85571,7 +85571,7 @@ body {
   align-items: center;
   padding: 0;
   color:white;
-  background-color: #2eaa6e;
+  background-color: transparent;
 }
 .topbar .topbar-item {
   display: -webkit-box;

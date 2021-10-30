@@ -4868,9 +4868,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             <Parameter Name="EMPSTATUSID" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="Pr_Shared_Tabel_Data" ReturnType="Collection(saudicor_HRModel.Pr_Shared_Tabel_Data_Result)" />
-          <FunctionImport Name="Pr_User_Inbox">
-          <Parameter Name="UserId" Mode="In" Type="Int32" />
-          </FunctionImport>
           <FunctionImport Name="Pr_User_Roles" ReturnType="Collection(saudicor_HRModel.Pr_User_Roles_Result)">
           <Parameter Name="Employe_Id" Mode="In" Type="Int32" />
           </FunctionImport>
@@ -4923,7 +4920,10 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             <Parameter Name="Emp_DEDUCTION_Temp_Note" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="Pr_Get_Emp_DEDUCTION" ReturnType="Collection(saudicor_HRModel.Pr_Get_Emp_DEDUCTION_Result)">
-            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+          <Parameter Name="EMPID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_User_Inbox" ReturnType="Collection(saudicor_HRModel.Pr_User_Inbox_Result)">
+            <Parameter Name="UserId" Mode="In" Type="Int32" />
           </FunctionImport>
         </EntityContainer>
         <EntityType Name="C__MigrationHistory">
@@ -8699,6 +8699,41 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Type="Int32" Name="For_Month" Nullable="true" />
           <Property Type="Int32" Name="For_year" Nullable="true" />
         </ComplexType>
+        <ComplexType Name="Pr_User_Inbox_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="Request_ID" Nullable="true" />
+          <Property Type="Int32" Name="Request_Level_Id" Nullable="true" />
+          <Property Type="Int32" Name="Application_Level_Id" Nullable="true" />
+          <Property Type="Int32" Name="Application_Id" Nullable="true" />
+          <Property Type="Int32" Name="Archives_master_Id" Nullable="true" />
+          <Property Type="String" Name="Application_Level_Name" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Application_Level_Index" Nullable="true" />
+          <Property Type="Boolean" Name="Can_Show_Attach" Nullable="true" />
+          <Property Type="Boolean" Name="Can_End_Request" Nullable="true" />
+          <Property Type="Boolean" Name="Can_Return" Nullable="true" />
+          <Property Type="Boolean" Name="Can_Reject" Nullable="true" />
+          <Property Type="Boolean" Name="Can_Conversion" Nullable="true" />
+          <Property Type="Boolean" Name="Application_Level_InUse" Nullable="true" />
+          <Property Type="DateTime" Name="Application_Level_Up_Date" Nullable="true" />
+          <Property Type="Int32" Name="Application_Level_Up_EmpId" Nullable="true" />
+          <Property Type="String" Name="Application_Name_Eng" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Application_Name_Ar" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Section_Id" Nullable="true" />
+          <Property Type="Boolean" Name="Application_In_Use" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="String" Name="Section_Name_Eng" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="DIVISIONID" Nullable="true" />
+          <Property Type="Int32" Name="Assigned_From_Emp_Id" Nullable="true" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="JOB_DESCRIPTION_ID" Nullable="true" />
+          <Property Type="Int32" Name="DEPT_ID" Nullable="true" />
+          <Property Type="String" Name="empDepartment" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="JOB_DESCRIPTION" Nullable="true" MaxLength="50" />
+        </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10548,7 +10583,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Pr_User_Inbox" FunctionName="saudicor_HRModel.Store.Pr_User_Inbox" />
           <FunctionImportMapping FunctionImportName="Pr_User_Roles" FunctionName="saudicor_HRModel.Store.Pr_User_Roles">
             <ResultMapping>
               <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_User_Roles_Result">
@@ -10751,6 +10785,45 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
                 <ScalarProperty Name="DEDUCTION_MAST_STATUS_ID" ColumnName="DEDUCTION_MAST_STATUS_ID" />
                 <ScalarProperty Name="For_Month" ColumnName="For_Month" />
                 <ScalarProperty Name="For_year" ColumnName="For_year" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_User_Inbox" FunctionName="saudicor_HRModel.Store.Pr_User_Inbox">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_User_Inbox_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Request_ID" ColumnName="Request_ID" />
+                <ScalarProperty Name="Request_Level_Id" ColumnName="Request_Level_Id" />
+                <ScalarProperty Name="Application_Level_Id" ColumnName="Application_Level_Id" />
+                <ScalarProperty Name="Application_Id" ColumnName="Application_Id" />
+                <ScalarProperty Name="Archives_master_Id" ColumnName="Archives_master_Id" />
+                <ScalarProperty Name="Application_Level_Name" ColumnName="Application_Level_Name" />
+                <ScalarProperty Name="Application_Level_Index" ColumnName="Application_Level_Index" />
+                <ScalarProperty Name="Can_Show_Attach" ColumnName="Can_Show_Attach" />
+                <ScalarProperty Name="Can_End_Request" ColumnName="Can_End_Request" />
+                <ScalarProperty Name="Can_Return" ColumnName="Can_Return" />
+                <ScalarProperty Name="Can_Reject" ColumnName="Can_Reject" />
+                <ScalarProperty Name="Can_Conversion" ColumnName="Can_Conversion" />
+                <ScalarProperty Name="Application_Level_InUse" ColumnName="Application_Level_InUse" />
+                <ScalarProperty Name="Application_Level_Up_Date" ColumnName="Application_Level_Up_Date" />
+                <ScalarProperty Name="Application_Level_Up_EmpId" ColumnName="Application_Level_Up_EmpId" />
+                <ScalarProperty Name="Application_Name_Eng" ColumnName="Application_Name_Eng" />
+                <ScalarProperty Name="Application_Name_Ar" ColumnName="Application_Name_Ar" />
+                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
+                <ScalarProperty Name="Application_In_Use" ColumnName="Application_In_Use" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Section_Name_Eng" ColumnName="Section_Name_Eng" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
+                <ScalarProperty Name="DIVISIONID" ColumnName="DIVISIONID" />
+                <ScalarProperty Name="Assigned_From_Emp_Id" ColumnName="Assigned_From_Emp_Id" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="JOB_DESCRIPTION_ID" ColumnName="JOB_DESCRIPTION_ID" />
+                <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
+                <ScalarProperty Name="empDepartment" ColumnName="empDepartment" />
+                <ScalarProperty Name="JOB_DESCRIPTION" ColumnName="JOB_DESCRIPTION" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>

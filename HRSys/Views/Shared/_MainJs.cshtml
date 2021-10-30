@@ -3,6 +3,35 @@
 }
 
 <script>
+
+    window.addEventListener("load", function (event) {
+        LoadInboxCount();
+    });
+
+
+    setInterval(function () {
+        LoadInboxCount();
+    }, 10000);
+
+    function LoadInboxCount()
+    {
+        var URL = "@Url.Action("InboxCount", "Requests")";
+        $.getJSON(URL,function(data)
+        {
+            document.getElementById("LblInbox").innerHTML = data.CountRequest;
+        
+
+        }
+        
+        );
+
+    }
+
+
+    function cache_clear() {
+        window.location.reload(true);
+        // window.location.reload(); use this if you do not remove cache
+    }
     function StartLoader()
     {
         //id="loading" style="display: none;"
