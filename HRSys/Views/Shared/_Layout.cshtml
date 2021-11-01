@@ -43,6 +43,17 @@ License: You must have a valid license purchased only from themeforest(the above
     <link href="~/assets/plugins/datatable/responsive.bootstrap4.min.css" rel="stylesheet" />
 
     <link href="~/Content/Loader.css" rel="stylesheet" />
+    <style>
+        .headerFix {
+  position: sticky;
+top:0;
+
+z-index: 999;
+text-align: center;
+background-color:transparent;
+}
+
+    </style>
 </head>
 <!--end::Head-->
 <!--begin::Body-->
@@ -199,19 +210,21 @@ License: You must have a valid license purchased only from themeforest(the above
                             <!--end::Topbar-->
                         </div>
                         <!--end::Container-->
+             
+                     
                     </div>
                     <!--end::Header-->
                     <!--begin::Header Menu Wrapper-->
-                    <br />
+               
 
 
 
-                    @Html.Partial("_Horizontal-main")
+           
                     <!--end::Header Menu Wrapper-->
                     <!--begin::Container-->
-                    <div class="d-flex flex-row flex-column-fluid container">
+                    <div class="headerFix" >
                         <!--begin::Content Wrapper-->
-                        <div class="main d-flex flex-column flex-row-fluid">
+                        <div class="main d-flex flex-column flex-row-fluid" style="top:0px">
                             <!--begin::Subheader-->
                             <div class="subheader py-2 py-lg-6" id="kt_subheader">
                                   <div class="w-100 d-flex align-items-center  flex-wrap flex-sm-nowrap pull-left" data-toggle="tooltip" title="Quick actions" data-placement="left">
@@ -222,69 +235,73 @@ License: You must have a valid license purchased only from themeforest(the above
                                                 <!--end::Navigation-->
                                          
                                         </div>
-                                <div class="w-100 d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
-                                    <!--begin::Info-->
-                                    <div class="d-flex align-items-center flex-wrap mr-1">
-                                        <!--begin::Page Heading-->
-                                        @*<div class="d-flex align-items-baseline flex-wrap mr-5">
-                                                <!--begin::Page Title-->
-                                                <h5 class="text-dark font-weight-bold my-1 mr-5">Reports</h5>
-                                                <!--end::Page Title-->
-                                                <!--begin::Breadcrumb-->
-                                                <ul class="breadcrumb breadcrumb-transparent breadcrumb-dot font-weight-bold p-0 my-2 font-size-sm">
-                                                    <li class="breadcrumb-item text-muted">
-                                                        <a href="" class="text-muted">Dashboard</a>
-                                                    </li>
-                                                    <li class="breadcrumb-item text-muted">
-                                                        <a href="" class="text-muted">Application</a>
-                                                    </li>
-                                                </ul>
-                                                <!--end::Breadcrumb-->
-                                            </div>*@
-                                        <!--end::Page Heading-->
+                                <div class="w-100 d-flex align-items-center  flex-wrap flex-sm-nowrap pull-center" data-toggle="tooltip" title="Quick actions" data-placement="left">
+                                    @Html.Partial("_Horizontal-main")
                                     </div>
-                                    <!--end::Info-->
-                                    <!--begin::Toolbar-->
+                                    <div class="w-100 d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
+                                        <!--begin::Info-->
+                                        <div class="d-flex align-items-center flex-wrap mr-1">
+                                            <!--begin::Page Heading-->
+                                            @*<div class="d-flex align-items-baseline flex-wrap mr-5">
+                        <!--begin::Page Title-->
+                        <h5 class="text-dark font-weight-bold my-1 mr-5">Reports</h5>
+                        <!--end::Page Title-->
+                        <!--begin::Breadcrumb-->
+                        <ul class="breadcrumb breadcrumb-transparent breadcrumb-dot font-weight-bold p-0 my-2 font-size-sm">
+                            <li class="breadcrumb-item text-muted">
+                                <a href="" class="text-muted">Dashboard</a>
+                            </li>
+                            <li class="breadcrumb-item text-muted">
+                                <a href="" class="text-muted">Application</a>
+                            </li>
+                        </ul>
+                        <!--end::Breadcrumb-->
+                    </div>*@
+                                            <!--end::Page Heading-->
+                                        </div>
+                                        <!--end::Info-->
+                                        <!--begin::Toolbar-->
 
-                                    <div class="d-flex align-items-center">
-                                        <!--begin::Daterange-->
-                                        <a href="#" class="btn btn-light-primary btn-sm font-weight-bold mr-2" id="kt_dashboard_daterangepicker" data-toggle="tooltip" title="Select dashboard daterange" data-placement="left">
-                                            <span class="opacity-60 font-weight-bold mr-2" id="kt_dashboard_daterangepicker_title">Today</span>
+                                        <div class="d-flex align-items-center">
+                                            <!--begin::Daterange-->
+                                            <a href="#" class="btn btn-light-primary btn-sm font-weight-bold mr-2" id="kt_dashboard_daterangepicker" data-toggle="tooltip" title="Select dashboard daterange" data-placement="left">
+                                                <span class="opacity-60 font-weight-bold mr-2" id="kt_dashboard_daterangepicker_title">Today</span>
 
-                                            <span class="font-weight-bold" id="kt_dashboard_daterangepicker_date">@System.DateTime.Today.ToString("dd-MMM-yyyy")</span>
-                                        </a>
-                                        <!--end::Daterange-->
-                                        <!--begin::Dropdown-->
-                                      
-                                        <!--end::Dropdown-->
+                                                <span class="font-weight-bold" id="kt_dashboard_daterangepicker_date">@System.DateTime.Today.ToString("dd-MMM-yyyy")</span>
+                                            </a>
+                                            <!--end::Daterange-->
+                                            <!--begin::Dropdown-->
+                                            <!--end::Dropdown-->
+                                        </div>
+                                        <!--end::Toolbar-->
                                     </div>
-                                    <!--end::Toolbar-->
                                 </div>
-                            </div>
                             <!--end::Subheader-->
 
-                            <div class="content flex-column-fluid" id="kt_content">
-                                <!--begin::Dashboard-->
-                                <!--begin::Row-->
-                                @*@Html.MvcSiteMap().Menu(false, true, true)*@
-                         
-                                
-                                @RenderBody()
-
-                                <!--end::Row-->
-                                <!--begin::Row-->
-                                <!--end::Row-->
-                                <!--begin::Row-->
-                                <!--end::Row-->
-                                <!--begin::Row-->
-                                <!--end::Row-->
-                                <!--begin::Row-->
-                                <!--end::Row-->
-                                <!--end::Dashboard-->
-                            </div>
+                           
                             <!--end::Content-->
                         </div>
                         <!--begin::Content Wrapper-->
+                    </div>
+                    <br />
+                    <div class="container " id="kt_content">
+                        <!--begin::Dashboard-->
+                        <!--begin::Row-->
+                        @*@Html.MvcSiteMap().Menu(false, true, true)*@
+
+
+                        @RenderBody()
+
+                        <!--end::Row-->
+                        <!--begin::Row-->
+                        <!--end::Row-->
+                        <!--begin::Row-->
+                        <!--end::Row-->
+                        <!--begin::Row-->
+                        <!--end::Row-->
+                        <!--begin::Row-->
+                        <!--end::Row-->
+                        <!--end::Dashboard-->
                     </div>
                     <!--end::Container-->
                     <!--begin::Footer-->
@@ -1321,7 +1338,7 @@ License: You must have a valid license purchased only from themeforest(the above
         <!--end::Demo Panel-->
         @*<script>var HOST_URL = "https://preview.keenthemes.com/metronic/theme/html/tools/preview";</script>*@
         <!--begin::Global Config(global config for global JS scripts)-->
-        <script>var KTAppSettings = { "breakpoints": { "sm": 576, "md": 768, "lg": 992, "xl": 1200, "xxl": 1200 }, "colors": { "theme": { "base": { "white": "#ffffff", "primary": "#8950FC", "secondary": "#E5EAEE", "success": "#1BC5BD", "info": "#6993FF", "warning": "#FFA800", "danger": "#F64E60", "light": "#F3F6F9", "dark": "#212121" }, "light": { "white": "#ffffff", "primary": "#EEE5FF", "secondary": "#ECF0F3", "success": "#C9F7F5", "info": "#E1E9FF", "warning": "#FFF4DE", "danger": "#FFE2E5", "light": "#F3F6F9", "dark": "#D6D6E0" }, "inverse": { "white": "#ffffff", "primary": "#ffffff", "secondary": "#212121", "success": "#ffffff", "info": "#ffffff", "warning": "#ffffff", "danger": "#ffffff", "light": "#464E5F", "dark": "#ffffff" } }, "gray": { "gray-100": "#F3F6F9", "gray-200": "#ECF0F3", "gray-300": "#E5EAEE", "gray-400": "#D6D6E0", "gray-500": "#B5B5C3", "gray-600": "#80808F", "gray-700": "#464E5F", "gray-800": "#1B283F", "gray-900": "#212121" } }, "font-family": "Poppins" };</script>
+        <script>var KTAppSettings = { "breakpoints": { "sm": 576, "md": 768, "lg": 992, "xl": 1200, "xxl": 1200 }, "colors": { "theme": { "base": { "white": "#ffffff", "primary": "rgba(9, 1, 1, 0.55);", "secondary": "#E5EAEE", "success": "#1BC5BD", "info": "#6993FF", "warning": "#FFA800", "danger": "#F64E60", "light": "#F3F6F9", "dark": "#212121" }, "light": { "white": "#ffffff", "primary": "#EEE5FF", "secondary": "#ECF0F3", "success": "#C9F7F5", "info": "#E1E9FF", "warning": "#FFF4DE", "danger": "#FFE2E5", "light": "#F3F6F9", "dark": "#D6D6E0" }, "inverse": { "white": "#ffffff", "primary": "#ffffff", "secondary": "#212121", "success": "#ffffff", "info": "#ffffff", "warning": "#ffffff", "danger": "#ffffff", "light": "#464E5F", "dark": "#ffffff" } }, "gray": { "gray-100": "#F3F6F9", "gray-200": "#ECF0F3", "gray-300": "#E5EAEE", "gray-400": "#D6D6E0", "gray-500": "#B5B5C3", "gray-600": "#80808F", "gray-700": "#464E5F", "gray-800": "#1B283F", "gray-900": "#212121" } }, "font-family": "Poppins" };</script>
         <!--end::Global Config-->
         <!--begin::Global Theme Bundle(used by all pages)-->
         <script src="~/assets/plugins/global/plugins.bundle.js"></script>

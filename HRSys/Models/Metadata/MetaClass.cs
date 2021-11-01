@@ -63,11 +63,11 @@ namespace HRSys.Models
         public Nullable<int> BLOODTYPEID { get; set; }
         [Display(Name = "Photo")]
         public string PHOTO { get; set; }
-        [Display(Name = "Id/Iqama")]
+        [Display(Name = "ID/Iqama")]
         public string MINISTRYCARDNO { get; set; }
-        [Display(Name = "Id Type")]
+        [Display(Name = "ID Type")]
         public Nullable<int> MINISTRYCARDTYPE_Id { get; set; }
-        [Display(Name = "Emp No.")]
+        [Display(Name = "Employee No.")]
         public string EMPLOYEE_NO { get; set; }
         [Display(Name = "Company")]
         public Nullable<int> CompId { get; set; }
@@ -91,13 +91,13 @@ namespace HRSys.Models
         public DateTime EMPLOYMENT_DATE { get; set; }
         [Display(Name = "Identity Card End Date")]
         public DateTime Identity_Card_End_Date { get; set; }
-        [Display(Name = "Passport End Date")]
+        [Display(Name = "Passport Exp. Date")]
         public DateTime Passport_End_Date { get; set; }
         [Display(Name = "Passport No")]
         public string Passport_No { get; set; }
         [Display(Name = "Religion")]
         public int Religion_Id { get; set; }
-        [Display(Name = "Social status")]
+        [Display(Name = "Marital Status")]
         public int Social_status_Id { get; set; }
 
     }
@@ -235,11 +235,11 @@ namespace HRSys.Models
     }
     public class JOB_DESCRIPTIONMeta
     {
-        [Display(Name = "Job Description")]
+        [Display(Name = "Job Title")]
         public int JOB_DESCRIPTION_ID { get; set; }
         [Display(Name = "Job Title")]
         public string JOB_TITLE { get; set; }
-        [Display(Name = "Job Description")]
+        [Display(Name = "Job Title")]
         public string JOB_DESCRIPTION1 { get; set; }
         [Display(Name = "Created Date")]
         public Nullable<System.DateTime> CR_DATE { get; set; }
@@ -269,7 +269,7 @@ namespace HRSys.Models
         public Nullable<bool> IS_USED { get; set; }
         [Display(Name = "Employement Status")]
         public Nullable<int> EMPLOYMENT_STATUS_ID { get; set; }
-        [Display(Name = "Employement Date")]
+        [Display(Name = "Joining Date")]
         public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
         [Display(Name = "Department")]
         public Nullable<int> DEPT_ID { get; set; }
@@ -529,19 +529,19 @@ namespace HRSys.Models
         public Nullable<int> BLOODTYPEID { get; set; }
         [Display(Name = "Photo")]
         public string PHOTO { get; set; }
-        [Display(Name = "Id/Iqama")]
+        [Display(Name = "ID/Iqama")]
         public string MINISTRYCARDNO { get; set; }
-        [Display(Name = "Id Type")]
+        [Display(Name = "ID Type")]
         public Nullable<int> MINISTRYCARDTYPE_Id { get; set; }
-        [Display(Name = "Emp No.")]
+        [Display(Name = "Employee No.")]
         public string EMPLOYEE_NO { get; set; }
         [Display(Name = "Company")]
         public Nullable<int> CompId { get; set; }
-        [Display(Name = "Id Expired Date")]
+        [Display(Name = "ID Expired Date")]
         public Nullable<System.DateTime> MINISTRYCARDNO_Expire { get; set; }
         [Display(Name = "Nationality")]
         public Nullable<int> Nationality_Id { get; set; }
-        [Display(Name = "Id From")]
+        [Display(Name = "ID From")]
         public string MINISTRYCARDNO_From { get; set; }
         [Display(Name = "Relative Person one")]
         public string Relative_Person_One_Name { get; set; }
@@ -585,7 +585,7 @@ namespace HRSys.Models
         public string MINISTRYCARDTYPE_Name { get; set; }
         [Display(Name = "Job Title")]
         public string JOB_TITLE { get; set; }
-        [Display(Name = "Job description")]
+        [Display(Name = "Job Title")]
         public string JOB_DESCRIPTION { get; set; }
         [Display(Name = "Head of Office")]
         public Nullable<bool> HEAD_OF_OFFICE { get; set; }
@@ -661,9 +661,9 @@ namespace HRSys.Models
     }
     public class Social_statusMetaData
     {
-        [Display(Name = "Social status")]
+        [Display(Name = "Marital Status")]
         public int Social_status_Id { get; set; }
-        [Display(Name = "Social status")]
+        [Display(Name = "Marital Status")]
         public string Social_status_Name { get; set; }
     }
 

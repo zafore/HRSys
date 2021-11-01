@@ -83202,7 +83202,7 @@ body {
 }
 
 .main {
-  background-color: #ECEEF7;
+  background-color: rgba(13, 133, 75, .4);
   border-radius: 0.42rem;
 }
 
@@ -85491,7 +85491,7 @@ body {
     background-color: rgba(255, 255, 255, 0.1);
   }
   .header-menu .menu-nav > .menu-item > .menu-link .menu-text {
-    color: #e5eaee;
+    /*color: #e5eaee;*/
     font-weight: 600;
     font-size: 1rem;
     text-transform: uppercase;
@@ -87327,7 +87327,7 @@ body {
   -ms-flex-align: center;
   align-items: center;
   border-top-right-radius: 0.42rem;
-  background-color: #f9f9fc;
+  background-color: transparent;
 }
 .subheader .subheader-separator {
   display: block;

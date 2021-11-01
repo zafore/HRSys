@@ -44,7 +44,7 @@
 
             <div class="card">
                 <div class="card-header  bold h4 alert-info ">
-                    Basci Info
+                    Basic Information
                 </div>
                 <div class="card-body">
 
@@ -324,7 +324,7 @@
                     <div class="row mg-b-20">
                         <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
                             <label>
-                                Job Description
+                                Job Title
                             </label>
                             @Html.DropDownList("JOB_DESCRIPTION_ID", null, "--select--", htmlAttributes: new { @class = "form-control", @required = "required" })
 
@@ -334,7 +334,7 @@
 
                             @Html.LabelFor(model => model.EMPLOYEE_NO, htmlAttributes: new { @class = "" })
 
-                            @Html.EditorFor(model => model.EMPLOYEE_NO, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.EditorFor(model => model.EMPLOYEE_NO, new { htmlAttributes = new { @class = "form-control", @required = "required" } })
                             @Html.ValidationMessageFor(model => model.EMPLOYEE_NO, "", new { @class = "text-danger" })
 
 
