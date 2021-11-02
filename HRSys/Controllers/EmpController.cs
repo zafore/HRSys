@@ -211,7 +211,7 @@ namespace HRSys.Controllers
                 var result =   UserManager.Create(user, Employe.EMPLOYEE_NO);
                 if (result.Succeeded)
                 {
-                    SignInManager.SignInAsync(user, isPersistent: false, rememberBrowser: false);
+                    //SignInManager.SignInAsync(user, isPersistent: false, rememberBrowser: false);
                     Employe.UserId = user.Id;
                     db.SaveChanges();
                     // For more information on how to enable account confirmation and password reset please visit http://go.microsoft.com/fwlink/?LinkID=320771
@@ -264,7 +264,7 @@ namespace HRSys.Controllers
                     var result =  UserManager.Create(user, Employe.EMPLOYEE_NO);
                     if (result.Succeeded)
                     {
-                         SignInManager.SignInAsync(user, isPersistent: false, rememberBrowser: false);
+                         //SignInManager.SignInAsync(user, isPersistent: false, rememberBrowser: false);
                         Employe.UserId = user.Id;
                         db.SaveChanges();
                         // For more information on how to enable account confirmation and password reset please visit http://go.microsoft.com/fwlink/?LinkID=320771

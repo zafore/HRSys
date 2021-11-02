@@ -1295,7 +1295,7 @@
     <Content Include="Views\Web.config" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Views\Shared\Error.cshtml" />
-    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Shared\_LayoutVi.cshtml" />
     <Content Include="Views\Home\About.cshtml" />
     <Content Include="Views\Home\Contact.cshtml" />
     <Content Include="Views\Home\Index.cshtml" />
@@ -1370,7 +1370,7 @@
     <Content Include="Views\EMP_BANK_ACCOUNT\Details.cshtml" />
     <Content Include="Views\EMP_BANK_ACCOUNT\Edit.cshtml" />
     <Content Include="Views\EMP_BANK_ACCOUNT\Index.cshtml" />
-    <Content Include="Views\Shared\_Horizontal-main.cshtml" />
+    <Content Include="Views\Shared\_Horizontal-main1.cshtml" />
     <Content Include="Views\Shared\_EmpJs.cshtml" />
     <Content Include="Views\Shared\_MainJs.cshtml" />
     <Content Include="Views\Family_Members\Create.cshtml" />
@@ -1449,6 +1449,8 @@
     <Content Include="Views\Salary\SalaryType.cshtml" />
     <Content Include="Views\Emp\EmpPrint.cshtml" />
     <Content Include="Views\Emp\Payslips.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Shared\_Horizontal-main.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
