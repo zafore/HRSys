@@ -980,5 +980,15 @@ namespace HRSys.Models
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_User_Inbox_Result>("Pr_User_Inbox", userIdParameter);
         }
+    
+        public virtual ObjectResult<PrGetEmpNationalities_Result> PrGetEmpNationalities()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrGetEmpNationalities_Result>("PrGetEmpNationalities");
+        }
+    
+        public virtual ObjectResult<PrGetDeparmentDashboard_Result> PrGetDeparmentDashboard()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrGetDeparmentDashboard_Result>("PrGetDeparmentDashboard");
+        }
     }
 }

@@ -422,6 +422,7 @@
           <Property Name="DIVISION_STATUS" Type="int" />
           <Property Name="DIVISION_CRE_DATE" Type="date" />
           <Property Name="USERID" Type="nvarchar" MaxLength="128" />
+          <Property Name="officeId" Type="int" />
         </EntityType>
         <EntityType Name="EMP_BANK_ACCOUNT">
           <Key>
@@ -1381,7 +1382,9 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_AspNetUsers_Employe">
-          <End Role="Employe" Type="Self.Employe" Multiplicity="0..1" />
+          <End Role="Employe" Type="Self.Employe" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Employe">
@@ -2107,7 +2110,9 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_EMPLOYEMENT_EMPINFO">
-          <End Role="Employe" Type="Self.Employe" Multiplicity="0..1" />
+          <End Role="Employe" Type="Self.Employe" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
           <End Role="EMPLOYEMENT" Type="Self.EMPLOYEMENT" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Employe">
@@ -2768,6 +2773,8 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Function Name="PrGetDeparmentDashboard" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
+        <Function Name="PrGetEmpNationalities" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
         <Function Name="Add_Request_Level" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="Application_Level_Id" Type="int" Mode="In" />
           <Parameter Name="Request_ID" Type="int" Mode="In" />
@@ -4923,8 +4930,10 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Parameter Name="EMPID" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Pr_User_Inbox" ReturnType="Collection(saudicor_HRModel.Pr_User_Inbox_Result)">
-            <Parameter Name="UserId" Mode="In" Type="Int32" />
+          <Parameter Name="UserId" Mode="In" Type="Int32" />
           </FunctionImport>
+          <FunctionImport Name="PrGetEmpNationalities" ReturnType="Collection(saudicor_HRModel.PrGetEmpNationalities_Result)" />
+          <FunctionImport Name="PrGetDeparmentDashboard" ReturnType="Collection(saudicor_HRModel.PrGetDeparmentDashboard_Result)" />
         </EntityContainer>
         <EntityType Name="C__MigrationHistory">
           <Key>
@@ -5452,6 +5461,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <NavigationProperty Name="USERACCOUNT" Relationship="saudicor_HRModel.FK_DIVISION_USERACCOUNT" FromRole="DIVISION" ToRole="USERACCOUNT" />
           <NavigationProperty Name="JOB_DESCRIPTION" Relationship="saudicor_HRModel.FK_JOB_DESCRIPTION_DIVISION" FromRole="DIVISION" ToRole="JOB_DESCRIPTION" />
           <NavigationProperty Name="StructureManagers" Relationship="saudicor_HRModel.FK_StructureManager_DIVISION" FromRole="DIVISION" ToRole="StructureManager" />
+          <Property Name="officeId" Type="Int32" />
         </EntityType>
         <EntityType Name="EMP_BANK_ACCOUNT">
           <Key>
@@ -8734,6 +8744,17 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Type="String" Name="empDepartment" Nullable="true" MaxLength="50" />
           <Property Type="String" Name="JOB_DESCRIPTION" Nullable="true" MaxLength="50" />
         </ComplexType>
+        <ComplexType Name="PrGetEmpNationalities_Result">
+          <Property Type="Int32" Name="NationalityCount" Nullable="true" />
+          <Property Type="String" Name="Nationality_Name" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="Nationality_Id" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="PrGetDeparmentDashboard_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="Int32" Name="DepCount" Nullable="true" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" />
+          <Property Type="String" Name="TypeName" Nullable="true" />
+        </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -9180,6 +9201,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <EntitySetMapping Name="DIVISIONs">
             <EntityTypeMapping TypeName="saudicor_HRModel.DIVISION">
               <MappingFragment StoreEntitySet="DIVISION">
+                <ScalarProperty Name="officeId" ColumnName="officeId" />
                 <ScalarProperty Name="USERID" ColumnName="USERID" />
                 <ScalarProperty Name="DIVISION_CRE_DATE" ColumnName="DIVISION_CRE_DATE" />
                 <ScalarProperty Name="DIVISION_STATUS" ColumnName="DIVISION_STATUS" />
@@ -10824,6 +10846,25 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
                 <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
                 <ScalarProperty Name="empDepartment" ColumnName="empDepartment" />
                 <ScalarProperty Name="JOB_DESCRIPTION" ColumnName="JOB_DESCRIPTION" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrGetEmpNationalities" FunctionName="saudicor_HRModel.Store.PrGetEmpNationalities">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.PrGetEmpNationalities_Result">
+                <ScalarProperty Name="NationalityCount" ColumnName="NationalityCount" />
+                <ScalarProperty Name="Nationality_Name" ColumnName="Nationality_Name" />
+                <ScalarProperty Name="Nationality_Id" ColumnName="Nationality_Id" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrGetDeparmentDashboard" FunctionName="saudicor_HRModel.Store.PrGetDeparmentDashboard">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.PrGetDeparmentDashboard_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="DepCount" ColumnName="DepCount" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
+                <ScalarProperty Name="TypeName" ColumnName="TypeName" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>

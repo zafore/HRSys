@@ -522,6 +522,12 @@
     <Compile Include="Models\Nationality.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\PrGetDeparmentDashboard_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrGetEmpNationalities_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\PRIVILEGE_AMOUNT.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>

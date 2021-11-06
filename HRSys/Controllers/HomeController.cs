@@ -11,7 +11,7 @@ namespace HRSys.Controllers
     {
         public ActionResult Index()
         {
-            if (Request.IsAuthenticated && User.IsInRole("Admin") && (User.IsInRole("ReportManager")))
+            if (Request.IsAuthenticated || User.IsInRole("Admin") || (User.IsInRole("ReportManager")))
             {
 
                 return View();

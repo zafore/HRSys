@@ -157,7 +157,7 @@
 
                 Highcharts.chart('DivActiveContainer', {
                     chart: {
-                        type: 'column'
+                        type: 'pie'
                     },
                     title: {
                         text: 'نسبة الحضور '
@@ -171,7 +171,7 @@
                         }
                     },
                     xAxis: {
-                        type: 'category'
+                        type: 'pie'
                     },
                     yAxis: {
                         title: {
@@ -224,51 +224,89 @@
                 $.each(result, function (k, v) {
                     CHProductionData.push(v);
                 });
-                Highcharts.chart('GreadChart', {
+                //Highcharts.chart('GreadChart', {
 
-                    chart: {
-                        plotBackgroundColor: null,
-                        plotBorderWidth: null,
-                        plotShadow: false,
-                        type: 'pie'
-                    },
-                    title: {
-                        text: 'نسبة المناطق'
-                    },
-                    tooltip: {
-                        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
-                    },
-                    accessibility: {
-                        point: {
-                            valueSuffix: '%'
-                        }
-                    },
-                    plotOptions: {
-                        pie: {
-                            allowPointSelect: true,
-                            cursor: 'pointer',
-                            dataLabels: {
-                                enabled: false
-                            },
-                            format: '<b>{point.name}</b>: {point.percentage:.1f} %',
-                            showInLegend: true
+                //    chart: {
+                //        plotBackgroundColor: null,
+                //        plotBorderWidth: null,
+                //        plotShadow: false,
+                //        type: 'pie'
+                //    },
+                //    title: {
+                //        text: 'نسبة المناطق'
+                //    },
+                //    tooltip: {
+                //        pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+                //    },
+                //    accessibility: {
+                //        point: {
+                //            valueSuffix: '%'
+                //        }
+                //    },
+                //    plotOptions: {
+                //        pie: {
+                //            allowPointSelect: true,
+                //            cursor: 'pointer',
+                //            dataLabels: {
+                //                enabled: false
+                //            },
+                //            format: '<b>{point.name}</b>: {point.percentage:.1f} %',
+                //            showInLegend: true
 
-                        }
-                    },
+                //        }
+                //    },
 
-                    series: [{
+                //    series: [{
 
-                        data: CHProductionData
-                    }]
+                //        data: CHProductionData
+                //    }]
 
 
-                });
+                //});
              //  $('#GreadChart').highcharts(ChProduction);
             }
         });
     }
 
+    //var CHProductionData = [];
+    var ChProduction = {
+        chart: {
+            plotBackgroundColor: null,
+            plotBorderWidth: null,
+            plotShadow: false,
+            type: 'pie'
+        },
+        title: {
+            text: 'production percentage'
+        },
+        tooltip: {
+            pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
+        },
+        accessibility: {
+            point: {
+                valueSuffix: '%'
+            }
+        },
+        plotOptions: {
+            pie: {
+                allowPointSelect: true,
+                cursor: 'pointer',
+                dataLabels: {
+                    enabled: false
+                },
+                //format: '<b>{point.name}</b>: {point.percentage:.1f} %'
+                showInLegend: true
 
+            }
+        },
+
+        series: [{
+
+            data: CHProductionData
+        }]
+
+
+    };
   
 </script>
 
