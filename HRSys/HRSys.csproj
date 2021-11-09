@@ -522,6 +522,12 @@
     <Compile Include="Models\Nationality.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\PrAgePer_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrDashboardHeader_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\PrGetDeparmentDashboard_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -532,6 +538,9 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\PROCESSSTATU.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrTotalSalaryByDep_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Pr_Add_EMPLOYEMENT_Result.cs">
@@ -1214,12 +1223,23 @@
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
+    <Content Include="Imgs\1026943.png" />
     <Content Include="Imgs\12.jpg" />
+    <Content Include="Imgs\dt.jpeg" />
+    <Content Include="Imgs\dt.png" />
+    <Content Include="Imgs\Employees.png" />
     <Content Include="Imgs\Logo.png" />
     <Content Include="Imgs\logoNew.ico" />
     <Content Include="Imgs\logoNew.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Imgs\NewLogo.jpeg" />
+    <Content Include="Imgs\salaries.png" />
+    <Content Include="Imgs\saudi-48-789522.png" />
+    <Content Include="Imgs\User.jpg" />
+    <Content Include="Imgs\vacations.jpg" />
+    <Content Include="Imgs\vacations.png" />
+    <Content Include="Imgs\waiting.gif" />
     <Content Include="Models\Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>

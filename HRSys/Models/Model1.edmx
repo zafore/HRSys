@@ -2773,8 +2773,11 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Function Name="PrAgePer" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
+        <Function Name="PrDashboardHeader" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
         <Function Name="PrGetDeparmentDashboard" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
         <Function Name="PrGetEmpNationalities" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
+        <Function Name="PrTotalSalaryByDep" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
         <Function Name="Add_Request_Level" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="Application_Level_Id" Type="int" Mode="In" />
           <Parameter Name="Request_ID" Type="int" Mode="In" />
@@ -4934,6 +4937,9 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           </FunctionImport>
           <FunctionImport Name="PrGetEmpNationalities" ReturnType="Collection(saudicor_HRModel.PrGetEmpNationalities_Result)" />
           <FunctionImport Name="PrGetDeparmentDashboard" ReturnType="Collection(saudicor_HRModel.PrGetDeparmentDashboard_Result)" />
+          <FunctionImport Name="PrDashboardHeader" ReturnType="Collection(saudicor_HRModel.PrDashboardHeader_Result)" />
+          <FunctionImport Name="PrTotalSalaryByDep" ReturnType="Collection(saudicor_HRModel.PrTotalSalaryByDep_Result)" />
+          <FunctionImport Name="PrAgePer" ReturnType="Collection(saudicor_HRModel.PrAgePer_Result)" />
         </EntityContainer>
         <EntityType Name="C__MigrationHistory">
           <Key>
@@ -8755,6 +8761,25 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Type="String" Name="Department_Name_Eng" Nullable="true" />
           <Property Type="String" Name="TypeName" Nullable="true" />
         </ComplexType>
+        <ComplexType Name="PrDashboardHeader_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmpCount" Nullable="true" />
+          <Property Type="Int32" Name="SauCount" Nullable="true" />
+          <Property Type="Decimal" Name="SauPer" Nullable="true" Precision="18" Scale="0" />
+          <Property Type="Decimal" Name="TotalSalary" Nullable="true" Precision="19" />
+          <Property Type="Int32" Name="LeaveCount" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="PrTotalSalaryByDep_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Decimal" Name="Privilege_AMOUNT" Nullable="true" Precision="19" />
+          <Property Type="Int32" Name="DEPT_ID" Nullable="true" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="PrAgePer_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="CountAge" Nullable="true" />
+          <Property Type="String" Name="AgeRange" Nullable="true" />
+        </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10865,6 +10890,37 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
                 <ScalarProperty Name="DepCount" ColumnName="DepCount" />
                 <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
                 <ScalarProperty Name="TypeName" ColumnName="TypeName" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrDashboardHeader" FunctionName="saudicor_HRModel.Store.PrDashboardHeader">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.PrDashboardHeader_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmpCount" ColumnName="EmpCount" />
+                <ScalarProperty Name="SauCount" ColumnName="SauCount" />
+                <ScalarProperty Name="SauPer" ColumnName="SauPer" />
+                <ScalarProperty Name="TotalSalary" ColumnName="TotalSalary" />
+                <ScalarProperty Name="LeaveCount" ColumnName="LeaveCount" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrTotalSalaryByDep" FunctionName="saudicor_HRModel.Store.PrTotalSalaryByDep">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.PrTotalSalaryByDep_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Privilege_AMOUNT" ColumnName="Privilege_AMOUNT" />
+                <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrAgePer" FunctionName="saudicor_HRModel.Store.PrAgePer">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.PrAgePer_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="CountAge" ColumnName="CountAge" />
+                <ScalarProperty Name="AgeRange" ColumnName="AgeRange" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>

@@ -1,4 +1,6 @@
-﻿@{
+﻿@model HRSys.Models.PrDashboardHeader_Result
+
+@{
     ViewBag.Title = "Home Page"; ;
 }
 <div class="container-fluid">
@@ -20,7 +22,7 @@
                                 </div>
                                 <div class="h5 mb-0 font-weight-bold text-gray-800">
 
-                                   5005
+                                   @Model.EmpCount
                                 </div>
                             </div>
                             <div class="col-auto">
@@ -39,7 +41,7 @@
                         <div class="row no-gutters align-items-center">
                             <div class="col mr-2">
                                 <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Saudization</div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800">54545</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.SauCount</div>
                             </div>
                             <div class="col-auto">
                                 <img src="~/Imgs/saudi-48-789522.png" style="width:50px" />
@@ -59,7 +61,7 @@
                                 <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Total Salaries</div>
                                 <div class="row no-gutters align-items-center">
                                     <div class="col-auto">
-                                        <div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">55456</div>
+                                        <div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">@Model.TotalSalary</div>
                                     </div>
                                     <div class="col">
                                         @*<div class="progress progress-sm mr-2">*@
@@ -83,11 +85,12 @@
                     <div class="card-body">
                         <div class="row no-gutters align-items-center">
                             <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Total</div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800">@*@Model.DTables.Y2022 MW*@</div>
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Total vacations</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.LeaveCount</div>
                             </div>
                             <div class="col-auto">
-                                <i class="fas fa-clipboard-list fa-2x text-gray-300"></i>
+                                
+                                <img src="~/Imgs/vacations.png" style="width:50px" />
                             </div>
                         </div>
                     </div>
@@ -132,7 +135,26 @@
         </div>
     </div>
 </div>
-<div class="row ">
+<div class="row row-sm">
+    <div class="col-xl-6">
+        <div class="card mg-b-20">
+            <div class="card-body">
+
+                <div id="DivSalary"></div>
+
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-6">
+        <div class="card mg-b-20">
+
+            <div class="card-body">
+                <div id="DivAges"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row row-sm">
     <div class="col-12">
         <div id="PMXcontainer"></div>
         </div>
@@ -151,7 +173,10 @@
                 try {
                     FnDepCount();
                     EmpNationalities();
+                    DepSalarys();
+                    Ages();
                     PMAxChart();
+               
                 }
                 catch (ex) {
                     alert(ex);
@@ -349,9 +374,151 @@
                 }
             }
 
+            function DepSalarys() {
+
+                try {
+                    var CHSalaryData = [];
+                    var url = '@Url.Action("DepSalarys", "Dashboard")';
+                    $.getJSON(url, function (data) {
+                        $.each(data, function (k, v) {
+                            CHSalaryData.push(v);
+                        })
+                        $('#DivSalary').highcharts(ChNationalty);
+
+                    }
+
+                    )
+
+
+                    var ChNationalty = {
+
+                        chart: {
+
+                            type: 'column'
+                        },
+                        title: {
+                            text: 'SALARIES Distribution'
+                        },
+
+                        tooltip: {
+                            //headerFormat: '<span style="font-size:11px">{point.name}</span>  <b>{point.y:.2f}%</b> ',
+                            pointFormat: '{point.name}: <b>{point.y}</b> <br/> <b>{point.y:.2f}%</b> <br/>'
+                        },
+
+                        plotOptions: {
+                            series: {
+                                borderWidth: 0,
+                                dataLabels: {
+                                    enabled: true,
+                                    format: '{point.y:.1f}'
+                                }
+                            }
+                        },
+                        xAxis: {
+                            type: 'category'
+                        },
+                        yAxis: {
+                            title: {
+                                text: 'Total percent market share'
+                            }
+
+                        },
+                        subtitle: {
+                            //text: 'Click the columns to view versions. Source: <a href="http://statcounter.com" target="_blank">statcounter.com</a>'
+                        },
 
 
 
+
+
+                        series: [{
+                         
+                            data: CHSalaryData,
+                            colorByPoint: true
+
+                        }]
+
+
+                    };
+
+                }
+                catch (ex) {
+                    alert(ex);
+                }
+            }
+            function Ages() {
+
+                try {
+                    var CHAgesData = [];
+                    var url = '@Url.Action("Ages", "Dashboard")';
+                    $.getJSON(url, function (data) {
+                        $.each(data, function (k, v) {
+                            CHAgesData.push(v);
+                        })
+                        $('#DivAges').highcharts(ChNationalty);
+
+                    }
+
+                    )
+
+
+                    var ChNationalty = {
+
+                        chart: {
+
+                            type: 'bar'
+                        },
+                        title: {
+                            text: 'Ages Distribution'
+                        },
+
+                        tooltip: {
+                            //headerFormat: '<span style="font-size:11px">{point.name}</span>  <b>{point.y:.2f}%</b> ',
+                            pointFormat: '{point.name}: <b>{point.y}</b> <br/> <b>{point.y:.2f}%</b> <br/>'
+                        },
+
+                        plotOptions: {
+                            series: {
+                                borderWidth: 0,
+                                dataLabels: {
+                                    enabled: true,
+                                    format: '{point.y:.1f}%'
+                                }
+                            }
+                        },
+                        xAxis: {
+                            type: 'category'
+                        },
+                        yAxis: {
+                            title: {
+                                text: 'Total percent market share'
+                            }
+
+                        },
+                        subtitle: {
+                            //text: 'Click the columns to view versions. Source: <a href="http://statcounter.com" target="_blank">statcounter.com</a>'
+                        },
+
+
+
+
+
+                        series: [{
+
+                            data: CHAgesData,
+                            colorByPoint: true
+
+                        }]
+
+
+                    };
+
+                }
+                catch (ex) {
+                    alert(ex);
+                }
+            }
+            
         </script>
         <script>
             function PMAxChart() {

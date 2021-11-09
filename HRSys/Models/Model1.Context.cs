@@ -990,5 +990,20 @@ namespace HRSys.Models
         {
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrGetDeparmentDashboard_Result>("PrGetDeparmentDashboard");
         }
+    
+        public virtual ObjectResult<PrDashboardHeader_Result> PrDashboardHeader()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrDashboardHeader_Result>("PrDashboardHeader");
+        }
+    
+        public virtual ObjectResult<PrTotalSalaryByDep_Result> PrTotalSalaryByDep()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrTotalSalaryByDep_Result>("PrTotalSalaryByDep");
+        }
+    
+        public virtual ObjectResult<PrAgePer_Result> PrAgePer()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrAgePer_Result>("PrAgePer");
+        }
     }
 }

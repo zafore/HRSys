@@ -31,6 +31,16 @@ namespace HRSys.Controllers
             var model = db.PrGetEmpNationalities().Select(x => new { name = x.Nationality_Name, y = x.NationalityCount }).ToList();
             return Json(model, JsonRequestBehavior.AllowGet);
         }
+        public JsonResult DepSalarys()
+        {
+            var model = db.PrTotalSalaryByDep().Select(x => new { name = x.Department_Name_Eng, y = x.Privilege_AMOUNT }).ToList();
+            return Json(model, JsonRequestBehavior.AllowGet);
+        }
+        public JsonResult Ages()
+        {
+            var model = db.PrAgePer().Select(x => new { name = x.AgeRange, y = x.CountAge }).ToList();
+            return Json(model, JsonRequestBehavior.AllowGet);
+        }
         public ActionResult ReportDeparmentDashboard()
 
         {
