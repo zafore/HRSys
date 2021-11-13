@@ -14,8 +14,9 @@ namespace HRSys.Models
     public partial class PrTotalSalaryByDep_Result
     {
         public int id { get; set; }
-        public Nullable<decimal> Privilege_AMOUNT { get; set; }
+        public string Privilege_AMOUNT { get; set; }
         public Nullable<int> DEPT_ID { get; set; }
         public string Department_Name_Eng { get; set; }
+        public Nullable<decimal> Pers { get; set; }
     }
 }

@@ -991,6 +991,15 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrGetDeparmentDashboard_Result>("PrGetDeparmentDashboard");
         }
     
+        public virtual ObjectResult<PrGetEmpNationaleDetail_Result> PrGetEmpNationaleDetail(Nullable<int> nationality_Id)
+        {
+            var nationality_IdParameter = nationality_Id.HasValue ?
+                new ObjectParameter("Nationality_Id", nationality_Id) :
+                new ObjectParameter("Nationality_Id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrGetEmpNationaleDetail_Result>("PrGetEmpNationaleDetail", nationality_IdParameter);
+        }
+    
         public virtual ObjectResult<PrDashboardHeader_Result> PrDashboardHeader()
         {
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrDashboardHeader_Result>("PrDashboardHeader");
@@ -1004,6 +1013,15 @@ namespace HRSys.Models
         public virtual ObjectResult<PrAgePer_Result> PrAgePer()
         {
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrAgePer_Result>("PrAgePer");
+        }
+    
+        public virtual ObjectResult<PrTotalSalaryByDepDetails_Result> PrTotalSalaryByDepDetails(Nullable<int> dEPT_ID)
+        {
+            var dEPT_IDParameter = dEPT_ID.HasValue ?
+                new ObjectParameter("DEPT_ID", dEPT_ID) :
+                new ObjectParameter("DEPT_ID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrTotalSalaryByDepDetails_Result>("PrTotalSalaryByDepDetails", dEPT_IDParameter);
         }
     }
 }

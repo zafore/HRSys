@@ -16,5 +16,6 @@ namespace HRSys.Models
         public int id { get; set; }
         public Nullable<int> CountAge { get; set; }
         public string AgeRange { get; set; }
+        public Nullable<decimal> pers { get; set; }
     }
 }

@@ -2776,8 +2776,14 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
         <Function Name="PrAgePer" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
         <Function Name="PrDashboardHeader" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
         <Function Name="PrGetDeparmentDashboard" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
+        <Function Name="PrGetEmpNationaleDetail" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner">
+          <Parameter Name="Nationality_Id" Type="int" Mode="In" />
+        </Function>
         <Function Name="PrGetEmpNationalities" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
         <Function Name="PrTotalSalaryByDep" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
+        <Function Name="PrTotalSalaryByDepDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner">
+          <Parameter Name="DEPT_ID" Type="int" Mode="In" />
+        </Function>
         <Function Name="Add_Request_Level" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="Application_Level_Id" Type="int" Mode="In" />
           <Parameter Name="Request_ID" Type="int" Mode="In" />
@@ -4937,9 +4943,15 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           </FunctionImport>
           <FunctionImport Name="PrGetEmpNationalities" ReturnType="Collection(saudicor_HRModel.PrGetEmpNationalities_Result)" />
           <FunctionImport Name="PrGetDeparmentDashboard" ReturnType="Collection(saudicor_HRModel.PrGetDeparmentDashboard_Result)" />
+          <FunctionImport Name="PrGetEmpNationaleDetail" ReturnType="Collection(saudicor_HRModel.PrGetEmpNationaleDetail_Result)">
+          <Parameter Name="Nationality_Id" Mode="In" Type="Int32" />
+          </FunctionImport>
           <FunctionImport Name="PrDashboardHeader" ReturnType="Collection(saudicor_HRModel.PrDashboardHeader_Result)" />
           <FunctionImport Name="PrTotalSalaryByDep" ReturnType="Collection(saudicor_HRModel.PrTotalSalaryByDep_Result)" />
           <FunctionImport Name="PrAgePer" ReturnType="Collection(saudicor_HRModel.PrAgePer_Result)" />
+          <FunctionImport Name="PrTotalSalaryByDepDetails" ReturnType="Collection(saudicor_HRModel.PrTotalSalaryByDepDetails_Result)">
+            <Parameter Name="DEPT_ID" Mode="In" Type="Int32" />
+          </FunctionImport>
         </EntityContainer>
         <EntityType Name="C__MigrationHistory">
           <Key>
@@ -8761,24 +8773,42 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Type="String" Name="Department_Name_Eng" Nullable="true" />
           <Property Type="String" Name="TypeName" Nullable="true" />
         </ComplexType>
+        <ComplexType Name="PrGetEmpNationaleDetail_Result">
+          <Property Type="Int32" Name="Employe_Id" Nullable="false" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Nationality_Id" Nullable="true" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" MaxLength="50" />
+        </ComplexType>
         <ComplexType Name="PrDashboardHeader_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
           <Property Type="Int32" Name="EmpCount" Nullable="true" />
           <Property Type="Int32" Name="SauCount" Nullable="true" />
           <Property Type="Decimal" Name="SauPer" Nullable="true" Precision="18" Scale="0" />
-          <Property Type="Decimal" Name="TotalSalary" Nullable="true" Precision="19" />
+          <Property Type="String" Name="TotalSalary" Nullable="true" MaxLength="4000" />
           <Property Type="Int32" Name="LeaveCount" Nullable="true" />
         </ComplexType>
         <ComplexType Name="PrTotalSalaryByDep_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
-          <Property Type="Decimal" Name="Privilege_AMOUNT" Nullable="true" Precision="19" />
+          <Property Type="String" Name="Privilege_AMOUNT" Nullable="true" MaxLength="4000" />
           <Property Type="Int32" Name="DEPT_ID" Nullable="true" />
           <Property Type="String" Name="Department_Name_Eng" Nullable="true" />
+          <Property Type="Decimal" Name="Pers" Nullable="true" Precision="18" Scale="2" />
         </ComplexType>
         <ComplexType Name="PrAgePer_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
           <Property Type="Int32" Name="CountAge" Nullable="true" />
           <Property Type="String" Name="AgeRange" Nullable="true" />
+          <Property Type="Decimal" Name="pers" Nullable="true" Precision="18" Scale="2" />
+        </ComplexType>
+        <ComplexType Name="PrTotalSalaryByDepDetails_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="String" Name="Privilege_AMOUNT" Nullable="true" MaxLength="4000" />
+          <Property Type="Int32" Name="DEPT_ID" Nullable="true" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" />
+          <Property Type="Decimal" Name="Pers" Nullable="true" Precision="18" Scale="2" />
         </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
@@ -10893,6 +10923,19 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrGetEmpNationaleDetail" FunctionName="saudicor_HRModel.Store.PrGetEmpNationaleDetail">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.PrGetEmpNationaleDetail_Result">
+                <ScalarProperty Name="Employe_Id" ColumnName="Employe_Id" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="Nationality_Id" ColumnName="Nationality_Id" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="PrDashboardHeader" FunctionName="saudicor_HRModel.Store.PrDashboardHeader">
             <ResultMapping>
               <ComplexTypeMapping TypeName="saudicor_HRModel.PrDashboardHeader_Result">
@@ -10912,6 +10955,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
                 <ScalarProperty Name="Privilege_AMOUNT" ColumnName="Privilege_AMOUNT" />
                 <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
                 <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
+                <ScalarProperty Name="Pers" ColumnName="Pers" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
@@ -10921,6 +10965,18 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
                 <ScalarProperty Name="id" ColumnName="id" />
                 <ScalarProperty Name="CountAge" ColumnName="CountAge" />
                 <ScalarProperty Name="AgeRange" ColumnName="AgeRange" />
+                <ScalarProperty Name="pers" ColumnName="pers" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrTotalSalaryByDepDetails" FunctionName="saudicor_HRModel.Store.PrTotalSalaryByDepDetails">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.PrTotalSalaryByDepDetails_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Privilege_AMOUNT" ColumnName="Privilege_AMOUNT" />
+                <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
+                <ScalarProperty Name="Pers" ColumnName="Pers" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>

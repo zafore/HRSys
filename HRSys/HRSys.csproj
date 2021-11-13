@@ -531,6 +531,9 @@
     <Compile Include="Models\PrGetDeparmentDashboard_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\PrGetEmpNationaleDetail_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\PrGetEmpNationalities_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -538,6 +541,9 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\PROCESSSTATU.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrTotalSalaryByDepDetails_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\PrTotalSalaryByDep_Result.cs">
@@ -1477,6 +1483,9 @@
     <Content Include="Views\Emp\Payslips.cshtml" />
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\Shared\_Horizontal-main.cshtml" />
+    <Content Include="Views\Emp\_EmpList.cshtml" />
+    <Content Include="Views\Dashboard\_EmpNationalDetail.cshtml" />
+    <Content Include="Views\Dashboard\_EmpSalary.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

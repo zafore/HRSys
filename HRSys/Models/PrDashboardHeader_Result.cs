@@ -17,7 +17,7 @@ namespace HRSys.Models
         public Nullable<int> EmpCount { get; set; }
         public Nullable<int> SauCount { get; set; }
         public Nullable<decimal> SauPer { get; set; }
-        public Nullable<decimal> TotalSalary { get; set; }
+        public string TotalSalary { get; set; }
         public Nullable<int> LeaveCount { get; set; }
     }
 }
