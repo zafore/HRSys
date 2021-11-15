@@ -17,37 +17,15 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Department()
         {
-            this.Applications = new HashSet<Application>();
-            this.Archives_master = new HashSet<Archives_master>();
-            this.EMPLOYEMENTs = new HashSet<EMPLOYEMENT>();
-            this.JOB_DESCRIPTION = new HashSet<JOB_DESCRIPTION>();
-            this.Sections = new HashSet<Section>();
-            this.StructureManagers = new HashSet<StructureManager>();
-            this.UNITS = new HashSet<UNIT>();
+            this.Shift_With_Dep_Emp = new HashSet<Shift_With_Dep_Emp>();
         }
     
         public int Department_Id { get; set; }
-        public int DIVISIONID { get; set; }
-        public string Department_Name_Eng { get; set; }
-        public Nullable<int> STATUS_ID { get; set; }
-        public Nullable<int> DEPT_CRE_UID { get; set; }
-        public Nullable<System.DateTime> DEPT_CRE_DATE { get; set; }
-        public string Department_Name_Ar { get; set; }
+        public int Branch_Id { get; set; }
+        public string Department_Name { get; set; }
+        public bool Department_InUse { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Application> Applications { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Archives_master> Archives_master { get; set; }
-        public virtual DIVISION DIVISION { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<EMPLOYEMENT> EMPLOYEMENTs { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<JOB_DESCRIPTION> JOB_DESCRIPTION { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Section> Sections { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<StructureManager> StructureManagers { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<UNIT> UNITS { get; set; }
+        public virtual ICollection<Shift_With_Dep_Emp> Shift_With_Dep_Emp { get; set; }
     }
 }

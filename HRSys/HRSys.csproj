@@ -222,6 +222,12 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="BLL\DataTablecs.cs" />
+    <Compile Include="BLL\MachineClass.cs" />
+    <Compile Include="BLL\Reports.cs" />
+    <Compile Include="BLL\Settings.cs" />
+    <Compile Include="BLL\share.cs" />
+    <Compile Include="BLL\shift.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\ApplicationsController.cs" />
     <Compile Include="Controllers\Application_LevelsController.cs" />
@@ -245,6 +251,7 @@
     <Compile Include="Controllers\LEAVE_PROCESSController.cs" />
     <Compile Include="Controllers\LEVEL_PRIVILEGESController.cs" />
     <Compile Include="Controllers\ManageController.cs" />
+    <Compile Include="Controllers\ReportsController.cs" />
     <Compile Include="Controllers\RequestsController.cs" />
     <Compile Include="Controllers\Request_LevelController.cs" />
     <Compile Include="Controllers\SalaryController.cs" />
@@ -296,6 +303,27 @@
     <Compile Include="Models\AttachmentsType.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\AttendData.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AttendModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AttendModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AttendModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AttendModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AttendModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AttendSheet.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\BANK.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -345,7 +373,7 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Department.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
+      <DependentUpon>AttendModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Department_Manager.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -358,6 +386,9 @@
     </Compile>
     <Compile Include="Models\Employe.cs">
       <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Employee.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\EMPLOYEMENT.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -425,11 +456,41 @@
     <Compile Include="Models\Fn_Emp_Info_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Fn_Emp_Loc_Shift_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_All_Employees_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_Branches_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Fn_Get_Company_Employees_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Fn_Get_Department_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Fn_Get_Division_Employees_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_Employees_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_Groups_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_leave_Requests_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_Section_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Get_User_Roles_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Fn_Hierarchy_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Fn_User_Info_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -457,6 +518,9 @@
     </Compile>
     <Compile Include="Models\GENDER.cs">
       <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Get_All_Request_Not_End_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\GRADE_LEVEL.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -522,6 +586,9 @@
     <Compile Include="Models\Nationality.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\office.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\PrAgePer_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -585,6 +652,42 @@
     <Compile Include="Models\Pr_Level_Assign_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Pr_LoginSheet_By_Date_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Areas_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_ComplementStatus_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Department_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Dep_attend_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Details_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Header_Emp_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Header_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Month_Department_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Month_Emp_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Month_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Total_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Pr_Search_Emp_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -632,6 +735,12 @@
     </Compile>
     <Compile Include="Models\Shared_Table.cs">
       <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Shift_Details.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Shift_With_Dep_Emp.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Social_status.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -1246,6 +1355,16 @@
     <Content Include="Imgs\vacations.jpg" />
     <Content Include="Imgs\vacations.png" />
     <Content Include="Imgs\waiting.gif" />
+    <Content Include="Models\AttendModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>AttendModel.edmx</DependentUpon>
+      <LastGenOutput>AttendModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\AttendModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>AttendModel.edmx</DependentUpon>
+      <LastGenOutput>AttendModel.cs</LastGenOutput>
+    </Content>
     <Content Include="Models\Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>
@@ -1283,6 +1402,13 @@
       <SubType>Designer</SubType>
     </Content>
     <Content Include="Files\Mouzffer CV.docx" />
+    <EntityDeploy Include="Models\AttendModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>AttendModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\AttendModel.edmx.diagram">
+      <DependentUpon>AttendModel.edmx</DependentUpon>
+    </Content>
     <None Include="MvcSiteMapSchema.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1486,6 +1612,10 @@
     <Content Include="Views\Emp\_EmpList.cshtml" />
     <Content Include="Views\Dashboard\_EmpNationalDetail.cshtml" />
     <Content Include="Views\Dashboard\_EmpSalary.cshtml" />
+    <Content Include="Views\Reports\DetailReport.cshtml" />
+    <Content Include="Views\Reports\DetailWithoutLayout.cshtml" />
+    <Content Include="Views\Reports\Index.cshtml" />
+    <Content Include="Views\Reports\TotalReport.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

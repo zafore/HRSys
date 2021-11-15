@@ -1,12 +1,12 @@
-﻿@model Present.BLL.EmpReport
+﻿@model HRSys.BLL.EmpReport
 
 @{
     ViewBag.Title = "تقرير تفصيلي";
     //Layout = "~/Views/Shared/_Layout.cshtml";
-    Layout = null;
+   // Layout = null;
 }
 @{
-    Present.Models.Pr_Report_Total_Result Total = ViewData["Total"] as Present.Models.Pr_Report_Total_Result;
+    HRSys.Models.Pr_Report_Total_Result Total = ViewData["Total"] as HRSys.Models.Pr_Report_Total_Result;
 }
 <style>
     #bg {
@@ -29,7 +29,7 @@
     <div class="card mg-b-20">
         <div class="card-body">
             <div class="container">
-                <img src="@Url.Content("~/img/2030.png")" id="bg" />
+                @*<img src="@Url.Content("~/img/2030.png")" id="bg" />*@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="card mg-b-20">

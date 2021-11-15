@@ -1,11 +1,11 @@
-﻿@model Present.Models.SearchTotalReport
+﻿@model HRSys.Models.SearchTotalReport
 @{
     ViewBag.Title = "Index";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 @{
-    //IEnumerable<Present.Models.Pr_Report_Total_Result> Employee = ViewData["Employee"] as IEnumerable<Present.Models.Pr_Report_Total_Result>;
-    IEnumerable<Present.BLL.NastedBranch> Branches = ViewData["Branches"] as IEnumerable<Present.BLL.NastedBranch>;
+    //IEnumerable<HRSys.Models.Pr_Report_Total_Result> Employee = ViewData["Employee"] as IEnumerable<HRSys.Models.Pr_Report_Total_Result>;
+    IEnumerable<HRSys.BLL.NastedBranch> Branches = ViewData["Branches"] as IEnumerable<HRSys.BLL.NastedBranch>;
 }
 
 @using (Ajax.BeginForm("TotalReport", "Reports", new AjaxOptions { HttpMethod = "POST", InsertionMode = InsertionMode.Replace, UpdateTargetId = "DivEmpList", OnBegin = "Start_Loader()", OnSuccess = "OnSuccess(FN='EmpForm');End_Loader()", OnFailure = "not8();End_Loader()" }, new { id = "EmpForm" }))
@@ -87,25 +87,39 @@
                     <div class="row mg-b-20">
                         <div class="parsley-input col-md-6" id="fnWrapper">
                             @Html.LabelFor(model => model.Fdate, htmlAttributes: new { @class = "" })
-                            <input type="date" name="Fdate" id="Fdate" class="form-control" required />
+                         
+                            <div class="input-group ">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">
+                                        <i class="typcn typcn-calendar-outline tx-24 lh--9 op-6"></i>
+                                    </div>
+                                </div><input class="form-control fc-datepicker"  name="Fdate" id="Fdate" placeholder="MM/DD/YYYY" type="text" required="">
+                            </div>
                             @*@Html.EditorFor(model => model.Fdate, new { htmlAttributes = new { @class = "form-control" } })*@
                             @Html.ValidationMessageFor(model => model.Fdate, "", new { @class = "text-danger" })
 
                         </div>
                         <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
                             @Html.LabelFor(model => model.Tdate, htmlAttributes: new { @class = "" })
-                            <input type="date" name="Tdate" id="Tdate" class="form-control" required />
+                          
+                            <div class="input-group ">
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text">
+                                        <i class="typcn typcn-calendar-outline tx-24 lh--9 op-6"></i>
+                                    </div>
+                                </div><input class="form-control fc-datepicker"   name="Tdate" id="Tdate"  placeholder="MM/DD/YYYY" type="text" required="">
+                            </div>
                             @*@Html.EditorFor(model => model.Tdate, new { htmlAttributes = new { @class = "form-control" } })*@
                             @Html.ValidationMessageFor(model => model.Tdate, "", new { @class = "text-danger" })
                         </div>
                     </div>
 
-
+         
 
                     <div class="mg-t-30 pull-left">
                         <button class="btn btn-success pd-x-20" type="button" onclick="GetTotal();Start_Loader()">بحث</button>
 
-                        <input type="reset" value="اخلاء" class="btn btn-main-primary pd-x-20" id="btnClear" />
+                        <input type="reset" value="تنظيف" class="btn btn-main-primary pd-x-20" id="btnClear" />
 
                 
                     </div>
@@ -133,11 +147,9 @@
         </div>
     </div>
 
-                                                                           
+
                 <div id="DivEmpDetails"></div>
-                                                                                           
-                                                                                            <script src="~/Scripts/jquery-1.10.2.js"></script>
-                                                                                                                                     
+                <script src="~/Scripts/jquery-1.10.2.js"></script>
 <script type="text/javascript">
 
 

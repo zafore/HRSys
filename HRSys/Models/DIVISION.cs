@@ -33,6 +33,7 @@ namespace HRSys.Models
         public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Department> Departments { get; set; }
+        public virtual office office { get; set; }
         public virtual USERACCOUNT USERACCOUNT { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<JOB_DESCRIPTION> JOB_DESCRIPTION { get; set; }

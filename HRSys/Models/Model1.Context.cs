@@ -95,6 +95,7 @@ namespace HRSys.Models
         public virtual DbSet<Marital_status> Marital_status { get; set; }
         public virtual DbSet<MINISTRYCARDTYPE> MINISTRYCARDTYPEs { get; set; }
         public virtual DbSet<Nationality> Nationalities { get; set; }
+        public virtual DbSet<office> offices { get; set; }
         public virtual DbSet<PRIVILEGE_AMOUNT> PRIVILEGE_AMOUNT { get; set; }
         public virtual DbSet<PROCESSSTATU> PROCESSSTATUS { get; set; }
         public virtual DbSet<Religion> Religions { get; set; }

@@ -25,7 +25,6 @@ namespace HRSys.Models
             this.CONFIRMED_SALARIES = new HashSet<CONFIRMED_SALARIES>();
             this.CovenantMasters = new HashSet<CovenantMaster>();
             this.CovenantMasters1 = new HashSet<CovenantMaster>();
-            this.EMP_BANK_ACCOUNT = new HashSet<EMP_BANK_ACCOUNT>();
             this.EMP_CERTIFICATE = new HashSet<EMP_CERTIFICATE>();
             this.Emp_DEDUCTION = new HashSet<Emp_DEDUCTION>();
             this.Emp_Privilege_Master = new HashSet<Emp_Privilege_Master>();
@@ -82,6 +81,7 @@ namespace HRSys.Models
         public Nullable<int> Religion_Id { get; set; }
         public string Mobile { get; set; }
         public string GOSINo { get; set; }
+        public Nullable<int> AttendNo { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application_Level_Assigned> Application_Level_Assigned { get; set; }
@@ -99,8 +99,6 @@ namespace HRSys.Models
         public virtual ICollection<CovenantMaster> CovenantMasters { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CovenantMaster> CovenantMasters1 { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<EMP_BANK_ACCOUNT> EMP_BANK_ACCOUNT { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMP_CERTIFICATE> EMP_CERTIFICATE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
