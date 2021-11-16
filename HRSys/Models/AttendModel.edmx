@@ -5,138 +5,8 @@
     <!-- SSDL content -->
     <edmx:StorageModels>
     <Schema Namespace="dtappsc1_PresentModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
-        <EntityType Name="AttendData">
-          <Key>
-            <PropertyRef Name="AttendID" />
-          </Key>
-          <Property Name="AttendID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="EmployeeID" Type="int" Nullable="false" />
-          <Property Name="MachineID" Type="int" Nullable="false" />
-          <Property Name="AttendDate" Type="date" Nullable="false" />
-          <Property Name="AttendTime" Type="time" Precision="7" Nullable="false" />
-        </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="AttendSheet">
-          <Key>
-            <PropertyRef Name="AttendSheetID" />
-            <PropertyRef Name="EmployeeID" />
-            <PropertyRef Name="AttendDate" />
-            <PropertyRef Name="LoginTime" />
-            <PropertyRef Name="Logout" />
-            <PropertyRef Name="AttendMinute" />
-          </Key>
-          <Property Name="AttendSheetID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="EmployeeID" Type="int" Nullable="false" />
-          <Property Name="AttendDate" Type="date" Nullable="false" />
-          <Property Name="LoginTime" Type="time" Precision="0" Nullable="false" />
-          <Property Name="Logout" Type="time" Precision="0" Nullable="false" />
-          <Property Name="AttendMinute" Type="int" Nullable="false" />
-          <Property Name="MachineID" Type="int" />
-          <Property Name="SysDate" Type="datetime" />
-          <Property Name="DayNameEng" Type="nvarchar" MaxLength="50" />
-          <Property Name="DayNameAr" Type="nvarchar" MaxLength="50" />
-          <Property Name="DayID" Type="int" />
-        </EntityType>
-        <EntityType Name="Department">
-          <Key>
-            <PropertyRef Name="Department_Id" />
-          </Key>
-          <Property Name="Department_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Branch_Id" Type="int" Nullable="false" />
-          <Property Name="Department_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="Department_InUse" Type="bit" Nullable="false" />
-        </EntityType>
-        <EntityType Name="Employees">
-          <Key>
-            <PropertyRef Name="EmployeeID" />
-          </Key>
-          <Property Name="EmployeeID" Type="int" Nullable="false" />
-          <Property Name="Employee_Number" Type="bigint" Nullable="false" />
-          <Property Name="Employee_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="NT_User" Type="nvarchar" MaxLength="50" />
-          <Property Name="Email" Type="nvarchar" MaxLength="50" />
-          <Property Name="mobile" Type="nvarchar" MaxLength="50" />
-          <Property Name="Employee_Active" Type="bit" />
-          <Property Name="Employee_Photo" Type="varchar(max)" />
-          <Property Name="Def_MachineID" Type="int" />
-          <Property Name="Emp_Type_ID" Type="int" />
-          <Property Name="MilitaryRank_Id" Type="int" />
-        </EntityType>
-        <EntityType Name="Shift_Details">
-          <Key>
-            <PropertyRef Name="Shift_D_Id" />
-          </Key>
-          <Property Name="Shift_D_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Shift_Id" Type="int" Nullable="false" />
-          <Property Name="DayID" Type="int" Nullable="false" />
-          <Property Name="Shift_hours" Type="int" Nullable="false" />
-          <Property Name="Shift_Parts" Type="bit" Nullable="false" />
-          <Property Name="Start_Allow_Time" Type="time" Precision="7" />
-          <Property Name="End_Allow_Time" Type="time" Precision="7" />
-          <Property Name="Start_Shift_Time" Type="time" Precision="7" />
-          <Property Name="End_Shift_Time" Type="time" Precision="7" />
-          <Property Name="Shift_D_In_Use" Type="bit" Nullable="false" />
-          <Property Name="Day_Off" Type="bit" Nullable="false" />
-          <Property Name="Morning_Delay" Type="bit" />
-          <Property Name="Start_Allow_Time2" Type="time" Precision="7" />
-          <Property Name="End_Allow_Time2" Type="time" Precision="7" />
-          <Property Name="Start_Shift_Time2" Type="time" Precision="7" />
-          <Property Name="End_Shift_Time2" Type="time" Precision="7" />
-          <Property Name="Morning_Delay_Value" Type="int" />
-        </EntityType>
-        <EntityType Name="Shift_With_Dep_Emp">
-          <Key>
-            <PropertyRef Name="Shift_Process_ID" />
-          </Key>
-          <Property Name="Shift_Process_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Shift_Id" Type="int" Nullable="false" />
-          <Property Name="Department_Id" Type="int" />
-          <Property Name="EmployeeID" Type="int" />
-          <Property Name="Section_Id" Type="int" />
-          <Property Name="Shift_Process_In_Use" Type="int" />
-          <Property Name="Cr_Date" Type="datetime" />
-          <Property Name="Cr_User" Type="varchar" MaxLength="128" />
-          <Property Name="Up_Date" Type="datetime" />
-          <Property Name="Up_User" Type="varchar" MaxLength="128" />
-          <Property Name="Branch_Id" Type="int" />
-        </EntityType>
-        <Association Name="FK_AttendSheet_Employees">
-          <End Role="Employees" Type="Self.Employees" Multiplicity="1" />
-          <End Role="AttendSheet" Type="Self.AttendSheet" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Employees">
-              <PropertyRef Name="EmployeeID" />
-            </Principal>
-            <Dependent Role="AttendSheet">
-              <PropertyRef Name="EmployeeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Shift_With_Dep_Emp_Department">
-          <End Role="Department" Type="Self.Department" Multiplicity="0..1" />
-          <End Role="Shift_With_Dep_Emp" Type="Self.Shift_With_Dep_Emp" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Department">
-              <PropertyRef Name="Department_Id" />
-            </Principal>
-            <Dependent Role="Shift_With_Dep_Emp">
-              <PropertyRef Name="Department_Id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Shift_With_Dep_Emp_Employees">
-          <End Role="Employees" Type="Self.Employees" Multiplicity="0..1" />
-          <End Role="Shift_With_Dep_Emp" Type="Self.Shift_With_Dep_Emp" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Employees">
-              <PropertyRef Name="EmployeeID" />
-            </Principal>
-            <Dependent Role="Shift_With_Dep_Emp">
-              <PropertyRef Name="EmployeeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Function Name="ExplodeDates" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="startdate" Type="datetime" Mode="In" />
           <Parameter Name="enddate" Type="datetime" Mode="In" />
@@ -455,129 +325,12 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
         </Function>
         <Function Name="PrUpdateEmployees" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dtappsc1_admin" />
         <EntityContainer Name="dtappsc1_PresentModelStoreContainer">
-          <EntitySet Name="AttendData" EntityType="Self.AttendData" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Department" EntityType="Self.Department" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Employees" EntityType="Self.Employees" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Shift_Details" EntityType="Self.Shift_Details" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="Shift_With_Dep_Emp" EntityType="Self.Shift_With_Dep_Emp" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="AttendSheet" EntityType="Self.AttendSheet" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [AttendSheet].[AttendSheetID] AS [AttendSheetID], 
-    [AttendSheet].[EmployeeID] AS [EmployeeID], 
-    [AttendSheet].[AttendDate] AS [AttendDate], 
-    [AttendSheet].[LoginTime] AS [LoginTime], 
-    [AttendSheet].[Logout] AS [Logout], 
-    [AttendSheet].[AttendMinute] AS [AttendMinute], 
-    [AttendSheet].[MachineID] AS [MachineID], 
-    [AttendSheet].[SysDate] AS [SysDate], 
-    [AttendSheet].[DayNameEng] AS [DayNameEng], 
-    [AttendSheet].[DayNameAr] AS [DayNameAr], 
-    [AttendSheet].[DayID] AS [DayID]
-    FROM [dbo].[AttendSheet] AS [AttendSheet]</DefiningQuery>
-          </EntitySet>
-          <AssociationSet Name="FK_AttendSheet_Employees" Association="Self.FK_AttendSheet_Employees">
-            <End Role="Employees" EntitySet="Employees" />
-            <End Role="AttendSheet" EntitySet="AttendSheet" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Shift_With_Dep_Emp_Department" Association="Self.FK_Shift_With_Dep_Emp_Department">
-            <End Role="Department" EntitySet="Department" />
-            <End Role="Shift_With_Dep_Emp" EntitySet="Shift_With_Dep_Emp" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Shift_With_Dep_Emp_Employees" Association="Self.FK_Shift_With_Dep_Emp_Employees">
-            <End Role="Employees" EntitySet="Employees" />
-            <End Role="Shift_With_Dep_Emp" EntitySet="Shift_With_Dep_Emp" />
-          </AssociationSet>
-        </EntityContainer>
+          </EntityContainer>
       </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="dtappsc1_PresentModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
-        <EntityType Name="AttendData">
-          <Key>
-            <PropertyRef Name="AttendID" />
-          </Key>
-          <Property Name="AttendID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="EmployeeID" Type="Int32" Nullable="false" />
-          <Property Name="MachineID" Type="Int32" Nullable="false" />
-          <Property Name="AttendDate" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="AttendTime" Type="Time" Nullable="false" Precision="7" />
-        </EntityType>
-        <EntityType Name="Shift_Details">
-          <Key>
-            <PropertyRef Name="Shift_D_Id" />
-          </Key>
-          <Property Name="Shift_D_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Shift_Id" Type="Int32" Nullable="false" />
-          <Property Name="DayID" Type="Int32" Nullable="false" />
-          <Property Name="Shift_hours" Type="Int32" Nullable="false" />
-          <Property Name="Shift_Parts" Type="Boolean" Nullable="false" />
-          <Property Name="Start_Allow_Time" Type="Time" Precision="7" />
-          <Property Name="End_Allow_Time" Type="Time" Precision="7" />
-          <Property Name="Start_Shift_Time" Type="Time" Precision="7" />
-          <Property Name="End_Shift_Time" Type="Time" Precision="7" />
-          <Property Name="Shift_D_In_Use" Type="Boolean" Nullable="false" />
-          <Property Name="Day_Off" Type="Boolean" Nullable="false" />
-          <Property Name="Morning_Delay" Type="Boolean" />
-          <Property Name="Start_Allow_Time2" Type="Time" Precision="7" />
-          <Property Name="End_Allow_Time2" Type="Time" Precision="7" />
-          <Property Name="Start_Shift_Time2" Type="Time" Precision="7" />
-          <Property Name="End_Shift_Time2" Type="Time" Precision="7" />
-          <Property Name="Morning_Delay_Value" Type="Int32" />
-        </EntityType>
-        <EntityType Name="Shift_With_Dep_Emp">
-          <Key>
-            <PropertyRef Name="Shift_Process_ID" />
-          </Key>
-          <Property Name="Shift_Process_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Shift_Id" Type="Int32" Nullable="false" />
-          <Property Name="Department_Id" Type="Int32" />
-          <Property Name="EmployeeID" Type="Int32" />
-          <Property Name="Section_Id" Type="Int32" />
-          <Property Name="Shift_Process_In_Use" Type="Int32" />
-          <Property Name="Cr_Date" Type="DateTime" Precision="3" />
-          <Property Name="Cr_User" Type="String" MaxLength="128" FixedLength="false" Unicode="false" />
-          <Property Name="Up_Date" Type="DateTime" Precision="3" />
-          <Property Name="Up_User" Type="String" MaxLength="128" FixedLength="false" Unicode="false" />
-          <Property Name="Branch_Id" Type="Int32" />
-          <NavigationProperty Name="Employee" Relationship="dtappsc1_PresentModel.FK_Shift_With_Dep_Emp_Employees" FromRole="Shift_With_Dep_Emp" ToRole="Employee" />
-          <NavigationProperty Name="Department" Relationship="dtappsc1_PresentModel.FK_Shift_With_Dep_Emp_Department" FromRole="Shift_With_Dep_Emp" ToRole="Department" />
-        </EntityType>
-        <EntityType Name="AttendSheet">
-          <Key>
-            <PropertyRef Name="AttendSheetID" />
-            <PropertyRef Name="EmployeeID" />
-            <PropertyRef Name="AttendDate" />
-            <PropertyRef Name="LoginTime" />
-            <PropertyRef Name="Logout" />
-            <PropertyRef Name="AttendMinute" />
-          </Key>
-          <Property Name="AttendSheetID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="EmployeeID" Type="Int32" Nullable="false" />
-          <Property Name="AttendDate" Type="DateTime" Nullable="false" Precision="0" />
-          <Property Name="LoginTime" Type="Time" Nullable="false" Precision="0" />
-          <Property Name="Logout" Type="Time" Nullable="false" Precision="0" />
-          <Property Name="AttendMinute" Type="Int32" Nullable="false" />
-          <Property Name="MachineID" Type="Int32" />
-          <Property Name="SysDate" Type="DateTime" Precision="3" />
-          <Property Name="DayNameEng" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="DayNameAr" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="DayID" Type="Int32" />
-          <NavigationProperty Name="Employee" Relationship="dtappsc1_PresentModel.FK_AttendSheet_Employees" FromRole="AttendSheet" ToRole="Employee" />
-        </EntityType>
         <EntityContainer Name="dtappsc1_PresentEntities" annotation:LazyLoadingEnabled="true">
-          <EntitySet Name="AttendDatas" EntityType="Self.AttendData" />
-          <EntitySet Name="Shift_Details" EntityType="Self.Shift_Details" />
-          <EntitySet Name="Shift_With_Dep_Emp" EntityType="Self.Shift_With_Dep_Emp" />
-          <EntitySet Name="AttendSheets" EntityType="Self.AttendSheet" />
-          <EntitySet Name="Employees" EntityType="dtappsc1_PresentModel.Employee" />
-          <AssociationSet Name="FK_AttendSheet_Employees" Association="dtappsc1_PresentModel.FK_AttendSheet_Employees">
-            <End Role="Employee" EntitySet="Employees" />
-            <End Role="AttendSheet" EntitySet="AttendSheets" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Shift_With_Dep_Emp_Employees" Association="dtappsc1_PresentModel.FK_Shift_With_Dep_Emp_Employees">
-            <End Role="Employee" EntitySet="Employees" />
-            <End Role="Shift_With_Dep_Emp" EntitySet="Shift_With_Dep_Emp" />
-          </AssociationSet>
           <FunctionImport Name="Pr_Report_Details" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Details_Result)">
             <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
             <Parameter Name="Fdate" Mode="In" Type="DateTime" />
@@ -666,54 +419,7 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
           </FunctionImport>
           <FunctionImport Name="PrUpdateEmployees" />
           <FunctionImport Name="Pr_Report_Areas" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Areas_Result)" />
-          <EntitySet Name="Departments" EntityType="dtappsc1_PresentModel.Department" />
-          <AssociationSet Name="FK_Shift_With_Dep_Emp_Department" Association="dtappsc1_PresentModel.FK_Shift_With_Dep_Emp_Department">
-            <End Role="Department" EntitySet="Departments" />
-            <End Role="Shift_With_Dep_Emp" EntitySet="Shift_With_Dep_Emp" />
-          </AssociationSet>
         </EntityContainer>
-        <EntityType Name="Employee">
-          <Key>
-            <PropertyRef Name="EmployeeID" />
-          </Key>
-          <Property Name="EmployeeID" Type="Int32" Nullable="false" />
-          <Property Name="Employee_Number" Type="Int64" Nullable="false" />
-          <Property Name="Employee_Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="NT_User" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="mobile" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Employee_Active" Type="Boolean" />
-          <Property Name="Employee_Photo" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
-          <Property Name="Def_MachineID" Type="Int32" />
-          <Property Name="Emp_Type_ID" Type="Int32" />
-          <Property Name="MilitaryRank_Id" Type="Int32" />
-          <NavigationProperty Name="AttendSheets" Relationship="dtappsc1_PresentModel.FK_AttendSheet_Employees" FromRole="Employee" ToRole="AttendSheet" />
-          <NavigationProperty Name="Shift_With_Dep_Emp" Relationship="dtappsc1_PresentModel.FK_Shift_With_Dep_Emp_Employees" FromRole="Employee" ToRole="Shift_With_Dep_Emp" />
-        </EntityType>
-        <Association Name="FK_AttendSheet_Employees">
-          <End Type="dtappsc1_PresentModel.Employee" Role="Employee" Multiplicity="1" />
-          <End Type="dtappsc1_PresentModel.AttendSheet" Role="AttendSheet" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Employee">
-              <PropertyRef Name="EmployeeID" />
-            </Principal>
-            <Dependent Role="AttendSheet">
-              <PropertyRef Name="EmployeeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Shift_With_Dep_Emp_Employees">
-          <End Type="dtappsc1_PresentModel.Employee" Role="Employee" Multiplicity="0..1" />
-          <End Type="dtappsc1_PresentModel.Shift_With_Dep_Emp" Role="Shift_With_Dep_Emp" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Employee">
-              <PropertyRef Name="EmployeeID" />
-            </Principal>
-            <Dependent Role="Shift_With_Dep_Emp">
-              <PropertyRef Name="EmployeeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <ComplexType Name="Pr_Report_Details_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
           <Property Type="Int32" Name="TotalSheetId" Nullable="true" />
@@ -1038,119 +744,12 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
           <Property Type="String" Name="Area_Name" Nullable="true" />
           <Property Type="Decimal" Name="totalPer" Nullable="true" Precision="18" Scale="2" />
         </ComplexType>
-        <EntityType Name="Department">
-          <Key>
-            <PropertyRef Name="Department_Id" />
-          </Key>
-          <Property Name="Department_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Branch_Id" Type="Int32" Nullable="false" />
-          <Property Name="Department_Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Department_InUse" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="Shift_With_Dep_Emp" Relationship="dtappsc1_PresentModel.FK_Shift_With_Dep_Emp_Department" FromRole="Department" ToRole="Shift_With_Dep_Emp" />
-        </EntityType>
-        <Association Name="FK_Shift_With_Dep_Emp_Department">
-          <End Type="dtappsc1_PresentModel.Department" Role="Department" Multiplicity="0..1" />
-          <End Type="dtappsc1_PresentModel.Shift_With_Dep_Emp" Role="Shift_With_Dep_Emp" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Department">
-              <PropertyRef Name="Department_Id" />
-            </Principal>
-            <Dependent Role="Shift_With_Dep_Emp">
-              <PropertyRef Name="Department_Id" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
         <EntityContainerMapping StorageEntityContainer="dtappsc1_PresentModelStoreContainer" CdmEntityContainer="dtappsc1_PresentEntities">
-          <EntitySetMapping Name="AttendDatas">
-            <EntityTypeMapping TypeName="dtappsc1_PresentModel.AttendData">
-              <MappingFragment StoreEntitySet="AttendData">
-                <ScalarProperty Name="AttendID" ColumnName="AttendID" />
-                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
-                <ScalarProperty Name="MachineID" ColumnName="MachineID" />
-                <ScalarProperty Name="AttendDate" ColumnName="AttendDate" />
-                <ScalarProperty Name="AttendTime" ColumnName="AttendTime" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Shift_Details">
-            <EntityTypeMapping TypeName="dtappsc1_PresentModel.Shift_Details">
-              <MappingFragment StoreEntitySet="Shift_Details">
-                <ScalarProperty Name="Shift_D_Id" ColumnName="Shift_D_Id" />
-                <ScalarProperty Name="Shift_Id" ColumnName="Shift_Id" />
-                <ScalarProperty Name="DayID" ColumnName="DayID" />
-                <ScalarProperty Name="Shift_hours" ColumnName="Shift_hours" />
-                <ScalarProperty Name="Shift_Parts" ColumnName="Shift_Parts" />
-                <ScalarProperty Name="Start_Allow_Time" ColumnName="Start_Allow_Time" />
-                <ScalarProperty Name="End_Allow_Time" ColumnName="End_Allow_Time" />
-                <ScalarProperty Name="Start_Shift_Time" ColumnName="Start_Shift_Time" />
-                <ScalarProperty Name="End_Shift_Time" ColumnName="End_Shift_Time" />
-                <ScalarProperty Name="Shift_D_In_Use" ColumnName="Shift_D_In_Use" />
-                <ScalarProperty Name="Day_Off" ColumnName="Day_Off" />
-                <ScalarProperty Name="Morning_Delay" ColumnName="Morning_Delay" />
-                <ScalarProperty Name="Start_Allow_Time2" ColumnName="Start_Allow_Time2" />
-                <ScalarProperty Name="End_Allow_Time2" ColumnName="End_Allow_Time2" />
-                <ScalarProperty Name="Start_Shift_Time2" ColumnName="Start_Shift_Time2" />
-                <ScalarProperty Name="End_Shift_Time2" ColumnName="End_Shift_Time2" />
-                <ScalarProperty Name="Morning_Delay_Value" ColumnName="Morning_Delay_Value" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Shift_With_Dep_Emp">
-            <EntityTypeMapping TypeName="dtappsc1_PresentModel.Shift_With_Dep_Emp">
-              <MappingFragment StoreEntitySet="Shift_With_Dep_Emp">
-                <ScalarProperty Name="Shift_Process_ID" ColumnName="Shift_Process_ID" />
-                <ScalarProperty Name="Shift_Id" ColumnName="Shift_Id" />
-                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
-                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
-                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
-                <ScalarProperty Name="Shift_Process_In_Use" ColumnName="Shift_Process_In_Use" />
-                <ScalarProperty Name="Cr_Date" ColumnName="Cr_Date" />
-                <ScalarProperty Name="Cr_User" ColumnName="Cr_User" />
-                <ScalarProperty Name="Up_Date" ColumnName="Up_Date" />
-                <ScalarProperty Name="Up_User" ColumnName="Up_User" />
-                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="AttendSheets">
-            <EntityTypeMapping TypeName="dtappsc1_PresentModel.AttendSheet">
-              <MappingFragment StoreEntitySet="AttendSheet">
-                <ScalarProperty Name="AttendSheetID" ColumnName="AttendSheetID" />
-                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
-                <ScalarProperty Name="AttendDate" ColumnName="AttendDate" />
-                <ScalarProperty Name="LoginTime" ColumnName="LoginTime" />
-                <ScalarProperty Name="Logout" ColumnName="Logout" />
-                <ScalarProperty Name="AttendMinute" ColumnName="AttendMinute" />
-                <ScalarProperty Name="MachineID" ColumnName="MachineID" />
-                <ScalarProperty Name="SysDate" ColumnName="SysDate" />
-                <ScalarProperty Name="DayNameEng" ColumnName="DayNameEng" />
-                <ScalarProperty Name="DayNameAr" ColumnName="DayNameAr" />
-                <ScalarProperty Name="DayID" ColumnName="DayID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Employees">
-            <EntityTypeMapping TypeName="dtappsc1_PresentModel.Employee">
-              <MappingFragment StoreEntitySet="Employees">
-                <ScalarProperty Name="MilitaryRank_Id" ColumnName="MilitaryRank_Id" />
-                <ScalarProperty Name="Emp_Type_ID" ColumnName="Emp_Type_ID" />
-                <ScalarProperty Name="Def_MachineID" ColumnName="Def_MachineID" />
-                <ScalarProperty Name="Employee_Photo" ColumnName="Employee_Photo" />
-                <ScalarProperty Name="Employee_Active" ColumnName="Employee_Active" />
-                <ScalarProperty Name="mobile" ColumnName="mobile" />
-                <ScalarProperty Name="Email" ColumnName="Email" />
-                <ScalarProperty Name="NT_User" ColumnName="NT_User" />
-                <ScalarProperty Name="Employee_Name" ColumnName="Employee_Name" />
-                <ScalarProperty Name="Employee_Number" ColumnName="Employee_Number" />
-                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <FunctionImportMapping FunctionImportName="Pr_Report_Details" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Details">
             <ResultMapping>
               <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Details_Result">
@@ -1579,16 +1178,6 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
-          <EntitySetMapping Name="Departments">
-            <EntityTypeMapping TypeName="dtappsc1_PresentModel.Department">
-              <MappingFragment StoreEntitySet="Department">
-                <ScalarProperty Name="Department_InUse" ColumnName="Department_InUse" />
-                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
-                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
-                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

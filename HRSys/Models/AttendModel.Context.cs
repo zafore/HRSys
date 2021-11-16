@@ -27,12 +27,6 @@ namespace HRSys.Models
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<AttendData> AttendDatas { get; set; }
-        public virtual DbSet<Shift_Details> Shift_Details { get; set; }
-        public virtual DbSet<Shift_With_Dep_Emp> Shift_With_Dep_Emp { get; set; }
-        public virtual DbSet<AttendSheet> AttendSheets { get; set; }
-        public virtual DbSet<Employee> Employees { get; set; }
-        public virtual DbSet<Department> Departments { get; set; }
     
         public virtual ObjectResult<Pr_Report_Details_Result> Pr_Report_Details(Nullable<int> employeeID, Nullable<System.DateTime> fdate, Nullable<System.DateTime> tdate)
         {

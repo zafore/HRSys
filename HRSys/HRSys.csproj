@@ -251,7 +251,6 @@
     <Compile Include="Controllers\LEAVE_PROCESSController.cs" />
     <Compile Include="Controllers\LEVEL_PRIVILEGESController.cs" />
     <Compile Include="Controllers\ManageController.cs" />
-    <Compile Include="Controllers\ReportsController.cs" />
     <Compile Include="Controllers\RequestsController.cs" />
     <Compile Include="Controllers\Request_LevelController.cs" />
     <Compile Include="Controllers\SalaryController.cs" />
@@ -303,9 +302,6 @@
     <Compile Include="Models\AttachmentsType.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\AttendData.cs">
-      <DependentUpon>AttendModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="Models\AttendModel.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -320,9 +316,6 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>AttendModel.edmx</DependentUpon>
-    </Compile>
-    <Compile Include="Models\AttendSheet.cs">
-      <DependentUpon>AttendModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\BANK.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -373,7 +366,7 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Department.cs">
-      <DependentUpon>AttendModel.tt</DependentUpon>
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Department_Manager.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -386,9 +379,6 @@
     </Compile>
     <Compile Include="Models\Employe.cs">
       <DependentUpon>Model1.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\Employee.cs">
-      <DependentUpon>AttendModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\EMPLOYEMENT.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -735,12 +725,6 @@
     </Compile>
     <Compile Include="Models\Shared_Table.cs">
       <DependentUpon>Model1.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\Shift_Details.cs">
-      <DependentUpon>AttendModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\Shift_With_Dep_Emp.cs">
-      <DependentUpon>AttendModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Social_status.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -1616,6 +1600,7 @@
     <Content Include="Views\Reports\DetailWithoutLayout.cshtml" />
     <Content Include="Views\Reports\Index.cshtml" />
     <Content Include="Views\Reports\TotalReport.cshtml" />
+    <Content Include="Views\Home\AttendDashboard.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

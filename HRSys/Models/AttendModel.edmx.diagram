@@ -5,16 +5,7 @@
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
       <Diagram DiagramId="0c0f33cf5bb140f98a48bb750d286198" Name="Diagram1">
-        <EntityTypeShape EntityType="dtappsc1_PresentModel.AttendData" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="dtappsc1_PresentModel.Shift_Details" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="dtappsc1_PresentModel.Shift_With_Dep_Emp" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="dtappsc1_PresentModel.AttendSheet" Width="1.5" PointX="4.75" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="dtappsc1_PresentModel.Employee" Width="1.5" PointX="11.5" PointY="3.25" />
-        <AssociationConnector Association="dtappsc1_PresentModel.FK_AttendSheet_Employees" />
-        <AssociationConnector Association="dtappsc1_PresentModel.FK_Shift_With_Dep_Emp_Employees" />
-        <EntityTypeShape EntityType="dtappsc1_PresentModel.Department" Width="1.5" PointX="0.75" PointY="6.875" />
-        <AssociationConnector Association="dtappsc1_PresentModel.FK_Shift_With_Dep_Emp_Department" />
-      </Diagram>
+        </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
 </edmx:Edmx>

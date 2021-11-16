@@ -18,7 +18,7 @@ namespace HRSys.Controllers
         // GET: EMP_BANK_ACCOUNT
         public ActionResult Index(int EmpId)
         {
-            var eMP_BANK_ACCOUNT = db.EMP_BANK_ACCOUNT.Where(x=>x.EMPID == EmpId).Include(e => e.BANK).Include(e => e.Employe).Include(e => e.USERACCOUNT);
+            var eMP_BANK_ACCOUNT = db.EMP_BANK_ACCOUNT.Where(x=>x.EMPID == EmpId);
             return View(eMP_BANK_ACCOUNT.ToList());
         }
 
