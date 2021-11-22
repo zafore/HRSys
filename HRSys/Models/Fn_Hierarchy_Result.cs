@@ -17,8 +17,8 @@ namespace HRSys.Models
         public int Department_Id { get; set; }
         public Nullable<int> Branch_Id { get; set; }
         public string Branch_Name { get; set; }
-        public Nullable<bool> Branch_InUse { get; set; }
-        public Nullable<int> Governorate_Id { get; set; }
+        public int Branch_InUse { get; set; }
+        public int Governorate_Id { get; set; }
         public Nullable<int> Area_Id { get; set; }
         public string Area_Name { get; set; }
         public string Governorate_Name { get; set; }

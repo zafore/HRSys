@@ -368,9 +368,6 @@
     <Compile Include="Models\Department.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\Department_Manager.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
-    </Compile>
     <Compile Include="Models\DisplayLink.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -387,6 +384,9 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\EMPLOYMENT_HISTORY.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\EmpManager.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\EMPSTATU.cs">
@@ -600,6 +600,9 @@
     <Compile Include="Models\PROCESSSTATU.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\PrTodayAttend_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\PrTotalSalaryByDepDetails_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -654,16 +657,25 @@
     <Compile Include="Models\Pr_Report_Department_Result.cs">
       <DependentUpon>AttendModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\Pr_Report_Dep_attend_Result.cs">
+    <Compile Include="Models\Pr_Report_Dep_Header_Result.cs">
       <DependentUpon>AttendModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Pr_Report_Details_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_Emp_Header_Result.cs">
       <DependentUpon>AttendModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Pr_Report_Header_Emp_Result.cs">
       <DependentUpon>AttendModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Pr_Report_Header_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_MonthForDeps_Result.cs">
+      <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Pr_Report_MonthForEmp_Result.cs">
       <DependentUpon>AttendModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Pr_Report_Month_Department_Result.cs">
@@ -748,6 +760,9 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\UserInfo.cs" />
+    <Compile Include="Models\UserLog.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
   </ItemGroup>
@@ -1393,6 +1408,7 @@
     <Content Include="Models\AttendModel.edmx.diagram">
       <DependentUpon>AttendModel.edmx</DependentUpon>
     </Content>
+    <Content Include="Files\Policy\HRPolicy.pdf" />
     <None Include="MvcSiteMapSchema.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1600,7 +1616,12 @@
     <Content Include="Views\Reports\DetailWithoutLayout.cshtml" />
     <Content Include="Views\Reports\Index.cshtml" />
     <Content Include="Views\Reports\TotalReport.cshtml" />
-    <Content Include="Views\Home\AttendDashboard.cshtml" />
+    <Content Include="Views\Dashboard\AttendDashboard.cshtml" />
+    <Content Include="Views\Dashboard\ReportMonthForDeps.cshtml" />
+    <Content Include="Views\Dashboard\ReportForAllDeps.cshtml" />
+    <Content Include="Views\Dashboard\EmpDashBoard.cshtml" />
+    <Content Include="Views\Account\Policy.cshtml" />
+    <Content Include="Views\Dashboard\MyDashboard.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

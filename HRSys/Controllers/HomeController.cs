@@ -1,4 +1,5 @@
 ﻿using HRSys.Models;
+using Microsoft.AspNet.Identity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,39 +14,44 @@ namespace HRSys.Controllers
     {
         private saudicor_HREntities db = new saudicor_HREntities();
         private dtappsc1_PresentEntities dbAttend = new dtappsc1_PresentEntities();
+        [Authorize]
         public ActionResult Index()
         {
-            if (Request.IsAuthenticated || User.IsInRole("Admin") || (User.IsInRole("ReportManager") || User.IsInRole("HRAdmin")))
+            try
             {
-                var model = db.PrDashboardHeader().FirstOrDefault();
-                return View(model);
+                var EmpId = int.Parse(User.GetEmpId());
+                var Emp = db.Employes.Where(x => x.Employe_Id == EmpId).FirstOrDefault();
+                var LoginData = db.UserLogs.Where(x => x.Employe_Id == EmpId).Any();
+                if (LoginData)
+                {
+                    if (Emp.HRPolicy != null)
+                    {
+
+                        //if (Request.IsAuthenticated || User.IsInRole("Admin") || (User.IsInRole("ReportManager") || User.IsInRole("HRAdmin")))
+                        //{
+
+                        //    return RedirectToAction("Index", "Dashboard");
+                        //}
+                        //else
+                        
+                            return RedirectToAction("MyDashboard", "Dashboard");
+                    }
+                    else
+                        return RedirectToAction("Policy", "Account");
+
+                }
+                else
+                    return RedirectToAction("ResetPassword", "Account");
             }
-            else
-                return RedirectToAction("MyDetails", "Emp");
-            
-        }
-   
-        public ActionResult AttendDashboard()
-        {
-            ViewData["Department"] = dbAttend.Pr_Report_Department().ToList();
-            ViewData["Header"] = dbAttend.Pr_Report_Header().First();
-            return View();
+            catch (Exception ex)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+    
+}
+        
 
-        }
-        [HttpPost]
-        public async Task<ActionResult> ReportMonth()
-        {
-            var model = dbAttend.Pr_Report_Month().Select(x => new  { name = x.MONTH_Name, y = x.TotalPer }).ToList();
 
-            return Json(model, JsonRequestBehavior.AllowGet);
-        }
-        [HttpPost]
-        public async Task<ActionResult> ReportArea()
-        {
-            var model = dbAttend.Pr_Report_Department().Select(x => new  { name = x.Department_Name, y = x.TotalPer }).ToList();
-
-            return Json(model, JsonRequestBehavior.AllowGet);
-        }
         public ActionResult About()
         {
             ViewBag.Message = "Your application description page.";

@@ -14,9 +14,10 @@
 
 
                 InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
-                UpdateTargetId = "DivCovenantMasters",
-
-               
+                UpdateTargetId = "DivCovenantMasters"
+                ,
+                OnSuccess = "Done();"
+        
             }, new { enctype = "multipart/form-data" }))
             {
                 @Html.AntiForgeryToken()
@@ -116,7 +117,7 @@
                     </div>
                 </div>
         }
-            <table class="table">
+            <table class="table table-striped">
                 <thead>
                     <tr>
                         <th>

@@ -82,5 +82,11 @@ namespace HRSys.Models
         public string LastReturn { get; set; }
         public Nullable<int> Remaining_Days { get; set; }
         public Nullable<int> worthydays { get; set; }
+        public string Manager_L1 { get; set; }
+        public string Manager_L2 { get; set; }
+        public string Manager_L3 { get; set; }
+        public string Manager_L1_Id { get; set; }
+        public string Manager_L2_id { get; set; }
+        public string Manager_L3_id { get; set; }
     }
 }

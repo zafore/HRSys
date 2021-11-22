@@ -47,6 +47,24 @@ namespace HRSys.Controllers
             cryptoStream.Close();
             return Encoding.UTF8.GetString(plainTextBytes, 0, decryptedByteCount);
         }
+        [Authorize]
+        public ActionResult Policy()
+        {
+            var EmpId = int.Parse(User.GetEmpId());
+            var Emp = db.Employes.Where(x => x.Employe_Id == EmpId).FirstOrDefault();
+
+            return View(Emp);
+        }
+        [HttpPost]
+        public ActionResult Policy(String d)
+        {
+            var EmpId = int.Parse(User.GetEmpId());
+            var Emp = db.Employes.Where(x => x.Employe_Id == EmpId).FirstOrDefault();
+            Emp.HRPolicy = true;
+            db.SaveChanges();
+
+          return   RedirectToAction("Index", "Home");
+        }
         public ActionResult UserManagment()
         {
             ViewBag.GENDER_ID = new SelectList(db.GENDERs, "GENDER_ID", "GENDER_Name_ar");
@@ -147,6 +165,7 @@ namespace HRSys.Controllers
             // This doesn't count login failures towards account lockout
             // To enable password failures to trigger account lockout, change to shouldLockout: true
             var result = await SignInManager.PasswordSignInAsync(model.UserName, model.Password, model.RememberMe, shouldLockout: false);
+            Session["Passward"] = model.Password;
             switch (result)
             {
                 case SignInStatus.Success:
@@ -157,9 +176,12 @@ namespace HRSys.Controllers
                     return RedirectToAction("SendCode", new { ReturnUrl = returnUrl, RememberMe = model.RememberMe });
                 case SignInStatus.Failure:
                 default:
-                    ModelState.AddModelError("", "Invalid login attempt.");
+                    // ModelState.AddModelError("Login", "Invalid login attempt.");
+                    ViewBag.Error = "Invalid login attempt.";
                     return View(model);
             }
+            ModelState.AddModelError("Login", "Invalid login attempt.");
+            return View(model);
         }
 
         //
@@ -314,6 +336,7 @@ namespace HRSys.Controllers
         public ActionResult ResetPassword()
         {
             var userid = User.Identity.GetUserId();
+            ViewBag.Password = Session["Passward"].ToString();
             var model = db.AspNetUsers.Where(x=>x.Id== userid).Select(x => new ResetPasswordViewModel {Email=x.Email }).First();
 
 
@@ -340,7 +363,15 @@ namespace HRSys.Controllers
             var result =  UserManager.ChangePassword(user.Id,model.CurrentPassword, model.Password);
             if (result.Succeeded)
             {
-                return RedirectToAction("ResetPasswordConfirmation", "Account");
+                var EmpId = int.Parse(User.GetEmpId());
+                UserLog Usermodel = new UserLog();
+                Usermodel.Employe_Id = EmpId;
+                Usermodel.ActionDate = System.DateTime.Now;
+                Usermodel.PageId = 1;
+                Usermodel.Note = "First Login";
+                db.UserLogs.Add(Usermodel);
+                db.SaveChanges();
+                return RedirectToLocal("");
             }
             AddErrors(result);
             return View();
@@ -470,12 +501,12 @@ namespace HRSys.Controllers
 
         //
         // POST: /Account/LogOff
-        [HttpPost]
+      
    
         public ActionResult LogOff()
         {
             AuthenticationManager.SignOut(DefaultAuthenticationTypes.ApplicationCookie);
-            return RedirectToAction("Login");
+            return RedirectToAction("Index", "Home");
         }
 
         //
@@ -528,11 +559,14 @@ namespace HRSys.Controllers
 
         private ActionResult RedirectToLocal(string returnUrl)
         {
-            if (Url.IsLocalUrl(returnUrl))
-            {
-                return Redirect(returnUrl);
-            }
-            return RedirectToAction("Index", "Home");
+            
+              
+                        //if (Url.IsLocalUrl(returnUrl))
+                        //{
+                        //    return Redirect(returnUrl);
+                        //}
+                        return RedirectToAction("Index", "Home");
+            
         }
 
         internal class ChallengeResult : HttpUnauthorizedResult

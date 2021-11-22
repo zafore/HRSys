@@ -24,11 +24,17 @@
     <link href="~/assets/css/themes/layout/aside/dark.css" rel="stylesheet" type="text/css" />
     <!--end::Layout Themes-->
     <link rel="shortcut icon" href="~/assets/media/logos/favicon.ico" />
+    <link href="~/Content/Loader.css" rel="stylesheet" />
 </head>
 <!--end::Head-->
 <!--begin::Body-->
 <body id="kt_body" class="header-fixed header-mobile-fixed subheader-enabled subheader-fixed aside-enabled aside-fixed aside-minimize-hoverable page-loading">
-    <!--begin::Main-->
+
+
+   
+  
+       <div class="loadernew" id="Loader" style="display:none"></div>
+       <!--begin::Main-->
     <!--begin::Header Mobile-->
     <div id="kt_header_mobile" class="header-mobile align-items-center header-mobile-fixed">
         <!--begin::Logo-->
@@ -245,6 +251,7 @@
                         <!--begin::Container-->
                         <div class="container-fluid">
                             <!--begin::Body-->
+                           
                             @RenderBody()
                             <!--begin::Body-->
 
@@ -903,8 +910,7 @@
     <script src="~/assets/js/pages/crud/forms/widgets/select2.js"></script>
     <script src="~/Scripts/moment.min.js"></script>
     <!--begin::Global Theme Bundle(used by all pages)-->
-
-
+    <script src="~/assets/js/pages/features/miscellaneous/sweetalert2.js"></script>
 
 
     <script src="https://code.highcharts.com/highcharts.js"></script>
@@ -913,6 +919,7 @@
     <script src="https://code.highcharts.com/modules/exporting.js"></script>
     <script src="https://code.highcharts.com/modules/export-data.js"></script>
     <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+
     @Html.Partial("_MainJs")
     @Html.Partial("_EmpJs")
 

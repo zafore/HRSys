@@ -19,6 +19,8 @@
                 UpdateTargetId = "DivEMPRESIGNATION",
 
                 OnComplete = " GetUserInfo();location.reload();"
+                ,
+                OnSuccess = "Done();"
             }, new { enctype = "multipart/form-data" }))
             {
                 @Html.AntiForgeryToken()

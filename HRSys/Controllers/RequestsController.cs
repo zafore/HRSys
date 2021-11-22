@@ -675,10 +675,10 @@ namespace HRSys.Controllers
                 int EmpId = int.Parse(User.GetEmpId());
                var  requests = db.Pr_User_Inbox(EmpId);
                 return View(requests);
-            return View();
+            
           
         }
-
+        [Authorize]
         public JsonResult InboxCount()
         {
 

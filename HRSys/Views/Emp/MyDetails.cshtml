@@ -85,7 +85,7 @@
                                         <!--end::Svg Icon-->
                                     </span>
                                 </span>
-                                <span class="navi-text text-muted text-hover-primary">Direct Manager</span>
+                                <span class="navi-text text-muted text-hover-primary">@EmpInfo.Manager_L1</span>
                             </span>
 
                             <span class="navi-link p-0 pb-2 mt-4">
@@ -166,35 +166,35 @@
                 <li class="nav-item">
                     <a class="nav-link active " data-toggle="tab" href="#EmpPrint">
                         <span class="nav-icon"><i class="icon-xl la la-user"></i></span>
-                        <span class="nav-text h5">Emp Info</span>
+                        <span class="nav-text h5">Employee Info</span>
                     </a>
                 </li>
             
-                <li class="nav-item">
+                @*<li class="nav-item">
                     <a class="nav-link  " data-toggle="tab" href="#Privileges">
                         <span class="nav-icon"><i class="icon-xl la la-money"></i></span>
                         <span class="nav-text h5">Privileges</span>
                     </a>
-                </li>
+                </li>*@
 
-                <li class="nav-item">
+                @*<li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#Deduction">
                         <span class="nav-icon"><i class="icon-xl la la-money-bill"></i></span>
                         <span class="nav-text h5">Deduction</span>
                     </a>
-                </li>
+                </li>*@
                 <li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#Vacations">
                         <span class="nav-icon"><i class="icon-xl la la-plane-departure"></i></span>
                         <span class="nav-text h5">Vacations</span>
                     </a>
                 </li>
-                <li class="nav-item">
+                @*<li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#Bank">
                         <span class="nav-icon"><i class="icon-xl la la-bank"></i></span>
                         <span class="nav-text h5">Bank</span>
                     </a>
-                </li>
+                </li>*@
                 <li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#Family">
                         <span class="nav-icon"><i class="icon-xl la la-group"></i></span>
@@ -237,20 +237,20 @@
             
             </div>
 
-            <div class="tab-pane fade  " id="Privileges" role="tabpanel" aria-labelledby="Privileges">
+            @*<div class="tab-pane fade  " id="Privileges" role="tabpanel" aria-labelledby="Privileges">
                 
               
                 <div class="card-body">
                     <div id="DivPrivilegesList"></div>
                 </div>
-            </div>
-            <div class="tab-pane fade " id="Deduction" role="tabpanel" aria-labelledby="Deduction">
+            </div>*@
+            @*<div class="tab-pane fade " id="Deduction" role="tabpanel" aria-labelledby="Deduction">
                 
         
                 <div class="card">
                     <div id="DivDEDUCTIONList"></div>
                 </div>
-            </div>
+            </div>*@
 
 
             <div class="tab-pane fade " id="Vacations" role="tabpanel" aria-labelledby="Vacations">
@@ -261,7 +261,7 @@
                 <div id="VacationsList">
                 </div>
             </div>
-            <div class="tab-pane fade " id="Bank" role="tabpanel" aria-labelledby="Bank">
+            @*<div class="tab-pane fade " id="Bank" role="tabpanel" aria-labelledby="Bank">
                 <div class="card">
                     <div id="DivBank"></div>
 
@@ -271,7 +271,7 @@
 
                 <div id="BankList">
                 </div>
-            </div>
+            </div>*@
 
             <div class="tab-pane fade" id="Family" role="tabpanel" aria-labelledby="Family">
                 <div id="DivFamily"></div>
@@ -301,13 +301,13 @@
         
                 GetEmpPrint();
                 GetPayslip();
-                GetPrivileges();
-                GetDeduction();
+                //GetPrivileges();
+                //GetDeduction();
                 Get_LEAVE_worthy();
                 //Get_Create_worthy();
                 GetVacationsList();
                 GetBankLCreate();
-                GetBankList();
+                //GetBankList();
                 LoadFamily();
                 GetCovenant();
                 GetEmpAttach();
@@ -485,11 +485,11 @@
             try {
 
                 var html = "";
-                html += "<table class='table table-separate table-head-custom table-checkable' width='100%' id='tbEmploymentList'> <thead> <tr>";
+                html += "<table class='table table-separate ' style='width:100%' id='tbEmploymentList'> <thead> <tr>";
 
                 html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().Employe.FIRSTNAME)  </th>';
                 html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().Employe.EMPLOYEE_NO)  </th>';
-                html += '<th> @Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().Department.Department_Name_Eng) </th>';
+                html += '<th> @Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().Department.Department_Id ) </th>';
                 html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().JOB_DESCRIPTION.JOB_TITLE)  </th>';
                 html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().EMPLOYMENT_DATE) </th>';
                 html += '<th> @Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().IS_USED) </th>';
@@ -625,7 +625,7 @@
         try {
 
             var html = "";
-            html += "<table class='table table-separate table-head-custom table-checkable' id='tbLEAVEworthy' width='100%'> <thead> <tr>";
+            html += "<table class='table table-striped' id='tbLEAVEworthy' width='100%'> <thead> <tr>";
             html += '<th> Empoloyment Date </th>';
             html += '<th> Return From leave  </th>';
             html += '<th> vacation balance </th>';

@@ -12,17 +12,12 @@ namespace HRSys.Models
     using System;
     using System.Collections.Generic;
     
-    public partial class Department_Manager
+    public partial class UserLog
     {
-        public int Department_Manager_Id { get; set; }
-        public int Department_Id { get; set; }
+        public int UserLogId { get; set; }
         public int Employe_Id { get; set; }
-        public int Manager_Type_Id { get; set; }
-        public bool Department_Manager_In_Use { get; set; }
-        public int Cr_Emp_Id { get; set; }
-        public System.DateTime Cr_Date { get; set; }
-        public Nullable<int> Up_Emp_Id { get; set; }
-        public Nullable<System.DateTime> Up_Date { get; set; }
-        public Nullable<System.DateTime> EffictiveDate { get; set; }
+        public Nullable<System.DateTime> ActionDate { get; set; }
+        public Nullable<int> PageId { get; set; }
+        public string Note { get; set; }
     }
 }

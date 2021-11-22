@@ -18,12 +18,12 @@
 
 
     @using (Ajax.BeginForm("Edit", "Emp", new AjaxOptions()
-    {
-        HttpMethod = "POST",
+            {
+                HttpMethod = "POST",
 
-        InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
-        UpdateTargetId = "EmpEdit",OnBegin="StartLoader();",OnComplete= "EndLoader();"
-    }, new { enctype = "multipart/form-data" }))
+                InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
+                UpdateTargetId = "EmpEdit",OnBegin="StartLoader();",OnComplete= "EndLoader();" ,OnSuccess= "Done();"
+        }, new { enctype = "multipart/form-data" }))
     {
         <input type="hidden"  name="EMPID" value="@Model.Employe_Id" />
         <input type="hidden" name="Employe_Id" value="@Model.Employe_Id" />

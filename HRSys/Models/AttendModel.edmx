@@ -4,9 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="dtappsc1_PresentModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+    <Schema Namespace="dtappsc1_PresentModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <Function Name="ExplodeDates" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="startdate" Type="datetime" Mode="In" />
           <Parameter Name="enddate" Type="datetime" Mode="In" />
@@ -223,15 +221,15 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
           <ReturnType>
             <CollectionType>
               <RowType>
-                <Property Name="Department_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+                <Property Name="Department_Name" Type="varchar" MaxLength="50" />
                 <Property Name="Department_Id" Type="int" Nullable="false" />
                 <Property Name="Branch_Id" Type="int" />
-                <Property Name="Branch_Name" Type="nvarchar" MaxLength="50" />
-                <Property Name="Branch_InUse" Type="bit" />
-                <Property Name="Governorate_Id" Type="int" />
+                <Property Name="Branch_Name" Type="varchar" MaxLength="50" />
+                <Property Name="Branch_InUse" Type="int" Nullable="false" />
+                <Property Name="Governorate_Id" Type="int" Nullable="false" />
                 <Property Name="Area_Id" Type="int" />
                 <Property Name="Area_Name" Type="nvarchar" MaxLength="50" />
-                <Property Name="Governorate_Name" Type="nvarchar" MaxLength="50" />
+                <Property Name="Governorate_Name" Type="varchar" MaxLength="2" Nullable="false" />
               </RowType>
             </CollectionType>
           </ReturnType>
@@ -289,8 +287,8 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
         <Function Name="Pr_Report_Areas" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="Pr_Report_ComplementStatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="Pr_Report_Complement_Details" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
-        <Function Name="Pr_Report_Dep_attend" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
-          <Parameter Name="Department_Id" Type="int" Mode="In" />
+        <Function Name="Pr_Report_Dep_Header" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="DepId" Type="int" Mode="In" />
         </Function>
         <Function Name="Pr_Report_Department" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="Pr_Report_Details" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
@@ -298,13 +296,28 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
           <Parameter Name="Fdate" Type="date" Mode="In" />
           <Parameter Name="Tdate" Type="date" Mode="In" />
         </Function>
+        <Function Name="Pr_Report_Emp_Header" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="EmployeeID" Type="int" Mode="In" />
+        </Function>
         <Function Name="Pr_Report_Header" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="Pr_Report_Header_Emp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="EmployeeID" Type="int" Mode="In" />
         </Function>
         <Function Name="Pr_Report_Month" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="Pr_Report_MonthForDeps" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="FDate" Type="date" Mode="In" />
+          <Parameter Name="TDate" Type="date" Mode="In" />
+          <Parameter Name="DepId" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Pr_Report_MonthForEmp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="FDate" Type="date" Mode="In" />
+          <Parameter Name="TDate" Type="date" Mode="In" />
+          <Parameter Name="DepId" Type="int" Mode="In" />
+        </Function>
         <Function Name="Pr_Report_Month_Department" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="Pr_Report_Month_Emp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="FDate" Type="date" Mode="In" />
+          <Parameter Name="TDate" Type="date" Mode="In" />
           <Parameter Name="EmployeeID" Type="int" Mode="In" />
         </Function>
         <Function Name="Pr_Report_Total" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
@@ -323,20 +336,14 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
         <Function Name="Pr_UserRoles" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="UserId" Type="varchar(max)" Mode="In" />
         </Function>
+        <Function Name="PrTodayAttend" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dtappsc1_admin" />
         <Function Name="PrUpdateEmployees" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dtappsc1_admin" />
-        <EntityContainer Name="dtappsc1_PresentModelStoreContainer">
-          </EntityContainer>
+        <EntityContainer Name="dtappsc1_PresentModelStoreContainer" />
       </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="dtappsc1_PresentModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityContainer Name="dtappsc1_PresentEntities" annotation:LazyLoadingEnabled="true">
-          <FunctionImport Name="Pr_Report_Details" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Details_Result)">
-            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
-            <Parameter Name="Fdate" Mode="In" Type="DateTime" />
-            <Parameter Name="Tdate" Mode="In" Type="DateTime" />
-          </FunctionImport>
-          <FunctionImport Name="Pr_Report_Month" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Month_Result)" />
           <FunctionImport Name="ExplodeDates" IsComposable="true" ReturnType="Collection(DateTime)">
             <Parameter Name="startdate" Mode="In" Type="DateTime" />
             <Parameter Name="enddate" Mode="In" Type="DateTime" />
@@ -364,16 +371,16 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
             <Parameter Name="IsAdmin" Mode="In" Type="Boolean" />
           </FunctionImport>
           <FunctionImport Name="Fn_Get_User_Roles" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Get_User_Roles_Result)">
-          <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Fn_Get_leave_Requests" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Get_leave_Requests_Result)">
-          <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Fn_Hierarchy" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Hierarchy_Result)" />
           <FunctionImport Name="Get_All_Request_Not_End" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Get_All_Request_Not_End_Result)" />
           <FunctionImport Name="Pr_Add_AttendData" />
           <FunctionImport Name="Pr_Complement_List">
-          <Parameter Name="Complement_Id" Mode="In" Type="Int32" />
+            <Parameter Name="Complement_Id" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Pr_FullSheet">
             <Parameter Name="Fdate" Mode="In" Type="DateTime" />
@@ -385,21 +392,43 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
           </FunctionImport>
           <FunctionImport Name="Pr_LoginSheet_By_List" />
           <FunctionImport Name="Pr_New_Shift_Details">
-          <Parameter Name="Shift_Id" Mode="In" Type="Int32" />
+            <Parameter Name="Shift_Id" Mode="In" Type="Int32" />
           </FunctionImport>
+          <FunctionImport Name="Pr_Report_Areas" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Areas_Result)" />
           <FunctionImport Name="Pr_Report_ComplementStatus" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_ComplementStatus_Result)" />
           <FunctionImport Name="Pr_Report_Complement_Details" />
-          <FunctionImport Name="Pr_Report_Dep_attend" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Dep_attend_Result)">
-          <Parameter Name="Department_Id" Mode="In" Type="Int32" />
+          <FunctionImport Name="Pr_Report_Dep_Header" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Dep_Header_Result)">
+            <Parameter Name="DepId" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Pr_Report_Department" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Department_Result)" />
+          <FunctionImport Name="Pr_Report_Details" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Details_Result)">
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+            <Parameter Name="Fdate" Mode="In" Type="DateTime" />
+            <Parameter Name="Tdate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Report_Emp_Header" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Emp_Header_Result)">
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+          </FunctionImport>
           <FunctionImport Name="Pr_Report_Header" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Header_Result)" />
           <FunctionImport Name="Pr_Report_Header_Emp" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Header_Emp_Result)">
-          <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Report_Month" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Month_Result)" />
+          <FunctionImport Name="Pr_Report_MonthForDeps" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_MonthForDeps_Result)">
+            <Parameter Name="FDate" Mode="In" Type="DateTime" />
+            <Parameter Name="TDate" Mode="In" Type="DateTime" />
+            <Parameter Name="DepId" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Pr_Report_MonthForEmp" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_MonthForEmp_Result)">
+            <Parameter Name="FDate" Mode="In" Type="DateTime" />
+            <Parameter Name="TDate" Mode="In" Type="DateTime" />
+            <Parameter Name="DepId" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Pr_Report_Month_Department" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Month_Department_Result)" />
           <FunctionImport Name="Pr_Report_Month_Emp" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Month_Emp_Result)">
-          <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+            <Parameter Name="FDate" Mode="In" Type="DateTime" />
+            <Parameter Name="TDate" Mode="In" Type="DateTime" />
+            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Pr_Report_Total" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Total_Result)">
             <Parameter Name="EmpName" Mode="In" Type="String" />
@@ -415,55 +444,11 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
           <FunctionImport Name="Pr_Temp_exc_Loginsheet" />
           <FunctionImport Name="Pr_Update_Location" />
           <FunctionImport Name="Pr_UserRoles">
-          <Parameter Name="UserId" Mode="In" Type="String" />
+            <Parameter Name="UserId" Mode="In" Type="String" />
           </FunctionImport>
+          <FunctionImport Name="PrTodayAttend" ReturnType="Collection(dtappsc1_PresentModel.PrTodayAttend_Result)" />
           <FunctionImport Name="PrUpdateEmployees" />
-          <FunctionImport Name="Pr_Report_Areas" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Areas_Result)" />
         </EntityContainer>
-        <ComplexType Name="Pr_Report_Details_Result">
-          <Property Type="Int32" Name="id" Nullable="false" />
-          <Property Type="Int32" Name="TotalSheetId" Nullable="true" />
-          <Property Type="Int32" Name="AttendSheetID" Nullable="true" />
-          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
-          <Property Type="DateTime" Name="AttendDate" Nullable="true" />
-          <Property Type="Time" Name="LoginTime" Nullable="true" />
-          <Property Type="Time" Name="Logout" Nullable="true" />
-          <Property Type="Int32" Name="AttendMinute" Nullable="true" />
-          <Property Type="Int32" Name="MachineID" Nullable="true" />
-          <Property Type="DateTime" Name="SysDate" Nullable="true" Precision="23" />
-          <Property Type="String" Name="DayNameEng" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="DayNameAr" Nullable="true" MaxLength="50" />
-          <Property Type="Int32" Name="DayID" Nullable="true" />
-          <Property Type="Boolean" Name="IsLastRow" Nullable="true" />
-          <Property Type="Int32" Name="Branch_Id" Nullable="true" />
-          <Property Type="Int32" Name="Department_Id" Nullable="true" />
-          <Property Type="Int32" Name="Section_Id" Nullable="true" />
-          <Property Type="Int32" Name="Shift_Id" Nullable="true" />
-          <Property Type="Int32" Name="Shift_D_Id" Nullable="true" />
-          <Property Type="Decimal" Name="Percent_Active" Nullable="true" Precision="18" Scale="2" />
-          <Property Type="Decimal" Name="Percent_OnShift" Nullable="true" Precision="18" Scale="2" />
-          <Property Type="Int32" Name="SumMinute" Nullable="true" />
-          <Property Type="Int32" Name="onshift" Nullable="true" />
-          <Property Type="Int32" Name="Totalonshift" Nullable="true" />
-          <Property Type="Boolean" Name="IsAbsence" Nullable="true" />
-          <Property Type="Boolean" Name="ISMorning_Delay" Nullable="true" />
-          <Property Type="Int32" Name="ShiftHours" Nullable="true" />
-          <Property Type="Decimal" Name="Percent_TotalOnShift" Nullable="true" Precision="18" Scale="2" />
-          <Property Type="Decimal" Name="Percent_Total" Nullable="true" Precision="18" Scale="2" />
-          <Property Type="String" Name="Employee_Name" Nullable="true" />
-          <Property Type="Int64" Name="Employee_Number" Nullable="true" />
-          <Property Type="String" Name="Email" Nullable="true" />
-          <Property Type="String" Name="mobile" Nullable="true" />
-          <Property Type="Int32" Name="AttendDateNo" Nullable="true" />
-          <Property Type="String" Name="AttendDateH" Nullable="true" />
-        </ComplexType>
-        <ComplexType Name="Pr_Report_Month_Result">
-          <Property Type="Int32" Name="id" Nullable="false" />
-          <Property Type="String" Name="MONTH_Name" Nullable="true" />
-          <Property Type="String" Name="yearNumber" Nullable="true" />
-          <Property Type="Decimal" Name="TotalPer" Nullable="true" Precision="18" Scale="2" />
-          <Property Type="String" Name="monthhij" Nullable="true" />
-        </ComplexType>
         <ComplexType Name="Fn_Emp_Loc_Shift_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
           <Property Type="Int32" Name="EmployeeID" Nullable="true" />
@@ -600,15 +585,15 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
           <Property Type="String" Name="Section_Name" Nullable="true" />
         </ComplexType>
         <ComplexType Name="Fn_Hierarchy_Result">
-          <Property Type="String" Name="Department_Name" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Department_Name" Nullable="true" MaxLength="50" />
           <Property Type="Int32" Name="Department_Id" Nullable="false" />
           <Property Type="Int32" Name="Branch_Id" Nullable="true" />
           <Property Type="String" Name="Branch_Name" Nullable="true" MaxLength="50" />
-          <Property Type="Boolean" Name="Branch_InUse" Nullable="true" />
-          <Property Type="Int32" Name="Governorate_Id" Nullable="true" />
+          <Property Type="Int32" Name="Branch_InUse" Nullable="false" />
+          <Property Type="Int32" Name="Governorate_Id" Nullable="false" />
           <Property Type="Int32" Name="Area_Id" Nullable="true" />
           <Property Type="String" Name="Area_Name" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="Governorate_Name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Governorate_Name" Nullable="false" MaxLength="2" />
         </ComplexType>
         <ComplexType Name="Get_All_Request_Not_End_Result">
           <Property Type="Int32" Name="Request_Id" Nullable="false" />
@@ -646,6 +631,12 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
           <Property Type="Time" Name="Logout" Nullable="true" />
           <Property Type="Int64" Name="Column1" Nullable="true" />
         </ComplexType>
+        <ComplexType Name="Pr_Report_Areas_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="Area_Id" Nullable="true" />
+          <Property Type="String" Name="Area_Name" Nullable="true" />
+          <Property Type="Decimal" Name="totalPer" Nullable="true" Precision="18" Scale="2" />
+        </ComplexType>
         <ComplexType Name="Pr_Report_ComplementStatus_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
           <Property Type="Int32" Name="Department_Id" Nullable="true" />
@@ -653,16 +644,17 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
           <Property Type="DateTime" Name="Sdate" Nullable="true" />
           <Property Type="String" Name="ComplementStatus" Nullable="false" MaxLength="19" />
         </ComplexType>
-        <ComplexType Name="Pr_Report_Dep_attend_Result">
+        <ComplexType Name="Pr_Report_Dep_Header_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
-          <Property Type="Int32" Name="AllEmp" Nullable="true" />
-          <Property Type="Int32" Name="AttendEmp" Nullable="true" />
-          <Property Type="Decimal" Name="Total" Nullable="true" Precision="18" Scale="2" />
-          <Property Type="Int32" Name="Department_Id" Nullable="true" />
-          <Property Type="Boolean" Name="Is_Confirm" Nullable="false" />
-          <Property Type="Boolean" Name="Is_New" Nullable="false" />
-          <Property Type="Boolean" Name="Send_Complement" Nullable="false" />
-          <Property Type="Int32" Name="Complement_Id" Nullable="true" />
+          <Property Type="Decimal" Name="OnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="TotalShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="AttendPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="AbsencePercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="MorningPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="ActiveEmpPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="departmentCount" Nullable="true" />
+          <Property Type="Int32" Name="EmpCount" Nullable="true" />
+          <Property Type="Int32" Name="VACATIONS" Nullable="true" />
         </ComplexType>
         <ComplexType Name="Pr_Report_Department_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
@@ -672,6 +664,56 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
           <Property Type="String" Name="Department_Name" Nullable="true" MaxLength="50" />
           <Property Type="Decimal" Name="TotalPer" Nullable="true" Precision="18" Scale="2" />
           <Property Type="Int32" Name="EmpPower" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_Details_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="TotalSheetId" Nullable="true" />
+          <Property Type="Int32" Name="AttendSheetID" Nullable="true" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="DateTime" Name="AttendDate" Nullable="true" />
+          <Property Type="Time" Name="LoginTime" Nullable="true" />
+          <Property Type="Time" Name="Logout" Nullable="true" />
+          <Property Type="Int32" Name="AttendMinute" Nullable="true" />
+          <Property Type="Int32" Name="MachineID" Nullable="true" />
+          <Property Type="DateTime" Name="SysDate" Nullable="true" Precision="23" />
+          <Property Type="String" Name="DayNameEng" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="DayNameAr" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="DayID" Nullable="true" />
+          <Property Type="Boolean" Name="IsLastRow" Nullable="true" />
+          <Property Type="Int32" Name="Branch_Id" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="Int32" Name="Section_Id" Nullable="true" />
+          <Property Type="Int32" Name="Shift_Id" Nullable="true" />
+          <Property Type="Int32" Name="Shift_D_Id" Nullable="true" />
+          <Property Type="Decimal" Name="Percent_Active" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="Percent_OnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="SumMinute" Nullable="true" />
+          <Property Type="Int32" Name="onshift" Nullable="true" />
+          <Property Type="Int32" Name="Totalonshift" Nullable="true" />
+          <Property Type="Boolean" Name="IsAbsence" Nullable="true" />
+          <Property Type="Boolean" Name="ISMorning_Delay" Nullable="true" />
+          <Property Type="Int32" Name="ShiftHours" Nullable="true" />
+          <Property Type="Decimal" Name="Percent_TotalOnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="Percent_Total" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="String" Name="Employee_Name" Nullable="true" />
+          <Property Type="Int64" Name="Employee_Number" Nullable="true" />
+          <Property Type="String" Name="Email" Nullable="true" />
+          <Property Type="String" Name="mobile" Nullable="true" />
+          <Property Type="Int32" Name="AttendDateNo" Nullable="true" />
+          <Property Type="String" Name="AttendDateH" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_Emp_Header_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="Decimal" Name="OnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="TotalShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="AttendPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="AbsencePercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="MorningPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="ActiveEmpPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="departmentCount" Nullable="true" />
+          <Property Type="Int32" Name="EmpCount" Nullable="true" />
+          <Property Type="Int32" Name="VACATIONS" Nullable="true" />
         </ComplexType>
         <ComplexType Name="Pr_Report_Header_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
@@ -683,6 +725,7 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
           <Property Type="Decimal" Name="ActiveEmpPercentage" Nullable="true" Precision="18" Scale="2" />
           <Property Type="Int32" Name="departmentCount" Nullable="true" />
           <Property Type="Int32" Name="EmpCount" Nullable="true" />
+          <Property Type="Int32" Name="VACATIONS" Nullable="true" />
         </ComplexType>
         <ComplexType Name="Pr_Report_Header_Emp_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
@@ -693,6 +736,32 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
           <Property Type="Decimal" Name="MorningPercentage" Nullable="true" Precision="18" Scale="2" />
           <Property Type="Decimal" Name="ActiveEmpPercentage" Nullable="true" Precision="18" Scale="2" />
           <Property Type="DateTime" Name="LastLogin" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_Month_Result">
+          <Property Type="String" Name="MONTH_Name" Nullable="true" />
+          <Property Type="String" Name="yearNumber" Nullable="true" />
+          <Property Type="Decimal" Name="TotalPer" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="monthint" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_MonthForDeps_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="String" Name="MONTH_Name" Nullable="true" />
+          <Property Type="String" Name="yearNumber" Nullable="true" />
+          <Property Type="Int32" Name="TotalPer" Nullable="true" />
+          <Property Type="Int32" Name="monthint" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="Pr_Report_MonthForEmp_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="String" Name="EmpName" Nullable="true" MaxLength="101" />
+          <Property Type="String" Name="MONTH_Name" Nullable="true" />
+          <Property Type="String" Name="yearNumber" Nullable="true" />
+          <Property Type="Int32" Name="TotalPer" Nullable="true" />
+          <Property Type="Int32" Name="monthint" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" MaxLength="50" />
         </ComplexType>
         <ComplexType Name="Pr_Report_Month_Department_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
@@ -707,10 +776,14 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
         </ComplexType>
         <ComplexType Name="Pr_Report_Month_Emp_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="String" Name="EmpName" Nullable="true" MaxLength="101" />
           <Property Type="String" Name="MONTH_Name" Nullable="true" />
           <Property Type="String" Name="yearNumber" Nullable="true" />
-          <Property Type="Decimal" Name="TotalPer" Nullable="true" Precision="18" Scale="2" />
-          <Property Type="String" Name="monthhij" Nullable="true" />
+          <Property Type="Int32" Name="TotalPer" Nullable="true" />
+          <Property Type="Int32" Name="monthint" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" MaxLength="50" />
         </ComplexType>
         <ComplexType Name="Pr_Report_Total_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
@@ -738,11 +811,11 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
           <Property Type="Int32" Name="Department_Id" Nullable="true" />
           <Property Type="Int32" Name="Section_Id" Nullable="true" />
         </ComplexType>
-        <ComplexType Name="Pr_Report_Areas_Result">
+        <ComplexType Name="PrTodayAttend_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
-          <Property Type="Int32" Name="Area_Id" Nullable="true" />
-          <Property Type="String" Name="Area_Name" Nullable="true" />
-          <Property Type="Decimal" Name="totalPer" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="DepCount" Nullable="true" />
+          <Property Type="Int32" Name="DEPT_ID" Nullable="true" />
+          <Property Type="String" Name="Department_Name" Nullable="true" />
         </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
@@ -750,58 +823,6 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
         <EntityContainerMapping StorageEntityContainer="dtappsc1_PresentModelStoreContainer" CdmEntityContainer="dtappsc1_PresentEntities">
-          <FunctionImportMapping FunctionImportName="Pr_Report_Details" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Details">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Details_Result">
-                <ScalarProperty Name="id" ColumnName="id" />
-                <ScalarProperty Name="TotalSheetId" ColumnName="TotalSheetId" />
-                <ScalarProperty Name="AttendSheetID" ColumnName="AttendSheetID" />
-                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
-                <ScalarProperty Name="AttendDate" ColumnName="AttendDate" />
-                <ScalarProperty Name="LoginTime" ColumnName="LoginTime" />
-                <ScalarProperty Name="Logout" ColumnName="Logout" />
-                <ScalarProperty Name="AttendMinute" ColumnName="AttendMinute" />
-                <ScalarProperty Name="MachineID" ColumnName="MachineID" />
-                <ScalarProperty Name="SysDate" ColumnName="SysDate" />
-                <ScalarProperty Name="DayNameEng" ColumnName="DayNameEng" />
-                <ScalarProperty Name="DayNameAr" ColumnName="DayNameAr" />
-                <ScalarProperty Name="DayID" ColumnName="DayID" />
-                <ScalarProperty Name="IsLastRow" ColumnName="IsLastRow" />
-                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
-                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
-                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
-                <ScalarProperty Name="Shift_Id" ColumnName="Shift_Id" />
-                <ScalarProperty Name="Shift_D_Id" ColumnName="Shift_D_Id" />
-                <ScalarProperty Name="Percent_Active" ColumnName="Percent_Active" />
-                <ScalarProperty Name="Percent_OnShift" ColumnName="Percent_OnShift" />
-                <ScalarProperty Name="SumMinute" ColumnName="SumMinute" />
-                <ScalarProperty Name="onshift" ColumnName="onshift" />
-                <ScalarProperty Name="Totalonshift" ColumnName="Totalonshift" />
-                <ScalarProperty Name="IsAbsence" ColumnName="IsAbsence" />
-                <ScalarProperty Name="ISMorning_Delay" ColumnName="ISMorning_Delay" />
-                <ScalarProperty Name="ShiftHours" ColumnName="ShiftHours" />
-                <ScalarProperty Name="Percent_TotalOnShift" ColumnName="Percent_TotalOnShift" />
-                <ScalarProperty Name="Percent_Total" ColumnName="Percent_Total" />
-                <ScalarProperty Name="Employee_Name" ColumnName="Employee_Name" />
-                <ScalarProperty Name="Employee_Number" ColumnName="Employee_Number" />
-                <ScalarProperty Name="Email" ColumnName="Email" />
-                <ScalarProperty Name="mobile" ColumnName="mobile" />
-                <ScalarProperty Name="AttendDateNo" ColumnName="AttendDateNo" />
-                <ScalarProperty Name="AttendDateH" ColumnName="AttendDateH" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Pr_Report_Month" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Month">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Month_Result">
-                <ScalarProperty Name="id" ColumnName="id" />
-                <ScalarProperty Name="MONTH_Name" ColumnName="MONTH_Name" />
-                <ScalarProperty Name="yearNumber" ColumnName="yearNumber" />
-                <ScalarProperty Name="TotalPer" ColumnName="TotalPer" />
-                <ScalarProperty Name="monthhij" ColumnName="monthhij" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="ExplodeDates" FunctionName="dtappsc1_PresentModel.Store.ExplodeDates" />
           <FunctionImportMapping FunctionImportName="Fn_Emp_Loc_Shift" FunctionName="dtappsc1_PresentModel.Store.Fn_Emp_Loc_Shift">
             <ResultMapping>
@@ -1038,6 +1059,16 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
           </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="Pr_LoginSheet_By_List" FunctionName="dtappsc1_PresentModel.Store.Pr_LoginSheet_By_List" />
           <FunctionImportMapping FunctionImportName="Pr_New_Shift_Details" FunctionName="dtappsc1_PresentModel.Store.Pr_New_Shift_Details" />
+          <FunctionImportMapping FunctionImportName="Pr_Report_Areas" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Areas">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Areas_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Area_Id" ColumnName="Area_Id" />
+                <ScalarProperty Name="Area_Name" ColumnName="Area_Name" />
+                <ScalarProperty Name="totalPer" ColumnName="totalPer" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="Pr_Report_ComplementStatus" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_ComplementStatus">
             <ResultMapping>
               <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_ComplementStatus_Result">
@@ -1050,18 +1081,19 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
             </ResultMapping>
           </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="Pr_Report_Complement_Details" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Complement_Details" />
-          <FunctionImportMapping FunctionImportName="Pr_Report_Dep_attend" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Dep_attend">
+          <FunctionImportMapping FunctionImportName="Pr_Report_Dep_Header" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Dep_Header">
             <ResultMapping>
-              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Dep_attend_Result">
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Dep_Header_Result">
                 <ScalarProperty Name="id" ColumnName="id" />
-                <ScalarProperty Name="AllEmp" ColumnName="AllEmp" />
-                <ScalarProperty Name="AttendEmp" ColumnName="AttendEmp" />
-                <ScalarProperty Name="Total" ColumnName="Total" />
-                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
-                <ScalarProperty Name="Is_Confirm" ColumnName="Is_Confirm" />
-                <ScalarProperty Name="Is_New" ColumnName="Is_New" />
-                <ScalarProperty Name="Send_Complement" ColumnName="Send_Complement" />
-                <ScalarProperty Name="Complement_Id" ColumnName="Complement_Id" />
+                <ScalarProperty Name="OnShift" ColumnName="OnShift" />
+                <ScalarProperty Name="TotalShift" ColumnName="TotalShift" />
+                <ScalarProperty Name="AttendPercentage" ColumnName="AttendPercentage" />
+                <ScalarProperty Name="AbsencePercentage" ColumnName="AbsencePercentage" />
+                <ScalarProperty Name="MorningPercentage" ColumnName="MorningPercentage" />
+                <ScalarProperty Name="ActiveEmpPercentage" ColumnName="ActiveEmpPercentage" />
+                <ScalarProperty Name="departmentCount" ColumnName="departmentCount" />
+                <ScalarProperty Name="EmpCount" ColumnName="EmpCount" />
+                <ScalarProperty Name="VACATIONS" ColumnName="VACATIONS" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
@@ -1078,6 +1110,64 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_Details" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Details">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Details_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="TotalSheetId" ColumnName="TotalSheetId" />
+                <ScalarProperty Name="AttendSheetID" ColumnName="AttendSheetID" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="AttendDate" ColumnName="AttendDate" />
+                <ScalarProperty Name="LoginTime" ColumnName="LoginTime" />
+                <ScalarProperty Name="Logout" ColumnName="Logout" />
+                <ScalarProperty Name="AttendMinute" ColumnName="AttendMinute" />
+                <ScalarProperty Name="MachineID" ColumnName="MachineID" />
+                <ScalarProperty Name="SysDate" ColumnName="SysDate" />
+                <ScalarProperty Name="DayNameEng" ColumnName="DayNameEng" />
+                <ScalarProperty Name="DayNameAr" ColumnName="DayNameAr" />
+                <ScalarProperty Name="DayID" ColumnName="DayID" />
+                <ScalarProperty Name="IsLastRow" ColumnName="IsLastRow" />
+                <ScalarProperty Name="Branch_Id" ColumnName="Branch_Id" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
+                <ScalarProperty Name="Shift_Id" ColumnName="Shift_Id" />
+                <ScalarProperty Name="Shift_D_Id" ColumnName="Shift_D_Id" />
+                <ScalarProperty Name="Percent_Active" ColumnName="Percent_Active" />
+                <ScalarProperty Name="Percent_OnShift" ColumnName="Percent_OnShift" />
+                <ScalarProperty Name="SumMinute" ColumnName="SumMinute" />
+                <ScalarProperty Name="onshift" ColumnName="onshift" />
+                <ScalarProperty Name="Totalonshift" ColumnName="Totalonshift" />
+                <ScalarProperty Name="IsAbsence" ColumnName="IsAbsence" />
+                <ScalarProperty Name="ISMorning_Delay" ColumnName="ISMorning_Delay" />
+                <ScalarProperty Name="ShiftHours" ColumnName="ShiftHours" />
+                <ScalarProperty Name="Percent_TotalOnShift" ColumnName="Percent_TotalOnShift" />
+                <ScalarProperty Name="Percent_Total" ColumnName="Percent_Total" />
+                <ScalarProperty Name="Employee_Name" ColumnName="Employee_Name" />
+                <ScalarProperty Name="Employee_Number" ColumnName="Employee_Number" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="mobile" ColumnName="mobile" />
+                <ScalarProperty Name="AttendDateNo" ColumnName="AttendDateNo" />
+                <ScalarProperty Name="AttendDateH" ColumnName="AttendDateH" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_Emp_Header" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Emp_Header">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Emp_Header_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="OnShift" ColumnName="OnShift" />
+                <ScalarProperty Name="TotalShift" ColumnName="TotalShift" />
+                <ScalarProperty Name="AttendPercentage" ColumnName="AttendPercentage" />
+                <ScalarProperty Name="AbsencePercentage" ColumnName="AbsencePercentage" />
+                <ScalarProperty Name="MorningPercentage" ColumnName="MorningPercentage" />
+                <ScalarProperty Name="ActiveEmpPercentage" ColumnName="ActiveEmpPercentage" />
+                <ScalarProperty Name="departmentCount" ColumnName="departmentCount" />
+                <ScalarProperty Name="EmpCount" ColumnName="EmpCount" />
+                <ScalarProperty Name="VACATIONS" ColumnName="VACATIONS" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="Pr_Report_Header" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Header">
             <ResultMapping>
               <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Header_Result">
@@ -1090,6 +1180,7 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
                 <ScalarProperty Name="ActiveEmpPercentage" ColumnName="ActiveEmpPercentage" />
                 <ScalarProperty Name="departmentCount" ColumnName="departmentCount" />
                 <ScalarProperty Name="EmpCount" ColumnName="EmpCount" />
+                <ScalarProperty Name="VACATIONS" ColumnName="VACATIONS" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
@@ -1104,6 +1195,44 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
                 <ScalarProperty Name="MorningPercentage" ColumnName="MorningPercentage" />
                 <ScalarProperty Name="ActiveEmpPercentage" ColumnName="ActiveEmpPercentage" />
                 <ScalarProperty Name="LastLogin" ColumnName="LastLogin" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_Month" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Month">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Month_Result">
+                <ScalarProperty Name="MONTH_Name" ColumnName="MONTH_Name" />
+                <ScalarProperty Name="yearNumber" ColumnName="yearNumber" />
+                <ScalarProperty Name="TotalPer" ColumnName="TotalPer" />
+                <ScalarProperty Name="monthint" ColumnName="monthint" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_MonthForDeps" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_MonthForDeps">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_MonthForDeps_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="MONTH_Name" ColumnName="MONTH_Name" />
+                <ScalarProperty Name="yearNumber" ColumnName="yearNumber" />
+                <ScalarProperty Name="TotalPer" ColumnName="TotalPer" />
+                <ScalarProperty Name="monthint" ColumnName="monthint" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Report_MonthForEmp" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_MonthForEmp">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_MonthForEmp_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="EmpName" ColumnName="EmpName" />
+                <ScalarProperty Name="MONTH_Name" ColumnName="MONTH_Name" />
+                <ScalarProperty Name="yearNumber" ColumnName="yearNumber" />
+                <ScalarProperty Name="TotalPer" ColumnName="TotalPer" />
+                <ScalarProperty Name="monthint" ColumnName="monthint" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
@@ -1126,10 +1255,14 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
             <ResultMapping>
               <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Month_Emp_Result">
                 <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="EmpName" ColumnName="EmpName" />
                 <ScalarProperty Name="MONTH_Name" ColumnName="MONTH_Name" />
                 <ScalarProperty Name="yearNumber" ColumnName="yearNumber" />
                 <ScalarProperty Name="TotalPer" ColumnName="TotalPer" />
-                <ScalarProperty Name="monthhij" ColumnName="monthhij" />
+                <ScalarProperty Name="monthint" ColumnName="monthint" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
@@ -1167,17 +1300,17 @@ warning 6002: The table/view 'dtappsc1_Present.dbo.AttendSheet' does not have a 
           <FunctionImportMapping FunctionImportName="Pr_Temp_exc_Loginsheet" FunctionName="dtappsc1_PresentModel.Store.Pr_Temp_exc_Loginsheet" />
           <FunctionImportMapping FunctionImportName="Pr_Update_Location" FunctionName="dtappsc1_PresentModel.Store.Pr_Update_Location" />
           <FunctionImportMapping FunctionImportName="Pr_UserRoles" FunctionName="dtappsc1_PresentModel.Store.Pr_UserRoles" />
-          <FunctionImportMapping FunctionImportName="PrUpdateEmployees" FunctionName="dtappsc1_PresentModel.Store.PrUpdateEmployees" />
-          <FunctionImportMapping FunctionImportName="Pr_Report_Areas" FunctionName="dtappsc1_PresentModel.Store.Pr_Report_Areas">
+          <FunctionImportMapping FunctionImportName="PrTodayAttend" FunctionName="dtappsc1_PresentModel.Store.PrTodayAttend">
             <ResultMapping>
-              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_Report_Areas_Result">
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.PrTodayAttend_Result">
                 <ScalarProperty Name="id" ColumnName="id" />
-                <ScalarProperty Name="Area_Id" ColumnName="Area_Id" />
-                <ScalarProperty Name="Area_Name" ColumnName="Area_Name" />
-                <ScalarProperty Name="totalPer" ColumnName="totalPer" />
+                <ScalarProperty Name="DepCount" ColumnName="DepCount" />
+                <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
+                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrUpdateEmployees" FunctionName="dtappsc1_PresentModel.Store.PrUpdateEmployees" />
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

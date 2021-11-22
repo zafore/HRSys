@@ -31,6 +31,10 @@ namespace HRSys.Models
             this.Employe_Info_Attach = new HashSet<Employe_Info_Attach>();
             this.EMPLOYEMENTs = new HashSet<EMPLOYEMENT>();
             this.EMPLOYMENT_HISTORY = new HashSet<EMPLOYMENT_HISTORY>();
+            this.EmpManagers = new HashSet<EmpManager>();
+            this.EmpManagers1 = new HashSet<EmpManager>();
+            this.EmpManagers2 = new HashSet<EmpManager>();
+            this.EmpManagers3 = new HashSet<EmpManager>();
             this.InsuranceDetails = new HashSet<InsuranceDetail>();
             this.LEAVE_PROCESS = new HashSet<LEAVE_PROCESS>();
             this.Request_Level_Assigned = new HashSet<Request_Level_Assigned>();
@@ -82,6 +86,7 @@ namespace HRSys.Models
         public string Mobile { get; set; }
         public string GOSINo { get; set; }
         public Nullable<int> AttendNo { get; set; }
+        public Nullable<bool> HRPolicy { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application_Level_Assigned> Application_Level_Assigned { get; set; }
@@ -116,6 +121,14 @@ namespace HRSys.Models
         public virtual ICollection<EMPLOYEMENT> EMPLOYEMENTs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMPLOYMENT_HISTORY> EMPLOYMENT_HISTORY { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<EmpManager> EmpManagers { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<EmpManager> EmpManagers1 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<EmpManager> EmpManagers2 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<EmpManager> EmpManagers3 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<InsuranceDetail> InsuranceDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

@@ -13,10 +13,9 @@ namespace HRSys.Models
     
     public partial class Pr_Report_Month_Result
     {
-        public int id { get; set; }
         public string MONTH_Name { get; set; }
         public string yearNumber { get; set; }
         public Nullable<decimal> TotalPer { get; set; }
-        public string monthhij { get; set; }
+        public Nullable<int> monthint { get; set; }
     }
 }

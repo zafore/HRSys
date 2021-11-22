@@ -72,6 +72,8 @@
                 UpdateTargetId = "DivmainArchive",
                 OnBegin = "StartLoader();",
                 OnComplete = "EndLoader();"
+                ,
+                OnSuccess = "Done();"
             }, new { enctype = "multipart/form-data" }))
             {
             <input type="hidden" name="Application_Level_Id" value="@ViewBag.Application_Level_Id" />

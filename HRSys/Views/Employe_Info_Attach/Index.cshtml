@@ -14,7 +14,7 @@
 
         <div class="form-horizontal">
            <input type="hidden" name="Employe_Id" value="@ViewBag.Employe_Id" />
-            <hr />
+     
             @Html.ValidationSummary(true, "", new { @class = "text-danger" })
             <div class="form-group">
                 @Html.LabelFor(model => model.AttachTypeId, htmlAttributes: new { @class = "control-label col-md-2" })
@@ -69,7 +69,7 @@
 
     <br />
     <br />
-    <table class="table">
+    <table class="table table-striped">
         <tr>
             <th>
                 @Html.DisplayNameFor(model => model.Attach_Name)

@@ -58,7 +58,8 @@
                 InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
                 UpdateTargetId = "DivLevelDetails",
                 OnBegin = "StartLoader();",
-                OnComplete = "EndLoader();"
+                OnComplete = "EndLoader();",
+                OnSuccess = "Done();"
             }, new { enctype = "multipart/form-data" }))
             {
                 @Html.AntiForgeryToken()

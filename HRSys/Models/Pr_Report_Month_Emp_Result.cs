@@ -14,9 +14,13 @@ namespace HRSys.Models
     public partial class Pr_Report_Month_Emp_Result
     {
         public int id { get; set; }
+        public Nullable<int> EmployeeID { get; set; }
+        public string EmpName { get; set; }
         public string MONTH_Name { get; set; }
         public string yearNumber { get; set; }
-        public Nullable<decimal> TotalPer { get; set; }
-        public string monthhij { get; set; }
+        public Nullable<int> TotalPer { get; set; }
+        public Nullable<int> monthint { get; set; }
+        public Nullable<int> Department_Id { get; set; }
+        public string Department_Name_Eng { get; set; }
     }
 }

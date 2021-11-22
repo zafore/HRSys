@@ -11,16 +11,14 @@ namespace HRSys.Models
 {
     using System;
     
-    public partial class Pr_Report_Dep_attend_Result
+    public partial class Pr_Report_MonthForDeps_Result
     {
         public int id { get; set; }
-        public Nullable<int> AllEmp { get; set; }
-        public Nullable<int> AttendEmp { get; set; }
-        public Nullable<decimal> Total { get; set; }
+        public string MONTH_Name { get; set; }
+        public string yearNumber { get; set; }
+        public Nullable<int> TotalPer { get; set; }
+        public Nullable<int> monthint { get; set; }
         public Nullable<int> Department_Id { get; set; }
-        public bool Is_Confirm { get; set; }
-        public bool Is_New { get; set; }
-        public bool Send_Complement { get; set; }
-        public Nullable<int> Complement_Id { get; set; }
+        public string Department_Name_Eng { get; set; }
     }
 }

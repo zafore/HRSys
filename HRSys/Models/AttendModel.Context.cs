@@ -28,28 +28,6 @@ namespace HRSys.Models
         }
     
     
-        public virtual ObjectResult<Pr_Report_Details_Result> Pr_Report_Details(Nullable<int> employeeID, Nullable<System.DateTime> fdate, Nullable<System.DateTime> tdate)
-        {
-            var employeeIDParameter = employeeID.HasValue ?
-                new ObjectParameter("EmployeeID", employeeID) :
-                new ObjectParameter("EmployeeID", typeof(int));
-    
-            var fdateParameter = fdate.HasValue ?
-                new ObjectParameter("Fdate", fdate) :
-                new ObjectParameter("Fdate", typeof(System.DateTime));
-    
-            var tdateParameter = tdate.HasValue ?
-                new ObjectParameter("Tdate", tdate) :
-                new ObjectParameter("Tdate", typeof(System.DateTime));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_Details_Result>("Pr_Report_Details", employeeIDParameter, fdateParameter, tdateParameter);
-        }
-    
-        public virtual ObjectResult<Pr_Report_Month_Result> Pr_Report_Month()
-        {
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_Month_Result>("Pr_Report_Month");
-        }
-    
         [DbFunction("dtappsc1_PresentEntities", "ExplodeDates")]
         public virtual IQueryable<Nullable<System.DateTime>> ExplodeDates(Nullable<System.DateTime> startdate, Nullable<System.DateTime> enddate)
         {
@@ -232,6 +210,11 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_New_Shift_Details", shift_IdParameter);
         }
     
+        public virtual ObjectResult<Pr_Report_Areas_Result> Pr_Report_Areas()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_Areas_Result>("Pr_Report_Areas");
+        }
+    
         public virtual ObjectResult<Pr_Report_ComplementStatus_Result> Pr_Report_ComplementStatus()
         {
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_ComplementStatus_Result>("Pr_Report_ComplementStatus");
@@ -242,18 +225,44 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Report_Complement_Details");
         }
     
-        public virtual ObjectResult<Pr_Report_Dep_attend_Result> Pr_Report_Dep_attend(Nullable<int> department_Id)
+        public virtual ObjectResult<Pr_Report_Dep_Header_Result> Pr_Report_Dep_Header(Nullable<int> depId)
         {
-            var department_IdParameter = department_Id.HasValue ?
-                new ObjectParameter("Department_Id", department_Id) :
-                new ObjectParameter("Department_Id", typeof(int));
+            var depIdParameter = depId.HasValue ?
+                new ObjectParameter("DepId", depId) :
+                new ObjectParameter("DepId", typeof(int));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_Dep_attend_Result>("Pr_Report_Dep_attend", department_IdParameter);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_Dep_Header_Result>("Pr_Report_Dep_Header", depIdParameter);
         }
     
         public virtual ObjectResult<Pr_Report_Department_Result> Pr_Report_Department()
         {
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_Department_Result>("Pr_Report_Department");
+        }
+    
+        public virtual ObjectResult<Pr_Report_Details_Result> Pr_Report_Details(Nullable<int> employeeID, Nullable<System.DateTime> fdate, Nullable<System.DateTime> tdate)
+        {
+            var employeeIDParameter = employeeID.HasValue ?
+                new ObjectParameter("EmployeeID", employeeID) :
+                new ObjectParameter("EmployeeID", typeof(int));
+    
+            var fdateParameter = fdate.HasValue ?
+                new ObjectParameter("Fdate", fdate) :
+                new ObjectParameter("Fdate", typeof(System.DateTime));
+    
+            var tdateParameter = tdate.HasValue ?
+                new ObjectParameter("Tdate", tdate) :
+                new ObjectParameter("Tdate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_Details_Result>("Pr_Report_Details", employeeIDParameter, fdateParameter, tdateParameter);
+        }
+    
+        public virtual ObjectResult<Pr_Report_Emp_Header_Result> Pr_Report_Emp_Header(Nullable<int> employeeID)
+        {
+            var employeeIDParameter = employeeID.HasValue ?
+                new ObjectParameter("EmployeeID", employeeID) :
+                new ObjectParameter("EmployeeID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_Emp_Header_Result>("Pr_Report_Emp_Header", employeeIDParameter);
         }
     
         public virtual ObjectResult<Pr_Report_Header_Result> Pr_Report_Header()
@@ -270,18 +279,65 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_Header_Emp_Result>("Pr_Report_Header_Emp", employeeIDParameter);
         }
     
+        public virtual ObjectResult<Pr_Report_Month_Result> Pr_Report_Month()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_Month_Result>("Pr_Report_Month");
+        }
+    
+        public virtual ObjectResult<Pr_Report_MonthForDeps_Result> Pr_Report_MonthForDeps(Nullable<System.DateTime> fDate, Nullable<System.DateTime> tDate, Nullable<int> depId)
+        {
+            var fDateParameter = fDate.HasValue ?
+                new ObjectParameter("FDate", fDate) :
+                new ObjectParameter("FDate", typeof(System.DateTime));
+    
+            var tDateParameter = tDate.HasValue ?
+                new ObjectParameter("TDate", tDate) :
+                new ObjectParameter("TDate", typeof(System.DateTime));
+    
+            var depIdParameter = depId.HasValue ?
+                new ObjectParameter("DepId", depId) :
+                new ObjectParameter("DepId", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_MonthForDeps_Result>("Pr_Report_MonthForDeps", fDateParameter, tDateParameter, depIdParameter);
+        }
+    
+        public virtual ObjectResult<Pr_Report_MonthForEmp_Result> Pr_Report_MonthForEmp(Nullable<System.DateTime> fDate, Nullable<System.DateTime> tDate, Nullable<int> depId)
+        {
+            var fDateParameter = fDate.HasValue ?
+                new ObjectParameter("FDate", fDate) :
+                new ObjectParameter("FDate", typeof(System.DateTime));
+    
+            var tDateParameter = tDate.HasValue ?
+                new ObjectParameter("TDate", tDate) :
+                new ObjectParameter("TDate", typeof(System.DateTime));
+    
+            var depIdParameter = depId.HasValue ?
+                new ObjectParameter("DepId", depId) :
+                new ObjectParameter("DepId", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_MonthForEmp_Result>("Pr_Report_MonthForEmp", fDateParameter, tDateParameter, depIdParameter);
+        }
+    
         public virtual ObjectResult<Pr_Report_Month_Department_Result> Pr_Report_Month_Department()
         {
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_Month_Department_Result>("Pr_Report_Month_Department");
         }
     
-        public virtual ObjectResult<Pr_Report_Month_Emp_Result> Pr_Report_Month_Emp(Nullable<int> employeeID)
+        public virtual ObjectResult<Pr_Report_Month_Emp_Result> Pr_Report_Month_Emp(Nullable<System.DateTime> fDate, Nullable<System.DateTime> tDate, Nullable<int> employeeID)
         {
+            var fDateParameter = fDate.HasValue ?
+                new ObjectParameter("FDate", fDate) :
+                new ObjectParameter("FDate", typeof(System.DateTime));
+    
+            var tDateParameter = tDate.HasValue ?
+                new ObjectParameter("TDate", tDate) :
+                new ObjectParameter("TDate", typeof(System.DateTime));
+    
             var employeeIDParameter = employeeID.HasValue ?
                 new ObjectParameter("EmployeeID", employeeID) :
                 new ObjectParameter("EmployeeID", typeof(int));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_Month_Emp_Result>("Pr_Report_Month_Emp", employeeIDParameter);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_Month_Emp_Result>("Pr_Report_Month_Emp", fDateParameter, tDateParameter, employeeIDParameter);
         }
     
         public virtual ObjectResult<Pr_Report_Total_Result> Pr_Report_Total(string empName, Nullable<int> empNumber, Nullable<int> department_Id, Nullable<System.DateTime> fdate, Nullable<System.DateTime> tdate, Nullable<int> employeeID, Nullable<bool> isAdmin, Nullable<int> section)
@@ -345,14 +401,14 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_UserRoles", userIdParameter);
         }
     
+        public virtual ObjectResult<PrTodayAttend_Result> PrTodayAttend()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrTodayAttend_Result>("PrTodayAttend");
+        }
+    
         public virtual int PrUpdateEmployees()
         {
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("PrUpdateEmployees");
-        }
-    
-        public virtual ObjectResult<Pr_Report_Areas_Result> Pr_Report_Areas()
-        {
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Report_Areas_Result>("Pr_Report_Areas");
         }
     }
 }

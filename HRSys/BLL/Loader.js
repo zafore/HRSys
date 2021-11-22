@@ -10,7 +10,24 @@ function End_Loader() {
     $('.loader').hide();
     
 }
-
+$("#kt_sweetalert_demo_6").click(function (e) {
+    Swal.fire({
+        position: "top-right",
+        icon: "success",
+        title: "Your work has been saved",
+        showConfirmButton: false,
+        timer: 1500
+    });
+});
+function Done() {
+    Swal.fire({
+        position: "top-right",
+        icon: "success",
+        title: "Your work has been saved",
+        showConfirmButton: false,
+        timer: 1500
+    });
+}
 function disableScroll() {
   if (window.addEventListener) // older FF
       window.addEventListener('DOMMouseScroll', preventDefault, false);

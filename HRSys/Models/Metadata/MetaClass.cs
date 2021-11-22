@@ -51,7 +51,7 @@ namespace HRSys.Models
         public string LASTNAME { get; set; }
         [Display(Name = "Address")]
         public string ADDRESS { get; set; }
-        [Display(Name = "Mobile No.")]
+        [Display(Name = "TELEPHONE")]
         public string TELEPHONE { get; set; }
         [Display(Name = "Email Address")]
         public string EMAILADDRESS { get; set; }
@@ -517,7 +517,7 @@ namespace HRSys.Models
         public string LASTNAME { get; set; }
         //[Display(Name = "Address")]
         //public string ADDRESS { get; set; }
-        [Display(Name = "Mobile No.")]
+        [Display(Name = "TELEPHONE")]
         public string TELEPHONE { get; set; }
         [Display(Name = "Email Address")]
         public string EMAILADDRESS { get; set; }

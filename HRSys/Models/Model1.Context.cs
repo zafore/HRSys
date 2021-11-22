@@ -27,6 +27,7 @@ namespace HRSys.Models
             throw new UnintentionalCodeFirstException();
         }
     
+        public virtual DbSet<UserLog> UserLogs { get; set; }
         public virtual DbSet<C__MigrationHistory> C__MigrationHistory { get; set; }
         public virtual DbSet<Application_Level_Assigned> Application_Level_Assigned { get; set; }
         public virtual DbSet<Application_Levels> Application_Levels { get; set; }
@@ -58,7 +59,6 @@ namespace HRSys.Models
         public virtual DbSet<CURRENCY> CURRENCies { get; set; }
         public virtual DbSet<DEDUCTION_MAST> DEDUCTION_MAST { get; set; }
         public virtual DbSet<Department> Departments { get; set; }
-        public virtual DbSet<Department_Manager> Department_Manager { get; set; }
         public virtual DbSet<DisplayLink> DisplayLinks { get; set; }
         public virtual DbSet<DIVISION> DIVISIONs { get; set; }
         public virtual DbSet<EMP_BANK_ACCOUNT> EMP_BANK_ACCOUNT { get; set; }
@@ -76,6 +76,7 @@ namespace HRSys.Models
         public virtual DbSet<Employe_Info_Attach> Employe_Info_Attach { get; set; }
         public virtual DbSet<EMPLOYEMENT> EMPLOYEMENTs { get; set; }
         public virtual DbSet<EMPLOYMENT_HISTORY> EMPLOYMENT_HISTORY { get; set; }
+        public virtual DbSet<EmpManager> EmpManagers { get; set; }
         public virtual DbSet<EMPSTATU> EMPSTATUS { get; set; }
         public virtual DbSet<Error_message> Error_message { get; set; }
         public virtual DbSet<Family_Members> Family_Members { get; set; }
@@ -840,16 +841,6 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Add_Emp_DEDUCTION_Result>("Pr_Add_Emp_DEDUCTION", eMPIDParameter, dEDUCTION_MAST_IdParameter, cR_USERIDParameter, dED_AMOUNTParameter);
         }
     
-        [DbFunction("saudicor_HREntities", "FnEmpInfoEmpId")]
-        public virtual IQueryable<FnEmpInfoEmpId_Result> FnEmpInfoEmpId(Nullable<int> eMPID)
-        {
-            var eMPIDParameter = eMPID.HasValue ?
-                new ObjectParameter("EMPID", eMPID) :
-                new ObjectParameter("EMPID", typeof(int));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<FnEmpInfoEmpId_Result>("[saudicor_HREntities].[FnEmpInfoEmpId](@EMPID)", eMPIDParameter);
-        }
-    
         public virtual ObjectResult<Pr_Get_current__Salary_Details_Result> Pr_Get_current__Salary_Details(Nullable<int> month, Nullable<int> year, string name, string mINISTRYCARDNO, string eMPLOYEE_NO, Nullable<int> dEPT_ID, Nullable<int> jOB_DESCRIPTION_ID, Nullable<int> nationality_Id, Nullable<System.DateTime> fMINISTRYCARDNO_Expire, Nullable<System.DateTime> tMINISTRYCARDNO_Expire, Nullable<int> mINISTRYCARDTYPE_Id, string userId, Nullable<System.DateTime> fEMPLOYMENT_DATE, Nullable<System.DateTime> tEMPLOYMENT_DATE, Nullable<int> eMPID, Nullable<int> gENDER_ID, Nullable<int> cOMPID, Nullable<int> dIVISIONID, Nullable<int> eMPSTATUSID)
         {
             var monthParameter = month.HasValue ?
@@ -1023,6 +1014,16 @@ namespace HRSys.Models
                 new ObjectParameter("DEPT_ID", typeof(int));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrTotalSalaryByDepDetails_Result>("PrTotalSalaryByDepDetails", dEPT_IDParameter);
+        }
+    
+        [DbFunction("saudicor_HREntities", "FnEmpInfoEmpId")]
+        public virtual IQueryable<FnEmpInfoEmpId_Result> FnEmpInfoEmpId(Nullable<int> eMPID)
+        {
+            var eMPIDParameter = eMPID.HasValue ?
+                new ObjectParameter("EMPID", eMPID) :
+                new ObjectParameter("EMPID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<FnEmpInfoEmpId_Result>("[saudicor_HREntities].[FnEmpInfoEmpId](@EMPID)", eMPIDParameter);
         }
     }
 }

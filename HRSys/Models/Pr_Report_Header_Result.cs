@@ -22,5 +22,6 @@ namespace HRSys.Models
         public Nullable<decimal> ActiveEmpPercentage { get; set; }
         public Nullable<int> departmentCount { get; set; }
         public Nullable<int> EmpCount { get; set; }
+        public Nullable<int> VACATIONS { get; set; }
     }
 }

@@ -111,6 +111,7 @@ namespace HRSys.Controllers
             var model = db.Employes.Where(x => x.Employe_Id == emp.Employe_Id).FirstOrDefault();
             model.EMAILADDRESS = emp.EMAILADDRESS;
             model.TELEPHONE = emp.TELEPHONE;
+            model.Mobile = emp.Mobile;
             model.Social_status_Id = emp.Social_status_Id;
             db.SaveChanges();
             ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name", model.Social_status_Id);
@@ -381,19 +382,31 @@ namespace HRSys.Controllers
             {
                 return HttpNotFound();
             }
-            var Deparment = Employe.EMPLOYEMENTs.Where(x => x.EMPID == Employe.Employe_Id && x.IS_USED == true).FirstOrDefault();
-            var Divition = db.Departments.Where(x => x.Department_Id == Deparment.DEPT_ID).FirstOrDefault();
-            var Copany = db.DIVISIONs.Where(x => x.DIVISIONID == Divition.DIVISIONID).FirstOrDefault();
+            var DeparmentCheck = Employe.EMPLOYEMENTs.Where(x => x.EMPID == Employe.Employe_Id && x.IS_USED == true && x.DEPT_ID !=null).Any();
+            if (DeparmentCheck)
+            {
+                var Deparment = Employe.EMPLOYEMENTs.Where(x => x.EMPID == Employe.Employe_Id && x.IS_USED == true).FirstOrDefault();
+                var Divition = db.Departments.Where(x => x.Department_Id == Deparment.DEPT_ID).FirstOrDefault();
+                var Copany = db.DIVISIONs.Where(x => x.DIVISIONID == Divition.DIVISIONID).FirstOrDefault();
+                ViewBag.CompId = new SelectList(db.COMPANYPROFILEs, "COMPID", "COMPNAME", Copany.COMPID);
+                ViewBag.DIVISIONID = new SelectList(db.DIVISIONs, "DIVISIONID", "DIVISION_NAME", Divition.DIVISIONID);
+                ViewBag.DEPT_ID = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng", Deparment.DEPT_ID);
+                ViewBag.JOB_DESCRIPTION_ID = new SelectList(db.JOB_DESCRIPTION, "JOB_DESCRIPTION_ID", "JOB_TITLE", Deparment.JOB_DESCRIPTION_ID);
+            }
+            else
+            {
+                ViewBag.CompId = new SelectList(db.COMPANYPROFILEs, "COMPID", "COMPNAME");
+                ViewBag.DIVISIONID = new SelectList(db.DIVISIONs, "DIVISIONID", "DIVISION_NAME");
+                ViewBag.DEPT_ID = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng");
+                ViewBag.JOB_DESCRIPTION_ID = new SelectList(db.JOB_DESCRIPTION, "JOB_DESCRIPTION_ID", "JOB_TITLE");
+            }
             ViewBag.GENDER_ID = new SelectList(db.GENDERs, "GENDER_ID", "GENDER_Name_ar", Employe.GENDER_ID);
             ViewBag.MINISTRYCARDTYPE_Id = new SelectList(db.MINISTRYCARDTYPEs, "MINISTRYCARDTYPE_Id", "MINISTRYCARDTYPE_Name", Employe.MINISTRYCARDTYPE_Id);
             ViewBag.Nationality_Id = new SelectList(db.Nationalities, "Nationality_Id", "Nationality_Name", Employe.Nationality_Id);
             ViewBag.BLOODTYPEID = new SelectList(db.BLOODTYPEs, "BLOODTYPEID", "BLOODTYPE1", Employe.BLOODTYPEID);
             ViewBag.Religion_Id = new SelectList(db.Religions, "Religion_Id", "Religion_Name", Employe.Religion_Id);
             ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name", Employe.Social_status_Id);
-            ViewBag.CompId = new SelectList(db.COMPANYPROFILEs, "COMPID", "COMPNAME", Copany.COMPID);
-            ViewBag.DIVISIONID = new SelectList(db.DIVISIONs, "DIVISIONID", "DIVISION_NAME", Divition.DIVISIONID);
-            ViewBag.DEPT_ID = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng", Deparment.DEPT_ID);
-            ViewBag.JOB_DESCRIPTION_ID = new SelectList(db.JOB_DESCRIPTION, "JOB_DESCRIPTION_ID", "JOB_TITLE", Deparment.JOB_DESCRIPTION_ID);
+           
             return View(Employe);
         }
 

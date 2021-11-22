@@ -78,7 +78,7 @@
                                             <!--end::Svg Icon-->
                                         </span>
                                     </span>
-                                    <span class="navi-text text-muted text-hover-primary">Direct Manager</span>
+                                    <span class="navi-text text-muted text-hover-primary">@EmpInfo.Manager_L1</span>
                                 </span>
 
                                 <span class="navi-link p-0 pb-2 mt-4">
@@ -709,11 +709,11 @@
             try {
 
                 var html = "";
-                html += "<table class='table table-separate table-head-custom table-checkable' width='100%' id='tbEmploymentList'> <thead> <tr>";
+                html += "<table class='table table-striped'> <thead> <tr>";
 
                 html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().Employe.FIRSTNAME)  </th>';
                 html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().Employe.EMPLOYEE_NO)  </th>';
-                html += '<th> @Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().Department.Department_Name_Eng) </th>';
+                html += '<th> @Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().DEPT_ID) </th>';
                 html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().JOB_DESCRIPTION.JOB_TITLE)  </th>';
                 html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().EMPLOYMENT_DATE) </th>';
                 html += '<th> @Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().IS_USED) </th>';
@@ -727,7 +727,7 @@
                     html += "<tr>";
                     html += "<td>" + v.FIRSTNAME + "</td>";
                     html += "<td>" + v.EMPLOYEE_NO + "</td>";
-                    html += "<td>" + v.DEPT_NAME + "</td>";
+                    html += "<td>" + v.Department_Name_Eng + "</td>";
                     html += "<td>" + v.JOB_TITLE + "</td>";
                     html += "<td>" + moment(v.EMPLOYMENT_DATE).format("YYYY-MM-DD") + "</td>";
                     html += "<td>" + v.IS_USED + "</td>";
@@ -780,7 +780,7 @@
         try {
 
             var html = "";
-            html += "<table class='table table-separate table-head-custom table-checkable' width='100%' id='tbPrivilegesList'> <thead> <tr>";
+            html += "<table class='table table-striped'  id='tbPrivilegesList'> <thead> <tr>";
 
             html += '<th> @Html.DisplayNameFor(model => model.Emp_Privilege_Master.FirstOrDefault().PRIVILEGE_ID)  </th>';
             html += '<th> Privilege AMOUNT </th>';
@@ -848,7 +848,7 @@
         try {
 
             var html = "";
-            html += "<table class='table table-separate table-head-custom table-checkable' id='tbLEAVEworthy' width='100%'> <thead> <tr>";
+            html += "<table class='table table-striped' id='tbLEAVEworthy' > <thead> <tr>";
             html += '<th> Empoloyment Date </th>';
             html += '<th> Return From leave  </th>';
             html += '<th> vacation balance </th>';
@@ -930,7 +930,7 @@
         try {
 
             var html = "";
-            html += "<table class='table table-separate table-head-custom table-checkable' id='tbDEDUCTIONList'> <thead> <tr>";
+            html += "<table class='table table-striped' id='tbDEDUCTIONList'> <thead> <tr>";
 
             html += '<th> @Html.DisplayNameFor(model => model.Emp_DEDUCTION.FirstOrDefault().DEDUCTION_MAST_Id)  </th>';
             html += '<th> Deduction AMOUNT </th>';

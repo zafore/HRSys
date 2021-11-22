@@ -19,6 +19,8 @@
                 UpdateTargetId = "DivLevelRequermintData",
                 OnBegin = "StartLoader();",
                 OnComplete = "EndLoader();"
+                ,
+                OnSuccess = "Done();"
             }, new { enctype = "multipart/form-data" }))
             {
                 @Html.AntiForgeryToken()
