@@ -284,6 +284,11 @@
         <Function Name="Pr_New_Shift_Details" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="Shift_Id" Type="int" Mode="In" />
         </Function>
+        <Function Name="Pr_ReportManagerMonthForEmp" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="FDate" Type="date" Mode="In" />
+          <Parameter Name="TDate" Type="date" Mode="In" />
+          <Parameter Name="ManagerId" Type="int" Mode="In" />
+        </Function>
         <Function Name="Pr_Report_Areas" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="Pr_Report_ComplementStatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="Pr_Report_Complement_Details" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
@@ -371,16 +376,16 @@
             <Parameter Name="IsAdmin" Mode="In" Type="Boolean" />
           </FunctionImport>
           <FunctionImport Name="Fn_Get_User_Roles" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Get_User_Roles_Result)">
-            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+          <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Fn_Get_leave_Requests" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Get_leave_Requests_Result)">
-            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+          <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Fn_Hierarchy" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Fn_Hierarchy_Result)" />
           <FunctionImport Name="Get_All_Request_Not_End" IsComposable="true" ReturnType="Collection(dtappsc1_PresentModel.Get_All_Request_Not_End_Result)" />
           <FunctionImport Name="Pr_Add_AttendData" />
           <FunctionImport Name="Pr_Complement_List">
-            <Parameter Name="Complement_Id" Mode="In" Type="Int32" />
+          <Parameter Name="Complement_Id" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Pr_FullSheet">
             <Parameter Name="Fdate" Mode="In" Type="DateTime" />
@@ -392,13 +397,13 @@
           </FunctionImport>
           <FunctionImport Name="Pr_LoginSheet_By_List" />
           <FunctionImport Name="Pr_New_Shift_Details">
-            <Parameter Name="Shift_Id" Mode="In" Type="Int32" />
+          <Parameter Name="Shift_Id" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Pr_Report_Areas" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Areas_Result)" />
           <FunctionImport Name="Pr_Report_ComplementStatus" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_ComplementStatus_Result)" />
           <FunctionImport Name="Pr_Report_Complement_Details" />
           <FunctionImport Name="Pr_Report_Dep_Header" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Dep_Header_Result)">
-            <Parameter Name="DepId" Mode="In" Type="Int32" />
+          <Parameter Name="DepId" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Pr_Report_Department" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Department_Result)" />
           <FunctionImport Name="Pr_Report_Details" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Details_Result)">
@@ -407,11 +412,11 @@
             <Parameter Name="Tdate" Mode="In" Type="DateTime" />
           </FunctionImport>
           <FunctionImport Name="Pr_Report_Emp_Header" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Emp_Header_Result)">
-            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+          <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Pr_Report_Header" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Header_Result)" />
           <FunctionImport Name="Pr_Report_Header_Emp" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Header_Emp_Result)">
-            <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
+          <Parameter Name="EmployeeID" Mode="In" Type="Int32" />
           </FunctionImport>
           <FunctionImport Name="Pr_Report_Month" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_Month_Result)" />
           <FunctionImport Name="Pr_Report_MonthForDeps" ReturnType="Collection(dtappsc1_PresentModel.Pr_Report_MonthForDeps_Result)">
@@ -444,10 +449,15 @@
           <FunctionImport Name="Pr_Temp_exc_Loginsheet" />
           <FunctionImport Name="Pr_Update_Location" />
           <FunctionImport Name="Pr_UserRoles">
-            <Parameter Name="UserId" Mode="In" Type="String" />
+          <Parameter Name="UserId" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="PrTodayAttend" ReturnType="Collection(dtappsc1_PresentModel.PrTodayAttend_Result)" />
           <FunctionImport Name="PrUpdateEmployees" />
+          <FunctionImport Name="Pr_ReportManagerMonthForEmp" ReturnType="Collection(dtappsc1_PresentModel.Pr_ReportManagerMonthForEmp_Result)">
+            <Parameter Name="FDate" Mode="In" Type="DateTime" />
+            <Parameter Name="TDate" Mode="In" Type="DateTime" />
+            <Parameter Name="ManagerId" Mode="In" Type="Int32" />
+          </FunctionImport>
         </EntityContainer>
         <ComplexType Name="Fn_Emp_Loc_Shift_Result">
           <Property Type="Int32" Name="id" Nullable="false" />
@@ -816,6 +826,17 @@
           <Property Type="Int32" Name="DepCount" Nullable="true" />
           <Property Type="Int32" Name="DEPT_ID" Nullable="true" />
           <Property Type="String" Name="Department_Name" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_ReportManagerMonthForEmp_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="String" Name="EmpName" Nullable="true" MaxLength="101" />
+          <Property Type="String" Name="MONTH_Name" Nullable="true" />
+          <Property Type="String" Name="yearNumber" Nullable="true" />
+          <Property Type="Int32" Name="TotalPer" Nullable="true" />
+          <Property Type="Int32" Name="monthint" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" MaxLength="50" />
         </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
@@ -1311,6 +1332,21 @@
             </ResultMapping>
           </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="PrUpdateEmployees" FunctionName="dtappsc1_PresentModel.Store.PrUpdateEmployees" />
+          <FunctionImportMapping FunctionImportName="Pr_ReportManagerMonthForEmp" FunctionName="dtappsc1_PresentModel.Store.Pr_ReportManagerMonthForEmp">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="dtappsc1_PresentModel.Pr_ReportManagerMonthForEmp_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="EmpName" ColumnName="EmpName" />
+                <ScalarProperty Name="MONTH_Name" ColumnName="MONTH_Name" />
+                <ScalarProperty Name="yearNumber" ColumnName="yearNumber" />
+                <ScalarProperty Name="TotalPer" ColumnName="TotalPer" />
+                <ScalarProperty Name="monthint" ColumnName="monthint" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

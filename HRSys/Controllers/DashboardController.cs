@@ -23,6 +23,17 @@ namespace HRSys.Controllers
             return View(model);
   
         }
+        public ActionResult DirectManager(int? ManagerId)
+        {
+            if (ManagerId == null)
+            ManagerId = int.Parse(User.GetEmpId());
+
+            var model = db.PrDirectManagerEmps(ManagerId).ToList();
+            ViewBag.managerId = ManagerId;
+            ViewBag.FDate = DateTime.Now.AddYears(-1);
+            ViewBag.TDate = DateTime.Now;
+            return View(model);
+        }
         public ActionResult MyDashboard()
         {
 
@@ -199,6 +210,31 @@ namespace HRSys.Controllers
             }
             ViewBag.DepId = DepId;
             return PartialView();
+        }
+        public JsonResult ReportMonthForManagerEmp(DateTime? FDate, DateTime? TDate, int? managerId)
+        {
+            var modelData = dbAttend.Pr_ReportManagerMonthForEmp(FDate, TDate, managerId).ToList();
+            var ModelGreadonli = modelData.Select(o => new { Name = o.MONTH_Name }).Distinct();
+            var ModelGread = modelData.Select(o => new { Name = o.MONTH_Name, Ndate = o.EmpName }).Distinct();
+            var Modeldate = modelData.Select(o => new { o.EmpName }).Distinct();
+
+            var Datalist = new Data
+            {
+                Y = Modeldate.Select(r => r.EmpName).ToList()
+                ,
+                Datalists = ModelGreadonli.Select(i => new Datalists
+                {
+
+                    Name = i.Name,
+
+
+                    dataNew = modelData.Where(m => m.MONTH_Name == i.Name).Select(y => new DataDetails { y = y.TotalPer.Value, name = y.EmpName, month = y.monthint.Value, year = y.yearNumber, id = y.EmployeeID.Value }).ToList()
+
+
+
+                }).ToList()
+            };
+            return Json(Datalist, JsonRequestBehavior.AllowGet);
         }
 
         public JsonResult ReportMonthForEmp(DateTime? FDate, DateTime? TDate, int? DepId)

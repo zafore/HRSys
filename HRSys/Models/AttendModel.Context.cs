@@ -410,5 +410,22 @@ namespace HRSys.Models
         {
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("PrUpdateEmployees");
         }
+    
+        public virtual ObjectResult<Pr_ReportManagerMonthForEmp_Result> Pr_ReportManagerMonthForEmp(Nullable<System.DateTime> fDate, Nullable<System.DateTime> tDate, Nullable<int> managerId)
+        {
+            var fDateParameter = fDate.HasValue ?
+                new ObjectParameter("FDate", fDate) :
+                new ObjectParameter("FDate", typeof(System.DateTime));
+    
+            var tDateParameter = tDate.HasValue ?
+                new ObjectParameter("TDate", tDate) :
+                new ObjectParameter("TDate", typeof(System.DateTime));
+    
+            var managerIdParameter = managerId.HasValue ?
+                new ObjectParameter("ManagerId", managerId) :
+                new ObjectParameter("ManagerId", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_ReportManagerMonthForEmp_Result>("Pr_ReportManagerMonthForEmp", fDateParameter, tDateParameter, managerIdParameter);
+        }
     }
 }

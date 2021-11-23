@@ -1025,5 +1025,14 @@ namespace HRSys.Models
     
             return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<FnEmpInfoEmpId_Result>("[saudicor_HREntities].[FnEmpInfoEmpId](@EMPID)", eMPIDParameter);
         }
+    
+        public virtual ObjectResult<PrDirectManagerEmps_Result> PrDirectManagerEmps(Nullable<int> managerId)
+        {
+            var managerIdParameter = managerId.HasValue ?
+                new ObjectParameter("ManagerId", managerId) :
+                new ObjectParameter("ManagerId", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrDirectManagerEmps_Result>("PrDirectManagerEmps", managerIdParameter);
+        }
     }
 }

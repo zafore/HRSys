@@ -2852,6 +2852,9 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
         </Association>
         <Function Name="PrAgePer" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
         <Function Name="PrDashboardHeader" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
+        <Function Name="PrDirectManagerEmps" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner">
+          <Parameter Name="ManagerId" Type="int" Mode="In" />
+        </Function>
         <Function Name="PrGetDeparmentDashboard" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
         <Function Name="PrGetEmpNationaleDetail" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner">
           <Parameter Name="Nationality_Id" Type="int" Mode="In" />
@@ -5065,7 +5068,10 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             <End Role="TRAINER" EntitySet="TRAINERS" />
           </AssociationSet>
           <FunctionImport Name="FnEmpInfoEmpId" IsComposable="true" ReturnType="Collection(saudicor_HRModel.FnEmpInfoEmpId_Result)">
-            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+          <Parameter Name="EMPID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="PrDirectManagerEmps" ReturnType="Collection(saudicor_HRModel.PrDirectManagerEmps_Result)">
+            <Parameter Name="ManagerId" Mode="In" Type="Int32" />
           </FunctionImport>
           </EntityContainer>
         <ComplexType Name="Fn_Emp_Info_Result">
@@ -8980,6 +8986,19 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Type="String" Name="Manager_L2_id" Nullable="true" />
           <Property Type="String" Name="Manager_L3_id" Nullable="true" />
         </ComplexType>
+        <ComplexType Name="PrDirectManagerEmps_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="String" Name="Fname" Nullable="true" MaxLength="101" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="PHOTO" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="Decimal" Name="OnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="TotalShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="AttendPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="AbsencePercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="MorningPercentage" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="ManagerNo" Nullable="false" />
+        </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -11172,6 +11191,23 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
                 <ScalarProperty Name="Manager_L1_Id" ColumnName="Manager_L1_Id" />
                 <ScalarProperty Name="Manager_L2_id" ColumnName="Manager_L2_id" />
                 <ScalarProperty Name="Manager_L3_id" ColumnName="Manager_L3_id" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrDirectManagerEmps" FunctionName="saudicor_HRModel.Store.PrDirectManagerEmps">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.PrDirectManagerEmps_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="Fname" ColumnName="Fname" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="PHOTO" ColumnName="PHOTO" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="OnShift" ColumnName="OnShift" />
+                <ScalarProperty Name="TotalShift" ColumnName="TotalShift" />
+                <ScalarProperty Name="AttendPercentage" ColumnName="AttendPercentage" />
+                <ScalarProperty Name="AbsencePercentage" ColumnName="AbsencePercentage" />
+                <ScalarProperty Name="MorningPercentage" ColumnName="MorningPercentage" />
+                <ScalarProperty Name="ManagerNo" ColumnName="ManagerNo" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
