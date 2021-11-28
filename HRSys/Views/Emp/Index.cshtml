@@ -8,6 +8,8 @@
 
 @{
     List <HRSys.Models.Employe>  Employeslist = ViewData["Employeslist"] as List<HRSys.Models.Employe>;
+    List<HRSys.Models.Employe> EmployesManagers = ViewBag.Managers as List<HRSys.Models.Employe>;
+    
 }
 @using (Html.BeginForm("Create", "Emp"))
 {
@@ -271,8 +273,8 @@
 
                         <div class="parsley-input col-md-6" id="fnWrapper">
                             <label>  Division</label>
-                            
-                            @Html.DropDownList("DIVISIONID", null, "--Select---", htmlAttributes: new { @class = "form-control",@onchange = "GetDepartmentByDivision()" })
+
+                            @Html.DropDownList("DIVISIONID", null, "--Select---", htmlAttributes: new { @class = "form-control", @onchange = "GetDepartmentByDivision()" })
                         </div>
                     </div>
                     <div class="row mg-b-20">
@@ -303,10 +305,10 @@
                         <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
                             <label>
                                 Job Title
-                                </label>
-                                @Html.DropDownList("JOB_DESCRIPTION_ID", null, "--select--", htmlAttributes: new { @class = "form-control", @required = "required" })
-             
-</div>
+                            </label>
+                            @Html.DropDownList("JOB_DESCRIPTION_ID", null, "--select--", htmlAttributes: new { @class = "form-control", @required = "required" })
+
+                        </div>
                         <div class="parsley-input col-md-6" id="fnWrapper">
 
 
@@ -322,6 +324,73 @@
 
                     </div>
 
+
+                    <div class="row mg-b-20">
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                            <label>
+                                Direct Manager
+                            </label>
+
+
+                            <select class="form-control selectpicker" name="Manager_L1" data-size="7" data-live-search="true">
+                                <option value="">Select</option>
+                                @foreach (var item in EmployesManagers)
+                                    {
+                                    <option value="@item.Employe_Id">@item.FIRSTNAME @item.LASTNAME @item.EMPLOYEE_NO</option>
+                                    }
+                            </select>
+
+
+
+
+                        </div>
+
+
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                            <label>
+                                Second Manager
+                            </label>
+
+
+                            <select class="form-control selectpicker" name="Manager_L2" data-size="7" data-live-search="true">
+                                <option value="">Select</option>
+                                @foreach (var item in EmployesManagers)
+                                    {
+                                    <option value="@item.Employe_Id">@item.FIRSTNAME @item.LASTNAME @item.EMPLOYEE_NO</option>
+                                    }
+                            </select>
+
+
+
+
+                        </div>
+
+
+
+
+
+
+                    </div>
+                    <div class="row mg-b-20">
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                            <label>
+                                Third  Manager
+                            </label>
+
+
+                            <select class="form-control selectpicker" name="Manager_L3" data-size="7" data-live-search="true">
+                                <option value="">Select</option>
+                                @foreach (var item in EmployesManagers)
+                                {
+                                    <option value="@item.Employe_Id">@item.FIRSTNAME @item.LASTNAME @item.EMPLOYEE_NO</option>
+                                }
+                            </select>
+
+
+
+
+                        </div>
+                    </div>
                 </div>
             </div>
             <br />

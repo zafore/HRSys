@@ -34,6 +34,7 @@ namespace HRSys.Controllers
             ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name");
             ViewBag.CompId = new SelectList(db.COMPANYPROFILEs, "COMPID", "COMPNAME");
             ViewBag.DIVISIONID = new SelectList(db.DIVISIONs, "DIVISIONID", "DIVISION_NAME");
+            ViewBag.Managers = db.Employes.ToList();
             ViewBag.Employeslist = db.Employes.Where(x=> DbFunctions.TruncateTime(x.Cr_Date)== DbFunctions.TruncateTime(System.DateTime.Now)).Include(e => e.GENDER).Include(e => e.MINISTRYCARDTYPE).ToList();
             return View();
         }
@@ -242,7 +243,7 @@ namespace HRSys.Controllers
         // more details see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(Employe Employe,int? JOB_DESCRIPTION_ID,int? DEPT_ID,DateTime? EMPLOYMENT_DATE,int? COMPID,int? DIVISIONID)
+        public ActionResult Create(Employe Employe,int? JOB_DESCRIPTION_ID,int? DEPT_ID,DateTime? EMPLOYMENT_DATE,int? COMPID,int? DIVISIONID,int? Manager_L1, int? Manager_L2,int? Manager_L3)
         {
             
             if (ModelState.IsValid)
@@ -288,7 +289,18 @@ namespace HRSys.Controllers
                     }
                     //AddErrors(result);
                 }
+                if(Manager_L1 !=null)
+                {
+                    EmpManager Empmanager = new EmpManager();
+                    Empmanager.Employe_Id = Employe.Employe_Id;
+                    Empmanager.Manager_L1 = Manager_L1;
+                    Empmanager.Manager_L2 = Manager_L2;
+                    Empmanager.Manager_L3 = Manager_L3;
+                    Empmanager.InUse = true;
+                    db.EmpManagers.Add(Empmanager);
+                    db.SaveChanges();
 
+                }
 
 
                 return RedirectToAction("Index");
@@ -298,6 +310,7 @@ namespace HRSys.Controllers
             ViewBag.MINISTRYCARDTYPE_Id = new SelectList(db.MINISTRYCARDTYPEs, "MINISTRYCARDTYPE_Id", "MINISTRYCARDTYPE_Name", Employe.MINISTRYCARDTYPE_Id);
             ViewBag.Nationality_Id = new SelectList(db.Nationalities, "Nationality_Id", "Nationality_Name", Employe.Nationality_Id);
             ViewBag.BLOODTYPEID = new SelectList(db.BLOODTYPEs, "BLOODTYPEID", "BLOODTYPE1");
+            ViewBag.Managers = db.Employes.ToList();
             return View(Employe);
         }
         public class DIVISIONInfo
@@ -406,7 +419,8 @@ namespace HRSys.Controllers
             ViewBag.BLOODTYPEID = new SelectList(db.BLOODTYPEs, "BLOODTYPEID", "BLOODTYPE1", Employe.BLOODTYPEID);
             ViewBag.Religion_Id = new SelectList(db.Religions, "Religion_Id", "Religion_Name", Employe.Religion_Id);
             ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name", Employe.Social_status_Id);
-           
+            ViewBag.Managers = db.Employes.ToList();
+            ViewBag.selectedManager = db.EmpManagers.Where(x=>x.Employe_Id==id & x.InUse==true).FirstOrDefault();
             return View(Employe);
         }
 
@@ -415,7 +429,7 @@ namespace HRSys.Controllers
         // more details see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(Employe Employe, int? JOB_DESCRIPTION_ID, int? DEPT_ID, DateTime? EMPLOYMENT_DATE, int? COMPID, int? DIVISIONID)
+        public ActionResult Edit(Employe Employe, int? JOB_DESCRIPTION_ID, int? DEPT_ID, DateTime? EMPLOYMENT_DATE, int? COMPID, int? DIVISIONID, int? Manager_L1, int? Manager_L2, int? Manager_L3)
         {
             if (Employe.files != null)
             {
@@ -459,6 +473,28 @@ namespace HRSys.Controllers
                 db.Pr_Add_EMPLOYEMENT(JOB_DESCRIPTION_ID, DEPT_ID, Employe.EMPLOYMENT_DATE, Employe.Employe_Id, User.Identity.GetUserId());
 
             }
+            var EmpManager = db.EmpManagers.Where(x => x.Employe_Id == Employe.Employe_Id).Any();
+            if(EmpManager)
+            {
+                var UpEmpManager = db.EmpManagers.Where(x => x.Employe_Id == Employe.Employe_Id && x.InUse==true).FirstOrDefault();
+                UpEmpManager.Employe_Id = Employe.Employe_Id;
+                UpEmpManager.Manager_L1 = Manager_L1;
+                UpEmpManager.Manager_L2 = Manager_L2;
+                UpEmpManager.Manager_L3 = Manager_L3;
+                db.SaveChanges();
+            }
+            if (Manager_L1 != null && !EmpManager)
+            {
+                EmpManager Empmanager = new EmpManager();
+                Empmanager.Employe_Id = Employe.Employe_Id;
+                Empmanager.Manager_L1 = Manager_L1;
+                Empmanager.Manager_L2 = Manager_L2;
+                Empmanager.Manager_L3 = Manager_L3;
+                Empmanager.InUse = true;
+                db.EmpManagers.Add(Empmanager);
+                db.SaveChanges();
+
+            }
             var Divition = db.Departments.Where(x => x.Department_Id == Deparment.DEPT_ID).FirstOrDefault();
             var Copany = db.DIVISIONs.Where(x => x.DIVISIONID == Divition.DIVISIONID).FirstOrDefault();
             ViewBag.GENDER_ID = new SelectList(db.GENDERs, "GENDER_ID", "GENDER_Name_ar", Employe.GENDER_ID);
@@ -471,6 +507,8 @@ namespace HRSys.Controllers
             ViewBag.DIVISIONID = new SelectList(db.DIVISIONs, "DIVISIONID", "DIVISION_NAME", Divition.DIVISIONID);
             ViewBag.DEPT_ID = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng", Deparment.DEPT_ID);
             ViewBag.JOB_DESCRIPTION_ID = new SelectList(db.JOB_DESCRIPTION, "JOB_DESCRIPTION_ID", "JOB_TITLE", Deparment.JOB_DESCRIPTION_ID);
+            ViewBag.Managers = db.Employes.ToList();
+            ViewBag.selectedManager = db.EmpManagers.Where(x => x.Employe_Id == Employe.Employe_Id & x.InUse == true).FirstOrDefault();
             Employe Model = db.Employes.Find(Employe.Employe_Id);
             return PartialView("Edit", Model);
         }

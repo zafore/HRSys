@@ -34,10 +34,18 @@
 
                     <input type="hidden" id="Application_Level_Id" name="Application_Level_Id" />
 
+                    <div class="form-group">
+                        <label class="col-md-4 control-label">Select Type</label>
+                        <div class="col-md-4 selectContainer">
+                            <div class="input-group">
+
+                                
+                                @Html.DropDownList("Assigned_To_Manager_Type_Id", null, "--Select Manager--", htmlAttributes: new { @class = "form-control" })
+                            </div>
 
 
-
-
+                        </div>
+                    </div>
 
                     <div class="form-group">
                         <label class="col-md-4 control-label">Select Employee</label>
@@ -45,7 +53,8 @@
                             <div class="input-group">
 
 
-                                <select id="Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" class="form-control"></select>
+                                @*<select id="Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" class="form-control"></select>*@
+                                @Html.DropDownList("Assigned_To_Emp_Id", null, "--Select Employee--", htmlAttributes: new { @class = "form-control" })
                             </div>
 
 
@@ -56,53 +65,66 @@
 
 
                 </div>
-                <br />
-                <div class="form-group">
-                    <label class="col-md-4 control-label"></label>
-                    <div class="col-md-4 selectContainer">
-                        <div class="input-group">
-                            <button type="submit" class="btn btn-warning">SUBMIT<span class="glyphicon glyphicon-send"></span></button>
+                            <br />
+                            <div class="form-group">
+                                <label class="col-md-4 control-label"></label>
+                                <div class="col-md-4 selectContainer">
+                                    <div class="input-group">
+                                        <button type="submit" class="btn btn-warning">SUBMIT<span class="glyphicon glyphicon-send"></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+
+
+                            <table class="table table-bordered" id="TableLeveass">
+                                <thead>
+                                    <tr>
+                                        <td>First Name</td>
+                                        <td>Last Name</td>
+                                        <td>Employe No.</td>
+                                        <td>Type</td>
+                                        <td></td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Application_Level_Assigned)
+                                    {
+                                        <tr>
+@if (item.Employe != null)
+{ 
+                                            <td> @item.Employe.FIRSTNAME</td>
+                                            <td>@item.Employe.LASTNAME</td>
+                                            <td>@item.Employe.EMPLOYEE_NO</td>
+                                            <td></td>
+}
+else
+{
+
+    <td></td>
+    <td></td>
+                                            <td></td>
+                                            <td>Direct Manager</td>
+}
+                                            <td><button type="button" class="btn btn-danger" onclick="DeleteLevelRequermentAssign(@item.Application_Level_Assigned_Id)">Delete</button></td>
+                                        </tr>
+                                    }
+                                </tbody>
+
+                            </table>
                         </div>
+
                     </div>
+                    }
+                    <script src="~/Scripts/jquery-1.10.2.js"></script>
+                    @Html.Partial("_AppLevel");
+                    <script>
+
+                        $(document).ready(function () {
+
+
+
+                            GetEmpByDep();
+                        });
+                    </script>
                 </div>
-                <br />
-
-
-                <table class="table table-bordered" id="TableLeveass">
-                    <thead>
-                        <tr>
-                            <td>First Name</td>
-                            <td>Last Name</td>
-                            <td>Employe No.</td>
-                            <td></td>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var item in Application_Level_Assigned)
-                        {
-                            <tr>
-                                <td>@item.Employe.FIRSTNAME</td>
-                                <td>@item.Employe.LASTNAME</td>
-                                <td>@item.Employe.EMPLOYEE_NO</td>
-                                <td><button type="button" class="btn btn-danger" onclick="DeleteLevelRequermentAssign(@item.Application_Level_Assigned_Id)">Delete</button></td>
-                            </tr>
-                        }
-                    </tbody>
-
-                </table>
-            </div>
-
-        </div>
-    }
-    <script src="~/Scripts/jquery-1.10.2.js"></script>
-    @Html.Partial("_AppLevel");
-    <script>
-
-        $(document).ready(function () {
-
-
-
-            GetEmpByDep();
-        });
-    </script>
-</div>

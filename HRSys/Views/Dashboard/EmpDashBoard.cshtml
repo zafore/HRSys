@@ -11,13 +11,14 @@
 
 
 }
-<div class="card">
-    <div class="card-header " style="text-align:right ">
 
-        <span class="clickable close-icon " onclick="ShowHide('DivDep', 'DivAll');" data-effect="fadeOut"><i class="fa fa-times"></i></span>
+<div class="card" >
+    <div class="card-header " style="width:100%;text-align:right;"  >
+
+        <span class="clickable close-icon "  onclick="ShowHide('DivDep', 'DivAll');" data-effect="fadeOut"><i class="fa fa-times" ></i></span>
     </div>
          <div class="card-body">
-            <div class="container-fluid">
+           
 
                 <!--Main Content Header-->
                 <div class="main-content-header pt-4 pb-4">
@@ -116,11 +117,13 @@
              
                 <!--Row-->
 
-
+              
             </div>
-             <div id="DivEmpContainer"></div>
+    <div id="DivEmpContainer1" style="width:100%;"></div>
         </div>
-    </div>
+
+
+
         <script>
 
 
@@ -134,7 +137,9 @@
 
 
     });
-    function EmpChart(FDate, TDate, EmpId) {
+            function EmpChart(FDate, TDate, EmpId) {
+                var height = $("#DivEmpContainer1").height();
+                var width = $("#DivEmpContainer1").width()
         // Build the chart
         var CHEmpData = [];
         $.ajax({
@@ -152,9 +157,11 @@
 
 
 
-                Highcharts.chart('DivEmpContainer', {
+                Highcharts.chart('DivEmpContainer1', {
                     chart: {
-                        type: 'column'
+                        type: 'column',
+                       
+          
                     },
                     title: {
                         text: 'Attendance Rate '

@@ -3,6 +3,7 @@
     ViewBag.Title = "RequestForm";
     Layout = null;
     List<HRSys.Controllers.RequestsController.ApplicationData> ApplicationData = ViewBag.ApplicationData as  List<HRSys.Controllers.RequestsController.ApplicationData>;
+    HRSys.Models.EmpManager directManager = ViewBag.directManager as HRSys.Models.EmpManager;
 }
 
 <br />
@@ -249,11 +250,19 @@
                                 <script type="text/javascript">
                                    LoadEmp();
                                 </script>
-                            }
-                            else
-                            {
+                                }
+                                else
+                                {
+                                    if (directManager != null)
+                                    {
+                                        
+                                       <input type="hidden" value="@directManager.Manager_L1" name="Assigned_To_Emp_Id" />
+                                    }
+                                    else
+                                    {
                                 <input type="hidden" value="@Level.LevelAssigns.First().Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" />
-                            }
+                                    }
+                                }
                             <br />
                             <br />
                             <hr />

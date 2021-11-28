@@ -26,9 +26,9 @@ namespace HRSys.Controllers
         public ActionResult DirectManager(int? ManagerId)
         {
             if (ManagerId == null)
-            ManagerId = int.Parse(User.GetEmpId());
-
-            var model = db.PrDirectManagerEmps(ManagerId).ToList();
+               ManagerId = int.Parse(User.GetEmpId());
+              //  ManagerId = 30;
+                var model = db.PrDirectManagerEmps(ManagerId).ToList();
             ViewBag.managerId = ManagerId;
             ViewBag.FDate = DateTime.Now.AddYears(-1);
             ViewBag.TDate = DateTime.Now;

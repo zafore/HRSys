@@ -164,7 +164,7 @@ namespace HRSys.Controllers
         {
            
                 int EmpId = int.Parse(User.GetEmpId());
-            var requests = db.Requests.Include(r => r.Request_Status).Include(r => r.Application).Where(x=>x.Assigned_From_Emp_Id== EmpId );
+            var requests = db.Requests.Include(r => r.Request_Status).Include(r => r.Application).Include(r => r.Employe).Include(r => r.Employe).Where(x=>x.Assigned_From_Emp_Id== EmpId );
                 return View(requests.ToList());
           
         }
@@ -255,13 +255,13 @@ namespace HRSys.Controllers
                              ).ToList();
 
 
-                          
-
-                      
+            
 
 
-                     
-                ViewBag.ApplicationData = model;
+
+
+            ViewBag.directManager = db.EmpManagers.Where(x => x.Employe_Id == EmpId && x.InUse == true).FirstOrDefault();
+            ViewBag.ApplicationData = model;
                 return PartialView("RequestForm", modelData.ToList());
           
         }

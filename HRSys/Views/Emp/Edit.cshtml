@@ -3,6 +3,8 @@
 @{
     ViewBag.Title = "Edit";
     Layout =null;
+    List<HRSys.Models.Employe> EmployesManagers = ViewBag.Managers as List<HRSys.Models.Employe>;
+    HRSys.Models.EmpManager selectedManager = ViewBag.selectedManager as HRSys.Models.EmpManager;
 }
 
 
@@ -343,6 +345,111 @@
                         </div>
 
                     </div>
+                    <div class="row mg-b-20">
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                            <label>
+                                Direct Manager
+                            </label>
+
+
+                            <select class="form-control selectpicker" name="Manager_L1" id="Manager_L1" data-size="7" data-live-search="true">
+                                <option value="">Select</option>
+                                @foreach (var item in EmployesManagers)
+                                {
+                                    if (selectedManager != null)
+                                    {
+                                        if (selectedManager.Manager_L1 == item.Employe_Id)
+                                        {
+                                        <option selected="selected" value="@item.Employe_Id">@item.FIRSTNAME @item.LASTNAME @item.EMPLOYEE_NO</option>
+                                        }
+                                        else
+                                        {
+                                        <option value="@item.Employe_Id">@item.FIRSTNAME @item.LASTNAME @item.EMPLOYEE_NO</option> }
+                                    }
+                                    else
+                                    {
+                                    <option value="@item.Employe_Id">@item.FIRSTNAME @item.LASTNAME @item.EMPLOYEE_NO</option>
+                                    }
+                                }
+                            </select>
+
+
+
+
+                        </div>
+
+
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                            <label>
+                                Second Manager
+                            </label>
+
+
+                            <select class="form-control selectpicker" name="Manager_L2" id="Manager_L2" data-size="7" data-live-search="true">
+                                <option value="">Select</option>
+                                @foreach (var item in EmployesManagers)
+                                {
+                                    if (selectedManager != null)
+                                    {
+                                        if (selectedManager.Manager_L2 == item.Employe_Id)
+                                        {
+                                            <option selected="selected" value="@item.Employe_Id">@item.FIRSTNAME @item.LASTNAME @item.EMPLOYEE_NO</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.Employe_Id">@item.FIRSTNAME @item.LASTNAME @item.EMPLOYEE_NO</option> }
+                                    }
+                                    else
+                                    {
+                                        <option value="@item.Employe_Id">@item.FIRSTNAME @item.LASTNAME @item.EMPLOYEE_NO</option>
+                                    }
+                                }
+                            </select>
+
+
+
+
+                        </div>
+
+
+
+
+
+
+                    </div>
+                    <div class="row mg-b-20">
+                        <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                            <label>
+                                Third  Manager
+                            </label>
+
+
+                            <select class="form-control selectpicker" name="Manager_L3" id="Manager_L3" data-size="7" data-live-search="true">
+                                <option value="">Select</option>
+                                @foreach (var item in EmployesManagers)
+                                {
+                                    if (selectedManager != null)
+                                    {
+                                        if (selectedManager.Manager_L3 == item.Employe_Id)
+                                        {
+                                            <option selected="selected" value="@item.Employe_Id">@item.FIRSTNAME @item.LASTNAME @item.EMPLOYEE_NO</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.Employe_Id">@item.FIRSTNAME @item.LASTNAME @item.EMPLOYEE_NO</option> }
+                                    }
+                                    else
+                                    {
+                                        <option value="@item.Employe_Id">@item.FIRSTNAME @item.LASTNAME @item.EMPLOYEE_NO</option>
+                                    }
+                                }
+                            </select>
+
+
+
+
+                        </div>
+                    </div>
 
                 </div>
             </div>
@@ -428,7 +535,13 @@
     </div>
 
 }
+<script src="~/assets/js/pages/crud/forms/widgets/bootstrap-select.js"></script>
+<script>
 
-
-
-
+                $(document).ready(function () {
+                    //$('#Manager_L1').picker();
+                    $('#Manager_L1').selectpicker();
+                    $('#Manager_L2').selectpicker();
+                    $('#Manager_L3').selectpicker();
+                });
+                </script>

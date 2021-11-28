@@ -25,6 +25,7 @@ namespace HRSys.Controllers
             ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
             ViewBag.LevelInfo = db.Application_Levels.Where(x => x.Application_Level_Id == Application_Level_Id).FirstOrDefault();
             ViewBag.Application_Level_Assigned = db.Application_Level_Assigned.Where(x=>x.Application_Level_Id== Application_Level_Id).ToList();
+            ViewBag.Assigned_To_Manager_Type_Id = new SelectList(db.Manager_Types, "Manager_Type_Id", "Manager_Type_Eng");
             return View();
         }
 
@@ -51,6 +52,7 @@ namespace HRSys.Controllers
             ViewBag.Application_Level_Id = new SelectList(db.Application_Levels, "Application_Level_Id", "Application_Level_Name");
             ViewBag.Cr_Emp_Id = new SelectList(db.AspNetUsers, "Id", "Email");
             ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
+            ViewBag.Manager_Type_Id = new SelectList(db.Employes, "Manager_Type_Id", "Manager_Type_Eng");
             return View();
         }
 
@@ -66,6 +68,10 @@ namespace HRSys.Controllers
                 application_Level_Assigned.Cr_Date = System.DateTime.Now;
                 application_Level_Assigned.Cr_Emp_Id = User.Identity.GetUserId();
                 application_Level_Assigned.Assigned_In_Use = true;
+                if (application_Level_Assigned.Assigned_To_Emp_Id == 0)
+                    application_Level_Assigned.Assigned_To_Emp_Id = null;
+                if (application_Level_Assigned.Assigned_To_Manager_Type_Id == 0)
+                    application_Level_Assigned.Assigned_To_Manager_Type_Id = null;
                 db.Application_Level_Assigned.Add(application_Level_Assigned);
                 db.SaveChanges();
             

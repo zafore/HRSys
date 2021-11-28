@@ -25,6 +25,7 @@ namespace HRSys.Models
             this.CONFIRMED_SALARIES = new HashSet<CONFIRMED_SALARIES>();
             this.CovenantMasters = new HashSet<CovenantMaster>();
             this.CovenantMasters1 = new HashSet<CovenantMaster>();
+            this.DepManagers = new HashSet<DepManager>();
             this.EMP_CERTIFICATE = new HashSet<EMP_CERTIFICATE>();
             this.Emp_DEDUCTION = new HashSet<Emp_DEDUCTION>();
             this.Emp_Privilege_Master = new HashSet<Emp_Privilege_Master>();
@@ -104,6 +105,8 @@ namespace HRSys.Models
         public virtual ICollection<CovenantMaster> CovenantMasters { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CovenantMaster> CovenantMasters1 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<DepManager> DepManagers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMP_CERTIFICATE> EMP_CERTIFICATE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

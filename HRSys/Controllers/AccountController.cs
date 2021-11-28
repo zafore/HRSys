@@ -65,6 +65,14 @@ namespace HRSys.Controllers
 
           return   RedirectToAction("Index", "Home");
         }
+        [Authorize]
+        public ActionResult HRPolicy()
+        {
+            var EmpId = int.Parse(User.GetEmpId());
+            var Emp = db.Employes.Where(x => x.Employe_Id == EmpId).FirstOrDefault();
+
+            return View(Emp);
+        }
         public ActionResult UserManagment()
         {
             ViewBag.GENDER_ID = new SelectList(db.GENDERs, "GENDER_ID", "GENDER_Name_ar");

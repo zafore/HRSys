@@ -3,8 +3,10 @@
     Layout = null;
     HRSys.Models.FnEmpInfoEmpId_Result EmpInfo = ViewBag.EmpInfo as HRSys.Models.FnEmpInfoEmpId_Result;
 }
-<div class="container pull-right"><button class="btn-info">Print</button></div>
-<div class="col-md-12">
+<div style="text-align:right">
+    
+    <button style="text-align:right" class="btn btn-primary h4" id="btnPrint">Print <i class="flaticon2-print"></i></button></div>
+<div class="col-md-12" id="divEmpPrint">
     <h3>Personal Information</h3>
 
     <table class="table table-striped dataTable no-footer" id="tableWithExportOptions" role="grid" aria-describedby="tableWithExportOptions_info">
@@ -177,5 +179,44 @@
             </tr>
         </tbody>
     </table>
+  </div>
 
-</div>
+<script type="text/javascript">
+    $(function () {
+        try
+        {
+            $("#btnPrint").click(function () {
+                var EmpInfo = $("#divEmpHeader").html()
+                var contents = $("#divEmpPrint").html();
+                var frame1 = $('<iframe />');
+                frame1[0].name = "frame1";
+                frame1.css({ "position": "absolute", "top": "0" });
+                $("body").append(frame1);
+                var frameDoc = frame1[0].contentWindow ? frame1[0].contentWindow : frame1[0].contentDocument.document ? frame1[0].contentDocument.document : frame1[0].contentDocument;
+                frameDoc.document.open();
+                //Create a new HTML document.
+                frameDoc.document.write('<html><head><title> </title>');
+                frameDoc.document.write('</head><body> <div style="top:0"> <img src="../Imgs/logoNew.png" style="width:20%; " /></div>');
+                //Append the external CSS file.
+               
+           
+                frameDoc.document.write('<link href="../assets/css/style.bundle.css" rel="stylesheet" type="text/css" /><link href="../Content/bootstrap.css" rel="stylesheet" type="text/css" /><link href="../assets/css/themes/layout/brand/dark.css" rel="stylesheet" type="text/css" /> ');
+                //Append the DIV contents.
+                
+                frameDoc.document.write(EmpInfo);
+                frameDoc.document.write(contents);
+                frameDoc.document.write('</body></html>');
+                frameDoc.document.close();
+                setTimeout(function () {
+                    window.frames["frame1"].focus();
+                    window.frames["frame1"].print();
+                    frame1.remove();
+                }, 500);
+            });
+        }
+        catch(ex)
+        {
+            alert(ex);
+        }
+});
+</script>

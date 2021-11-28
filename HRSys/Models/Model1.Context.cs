@@ -59,6 +59,7 @@ namespace HRSys.Models
         public virtual DbSet<CURRENCY> CURRENCies { get; set; }
         public virtual DbSet<DEDUCTION_MAST> DEDUCTION_MAST { get; set; }
         public virtual DbSet<Department> Departments { get; set; }
+        public virtual DbSet<DepManager> DepManagers { get; set; }
         public virtual DbSet<DisplayLink> DisplayLinks { get; set; }
         public virtual DbSet<DIVISION> DIVISIONs { get; set; }
         public virtual DbSet<EMP_BANK_ACCOUNT> EMP_BANK_ACCOUNT { get; set; }

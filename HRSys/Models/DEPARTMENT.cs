@@ -19,6 +19,7 @@ namespace HRSys.Models
         {
             this.Applications = new HashSet<Application>();
             this.Archives_master = new HashSet<Archives_master>();
+            this.DepManagers = new HashSet<DepManager>();
             this.EMPLOYEMENTs = new HashSet<EMPLOYEMENT>();
             this.JOB_DESCRIPTION = new HashSet<JOB_DESCRIPTION>();
             this.Sections = new HashSet<Section>();
@@ -39,6 +40,8 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Archives_master> Archives_master { get; set; }
         public virtual DIVISION DIVISION { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<DepManager> DepManagers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMPLOYEMENT> EMPLOYEMENTs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

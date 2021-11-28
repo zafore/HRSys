@@ -368,6 +368,9 @@
     <Compile Include="Models\Department.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\DepManager.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\DisplayLink.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -1629,6 +1632,7 @@
     <Content Include="Views\Account\Policy.cshtml" />
     <Content Include="Views\Dashboard\MyDashboard.cshtml" />
     <Content Include="Views\Dashboard\DirectManager.cshtml" />
+    <Content Include="Views\Account\HRPolicy.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
