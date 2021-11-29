@@ -18,7 +18,7 @@
 
 
 
-        <table class="table table">
+        <table class="table table-bordered">
             <thead class="label-danger">
                 <tr>
                     <th>Request #</th>
@@ -52,7 +52,7 @@
 
                 <table class="table table-bordered">
                     <tr>
-                        <td> Time </td>
+                       
                         <td>Date</td>
                         <td>Assigned To</td>
                         <td>Decision</td>
@@ -60,7 +60,7 @@
                     <tbody>
                         <tr>
 
-                            <td> @((@Req.Assigned_Date - @Req.Assigned_Date).Value.TotalHours)</td>
+                            @*<td> @((@Req.Assigned_Date - @Req.Assigned_Date).Value.TotalHours)</td>*@
                             <td>@Req.Assigned_Date</td>
                             <td>@Req.Employe.FIRSTNAME</td>
                             <td>@Req.Request_Details_Status.Request_Details_Status_Eng</td>
@@ -100,7 +100,7 @@
                                             <select class="form-control" disabled required>
                                                 <option value="">None</option>
 
-                                                @foreach (var Drop in Detail.Application_Requirement.Application_Requirement_Details)
+                                                @foreach (var Drop in Detail.Application_Requirement.Application_Requirement_Details.Where(x=>x.Application_Req_Details_Id==Detail.S_Application_Req_Details_Id))
                                                 {
                                                     <option value="@Drop.Application_Req_Details_Id" selected="@Detail.S_Application_Req_Details_Id">@Drop.App_Req_D_Value</option>
                                                 }
@@ -410,7 +410,7 @@
                             <br />
                             <hr />
                             <input type="hidden" name="Request_Level_Id" value="@ViewBag.Request_Level_Id" />
-                            <input type="submit" value="Send Request" class="btn btn-primary " />
+                            <input type="submit" value="Send" class="btn btn-primary " />
                         </div>
 
     </fieldset>

@@ -277,7 +277,7 @@ namespace HRSys.Controllers
             model.Application_Id = Application_Id;
             model.Is_Complate = false;
             model.Is_End = false;
-            model.Request_Date = System.DateTime.Now;
+            model.Request_Date = System.DateTime.Now.AddHours(9);
             model.Request_Status_Id = 2;
             model.Assigned_From_Emp_Id = EmployeId;
             db.Requests.Add(model);
@@ -295,17 +295,18 @@ namespace HRSys.Controllers
                     applicationLevel = appLevel.Application_Level_Id;
                     Request_Level AddRequestLevel = new Request_Level();
                     AddRequestLevel.Request_ID = RequestID;
-                    AddRequestLevel.Assigned_Date = System.DateTime.Now;
+                    AddRequestLevel.Assigned_Date = System.DateTime.Now.AddHours(9);
                     AddRequestLevel.Request_Details_Status_Id = 5;
                     AddRequestLevel.Application_Level_Id = appLevel.Application_Level_Id;
                     AddRequestLevel.Assigned_To_Emp_Id = EmployeId;
                     AddRequestLevel.In_Use = false;
+           
                     db.Request_Level.Add(AddRequestLevel);
                     db.SaveChanges();
             var NextLevel = db.Fu_Next_Level(Application_Id, 0).First();
             Request_Level AddNextLevel = new Request_Level();
             AddNextLevel.Request_ID = RequestID;
-            AddNextLevel.Assigned_Date = System.DateTime.Now;
+            AddNextLevel.Assigned_Date = System.DateTime.Now.AddHours(9);
             AddNextLevel.Assigned_To_Emp_Id = Assigned_To_Emp_Id;
             AddNextLevel.Request_Details_Status_Id = 8;
             AddNextLevel.Application_Level_Id = NextLevel.Application_Level_Id;
@@ -785,7 +786,7 @@ namespace HRSys.Controllers
 
                                     var path = Path.Combine(Server.MapPath("~/Files"), FileName);
                                     file.SaveAs(path);
-                                    db.Pr_Add_Request_Details_Attach(x.RequestID, Application_Requirement_Id, FileName, file.FileName, System.DateTime.Now, x.EmployeId, x.Request_Level_Id);
+                                    db.Pr_Add_Request_Details_Attach(x.RequestID, Application_Requirement_Id, FileName, file.FileName, System.DateTime.Now.AddHours(9), x.EmployeId, x.Request_Level_Id);
 
 
                                 }
@@ -796,7 +797,7 @@ namespace HRSys.Controllers
             }
                 var modelData = db.Request_Level.Where(x => x.Request_Level_Id == Request_Level_Id).First();
             modelData.In_Use = false;
-            modelData.Action_Date = System.DateTime.Now;
+            modelData.Action_Date = System.DateTime.Now.AddHours(9);
             modelData.Request_Details_Status_Id = ActionStatus;
             db.SaveChanges();
             var LevelData = db.Application_Levels.Where(x => x.Application_Level_Id == modelData.Application_Level_Id).FirstOrDefault();
@@ -807,12 +808,16 @@ namespace HRSys.Controllers
             {
                 Request_Level AddNextLevel = new Request_Level();
                 AddNextLevel.Request_ID = modelData.Request_ID;
-                AddNextLevel.Assigned_Date = System.DateTime.Now;
+                AddNextLevel.Assigned_Date = System.DateTime.Now.AddHours(9);
                 AddNextLevel.Assigned_To_Emp_Id = Assigned_To_Emp_Id;
                 AddNextLevel.Request_Details_Status_Id = 8;
                 AddNextLevel.Application_Level_Id = NextLevel.Application_Level_Id;
                 AddNextLevel.In_Use = true;
                 db.Request_Level.Add(AddNextLevel);
+                db.SaveChanges();
+                var Request = db.Requests.Where(x => x.Request_ID == modelData.Request_ID).First();
+                Request.Is_End = true;
+                Request.Request_Status_Id = 4;
                 db.SaveChanges();
             }
             else
@@ -821,9 +826,11 @@ namespace HRSys.Controllers
                 Request.Is_End = true;
                 Request.Request_Status_Id = 5;
                 db.SaveChanges();
+                
+
             }
             return RedirectToAction("My_Inbox");
-           
+
         }
 
         
