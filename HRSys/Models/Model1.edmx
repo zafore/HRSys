@@ -5,147 +5,6 @@
     <!-- SSDL content -->
     <edmx:StorageModels>
     <Schema Namespace="saudicor_HRModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.Active_List_of_Members_18_10_2021' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="Active_List_of_Members_18_10_2021">
-          <Property Name="Bupa_ID" Type="int" />
-          <Property Name="ID_No" Type="bigint" />
-          <Property Name="Title" Type="nvarchar" MaxLength="4" />
-          <Property Name="Member_Name" Type="nvarchar" MaxLength="38" />
-          <Property Name="Member_Effective_Date" Type="datetime" />
-          <Property Name="Contract_No" Type="int" />
-          <Property Name="POLICY_NO" Type="int" />
-          <Property Name="Customer_Name" Type="nvarchar" MaxLength="52" />
-          <Property Name="Birth_Date" Type="datetime" />
-          <Property Name="Gender" Type="nvarchar" MaxLength="1" />
-          <Property Name="Relationship" Type="nvarchar" MaxLength="8" />
-          <Property Name="Relationship_Code" Type="nvarchar" MaxLength="1" />
-          <Property Name="Member_Type" Type="nvarchar" MaxLength="1" />
-          <Property Name="Main_Membership_No" Type="int" />
-          <Property Name="Marital_Status" Type="nvarchar" MaxLength="7" />
-          <Property Name="Scheme" Type="nvarchar" MaxLength="40" />
-          <Property Name="Job_Name" Type="nvarchar" MaxLength="39" />
-          <Property Name="Job_Code" Type="int" />
-          <Property Name="ID_Type" Type="int" />
-          <Property Name="ID_Expiry_Date" Type="datetime" />
-          <Property Name="District_Name" Type="nvarchar" MaxLength="9" />
-          <Property Name="District_Code" Type="int" />
-          <Property Name="Sponsor_ID" Type="bigint" />
-          <Property Name="Main_Member_National_Iqama_ID" Type="bigint" />
-          <Property Name="Nationality_Name" Type="nvarchar" MaxLength="31" />
-          <Property Name="Nationality_Code" Type="int" />
-          <Property Name="Mobile_No" Type="int" />
-          <Property Name="Email" Type="nvarchar" MaxLength="36" />
-          <Property Name="Phone" Type="int" />
-          <Property Name="Address" Type="nvarchar" MaxLength="49" />
-          <Property Name="Region" Type="int" />
-          <Property Name="Class_ID" Type="int" />
-          <Property Name="Class_Description" Type="nvarchar" MaxLength="16" />
-          <Property Name="Staff_Number" Type="int" />
-          <Property Name="Department" Type="int" />
-          <Property Name="Branch_Code" Type="int" />
-          <Property Name="Branch_Description" Type="nvarchar" MaxLength="11" />
-          <Property Name="Bank_Name" Type="nvarchar" MaxLength="26" />
-          <Property Name="Bank_Account" Type="bigint" />
-          <Property Name="IBAN" Type="nvarchar" MaxLength="24" />
-          <Property Name="CCHI_Policy_Status" Type="nvarchar" MaxLength="1" />
-          <Property Name="Policy_Upload_Date" Type="int" />
-          <Property Name="Member_CCHI_Status" Type="nvarchar" MaxLength="1" />
-          <Property Name="Member_CCHI_Upload_Date" Type="datetime" />
-          <Property Name="Member_Reject_Reason" Type="int" />
-          <Property Name="Additional_Number" Type="int" />
-          <Property Name="Building_Number" Type="int" />
-          <Property Name="District" Type="int" />
-          <Property Name="Post_Code" Type="int" />
-          <Property Name="Street_Name" Type="int" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.Boba' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="Boba">
-          <Property Name="IDNO" Type="nvarchar(max)" />
-          <Property Name="Name" Type="nvarchar(max)" />
-          <Property Name="effectDate" Type="nvarchar(max)" />
-          <Property Name="ContraclNo" Type="nvarchar(max)" />
-          <Property Name="PlicyNo" Type="nvarchar(max)" />
-          <Property Name="gender" Type="nvarchar(max)" />
-          <Property Name="Relationship" Type="nvarchar(max)" />
-          <Property Name="Mainmemberboba" Type="nvarchar(max)" />
-          <Property Name="maritStatus" Type="nvarchar(max)" />
-          <Property Name="MainMemberId" Type="nvarchar(max)" />
-          <Property Name="Mobile" Type="nvarchar(max)" />
-          <Property Name="Email" Type="nvarchar(max)" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.DepFac' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="DepFac">
-          <Property Name="Name" Type="nvarchar" MaxLength="28" />
-          <Property Name="EMPLOYEMENT_ID" Type="int" />
-          <Property Name="EMPID" Type="int" />
-          <Property Name="DEPT_ID" Type="int" />
-          <Property Name="Manager" Type="nvarchar" MaxLength="13" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.Emp_Dep_1_2' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="Emp_Dep_1_2">
-          <Property Name="Emp_No" Type="int" />
-          <Property Name="Employee_Name" Type="nvarchar" MaxLength="42" />
-          <Property Name="Company" Type="nvarchar" MaxLength="3" />
-          <Property Name="Department" Type="nvarchar" MaxLength="20" />
-          <Property Name="Manager_L1" Type="nvarchar" MaxLength="31" />
-          <Property Name="Manager_L2" Type="nvarchar" MaxLength="31" />
-          <Property Name="Manager_L3" Type="nvarchar" MaxLength="25" />
-          <Property Name="Division" Type="nvarchar" MaxLength="20" />
-          <Property Name="Department_1" Type="nvarchar" MaxLength="10" />
-          <Property Name="Section" Type="nvarchar" MaxLength="5" />
-          <Property Name="Company_Head" Type="nvarchar" MaxLength="5" />
-          <Property Name="Division_Head" Type="nvarchar" MaxLength="4" />
-          <Property Name="Department_Head" Type="nvarchar" MaxLength="5" />
-          <Property Name="Section_Head" Type="nvarchar" MaxLength="4" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.TempBanks' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="TempBanks">
-          <Property Name="EmpNo" Type="nvarchar" MaxLength="50" />
-          <Property Name="Banks" Type="nvarchar" MaxLength="50" />
-          <Property Name="Iban" Type="nvarchar" MaxLength="50" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.TempEmpInfo' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="TempEmpInfo">
-          <Property Name="EmpNo" Type="nvarchar" MaxLength="50" />
-          <Property Name="EmpNameAr" Type="nvarchar" MaxLength="50" />
-          <Property Name="EmpNameEng" Type="nvarchar" MaxLength="50" />
-          <Property Name="Department" Type="nvarchar" MaxLength="50" />
-          <Property Name="Nationaltiy" Type="nvarchar" MaxLength="50" />
-          <Property Name="ProffInEqama" Type="nvarchar" MaxLength="50" />
-          <Property Name="JobTitle" Type="nvarchar" MaxLength="50" />
-          <Property Name="Grade" Type="nvarchar" MaxLength="50" />
-          <Property Name="IDNo" Type="nvarchar" MaxLength="50" />
-          <Property Name="IDExpDate" Type="date" />
-          <Property Name="Gender" Type="nvarchar" MaxLength="50" />
-          <Property Name="Passport" Type="nvarchar" MaxLength="50" />
-          <Property Name="GosNo" Type="nvarchar" MaxLength="50" />
-          <Property Name="GosSalary" Type="nvarchar" MaxLength="50" />
-          <Property Name="JoinDate" Type="date" />
-          <Property Name="DateBirth" Type="date" />
-          <Property Name="status" Type="nvarchar" MaxLength="50" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.tempSalary' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="tempSalary">
-          <Property Name="id" Type="int" />
-          <Property Name="EmpNo" Type="int" />
-          <Property Name="EmployeeNameAr" Type="nvarchar" MaxLength="50" />
-          <Property Name="EmployeeNameEng" Type="nvarchar" MaxLength="50" />
-          <Property Name="Basic Salary" Type="money" />
-          <Property Name="Housing Allowance" Type="money" />
-          <Property Name="Transportation Allowance" Type="money" />
-          <Property Name="Other Allowance" Type="money" />
-          <Property Name="BasicSalaryId" Type="int" />
-          <Property Name="HousingAllowanceId" Type="int" />
-          <Property Name="TransportationAllowanceId" Type="int" />
-          <Property Name="OtherAllowanceId" Type="int" />
-        </EntityType>-->
         <EntityType Name="UserLog">
           <Key>
             <PropertyRef Name="UserLogId" />
@@ -778,8 +637,10 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="Nationality_Id" Type="int" />
           <Property Name="MINISTRYCARDNO_From" Type="varchar" MaxLength="50" />
           <Property Name="Relative_Person_One_Name" Type="varchar" MaxLength="50" />
+          <Property Name="RelationOne" Type="nvarchar" MaxLength="50" />
           <Property Name="Relative_Person_Two_Name" Type="varchar" MaxLength="50" />
           <Property Name="Relative_Person_One_Tel" Type="varchar" MaxLength="50" />
+          <Property Name="RelationTwo" Type="nvarchar" MaxLength="50" />
           <Property Name="Relative_Person_Two_Tel" Type="varchar" MaxLength="50" />
           <Property Name="GENDER_ID" Type="int" />
           <Property Name="EMPLOYMENT_DATE" Type="date" />
@@ -799,6 +660,11 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="GOSINo" Type="nvarchar" MaxLength="50" />
           <Property Name="AttendNo" Type="int" />
           <Property Name="HRPolicy" Type="bit" />
+          <Property Name="FNameAr" Type="nvarchar" MaxLength="50" />
+          <Property Name="MNameAr" Type="nvarchar" MaxLength="50" />
+          <Property Name="LNameAr" Type="nvarchar" MaxLength="50" />
+          <Property Name="HealthInsurance" Type="nvarchar" MaxLength="50" />
+          <Property Name="NationalAddress" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="Employe_Info_Attach">
           <Key>
@@ -1261,20 +1127,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="version" Type="int" />
           <Property Name="definition" Type="varbinary(max)" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.dbo.Temp' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="Temp">
-          <Property Name="AttendNo" Type="int" />
-          <Property Name="EmpNo" Type="int" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="TempStartDate">
-          <Property Name="id" Type="nvarchar" MaxLength="50" />
-          <Property Name="EmpNumber" Type="nvarchar" MaxLength="50" />
-          <Property Name="Name" Type="nvarchar" MaxLength="50" />
-          <Property Name="StartDate" Type="date" />
-        </EntityType>-->
         <EntityType Name="Tools">
           <Key>
             <PropertyRef Name="Tools_Id" />
@@ -3693,6 +3545,27 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <Parameter Name="Request_Id" Type="int" Mode="In" />
           <Parameter Name="AttachmentId" Type="int" Mode="In" />
         </Function>
+        <Function Name="PrReportAttendTotal" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Fdate" Type="date" Mode="In" />
+          <Parameter Name="Tdate" Type="date" Mode="In" />
+          <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="MINISTRYCARDNO" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="EMPLOYEE_NO" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="DEPT_ID" Type="int" Mode="In" />
+          <Parameter Name="JOB_DESCRIPTION_ID" Type="int" Mode="In" />
+          <Parameter Name="Nationality_Id" Type="int" Mode="In" />
+          <Parameter Name="FMINISTRYCARDNO_Expire" Type="date" Mode="In" />
+          <Parameter Name="TMINISTRYCARDNO_Expire" Type="date" Mode="In" />
+          <Parameter Name="MINISTRYCARDTYPE_Id" Type="int" Mode="In" />
+          <Parameter Name="UserId" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="FEMPLOYMENT_DATE" Type="date" Mode="In" />
+          <Parameter Name="TEMPLOYMENT_DATE" Type="date" Mode="In" />
+          <Parameter Name="EMPID" Type="int" Mode="In" />
+          <Parameter Name="GENDER_ID" Type="int" Mode="In" />
+          <Parameter Name="COMPID" Type="int" Mode="In" />
+          <Parameter Name="DIVISIONID" Type="int" Mode="In" />
+          <Parameter Name="EMPSTATUSID" Type="nvarchar(max)" Mode="In" />
+        </Function>
         <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <EntityContainer Name="saudicor_HRModelStoreContainer">
           <EntitySet Name="UserLog" EntityType="Self.UserLog" Schema="db_owner" store:Type="Tables" />
@@ -5279,6 +5152,27 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
             <End Role="USERACCOUNT" EntitySet="USERACCOUNTs" />
             <End Role="TRAINER" EntitySet="TRAINERS" />
           </AssociationSet>
+          <FunctionImport Name="PrReportAttendTotal" ReturnType="Collection(saudicor_HRModel.PrReportAttendTotal_Result)">
+            <Parameter Name="Fdate" Mode="In" Type="DateTime" />
+            <Parameter Name="Tdate" Mode="In" Type="DateTime" />
+            <Parameter Name="Name" Mode="In" Type="String" />
+            <Parameter Name="MINISTRYCARDNO" Mode="In" Type="String" />
+            <Parameter Name="EMPLOYEE_NO" Mode="In" Type="String" />
+            <Parameter Name="DEPT_ID" Mode="In" Type="Int32" />
+            <Parameter Name="JOB_DESCRIPTION_ID" Mode="In" Type="Int32" />
+            <Parameter Name="Nationality_Id" Mode="In" Type="Int32" />
+            <Parameter Name="FMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="TMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="MINISTRYCARDTYPE_Id" Mode="In" Type="Int32" />
+            <Parameter Name="UserId" Mode="In" Type="String" />
+            <Parameter Name="FEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="TEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+            <Parameter Name="GENDER_ID" Mode="In" Type="Int32" />
+            <Parameter Name="COMPID" Mode="In" Type="Int32" />
+            <Parameter Name="DIVISIONID" Mode="In" Type="Int32" />
+            <Parameter Name="EMPSTATUSID" Mode="In" Type="String" />
+          </FunctionImport>
           </EntityContainer>
         <ComplexType Name="Fn_Emp_Info_Result">
           <Property Type="Int32" Name="EMPID" Nullable="true" />
@@ -6083,6 +5977,8 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <Property Type="Decimal" Name="AbsencePercentage" Nullable="true" Precision="18" Scale="2" />
           <Property Type="Decimal" Name="MorningPercentage" Nullable="true" Precision="18" Scale="2" />
           <Property Type="Int32" Name="ManagerNo" Nullable="false" />
+          <Property Type="Int32" Name="AbsenceDays" Nullable="true" />
+          <Property Type="Int32" Name="LateDays" Nullable="true" />
         </ComplexType>
         <EntityType Name="UserLog">
           <Key>
@@ -6823,8 +6719,10 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <Property Name="Nationality_Id" Type="Int32" />
           <Property Name="MINISTRYCARDNO_From" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Relative_Person_One_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RelationOne" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Relative_Person_Two_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Relative_Person_One_Tel" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RelationTwo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Relative_Person_Two_Tel" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="GENDER_ID" Type="Int32" />
           <Property Name="EMPLOYMENT_DATE" Type="DateTime" Precision="0" />
@@ -6844,6 +6742,11 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <Property Name="GOSINo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="AttendNo" Type="Int32" />
           <Property Name="HRPolicy" Type="Boolean" />
+          <Property Name="FNameAr" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MNameAr" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LNameAr" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="HealthInsurance" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NationalAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Application_Level_Assigned" Relationship="saudicor_HRModel.FK_Application_Level_Assigned_Employe" FromRole="Employe" ToRole="Application_Level_Assigned" />
           <NavigationProperty Name="AspNetUsers" Relationship="saudicor_HRModel.FK_AspNetUsers_Employe" FromRole="Employe" ToRole="AspNetUser" />
           <NavigationProperty Name="AttachmentDetails" Relationship="saudicor_HRModel.FK_AttachmentDetail_Employe" FromRole="Employe" ToRole="AttachmentDetail" />
@@ -9242,6 +9145,32 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <ComplexType Name="PrReportAttendTotal_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="EmployeeID" Nullable="true" />
+          <Property Type="String" Name="Employee_Name" Nullable="true" />
+          <Property Type="Int32" Name="Employee_Number" Nullable="true" />
+          <Property Type="String" Name="Employee_Photo" Nullable="true" />
+          <Property Type="String" Name="mobile" Nullable="true" />
+          <Property Type="String" Name="Email" Nullable="true" />
+          <Property Type="Decimal" Name="Percent_Active" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="Percent_OnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Int32" Name="SumMinute" Nullable="true" />
+          <Property Type="Int32" Name="onshift" Nullable="true" />
+          <Property Type="Int32" Name="Totalonshift" Nullable="true" />
+          <Property Type="Int32" Name="CountDays" Nullable="true" />
+          <Property Type="Int32" Name="CountAbsence" Nullable="true" />
+          <Property Type="Int32" Name="Morning_Delay" Nullable="true" />
+          <Property Type="Int32" Name="ShiftHours" Nullable="true" />
+          <Property Type="Decimal" Name="Percent_TotalOnShift" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="Decimal" Name="Percent_Total" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="String" Name="EmpTypeName" Nullable="true" />
+          <Property Type="String" Name="Military_Rank_Name" Nullable="true" />
+          <Property Type="String" Name="Department_Name" Nullable="true" />
+          <Property Type="String" Name="Section_Name" Nullable="true" />
+          <Property Type="Int32" Name="Department_Id" Nullable="true" />
+          <Property Type="Int32" Name="Section_Id" Nullable="true" />
+        </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10212,6 +10141,8 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
                 <ScalarProperty Name="AbsencePercentage" ColumnName="AbsencePercentage" />
                 <ScalarProperty Name="MorningPercentage" ColumnName="MorningPercentage" />
                 <ScalarProperty Name="ManagerNo" ColumnName="ManagerNo" />
+                <ScalarProperty Name="AbsenceDays" ColumnName="AbsenceDays" />
+                <ScalarProperty Name="LateDays" ColumnName="LateDays" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
@@ -10842,6 +10773,11 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <EntitySetMapping Name="Employes">
             <EntityTypeMapping TypeName="saudicor_HRModel.Employe">
               <MappingFragment StoreEntitySet="Employe">
+                <ScalarProperty Name="NationalAddress" ColumnName="NationalAddress" />
+                <ScalarProperty Name="HealthInsurance" ColumnName="HealthInsurance" />
+                <ScalarProperty Name="LNameAr" ColumnName="LNameAr" />
+                <ScalarProperty Name="MNameAr" ColumnName="MNameAr" />
+                <ScalarProperty Name="FNameAr" ColumnName="FNameAr" />
                 <ScalarProperty Name="HRPolicy" ColumnName="HRPolicy" />
                 <ScalarProperty Name="AttendNo" ColumnName="AttendNo" />
                 <ScalarProperty Name="GOSINo" ColumnName="GOSINo" />
@@ -10861,8 +10797,10 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
                 <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
                 <ScalarProperty Name="GENDER_ID" ColumnName="GENDER_ID" />
                 <ScalarProperty Name="Relative_Person_Two_Tel" ColumnName="Relative_Person_Two_Tel" />
+                <ScalarProperty Name="RelationTwo" ColumnName="RelationTwo" />
                 <ScalarProperty Name="Relative_Person_One_Tel" ColumnName="Relative_Person_One_Tel" />
                 <ScalarProperty Name="Relative_Person_Two_Name" ColumnName="Relative_Person_Two_Name" />
+                <ScalarProperty Name="RelationOne" ColumnName="RelationOne" />
                 <ScalarProperty Name="Relative_Person_One_Name" ColumnName="Relative_Person_One_Name" />
                 <ScalarProperty Name="MINISTRYCARDNO_From" ColumnName="MINISTRYCARDNO_From" />
                 <ScalarProperty Name="Nationality_Id" ColumnName="Nationality_Id" />
@@ -11464,6 +11402,36 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="PrReportAttendTotal" FunctionName="saudicor_HRModel.Store.PrReportAttendTotal">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.PrReportAttendTotal_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="EmployeeID" ColumnName="EmployeeID" />
+                <ScalarProperty Name="Employee_Name" ColumnName="Employee_Name" />
+                <ScalarProperty Name="Employee_Number" ColumnName="Employee_Number" />
+                <ScalarProperty Name="Employee_Photo" ColumnName="Employee_Photo" />
+                <ScalarProperty Name="mobile" ColumnName="mobile" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Percent_Active" ColumnName="Percent_Active" />
+                <ScalarProperty Name="Percent_OnShift" ColumnName="Percent_OnShift" />
+                <ScalarProperty Name="SumMinute" ColumnName="SumMinute" />
+                <ScalarProperty Name="onshift" ColumnName="onshift" />
+                <ScalarProperty Name="Totalonshift" ColumnName="Totalonshift" />
+                <ScalarProperty Name="CountDays" ColumnName="CountDays" />
+                <ScalarProperty Name="CountAbsence" ColumnName="CountAbsence" />
+                <ScalarProperty Name="Morning_Delay" ColumnName="Morning_Delay" />
+                <ScalarProperty Name="ShiftHours" ColumnName="ShiftHours" />
+                <ScalarProperty Name="Percent_TotalOnShift" ColumnName="Percent_TotalOnShift" />
+                <ScalarProperty Name="Percent_Total" ColumnName="Percent_Total" />
+                <ScalarProperty Name="EmpTypeName" ColumnName="EmpTypeName" />
+                <ScalarProperty Name="Military_Rank_Name" ColumnName="Military_Rank_Name" />
+                <ScalarProperty Name="Department_Name" ColumnName="Department_Name" />
+                <ScalarProperty Name="Section_Name" ColumnName="Section_Name" />
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="Section_Id" ColumnName="Section_Id" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

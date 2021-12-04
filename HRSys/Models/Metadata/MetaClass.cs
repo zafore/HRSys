@@ -41,13 +41,19 @@ namespace HRSys.Models
     {
         [Display(Name = "Arabic Name")]
         public string Arabic_Name { get; set; }
+        [Display(Name = "First Name (AR)")]
+        public string FNameAr { get; set; }
+        [Display(Name = "Middle Name (AR)")]
+        public string MNameAr { get; set; }
+        [Display(Name = "Last Name (AR)")]
+        public string LNameAr { get; set; }
         [Display(Name = "Emp Id")]
         public int Employe_Id { get; set; }
-        [Display(Name = "First Name")]
+        [Display(Name = "First Name (EN)")]
         public string FIRSTNAME { get; set; }
-        [Display(Name = "Middle Name")]
+        [Display(Name = "Middle Name (EN)")]
         public string MIDDLENAME { get; set; }
-        [Display(Name = "Last Name")]
+        [Display(Name = "Last Name (EN)")]
         public string LASTNAME { get; set; }
         [Display(Name = "Address")]
         public string ADDRESS { get; set; }
@@ -77,14 +83,18 @@ namespace HRSys.Models
         public Nullable<int> Nationality_Id { get; set; }
         [Display(Name = "Id From")]
         public string MINISTRYCARDNO_From { get; set; }
-        [Display(Name = "Relative Person one")]
+        [Display(Name = "Name")]
         public string Relative_Person_One_Name { get; set; }
-        [Display(Name = "Relative Person two ")]
+        [Display(Name = "Name")]
         public string Relative_Person_Two_Name { get; set; }
-        [Display(Name = "Relative Person one Mobile ")]
+        [Display(Name = "Phone No")]
         public string Relative_Person_One_Tel { get; set; }
-        [Display(Name = "Relative Person two Mobile  ")]
+        [Display(Name = "Phone No")]
         public string Relative_Person_Two_Tel { get; set; }
+        [Display(Name = "Relationship")]
+        public string RelationOne { get; set; }
+        [Display(Name = "Relationship")]
+        public string RelationTwo { get; set; }
         [Display(Name = "Gender")]
         public Nullable<int> GENDER_ID { get; set; }
         [Display(Name = "Employment Date")]
@@ -99,6 +109,14 @@ namespace HRSys.Models
         public int Religion_Id { get; set; }
         [Display(Name = "Marital Status")]
         public int Social_status_Id { get; set; }
+
+        [Display(Name = "GOSINo")]
+        public string GOSINo { get; set; }
+
+        [Display(Name = "Health Insurance")]
+        public string HealthInsurance { get; set; }
+        [Display(Name = "National Address")]
+        public string NationalAddress { get; set; }
 
     }
  

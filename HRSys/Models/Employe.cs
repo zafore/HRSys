@@ -67,8 +67,10 @@ namespace HRSys.Models
         public Nullable<int> Nationality_Id { get; set; }
         public string MINISTRYCARDNO_From { get; set; }
         public string Relative_Person_One_Name { get; set; }
+        public string RelationOne { get; set; }
         public string Relative_Person_Two_Name { get; set; }
         public string Relative_Person_One_Tel { get; set; }
+        public string RelationTwo { get; set; }
         public string Relative_Person_Two_Tel { get; set; }
         public Nullable<int> GENDER_ID { get; set; }
         public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
@@ -88,6 +90,11 @@ namespace HRSys.Models
         public string GOSINo { get; set; }
         public Nullable<int> AttendNo { get; set; }
         public Nullable<bool> HRPolicy { get; set; }
+        public string FNameAr { get; set; }
+        public string MNameAr { get; set; }
+        public string LNameAr { get; set; }
+        public string HealthInsurance { get; set; }
+        public string NationalAddress { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application_Level_Assigned> Application_Level_Assigned { get; set; }

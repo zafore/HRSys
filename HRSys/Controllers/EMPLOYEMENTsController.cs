@@ -153,14 +153,15 @@ namespace HRSys.Controllers
         }
 
         // POST: EMPLOYEMENTs/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public ActionResult DeleteConfirmed(int id)
+  
+        public JsonResult DeleteConfirmed(int id,int EMPID)
         {
             EMPLOYEMENT eMPLOYEMENT = db.EMPLOYEMENTs.Find(id);
             db.EMPLOYEMENTs.Remove(eMPLOYEMENT);
             db.SaveChanges();
-            return RedirectToAction("Index");
+            var model = db.Pr_Get_Employement(EMPID).ToList();
+            return Json(model, JsonRequestBehavior.AllowGet);
+
         }
 
         protected override void Dispose(bool disposing)

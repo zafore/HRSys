@@ -190,15 +190,14 @@ namespace HRSys.Controllers
             return View(lEAVE_PROCESS);
         }
 
-        // POST: LEAVE_PROCESS/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public ActionResult DeleteConfirmed(int id)
+
+        public PartialViewResult DeleteConfirmed(int id,int EMPID)
         {
             LEAVE_PROCESS lEAVE_PROCESS = db.LEAVE_PROCESS.Find(id);
             db.LEAVE_PROCESS.Remove(lEAVE_PROCESS);
             db.SaveChanges();
-            return RedirectToAction("Index");
+            var lEAVE_PROCESSlist = db.LEAVE_PROCESS.Where(x => x.EMPID == EMPID);
+            return PartialView ("Index", lEAVE_PROCESSlist.ToList());
         }
 
         protected override void Dispose(bool disposing)

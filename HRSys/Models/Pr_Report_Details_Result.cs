@@ -43,7 +43,7 @@ namespace HRSys.Models
         public Nullable<decimal> Percent_TotalOnShift { get; set; }
         public Nullable<decimal> Percent_Total { get; set; }
         public string Employee_Name { get; set; }
-        public Nullable<long> Employee_Number { get; set; }
+        public string Employee_Number { get; set; }
         public string Email { get; set; }
         public string mobile { get; set; }
         public Nullable<int> AttendDateNo { get; set; }

@@ -24,5 +24,7 @@ namespace HRSys.Models
         public Nullable<decimal> AbsencePercentage { get; set; }
         public Nullable<decimal> MorningPercentage { get; set; }
         public int ManagerNo { get; set; }
+        public Nullable<int> AbsenceDays { get; set; }
+        public Nullable<int> LateDays { get; set; }
     }
 }

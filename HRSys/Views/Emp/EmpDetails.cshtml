@@ -42,7 +42,7 @@
 <div class="" style="background-color:#2eaa6e">
     <br />
     <label style="color :white; font-size:x-large">Update Employee Info </label>
-    <div class="card card-custom">
+    <div class="card card-custom ">
         <div class="card-body">
 
             <div class="mr-1"><a href="#" class="font-weight-bold font-size-h6 text-dark-75 text-hover-primary">@Model.FIRSTNAME &nbsp; @Model.LASTNAME   </a></div>
@@ -192,34 +192,34 @@
                     <li class="nav-item">
                         <a class="nav-link active " data-toggle="tab" href="#EmpPrint">
                             <span class="nav-icon"><i class="icon-xl la la-user"></i></span>
-                            <span class="nav-text h5">Emp Info</span>
+                            <span class="nav-text h5">View All Info</span>
                         </a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link " data-toggle="tab" href="#Employe">
                             <span class="nav-icon"><i class="flaticon2-user"></i></span>
-                            <span class="nav-text  h5">Personal</span>
+                            <span class="nav-text  h5">Employee Info</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link " data-toggle="tab" href="#Employement">
                             <span class="nav-icon"><i class="icon-xl la la-sitemap"></i></span>
-                            <span class="nav-text h5">Employement</span>
+                            <span class="nav-text h5">Employment</span>
                         </a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link " data-toggle="tab" href="#Privileges">
                             <span class="nav-icon"><i class="icon-xl la la-money"></i></span>
-                            <span class="nav-text h5">Privileges</span>
+                            <span class="nav-text h5">Benefits</span>
                         </a>
                     </li>
 
                     <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#Deduction">
                             <span class="nav-icon"><i class="icon-xl la la-money-bill"></i></span>
-                            <span class="nav-text h5">Deduction</span>
+                            <span class="nav-text h5">Deductions</span>
                         </a>
                     </li>
                     <li class="nav-item">
@@ -231,25 +231,25 @@
                     <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#Bank">
                             <span class="nav-icon"><i class="icon-xl la la-bank"></i></span>
-                            <span class="nav-text h5">Bank</span>
+                            <span class="nav-text h5">Bank Info</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#Family">
                             <span class="nav-icon"><i class="icon-xl la la-group"></i></span>
-                            <span class="nav-text h5">Family</span>
+                            <span class="nav-text h5">Dependenants</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#Resignation">
                             <span class="nav-icon"><i class="icon-xl la la-file"></i></span>
-                            <span class="nav-text h5">Resignation</span>
+                            <span class="nav-text h5">End of Service</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#Covenant">
                             <span class="nav-icon"><i class="icon-xl la la-clipboard-list"></i></span>
-                            <span class="nav-text h5">Covenant</span>
+                            <span class="nav-text h5">Assets</span>
                         </a>
                     </li>
                     <li class="nav-item">
@@ -261,7 +261,7 @@
                     <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#Documents">
                             <span class="nav-icon"><i class="icon-xl la la-folder-open"></i></span>
-                            <span class="nav-text h5">Documents</span>
+                            <span class="nav-text h5">Documents Center</span>
                         </a>
                     </li>
 
@@ -738,12 +738,12 @@
             }
 
         }
-
+        
         function TbEmployment(data) {
             try {
 
                 var html = "";
-                html += "<table class='table table-striped'> <thead> <tr>";
+                html += "<table  class='table table-striped'> <thead> <tr>";
 
                 html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().Employe.FIRSTNAME)  </th>';
                 html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().Employe.EMPLOYEE_NO)  </th>';
@@ -752,7 +752,7 @@
                 html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().EMPLOYMENT_DATE) </th>';
                 html += '<th> @Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().IS_USED) </th>';
                 html += '<th> @Html.DisplayNameFor(model => model.EMPLOYEMENTs.FirstOrDefault().EMPLOYMENT_STATUS_ID)  </th>';
-
+                html += '<th>  </th>';
 
                 html += " </tr> </thead>";
                 html += "<tbody>";
@@ -766,7 +766,7 @@
                     html += "<td>" + moment(v.EMPLOYMENT_DATE).format("YYYY-MM-DD") + "</td>";
                     html += "<td>" + v.IS_USED + "</td>";
                     html += "<td>" + v.EMPSTATUSNAME + "</td>";
-
+                    html += "<td><button onclick=DeleteEmployment(" + v.EMPLOYEMENT_ID + ") class='btn btn-danger'>Delete</button></td>";
                     html += "</tr>";
                 }
                 );
@@ -775,31 +775,31 @@
                 html += "</tbody></table>";
                 $("#DivEmploymentList").empty();
                 $("#DivEmploymentList").append(html);
-                $('#tbEmploymentList').DataTable({
-                    scrollY: "600px",
-                    scrollX: true,
-                    scrollCollapse: true,
-                    paging: false,
-                    fixedColumns: {
+               // $('#tbEmploymentList').DataTable({
+               //     scrollY: "100%",
+               //     scrollX: true,
+               //     scrollCollapse: true,
+               //     paging: false,
+               //     fixedColumns: {
 
-                        rightColumns: 1
-                    },
-
-
+               //         rightColumns: 1
+               //     },
 
 
-                    dom: 'Bfrtip',
-                    buttons: [
-               'copy', 'print'
-                    ]
-                });
+
+
+               //     dom: 'Bfrtip',
+               //     buttons: [
+               //'copy', 'print'
+               //     ]
+               // });
 
 
 
 
             }
             catch (e) {
-                alert(e);
+                alert('employment');
             }
         }
 
@@ -872,7 +872,7 @@
 
         }
         catch (e) {
-            alert(e);
+            alert('pre');
         }
     }
 
@@ -928,7 +928,7 @@
 
         }
         catch (e) {
-            alert(e);
+            alert('wors');
         }
     }
 </script>
@@ -1020,8 +1020,32 @@
 
         }
         catch (e) {
-            alert(e);
+            alert('deduc');
         }
     }
 
+
+    function DeleteEmployment(EMPLOYEMENT_ID)
+    {
+        try
+        {
+            var EmpId = document.getElementById("EMPID").value;
+            var r = confirm("Are you sure to delete !");
+            if (r == true) {
+                StartLoader();
+                var Url = '@Url.Action("DeleteConfirmed", "EMPLOYEMENTs")';
+                $.getJSON(Url, { id: EMPLOYEMENT_ID, EMPID: EmpId }, function (result) {
+
+                    TbEmployment(result);
+                    EndLoader();
+                }
+
+                );
+            }
+        }
+        catch(ex)
+        {
+            EndLoader();
+        }
+    }
 </script>

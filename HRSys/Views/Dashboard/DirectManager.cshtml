@@ -2,172 +2,176 @@
 @{
 
 }
+<div id="DivMaster">
+    <div id="DivAll">
+        <div class="main-content-header pt-4 pb-4">
 
-<div id="DivAll">
-    <div class="main-content-header pt-4 pb-4">
-
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Attendance Indicators</li>
-        </ol>
-
-
-    </div>
-  
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Attendance Indicators</li>
+            </ol>
 
 
-
-    <div class="card">
-        <div class="card-header " >
-
-          
-
-            <div class="row ">
-                <div class="col-md-6" id="fnWrapper">
-                    <label >Date From</label>
-
-
-                    <input type="date" id="FDate" name="FDate" class="form-control" required="">
-
-
-                </div>
-
-
-                <div class="col-md-6" id="fnWrapper">
-
-
-                    <label class="" for="EMPLOYEE_NO">Date To</label>
-
-
-                    <input type="date" id="TDate" name="TDate" class="form-control" required="">
-
-
-
-
-
-
-                </div>
-
-
-            </div>
-            <div class="row mt-4">
-                <button class="btn btn-success mt-8 " onclick="SearchDep()">Search</button>
-
-            </div>
         </div>
-        <div class="card-body" style="width:100%">
-            <div class="row">
-                <div class="col-6">
 
 
-                    <div class="card-body pt-0 pb-3">
-                        <div class="tab-content">
-                            <!--begin::Table-->
-                            <div class="table-responsive">
-                                <table class="table table-head-custom table-head-bg table-borderless table-vertical-center">
-                                    <thead>
-                                        <tr class="text-left text-uppercase">
-                                            <th style="min-width: 250px" class="pl-7">
-                                                <span class="text-dark-75">Name</span>
-                                            </th>
-                                            <th style="min-width: 100px"><span class="text-dark-75">Attend rate</span></th>
-                                            <th style="min-width: 100px"><span class="text-dark-75">Absent days</span></th>
-                                            <th style="min-width: 100px"><span class="text-dark-75">Morning delay</span></th>
-                                            <th style="min-width: 100px"><span class="text-dark-75">Manager of</span></th>
-                                            <th style="min-width: 80px"></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach (var item in Model)
+
+
+        <div class="card">
+            <div class="card-header ">
+
+
+
+                <div class="row ">
+                    <div class="col-md-6" id="fnWrapper">
+                        <label>Date From</label>
+
+
+                        <input type="date" id="FDate" name="FDate" class="form-control" required="">
+
+
+                    </div>
+
+
+                    <div class="col-md-6" id="fnWrapper">
+
+
+                        <label class="" for="EMPLOYEE_NO">Date To</label>
+
+
+                        <input type="date" id="TDate" name="TDate" class="form-control" required="">
+
+
+
+
+
+
+                    </div>
+
+
+                </div>
+                <div class="row mt-4">
+                    <button class="btn btn-success mt-8 " onclick="SearchDep()">Search</button>
+
+                </div>
+            </div>
+            <div class="card-body" style="width:100%">
+                <div class="row">
+                    <div class="col-6">
+
+
+                        <div class="card-body pt-0 pb-3">
+                            <div class="tab-content">
+                                <!--begin::Table-->
+                                <div class="table-responsive">
+                                    <table class="table table-head-custom table-head-bg table-borderless table-vertical-center">
+                                        <thead>
+                                            <tr class="text-left text-uppercase">
+                                                <th style="min-width: 250px" class="pl-7">
+                                                    <span class="text-dark-75">Name</span>
+                                                </th>
+                                                <th style="min-width: 100px"><span class="text-dark-75">Attend rate</span></th>
+                                                <th style="min-width: 100px"><span class="text-dark-75">Absent days</span></th>
+                                                <th style="min-width: 100px"><span class="text-dark-75">Late days</span></th>
+                                                <th style="min-width: 100px"><span class="text-dark-75">Manager of</span></th>
+                                                <th style="min-width: 80px"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model)
                                         {
-                                        <tr>
-                                            <td class="pl-0 py-8">
-                                                <div class="d-flex align-items-center">
-                                                    <div class="symbol symbol-50 symbol-light mr-4">
-                                                        <span class="symbol-label">
-                                                            @if (item.PHOTO == null)
+                                                <tr>
+                                                    <td class="pl-0 py-8">
+                                                        <div class="d-flex align-items-center">
+                                                            <div class="symbol symbol-50 symbol-light mr-4">
+                                                                <span class="symbol-label">
+                                                                    @if (item.PHOTO == null)
                                                             {
-                                                            <img src="~/assets/media/svg/avatars/001-boy.svg" class="h-75 align-self-end" alt="" />
+                                                                        <img src="~/assets/media/svg/avatars/001-boy.svg" class="h-75 align-self-end" alt="" />
                                                             }
                                                             else
                                                             {
-                                                                <img src="@Url.Content("../" + item.PHOTO)" class="h-100 align-self-end" alt="" />
+                                                                        <img src="@Url.Content("../" + item.PHOTO)" class="h-100 align-self-end" alt="" />
                                                             }
-                                                        </span>
-                                                    </div>
-                                                    <div>
-                                                        <a href="#" class="text-dark-75 font-weight-bolder text-hover-primary mb-1 font-size-lg">@item.Fname</a>
-                                                        <span class="text-muted font-weight-bold d-block">@item.EMPLOYEE_NO</span>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <h2 class="mb-0">@item.AttendPercentage%</h2>
-                                                <div class="progress">
-                                                    <div class="progress-bar progress-bar-info progress-bar-striped" role="progressbar"
-                                                         aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width:@item.AttendPercentage%">
-
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div class="card-body text-center">
-                                                  
-                                                    <h2 class="mb-0">@item.AbsencePercentage%</h2>
-                                                    <div class="progress">
-                                                        <div class="progress-bar progress-bar-danger " role="progressbar"
-                                                             aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width:@item.AbsencePercentage%">
-                                                            @*@Header.AbsencePercentage% Complete (danger)*@
+                                                                </span>
+                                                            </div>
+                                                            <div>
+                                                                <a href="#" class="text-dark-75 font-weight-bolder text-hover-primary mb-1 font-size-lg">@item.Fname</a>
+                                                                <span class="text-muted font-weight-bold d-block">@item.EMPLOYEE_NO</span>
+                                                            </div>
                                                         </div>
-                                                    </div>
+                                                    </td>
+                                                    <td onclick="LoadEmpDetails(@item.EmployeeID)">
+                                                        <h2 class="mb-0">@item.AttendPercentage%</h2>
+                                                        <div class="progress">
+                                                            <div class="progress-bar progress-bar-info progress-bar-striped" role="progressbar"
+                                                                 aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width:@item.AttendPercentage%">
+
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td onclick="LoadAbsant(@item.EmployeeID)">
+                                                        <div class="card-body text-center">
+
+                                                            <h2 class="mb-0">@item.AbsenceDays</h2>
+                                                            <div class="progress">
+                                                                <div class="progress-bar bg-danger" role="progressbar"
+                                                                     aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width:@item.AbsencePercentage%">
+                                                                    @item.AbsencePercentage%
+                                                                    @*@Header.AbsencePercentage% Complete (danger)*@
+                                                                </div>
+                                                            </div>
 
 
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <h2 class="mb-0">@item.MorningPercentage%</h2>
-                                                <div class="progress">
-                                                    <div class="progress-bar progress-bar-warning " role="progressbar"
-                                                         aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width:@item.MorningPercentage%">
+                                                        </div>
+                                                    </td>
+                                                    <td onclick="LoadMoringDelay(@item.EmployeeID)">
+                                                        <h2 class="mb-0">@item.LateDays</h2>
+                                                        <div class="progress">
+                                                            <div class="progress-bar bg-info" role="progressbar"
+                                                                 aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width:@item.MorningPercentage%">
+                                                                @item.MorningPercentage%
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-center ">
 
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td class="text-center ">
-                                               
-                                                <h4 class="mb-0 text-primary ">@item.ManagerNo</h4>
-                                            </td>
-                                            <td class="pr-0 text-right">
-                                                @if (item.ManagerNo > 0)
+                                                        <h4 class="mb-0 text-primary ">@item.ManagerNo</h4>
+                                                    </td>
+                                                    <td class="pr-0 text-right">
+                                                        @if (item.ManagerNo > 0)
                                                 {
-                                                <a href="@Url.Action("DirectManager", "Dashboard", new { ManagerId = item.EmployeeID })" class="btn btn-light-success font-weight-bolder font-size-sm" target="_blank">Show</a>
+                                                            <a href="@Url.Action("DirectManager", "Dashboard", new { ManagerId = item.EmployeeID })" class="btn btn-light-success font-weight-bolder font-size-sm" target="_blank">Show</a>
                                                 }
-                                            </td>
-                                        </tr>
+                                                    </td>
+                                                </tr>
                                         }
-                                    </tbody>
-                                </table>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+
                             </div>
-
-
                         </div>
+
                     </div>
-                  
-                </div>
 
 
-                <div class="col-6">
+                    <div class="col-6">
 
 
 
-                    <div class="mt-8" id="DivmanagerDetail"></div>
+                        <div class="mt-8" id="DivmanagerDetail"></div>
+                    </div>
                 </div>
             </div>
+
+
         </div>
     </div>
 </div>
 <div id="DivDep"></div>
-
+<div id="DivDetails"></div>
 <script>
     $(document).ready(function () {
         try {
@@ -396,8 +400,11 @@
             $.get(url, { year, Month, EmpId }, function (data) {
                 $("#DivDep").empty();
                 $("#DivDep").append(data);
+                $('#DivDetails').remove();
+              
                 EndLoader();
                 ShowHide('DivAll', 'DivDep');
+
             });
 
         }
@@ -405,6 +412,96 @@
             EndLoader();
         }
 
+
+
+    }
+    function LoadMoringDelay(EmpId)
+    {
+        try
+        {
+            StartLoader();
+         
+
+            var FDate = '@ViewBag.FDate';
+            var TDate = '@ViewBag.TDate';
+            
+            var Url = "@Url.Action("EmpLateDays")";
+            $.get(Url, { EmpId: EmpId, Fdate: FDate, Tdate: TDate }, function (data) {
+
+                $("#DivDetails").empty();
+                $("#DivDetails").append(data);
+                EndLoader();
+                ShowHide("DivMaster", "DivDetails");
+                     
+                
+            })
+            
+        }
+        catch(ex)
+        {
+            EndLoader();
+            alert(ex);
+        }
+
+
+    }
+    function LoadAbsant(EmpId)
+    {
+        try
+        {
+            StartLoader();
+            
+
+            var FDate = '@ViewBag.FDate';
+            var TDate = '@ViewBag.TDate';
+            
+            var Url = "@Url.Action("EmpAbsence")";
+            $.get(Url, { EmpId: EmpId, Fdate: FDate, Tdate: TDate }, function (data) {
+
+                $("#DivDetails").empty();
+                $("#DivDetails").append(data);
+                EndLoader();
+                ShowHide("DivMaster", "DivDetails");
+                     
+                
+            })
+            
+        }
+        catch(ex)
+        {
+            EndLoader();
+            alert(ex);
+        }
+
+
+    }
+    function LoadEmpDetails(EmpId)
+    {
+        try
+        {
+            StartLoader();
+       
+
+            var FDate = '@ViewBag.FDate';
+            var TDate = '@ViewBag.TDate';
+            
+            var Url = "@Url.Action("EmpDetails")";
+            $.get(Url, { EmpId: EmpId, Fdate: FDate, Tdate: TDate }, function (data) {
+
+                $("#DivDetails").empty();
+                $("#DivDetails").append(data);
+                EndLoader();
+                ShowHide("DivMaster", "DivDetails");
+                     
+                
+            })
+            
+        }
+        catch(ex)
+        {
+            EndLoader();
+            alert(ex);
+        }
 
 
     }

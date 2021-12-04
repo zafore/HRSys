@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 
 namespace HRSys.Controllers
 {
+    [Authorize]
     public class DashboardController : Controller
     {
         private saudicor_HREntities db = new saudicor_HREntities();
@@ -27,7 +28,7 @@ namespace HRSys.Controllers
         {
             if (ManagerId == null)
                ManagerId = int.Parse(User.GetEmpId());
-              //  ManagerId = 30;
+              // ManagerId = 30;
                 var model = db.PrDirectManagerEmps(ManagerId).ToList();
             ViewBag.managerId = ManagerId;
             ViewBag.FDate = DateTime.Now.AddYears(-1);
@@ -39,7 +40,7 @@ namespace HRSys.Controllers
 
            var EmpId = int.Parse(User.GetEmpId());
 
-            ViewBag.FDate = DateTime.Now.AddMonths(-1);
+            ViewBag.FDate = DateTime.Now.AddYears(-1);
                 ViewBag.TDate = DateTime.Now;
 
             
@@ -49,6 +50,61 @@ namespace HRSys.Controllers
             ViewBag.EmpId = EmpId;
             ViewData["Header"] = dbAttend.Pr_Report_Emp_Header(EmpId).FirstOrDefault();
             return View(model);
+        }
+
+        public PartialViewResult EmpLateDays(int? EmpId, DateTime? Fdate, DateTime? Tdate)
+        {
+            if(Fdate ==null)
+            {
+                Fdate = DateTime.Now.AddYears(-1);
+                Tdate = DateTime.Now;
+            }
+            var model = dbAttend.PrReportEmpLate(EmpId, Fdate, Tdate).ToList();
+            return PartialView(model);
+        }
+        public PartialViewResult EmpAbsence(int? EmpId, DateTime? Fdate, DateTime? Tdate)
+        {
+            if (Fdate == null)
+            {
+                Fdate = DateTime.Now.AddYears(-1);
+                Tdate = DateTime.Now;
+            }
+            var model = dbAttend.PrReportEmpAbsence(EmpId, Fdate, Tdate).ToList();
+            return PartialView(model);
+        }
+        public PartialViewResult EmpDetails(int? EmpId, DateTime? Fdate, DateTime? Tdate)
+        {
+            if (Fdate == null)
+            {
+                Fdate = DateTime.Now.AddYears(-1);
+                Tdate = DateTime.Now;
+            }
+            var model = dbAttend.Pr_Report_Details(EmpId, Fdate, Tdate).ToList();
+            return PartialView(model);
+        }
+        public PartialViewResult _EmployeesAbsantDays(int? DepId ,DateTime? Fdate, DateTime? Tdate)
+        {
+            if (Fdate == null)
+            {
+                Fdate = DateTime.Now.AddYears(-1);
+                Tdate = DateTime.Now;
+            }
+            if (DepId == null)
+                DepId = 0;
+            var model = dbAttend.PrReportAbsantDays(DepId, Fdate, Tdate).ToList();
+            return PartialView(model);
+        }
+        public PartialViewResult _EmployeesLate(int? DepId, DateTime? Fdate, DateTime? Tdate)
+        {
+            if (Fdate == null)
+            {
+                Fdate = DateTime.Now.AddYears(-1);
+                Tdate = DateTime.Now;
+            }
+            if (DepId == null)
+                DepId = 0;
+            var model = dbAttend.PrReportLateDays(DepId, Fdate, Tdate).ToList();
+            return PartialView(model);
         }
         // GET: EMPLOYEMENTs
         public JsonResult DepCount()
@@ -131,7 +187,7 @@ namespace HRSys.Controllers
             }
             else
             {
-                ViewBag.FDate = DateTime.Now.AddYears(-1);
+                ViewBag.FDate = DateTime.Now.AddMonths(-1);
                 ViewBag.TDate = DateTime.Now;
 
             }

@@ -30,82 +30,101 @@
                 </div>
                 <!--Main Content Header-->
                 <!--Row-->
-                <div class="row">
-                    <div class="col-md-12">
-                        <div class="card mg-b-20">
-                            <div class="row mr-0 ml-0">
-                                <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                                    <div class="card-body text-center">
-                                        <p class="mb-1">Name</p>
-                                        <h5 class="mb-0">@Model.FIRSTNAME @Model.LASTNAME  </h5>
+             <div class="row">
+                 <div class="col-md-12">
+                     <div class="card mg-b-20">
+                         <div class="row mr-0 ml-0">
+                             <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                 <div class="card-body text-center">
+                                     <p class="mb-1">Name</p>
+                                     <h5 class="mb-0">@Model.FIRSTNAME @Model.LASTNAME  </h5>
 
-                                    </div>
-                                </div>
-                                <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                                    <div class="card-body text-center">
-                                        <p class="mb-1">Employee No.</p>
-                                        <h2 class="mb-0">@Model.EMPLOYEE_NO</h2>
+                                 </div>
+                             </div>
+                             <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                 <div class="card-body text-center">
+                                     <p class="mb-1">Employee No.</p>
+                                     <h2 class="mb-0">@Model.EMPLOYEE_NO</h2>
 
-                                    </div>
-                                </div>
-                                <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                                    <div class="card-body text-center">
-                                        <p class="mb-1">Attendance rate </p>
-                                        <h2 class="mb-0">@Header.AttendPercentage%</h2>
-                                        <div class="progress">
-                                            <div class="progress-bar progress-bar-info progress-bar-striped" role="progressbar"
-                                                 aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width:@Header.AttendPercentage%">
+                                 </div>
+                             </div>
+                             <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                 <div class="card-body text-center" onclick="LoadEmpDetails()">
+                                     <p class="mb-1">Attendance rate </p>
+                                     <h2 class="mb-0">@Header.AttendPercentage% </h2>
+                                     <div class="progress">
+                                         <div class="progress-bar progress-bar-info progress-bar-striped" role="progressbar"
+                                              aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width:@Header.AttendPercentage%">
 
-                                            </div>
-                                        </div>
+                                         </div>
+                                     </div>
 
-                                    </div>
-                                </div>
-                                <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                                    <div class="card-body text-center">
-                                        <p class="mb-1">Absent days</p>
-                                        <h2 class="mb-0">@Header.AbsencePercentage%</h2>
-                                        <div class="progress">
-                                            <div class="progress-bar progress-bar-danger " role="progressbar"
-                                                 aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width:@Header.AbsencePercentage%">
-                                                @*@Header.AbsencePercentage% Complete (danger)*@
-                                            </div>
-                                        </div>
+                                 </div>
+                             </div>
+                             <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                 <div class="card-body text-center" onclick="LoadAbsant()">
+                                     <p class="mb-1">Absent days</p>
+                                     <h2 class="mb-0">@Header.AbsenceDays  </h2>
+                                     <div class="progress">
+                                         <div class="progress-bar bg-danger" role="progressbar"
+                                              aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width:@Header.AbsencePercentage%">
+                                             @Header.AbsencePercentage%
 
-
-                                    </div>
-                                </div>
-                                <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                                    <div class="card-body text-center">
-                                        <p class="mb-1">Morning delay </p>
-                                        <h2 class="mb-0">@Header.MorningPercentage%</h2>
-                                        <div class="progress">
-                                            <div class="progress-bar progress-bar-warning " role="progressbar"
-                                                 aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width:@Header.MorningPercentage%">
-
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </div>
-
-                                <div class="col-xl-2 col-lg-5 col-sm-5 pr-0 pl-0 border-left">
-                                    <div class="card-body text-center">
-                                        <p class="mb-1">VACATIONS Balance</p>
-                                        <h5 class="mb-0">
-                                            @Model.worthydays
-                                        </h5>
-
-                                    </div>
-                                </div>
+                                         </div>
+                                     </div>
 
 
+                                 </div>
+                             </div>
+                             <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
+                                 <div class="card-body text-center" onclick="LoadMoringDelay()">
+                                     <p class="mb-1">Late days </p>
+                                     <h2 class="mb-0">@Header.LateDays</h2>
+                                     <div class="progress">
+                                         <div class="progress-bar bg-info" role="progressbar"
+                                              aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width:@Header.MorningPercentage%">
+                                             @Header.MorningPercentage%
+                                         </div>
+                                     </div>
 
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                                 </div>
+                             </div>
 
+                             <div class="col-xl-2 col-lg-5 col-sm-5 pr-0 pl-0 border-left">
+                                 <div class="card-body text-center">
+                                     <p class="mb-1">VACATIONS Balance</p>
+                                     <h5 class="mb-0">
+                                         @Model.worthydays
+                                     </h5>
+
+                                 </div>
+                             </div>
+
+
+
+                         </div>
+                     </div>
+                 </div>
+             </div>
+
+             <!--/Row-->
+
+             <div class="row row-sm" id="DivMaster">
+
+                 <div class="col-xl-12">
+                     <div class="card mg-b-20">
+
+                         <div class="card-body">
+                             <div id="DivEmpContainer1"></div>
+
+
+                         </div>
+                     </div>
+                 </div>
+             </div>
+             <!--Row-->
+
+             <div id="DivEmpDetails"></div>
                 <!--/Row-->
 
                 
@@ -119,7 +138,7 @@
 
               
             </div>
-    <div id="DivEmpContainer1" style="width:100%;"></div>
+
         </div>
 
 
@@ -275,7 +294,96 @@
     }
 
 
+            function LoadMoringDelay()
+            {
+                try
+                {
+                    StartLoader();
+                    var EmpId = '@ViewBag.EmpId';
 
+                    var FDate = '@ViewBag.FDate';
+                    var TDate = '@ViewBag.TDate';
+            
+                    var Url = "@Url.Action("EmpLateDays")";
+                    $.get(Url, { EmpId: EmpId, Fdate: FDate, Tdate: TDate }, function (data) {
+
+                        $("#DivEmpDetails").empty();
+                        $("#DivEmpDetails").append(data);
+                        EndLoader();
+                        ShowHide("DivMaster", "DivEmpDetails");
+                     
+                
+                    })
+            
+                }
+                catch(ex)
+                {
+                    EndLoader();
+                    alert(ex);
+                }
+
+
+            }
+            function LoadAbsant()
+            {
+                try
+                {
+                    StartLoader();
+                    var EmpId = '@ViewBag.EmpId';
+
+                    var FDate = '@ViewBag.FDate';
+                    var TDate = '@ViewBag.TDate';
+            
+                    var Url = "@Url.Action("EmpAbsence")";
+                    $.get(Url, { EmpId: EmpId, Fdate: FDate, Tdate: TDate }, function (data) {
+
+                        $("#DivEmpDetails").empty();
+                        $("#DivEmpDetails").append(data);
+                        EndLoader();
+                        ShowHide("DivMaster", "DivEmpDetails");
+                     
+                
+                    })
+            
+                }
+                catch(ex)
+                {
+                    EndLoader();
+                    alert(ex);
+                }
+
+
+            }
+            function LoadEmpDetails()
+            {
+                try
+                {
+                    StartLoader();
+                    var EmpId = '@ViewBag.EmpId';
+
+                    var FDate = '@ViewBag.FDate';
+                    var TDate = '@ViewBag.TDate';
+            
+                    var Url = "@Url.Action("EmpDetails")";
+                    $.get(Url, { EmpId: EmpId, Fdate: FDate, Tdate: TDate }, function (data) {
+
+                        $("#DivEmpDetails").empty();
+                        $("#DivEmpDetails").append(data);
+                        EndLoader();
+                        ShowHide("DivMaster", "DivEmpDetails");
+                     
+                
+                    })
+            
+                }
+                catch(ex)
+                {
+                    EndLoader();
+                    alert(ex);
+                }
+
+
+            }
         </script>
 
 

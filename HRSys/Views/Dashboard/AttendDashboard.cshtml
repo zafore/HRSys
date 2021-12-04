@@ -30,7 +30,7 @@
                     <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
                         <div class="card-body text-center">
                             <p class="mb-1 h4">Attendance Rate </p>
-                            <h2 class="mb-0">@Header.AttendPercentage%</h2>
+                            <h2 class="mb-0">  @Header.AttendPercentage%</h2>
                             <div class="progress">
                                 <div class="progress-bar progress-bar-info progress-bar-striped" role="progressbar"
                                      aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width:@Header.AttendPercentage%">
@@ -41,12 +41,13 @@
                         </div>
                     </div>
                     <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                        <div class="card-body text-center">
-                            <p class="mb-1 h4">Absence </p>
-                            <h2 class="mb-0">@Header.AbsencePercentage%</h2>
+                        <div class="card-body text-center" onclick="LoadAbsence()">
+                            <p class="mb-1 h4">Absent days</p>
+                            <h2 class="mb-0">@Header.AbsenceDays</h2>
                             <div class="progress">
-                                <div class="progress-bar progress-bar-danger " role="progressbar"
+                                <div class="progress-bar bg-danger " role="progressbar"
                                      aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width:@Header.AbsencePercentage%">
+                                    @Header.AbsencePercentage%
                                     @*@Header.AbsencePercentage% Complete (danger)*@
                                 </div>
                             </div>
@@ -55,13 +56,13 @@
                         </div>
                     </div>
                     <div class="col-xl-2 col-lg-6 col-sm-6 pr-0 pl-0 border-left">
-                        <div class="card-body text-center">
-                            <p class="mb-1 h4">Morning delay</p>
-                            <h2 class="mb-0">@Header.MorningPercentage%</h2>
+                        <div class="card-body text-center" onclick="LoadLate()">
+                            <p class="mb-1 h4">Late Days</p>
+                            <h2 class="mb-0">@Header.LateDays </h2>
                             <div class="progress">
-                                <div class="progress-bar progress-bar-warning " role="progressbar"
+                                <div class="progress-bar bg-info" role="progressbar"
                                      aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width:@Header.MorningPercentage%">
-
+                                    @Header.MorningPercentage%
                                 </div>
                             </div>
 
@@ -206,7 +207,7 @@
                             point: {
                                 events: {
                                     click: function () {
-                                        
+
                                         LoadAllDep(this.year, this.monthint, 0);
                                     }
                                 }
@@ -258,7 +259,7 @@
                         enabled: false
                     },
                     title: {
-                        text: 'Department'
+                        text: 'Departments Percentage'
                     },
                     tooltip: {
                         pointFormat: '{series.name}: <b>{point.percentage:.1f}%</b>'
@@ -390,7 +391,7 @@
             }
         });
     }
-    
+
     function LoadAllDep(year, Month, DepId) {
         try {
             var url = '@Url.Action("ReportForAllDeps", "Dashboard")';
@@ -430,6 +431,44 @@
         }
         catch(ex)
         {
+            EndLoader();
+        }
+
+
+
+    }
+    function LoadAbsence() {
+        try {
+            var url = '@Url.Action("_EmployeesAbsantDays", "Dashboard")';
+            StartLoader();
+            $.get(url, function (data) {
+                $("#DivDep").empty();
+                $("#DivDep").append(data);
+                EndLoader();
+                ShowHide('DivAll', 'DivDep');
+            });
+
+        }
+        catch (ex) {
+            EndLoader();
+        }
+
+
+
+    }
+    function LoadLate() {
+        try {
+            var url = '@Url.Action("_EmployeesLate", "Dashboard")';
+            StartLoader();
+            $.get(url, function (data) {
+                $("#DivDep").empty();
+                $("#DivDep").append(data);
+                EndLoader();
+                ShowHide('DivAll', 'DivDep');
+            });
+
+        }
+        catch (ex) {
             EndLoader();
         }
 
