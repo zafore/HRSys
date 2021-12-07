@@ -603,6 +603,9 @@
     <Compile Include="Models\PRIVILEGE_AMOUNT.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\PrLoginInfo_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\PROCESSSTATU.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -727,6 +730,9 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Pr_User_Roles_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\RelativeType.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Religion.cs">
@@ -1657,11 +1663,14 @@
     <Content Include="Views\Dashboard\_EmployeesAbsantDays.cshtml" />
     <Content Include="Views\Dashboard\_EmployeesLate.cshtml" />
     <Content Include="Views\Emp\Attendees.cshtml" />
+    <Content Include="Views\Family_Members\CreateNew.cshtml" />
+    <Content Include="Views\Emp\EmpFullInfo.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="assets\js\" />
     <Folder Include="assets\media\" />
+    <Folder Include="Files\FamilyMember\" />
     <Folder Include="Views\Request_Level\" />
   </ItemGroup>
   <ItemGroup>

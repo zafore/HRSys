@@ -69,7 +69,7 @@ namespace HRSys.Models
         public Nullable<int> BLOODTYPEID { get; set; }
         [Display(Name = "Photo")]
         public string PHOTO { get; set; }
-        [Display(Name = "ID/Iqama")]
+        [Display(Name = "ID No.")]
         public string MINISTRYCARDNO { get; set; }
         [Display(Name = "ID Type")]
         public Nullable<int> MINISTRYCARDTYPE_Id { get; set; }
@@ -77,15 +77,15 @@ namespace HRSys.Models
         public string EMPLOYEE_NO { get; set; }
         [Display(Name = "Company")]
         public Nullable<int> CompId { get; set; }
-        [Display(Name = "Id Expired Date")]
+        [Display(Name = "ID Exp. Date")]
         public Nullable<System.DateTime> MINISTRYCARDNO_Expire { get; set; }
         [Display(Name = "Nationality")]
         public Nullable<int> Nationality_Id { get; set; }
         [Display(Name = "Id From")]
         public string MINISTRYCARDNO_From { get; set; }
-        [Display(Name = "Name")]
+        [Display(Name = "Full Name")]
         public string Relative_Person_One_Name { get; set; }
-        [Display(Name = "Name")]
+        [Display(Name = "Full Name")]
         public string Relative_Person_Two_Name { get; set; }
         [Display(Name = "Phone No")]
         public string Relative_Person_One_Tel { get; set; }
@@ -99,24 +99,27 @@ namespace HRSys.Models
         public Nullable<int> GENDER_ID { get; set; }
         [Display(Name = "Employment Date")]
         public DateTime EMPLOYMENT_DATE { get; set; }
-        [Display(Name = "Identity Card End Date")]
+        [Display(Name = "Card Exp. Date")]
         public DateTime Identity_Card_End_Date { get; set; }
         [Display(Name = "Passport Exp. Date")]
         public DateTime Passport_End_Date { get; set; }
-        [Display(Name = "Passport No")]
+        [Display(Name = "Passport No.")]
         public string Passport_No { get; set; }
         [Display(Name = "Religion")]
         public int Religion_Id { get; set; }
         [Display(Name = "Marital Status")]
         public int Social_status_Id { get; set; }
 
-        [Display(Name = "GOSINo")]
+        [Display(Name = "GOSI No.")]
         public string GOSINo { get; set; }
 
         [Display(Name = "Health Insurance")]
         public string HealthInsurance { get; set; }
         [Display(Name = "National Address")]
         public string NationalAddress { get; set; }
+        [Display(Name = "Mobile No.")]
+        public string Mobile { get; set; }
+        
 
     }
  
@@ -190,21 +193,21 @@ namespace HRSys.Models
         public int LEAVE_PROCESS_ID { get; set; }
         [Display(Name = "Emp Id")]
         public int EMPID { get; set; }
-        [Display(Name = "Start Date")]
+        [Display(Name = "Leave Start Date")]
         public System.DateTime START_DATE { get; set; }
-        [Display(Name = "End Date")]
+        [Display(Name = "Leave End Date")]
         public Nullable<System.DateTime> END_DATE { get; set; }
         [Display(Name = "Created User")]
         public string CR_USERID { get; set; }
-        [Display(Name = "Created Date")]
+        [Display(Name = "Date Applied")]
         public Nullable<System.DateTime> CR_DATE { get; set; }
-        [Display(Name = "Is Return")]
+        [Display(Name = "Status")]
         public Nullable<bool> Is_Return { get; set; }
         [Display(Name = "Return Date")]
         public Nullable<System.DateTime> Return_Date { get; set; }
         [Display(Name = "Return Cr User")]
         public string Return_UserId { get; set; }
-        [Display(Name = "Return Create Date")]
+        [Display(Name = "Leave End Date")]
         public Nullable<System.DateTime> Return_Cr_Date { get; set; }
         [Display(Name = "Return Note")]
         public string Return_Note { get; set; }
@@ -216,6 +219,9 @@ namespace HRSys.Models
         public Nullable<int> Worthy_Days { get; set; }
         [Display(Name = "Remaining Days")]
         public Nullable<int> Remaining_Days { get; set; }
+        [Display(Name = "Leave Type")]
+        public Nullable<int> LEAVE_TYPE_ID { get; set; }
+        
     }
 
     
@@ -371,7 +377,7 @@ namespace HRSys.Models
         public int Employe_Info_Attach_Id { get; set; }
         [Display(Name = "Employee")]
         public int Employe_Id { get; set; }
-        [Display(Name = "Attached Name")]
+        [Display(Name = "Attachment Name")]
         public string Attach_Name { get; set; }
         [Display(Name = "Attached File")]
         public string Attach_Path { get; set; }
@@ -379,11 +385,11 @@ namespace HRSys.Models
         public string Note { get; set; }
         [Display(Name = "User")]
         public int Cr_EmpId { get; set; }
-        [Display(Name = "Date")]
+        [Display(Name = "Added Date")]
         public System.DateTime Cr_Date { get; set; }
         public Nullable<int> Up_EmpId { get; set; }
         public Nullable<System.DateTime> Up_Date { get; set; }
-        [Display(Name = "Attached Type")]
+        [Display(Name = "Attachment Type")]
         public Nullable<int> AttachTypeId { get; set; }
     }
 
@@ -510,12 +516,23 @@ namespace HRSys.Models
         [Display(Name = "Full Name")]
         public string FullName { get; set; }
         public int EMPID { get; set; }
-        [Display(Name = "Id/Iqama")]
+        [Display(Name = "ID No.")]
         public string IdCardNo { get; set; }
-        [Display(Name = "Relative Relation")]
-        public string Relative_Relation { get; set; }
+        [Display(Name = "Birth Date")]
+        public string Birth_Date { get; set; }
+        [Display(Name = "Gender")]
+        public string GenderId { get; set; }
+   
+        [Display(Name = "ID Expiry Date")]
+        public int ID_Expiry_Date { get; set; }
+
+
+        [Display(Name = "Relationship")]
+        public int Relative_TypeId { get; set; }
+        [Display(Name = "Id/Iqama Attach")]
+        public string MemberAttach { get; set; }
     }
-        [MetadataType(typeof(Pr_Search_EmpData))]
+    [MetadataType(typeof(Pr_Search_EmpData))]
     public partial class Pr_Search_Emp_Result
     {
 
@@ -585,7 +602,7 @@ namespace HRSys.Models
         public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
         [Display(Name = "DEPT_ID")]
         public Nullable<int> DEPT_ID { get; set; }
-        [Display(Name = "DIVISIONID")]
+        [Display(Name = "Business Unit")]
         public Nullable<int> DIVISIONID { get; set; }
         [Display(Name = "Department")]
         public string DEPT_NAME { get; set; }
@@ -623,11 +640,11 @@ namespace HRSys.Models
     }
     public class CovenantMasterMetaData
     {
-        [Display(Name = "Covenant")]
+        [Display(Name = "Asset")]
         public int CovenantMasterId { get; set; }
-        [Display(Name = "Covenant Type")]
+        [Display(Name = "Asset Type")]
         public int CovenantTypeId { get; set; }
-        [Display(Name = "Covenant Name")]
+        [Display(Name = "Asset Name")]
         public string CovenantName { get; set; }
         [Display(Name = "Receive Date")]
         public System.DateTime ReceivedDate { get; set; }

@@ -18,7 +18,7 @@ namespace HRSys.Models
         public string EmpName { get; set; }
         public string MONTH_Name { get; set; }
         public string yearNumber { get; set; }
-        public Nullable<int> TotalPer { get; set; }
+        public decimal TotalPer { get; set; }
         public Nullable<int> monthint { get; set; }
         public Nullable<int> Department_Id { get; set; }
         public string Department_Name_Eng { get; set; }

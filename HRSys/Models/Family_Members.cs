@@ -24,11 +24,14 @@ namespace HRSys.Models
         public string FullName { get; set; }
         public int EMPID { get; set; }
         public string IdCardNo { get; set; }
-        public string Relative_Relation { get; set; }
         public Nullable<System.DateTime> Birth_Date { get; set; }
         public Nullable<int> GenderId { get; set; }
         public Nullable<System.DateTime> ID_Expiry_Date { get; set; }
+        public Nullable<int> Relative_TypeId { get; set; }
+        public string MemberAttach { get; set; }
     
+        public virtual GENDER GENDER { get; set; }
+        public virtual RelativeType RelativeType { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<InsuranceDetail> InsuranceDetails { get; set; }
     }

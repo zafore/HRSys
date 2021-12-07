@@ -6,6 +6,7 @@
     HRSys.Models.FnEmpInfoEmpId_Result EmpInfo = ViewBag.EmpInfo as HRSys.Models.FnEmpInfoEmpId_Result;
 
 }
+
 <div style="display:none;" class="pull-right" id="divEmpHeader" dir="rtl">
 
 
@@ -92,50 +93,46 @@
                         <div class="navi ">
                             <a href="#" class="navi-item">
 
-                                <span class="navi-link p-0 pb-2 mt-4">
-                                    <span class="navi-icon mr-1">
-                                        <span class="svg-icon svg-icon-lg svg-icon">
-                                            <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Mail-notification.svg-->
+                        
 
-                                            <i class="icon-2x text-dark-50 flaticon-map" style="color:rgba(9, 1, 1, 0.55); !important;"></i>
-
-
-
-                                            <!--end::Svg Icon-->
-                                        </span>
-                                    </span>
-                                    <span class="navi-text text-muted text-hover-primary">@EmpInfo.DEPT_NAME</span>
-                                </span>
-
-                                <span class="navi-link p-0 pb-2 mt-4">
-                                    <span class="navi-icon mr-1 ">
-                                        <span class="svg-icon svg-icon-lg svg-icon">
-                                            <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Mail-notification.svg-->
-
-                                            <i class="icon-2x text-dark-50 flaticon-users-1" style="color:rgba(9, 1, 1, 0.55); !important;"></i>
-
-
-
-                                            <!--end::Svg Icon-->
-                                        </span>
-                                    </span>
-                                    <span class="navi-text text-muted text-hover-primary">@EmpInfo.Manager_L1</span>
-                                </span>
+                     
 
                                 <span class="navi-link p-0 pb-2 mt-4">
                                     <span class="navi-icon mr-1">
                                         <span class="svg-icon svg-icon-lg svg-icon">
                                             <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Mail-notification.svg-->
 
-                                            <i class="icon-2x text-dark-50 flaticon2-sheet" style="color:rgba(9, 1, 1, 0.55); !important;"></i>
+                                            <i class="icon-2x text-dark-50 flaticon2-sheet" ></i>
 
 
 
                                             <!--end::Svg Icon-->
                                         </span>
                                     </span>
-                                    <span class="navi-text text-muted text-hover-primary">@EmpInfo.JOB_DESCRIPTION</span>
+                                    <span class="navi-text text-muted text-hover-primary">  @EmpInfo.JOB_TITLE  </span>
                                 </span>
+
+                                <span class="navi-link p-0 pb-2 mt-4">
+                                    <span class="navi-icon mr-1">
+                                        <i class="icon-xl fas fa-user-tie"></i>
+                                      
+                                    </span>
+                                    <span class="navi-text text-muted text-hover-primary text-dark" style="color:rgba(9, 1, 1, 0.55); !important;"> @Model.EMPLOYEE_NO </span>
+                                </span>
+                                <span class="navi-link p-0 pb-2 ">
+                                    <span class="navi-icon mr-1">
+                                        <i class="icon-xl fas fa-phone-square-alt "></i>
+                                    </span>
+                                    <span class="navi-text text-muted text-hover-primary"> @Model.Mobile  </span>
+                                </span>
+                                @*style="color:rgba(9, 1, 1, 0.55); !important;"*@
+                                <span class="navi-link p-0 pb-2 ">
+                                    <span class="navi-icon mr-1">
+                                        <i class="icon-xl far fa-envelope " ></i>
+                                    </span>
+                                    <span class="navi-text text-muted text-hover-primary">  @Model.EMAILADDRESS  </span>
+                                </span>
+
                             </a>
 
                         </div>
@@ -143,44 +140,7 @@
                 </div>
 
 
-                <div class="col-xl-4">
-
-
-                    @*<div class="text-muted mt-1">@Model.EMPLOYEMENTs.Where(x=>x.IS_USED==true && x.EMPID == Model.Employe_Id).FirstOrDefault().JOB_DESCRIPTION.JOB_TITLE </div>*@
-                    <div class="navi ">
-                        <a href="#" class="navi-item">
-
-                            <span class="navi-link p-0 pb-2 mt-4">
-
-                                <i class="icon-2x text-dark-50 flaticon2-user" style="color:rgba(9, 1, 1, 0.55); !important;"></i>
-                                <span class="navi-text text-muted text-hover-primary">@Model.EMPLOYEE_NO</span>
-                            </span>
-
-                            <span class="navi-link p-0 pb-2 ">
-                                <span class="navi-icon mr-1">
-                                    <i class="icon-xl fas fa-phone-square-alt" style="color:rgba(9, 1, 1, 0.55); !important;"></i>
-                                </span>
-                                <span class="navi-text text-muted text-hover-primary">@Model.TELEPHONE</span>
-                            </span>
-                            <span class="navi-link p-0 pb-2 ">
-                                <span class="navi-icon mr-1">
-
-                                    <i class="icon-xl fas fa-mobile-alt" style="color:rgba(9, 1, 1, 0.55); !important;"></i>
-
-                                </span>
-                                <span class="navi-text text-muted text-hover-primary">@Model.Mobile</span>
-                            </span>
-                            <span class="navi-link p-0 pb-2 ">
-                                <span class="navi-icon mr-1">
-                                    <i class="icon-xl far fa-envelope " style="color:rgba(9, 1, 1, 0.55); !important;"></i>
-                                </span>
-                                <span class="navi-text text-muted text-hover-primary">@Model.EMAILADDRESS</span>
-                            </span>
-
-                        </a>
-
-                    </div>
-                </div>
+               
             </div>
 
 
@@ -198,19 +158,25 @@
             <ul class="nav nav-tabs nav-bold nav-tabs-line  ">
 
 
-                <li class="nav-item">
+                @*<li class="nav-item">
                     <a class="nav-link active " data-toggle="tab" href="#EmpPrint">
                         <span class="nav-icon"><i class="icon-xl la la-user"></i></span>
                         <span class="nav-text h5">View All Info</span>
                     </a>
-                </li>
-            
-                @*<li class="nav-item">
-                    <a class="nav-link  " data-toggle="tab" href="#Privileges">
-                        <span class="nav-icon"><i class="icon-xl la la-money"></i></span>
-                        <span class="nav-text h5">Privileges</span>
-                    </a>
                 </li>*@
+            
+                <li class="nav-item">
+                    <a class="nav-link active" data-toggle="tab" href="#FullInfo">
+                        <span class="nav-icon"><i class="icon-xl la la-user"></i></span>
+                        <span class="nav-text h5">Employee Information</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" href="#Payslips">
+                        <span class="nav-icon"><i class="icon-xl la la-clipboard-list"></i></span>
+                        <span class="nav-text h5">Payslips</span>
+                    </a>
+                </li>
 
                 @*<li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#Deduction">
@@ -221,7 +187,7 @@
                 <li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#Vacations">
                         <span class="nav-icon"><i class="icon-xl la la-plane-departure"></i></span>
-                        <span class="nav-text h5">Vacations</span>
+                        <span class="nav-text h5">Leaves</span>
                     </a>
                 </li>
                 @*<li class="nav-item">
@@ -233,7 +199,7 @@
                 <li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#Family">
                         <span class="nav-icon"><i class="icon-xl la la-group"></i></span>
-                        <span class="nav-text h5">Dependenants</span>
+                        <span class="nav-text h5">Dependents</span>
                     </a>
                 </li>
                 <li class="nav-item">
@@ -242,12 +208,7 @@
                         <span class="nav-text h5">Assets</span>
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" data-toggle="tab" href="#Payslips">
-                        <span class="nav-icon"><i class="icon-xl la la-clipboard-list"></i></span>
-                        <span class="nav-text h5">Payslips</span>
-                    </a>
-                </li>
+             
                 
                 <li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#Documents">
@@ -264,21 +225,21 @@
         <div class="tab-content">
       
             
-            <div class="tab-pane fade  show active" id="EmpPrint" role="tabpanel" aria-labelledby="EmpPrint">
+            @*<div class="tab-pane fade  show active" id="EmpPrint" role="tabpanel" aria-labelledby="EmpPrint">
 
 
             
                     <div id="DivEmpPrint"></div>
             
-            </div>
+            </div>*@
 
-            @*<div class="tab-pane fade  " id="Privileges" role="tabpanel" aria-labelledby="Privileges">
+            <div class="tab-pane show active  " id="FullInfo" role="tabpanel" aria-labelledby="FullInfo">
                 
               
                 <div class="card-body">
-                    <div id="DivPrivilegesList"></div>
+                    <div id="DivFullInfo"></div>
                 </div>
-            </div>*@
+            </div>
             @*<div class="tab-pane fade " id="Deduction" role="tabpanel" aria-labelledby="Deduction">
                 
         
@@ -337,24 +298,25 @@
         $(document).ready(function () {
             try
             {
-
-        
-                GetEmpPrint();
+                
+                GetEmpFullInfo();
+                //GetEmpPrint();
                 GetPayslip();
                 //GetPrivileges();
                 //GetDeduction();
                 Get_LEAVE_worthy();
                 //Get_Create_worthy();
                 GetVacationsList();
-                GetBankLCreate();
+                //GetBankLCreate();
                 //GetBankList();
                 LoadFamily();
                 GetCovenant();
                 GetEmpAttach();
-   
+             
             }
             catch(e)
             {
+                EndLoader();
                 alert(e);
             }
         })
@@ -374,7 +336,29 @@
         );
 
     }
+    function GetEmpFullInfo() {
+        try
 
+        {
+            StartLoader();
+            var EMPID = document.getElementById("EMPID").value;
+            var Url = '@Url.Action("EmpFullInfo", "Emp")';
+            var Result = $.get(Url, {id:EMPID }, function (data) {
+                $("#DivFullInfo").empty();
+                $("#DivFullInfo").append(data);
+                EndLoader();
+            }
+            
+                );
+      
+        }
+        catch(ex)
+        {
+            EndLoader();
+            alert(ex);
+        }
+    }
+    
 
     function GetPrivileges() {
         var EMPID = document.getElementById("EMPID").value;
@@ -557,24 +541,24 @@
                 html += "</tbody></table>";
                 $("#DivEmploymentList").empty();
                 $("#DivEmploymentList").append(html);
-                $('#tbEmploymentList').DataTable({
-                    scrollY: "600px",
-                    scrollX: true,
-                    scrollCollapse: true,
-                    paging: false,
-                    fixedColumns: {
+               // $('#tbEmploymentList').DataTable({
+               //     scrollY: "600px",
+               //     scrollX: true,
+               //     scrollCollapse: true,
+               //     paging: false,
+               //     fixedColumns: {
 
-                        rightColumns: 1
-                    },
-
-
+               //         rightColumns: 1
+               //     },
 
 
-                    dom: 'Bfrtip',
-                    buttons: [
-               'copy', 'print'
-                    ]
-                });
+
+
+               //     dom: 'Bfrtip',
+               //     buttons: [
+               //'copy', 'print'
+               //     ]
+               // });
 
 
 
@@ -631,24 +615,24 @@
             html += "</tbody></table>";
             $("#DivPrivilegesList").empty();
             $("#DivPrivilegesList").append(html);
-            $('#tbPrivilegesList').DataTable({
-                //scrollY: "600px",
-                //scrollX: true,
-                //scrollCollapse: true,
-                //paging: false,
-                //fixedColumns: {
+           // $('#tbPrivilegesList').DataTable({
+           //     //scrollY: "600px",
+           //     //scrollX: true,
+           //     //scrollCollapse: true,
+           //     //paging: false,
+           //     //fixedColumns: {
 
-                //    rightColumns: 1
-                //},
-
-
+           //     //    rightColumns: 1
+           //     //},
 
 
-                dom: 'Bfrtip',
-                buttons: [
-           'copy', 'print'
-                ]
-            });
+
+
+           //     dom: 'Bfrtip',
+           //     buttons: [
+           //'copy', 'print'
+           //     ]
+           // });
 
 
 
@@ -665,10 +649,11 @@
         try {
 
             var html = "";
-            html += "<table class='table table-striped' > <thead> <tr>";
-            html += '<th> Empoloyment Date </th>';
-            html += '<th> Return From leave  </th>';
-            html += '<th> vacation balance </th>';
+            html += "<table class='table table-bordered text-center  ' id='tbLEAVEworthy' > <thead> <tr>";
+            html += '<th>Previous Leave Balance</th>';
+            html += '<th>Annual Leave per</th>';
+            html += '<th>Taken Days during Current Year</th>';
+            html += '<th> Remaining Leave Available </th>';
 
 
             html += " </tr> </thead>";
@@ -676,8 +661,9 @@
             $.each(data, function (key, v) {
 
                 html += "<tr>";
-                html += "<td>" + moment(v.EMPLOYMENT_DATE).format("YYYY-MM-DD") + "</td>";
-                html += "<td>" + v.LastReturn + "</td>";
+                html += "<td>" + v.Remaining_Days + "</td>";
+                html += "<td>30</td>";
+                html += "<td>" + v.Taken_Days + "</td>";
                 html += "<td>" + v.worthydays + "</td>";
                 html += "</tr>";
             }
@@ -687,31 +673,31 @@
             html += "</tbody></table>";
             $("#DivLEAVE_worthy").empty();
             $("#DivLEAVE_worthy").append(html);
-            $('#tbLEAVEworthy').DataTable({
-                //scrollY: "600px",
-                //scrollX: true,
-                //scrollCollapse: true,
-                //paging: false,
-                //fixedColumns: {
+            // $('#tbLEAVEworthy').DataTable({
+            //     //scrollY: "600px",
+            //     //scrollX: true,
+            //     //scrollCollapse: true,
+            //     //paging: false,
+            //     //fixedColumns: {
 
-                //    rightColumns: 1
-                //},
-
-
+            //     //    rightColumns: 1
+            //     //},
 
 
-                dom: 'Bfrtip',
-                buttons: [
-           'copy', 'print'
-                ]
-            });
+
+
+            //     dom: 'Bfrtip',
+            //     buttons: [
+            //'copy', 'print'
+            //     ]
+            // });
 
 
 
 
         }
         catch (e) {
-            alert(e);
+            alert('wors');
         }
     }
 </script>
@@ -776,24 +762,24 @@
             html += "</tbody></table>";
             $("#DivDEDUCTIONList").empty();
             $("#DivDEDUCTIONList").append(html);
-            $('#tbDEDUCTIONList').DataTable({
-                //scrollY: "600px",
-                //scrollX: true,
-                //scrollCollapse: true,
-                //paging: false,
-                //fixedColumns: {
+           // $('#tbDEDUCTIONList').DataTable({
+           //     //scrollY: "600px",
+           //     //scrollX: true,
+           //     //scrollCollapse: true,
+           //     //paging: false,
+           //     //fixedColumns: {
 
-                //    rightColumns: 1
-                //},
-
-
+           //     //    rightColumns: 1
+           //     //},
 
 
-                dom: 'Bfrtip',
-                buttons: [
-           'copy', 'print'
-                ]
-            });
+
+
+           //     dom: 'Bfrtip',
+           //     buttons: [
+           //'copy', 'print'
+           //     ]
+           // });
 
 
 

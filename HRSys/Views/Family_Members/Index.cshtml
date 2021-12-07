@@ -2,14 +2,15 @@
 
 @{
     Layout = null;
-    IEnumerable<HRSys.Models.Family_Members> FamilyList = ViewBag.FamilyList as IEnumerable<HRSys.Models.Family_Members>;
+    List<HRSys.Models.Family_Members> FamilyList = ViewBag.FamilyList as List<HRSys.Models.Family_Members>;
+ 
 }
 
 <!DOCTYPE html>
 
 <div class="card">
     <div class="card-header">
-        Family Members
+        Dependenants
     </div>
     <div class="card-body">
       
@@ -20,7 +21,7 @@
     UpdateTargetId = "DivFamily",
     OnBegin = "StartLoader();",
     OnComplete = "EndLoader();"
-}))
+}, new { enctype = "multipart/form-data" }))
 {
             @Html.AntiForgeryToken()
     <input type="hidden" name="EMPID" value="@ViewBag.Employe_Id" />
@@ -32,11 +33,19 @@
                     @Html.LabelFor(model => model.FullName, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
                         @Html.EditorFor(model => model.FullName, new { htmlAttributes = new { @class = "form-control" } })
-                        @Html.ValidationMessageFor(model => model.FullName, "", new { @class = "text-danger" })
+              
                     </div>
                 </div>
 
 
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Birth_Date, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Birth_Date, new { htmlAttributes = new { @class = "form-control", @Type = "date" } })
+                        @Html.ValidationMessageFor(model => model.Birth_Date, "", new { @class = "text-danger" })
+                    </div>
+                </div>
 
                 <div class="form-group">
                     @Html.LabelFor(model => model.IdCardNo, htmlAttributes: new { @class = "control-label col-md-2" })
@@ -46,14 +55,40 @@
                     </div>
                 </div>
 
+
+
                 <div class="form-group">
-                    @Html.LabelFor(model => model.Relative_Relation, htmlAttributes: new { @class = "control-label col-md-2" })
+                    @Html.LabelFor(model => model.GenderId, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
-                        @Html.EditorFor(model => model.Relative_Relation, new { htmlAttributes = new { @class = "form-control" } })
-                        @Html.ValidationMessageFor(model => model.Relative_Relation, "", new { @class = "text-danger" })
+                        @Html.DropDownList("GenderId", null, htmlAttributes: new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.GenderId, "", new { @class = "text-danger" })
                     </div>
                 </div>
 
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ID_Expiry_Date, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.ID_Expiry_Date, new { htmlAttributes = new { @class = "form-control", @Type = "date" } })
+                        @Html.ValidationMessageFor(model => model.ID_Expiry_Date, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Relative_TypeId, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownList("Relative_TypeId", null, htmlAttributes: new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Relative_TypeId, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.MemberAttach, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        <input type="file" name="files" class="form-control"  accept="image/png, image/jpeg" required />
+                        @Html.ValidationMessageFor(model => model.MemberAttach, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+               
                 <div class="form-group">
                     <div class="col-md-offset-2 col-md-10">
                         <input type="submit" value="Create" class="btn btn-success" />
@@ -71,9 +106,7 @@
         <br />
         <br />
         <div class="card">
-            <div class="card-header">
-                Family Members
-            </div>
+           
             <div class="card-body">
 
 
@@ -83,14 +116,18 @@
                             <th>
                                 @Html.DisplayNameFor(model => model.FullName)
                             </th>
-                           
+                            <th>
+                                @Html.DisplayNameFor(model => model.GenderId)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Relative_TypeId)
+                            </th>
                             <th>
                                 @Html.DisplayNameFor(model => model.IdCardNo)
                             </th>
-                            <th>
-                                @Html.DisplayNameFor(model => model.Relative_Relation)
-                            </th>
-                            @*<th></th>*@
+                            
+                           
+                            <th></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -100,18 +137,18 @@
                     <td>
                         @Html.DisplayFor(modelItem => item.FullName)
                     </td>
-                   
+                    <td>
+                        @Html.DisplayFor(modelItem => item.GENDER.GENDER_Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.RelativeType.RelativeTypeName)
+                    </td>
                     <td>
                         @Html.DisplayFor(modelItem => item.IdCardNo)
                     </td>
-                    <td>
-                        @Html.DisplayFor(modelItem => item.Relative_Relation)
-                    </td>
-                    @*<td>
-                        @Html.ActionLink("Edit", "Edit", new { id = item.Family_member_Id }) |
-                        @Html.ActionLink("Details", "Details", new { id = item.Family_member_Id }) |
-                        @Html.ActionLink("Delete", "Delete", new { id = item.Family_member_Id })
-                    </td>*@
+                   
+                    <td><a href="@Url.Content("../" + item.MemberAttach)" target="_blank">open</a></td>
+               
                 </tr>
                 }
                     </tbody>

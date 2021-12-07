@@ -18,6 +18,7 @@ namespace HRSys.Models
         public GENDER()
         {
             this.Employes = new HashSet<Employe>();
+            this.Family_Members = new HashSet<Family_Members>();
         }
     
         public int GENDER_ID { get; set; }
@@ -26,5 +27,7 @@ namespace HRSys.Models
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Employe> Employes { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Family_Members> Family_Members { get; set; }
     }
 }

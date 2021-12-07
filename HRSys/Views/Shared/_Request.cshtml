@@ -183,10 +183,11 @@
         try {
 
             var html = "";
-            html += "<table class='table table-striped' id='tbLEAVEworthy' > <thead> <tr>";
-            html += '<th> Empoloyment Date </th>';
-            html += '<th> Return From leave  </th>';
-            html += '<th> vacation balance </th>';
+            html += "<table class='table table-bordered text-center  ' id='tbLEAVEworthy' > <thead> <tr>";
+            html += '<th>Previous Leave Balance</th>';
+            html += '<th>Annual Leave per</th>';
+            html += '<th>Taken Days during Current Year</th>';
+            html += '<th> Remaining Leave Available </th>';
 
 
             html += " </tr> </thead>";
@@ -194,8 +195,9 @@
             $.each(data, function (key, v) {
 
                 html += "<tr>";
-                html += "<td>" + moment(v.EMPLOYMENT_DATE).format("YYYY-MM-DD") + "</td>";
-                html += "<td>" + v.LastReturn + "</td>";
+                html += "<td>" + v.Remaining_Days + "</td>";
+                html += "<td>30</td>";
+                html += "<td>" + v.Taken_Days + "</td>";
                 html += "<td>" + v.worthydays + "</td>";
                 html += "</tr>";
             }

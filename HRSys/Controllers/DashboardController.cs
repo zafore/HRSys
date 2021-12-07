@@ -40,7 +40,7 @@ namespace HRSys.Controllers
 
            var EmpId = int.Parse(User.GetEmpId());
 
-            ViewBag.FDate = DateTime.Now.AddYears(-1);
+            ViewBag.FDate = DateTime.Now.AddMonths(-1);
                 ViewBag.TDate = DateTime.Now;
 
             
@@ -56,7 +56,7 @@ namespace HRSys.Controllers
         {
             if(Fdate ==null)
             {
-                Fdate = DateTime.Now.AddYears(-1);
+                Fdate = DateTime.Now.AddMonths(-1);
                 Tdate = DateTime.Now;
             }
             var model = dbAttend.PrReportEmpLate(EmpId, Fdate, Tdate).ToList();
@@ -66,7 +66,7 @@ namespace HRSys.Controllers
         {
             if (Fdate == null)
             {
-                Fdate = DateTime.Now.AddYears(-1);
+                Fdate = DateTime.Now.AddMonths(-1);
                 Tdate = DateTime.Now;
             }
             var model = dbAttend.PrReportEmpAbsence(EmpId, Fdate, Tdate).ToList();
@@ -76,7 +76,7 @@ namespace HRSys.Controllers
         {
             if (Fdate == null)
             {
-                Fdate = DateTime.Now.AddYears(-1);
+                Fdate = DateTime.Now.AddMonths(-1);
                 Tdate = DateTime.Now;
             }
             var model = dbAttend.Pr_Report_Details(EmpId, Fdate, Tdate).ToList();
@@ -86,7 +86,7 @@ namespace HRSys.Controllers
         {
             if (Fdate == null)
             {
-                Fdate = DateTime.Now.AddYears(-1);
+                Fdate = DateTime.Now.AddMonths(-1);
                 Tdate = DateTime.Now;
             }
             if (DepId == null)
@@ -98,7 +98,7 @@ namespace HRSys.Controllers
         {
             if (Fdate == null)
             {
-                Fdate = DateTime.Now.AddYears(-1);
+                Fdate = DateTime.Now.AddMonths(-1);
                 Tdate = DateTime.Now;
             }
             if (DepId == null)

@@ -7,6 +7,7 @@ using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using HRSys.Models;
+using System.IO;
 
 namespace HRSys.Controllers
 {
@@ -19,6 +20,11 @@ namespace HRSys.Controllers
         {
             ViewBag.Employe_Id = EmpId;
             ViewBag.FamilyList = db.Family_Members.Where(x => x.EMPID == EmpId).ToList();
+
+            ViewBag.GenderId = new SelectList(db.GENDERs, "GENDER_ID", "GENDER_Name");
+
+            ViewBag.Relative_TypeId = new SelectList(db.RelativeTypes, "Relative_TypeId", "RelativeTypeName");
+            //ViewBag.RelativeTypes = db.RelativeTypes.ToList();
             return View();
         }
 
@@ -36,6 +42,15 @@ namespace HRSys.Controllers
             }
             return View(family_Members);
         }
+        public ActionResult CreateNew(int EmpId)
+        {
+            ViewBag.Employe_Id = EmpId;
+            ViewBag.FamilyList = db.Family_Members.Where(x => x.EMPID == EmpId).ToList();
+            ViewBag.GenderId = new SelectList(db.GENDERs, "GENDER_ID", "GENDER_Name");
+
+            ViewBag.Relative_TypeId = new SelectList(db.RelativeTypes, "Relative_TypeId", "RelativeTypeName");
+            return View();
+        }
 
         // GET: Family_Members/Create
         public ActionResult Create()
@@ -48,10 +63,18 @@ namespace HRSys.Controllers
         // more details see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create([Bind(Include = "Family_member_Id,FullName,EMPID,IdCardNo,Relative_Relation")] Family_Members family_Members)
+        public ActionResult Create( Family_Members family_Members, HttpPostedFileBase files)
         {
             if (ModelState.IsValid)
             {
+                string path = Server.MapPath("~/Files/FamilyMember/");
+                var fileName = Path.GetFileName(files.FileName);
+                FileInfo fileInfo = new FileInfo(files.FileName);
+                var Savepath = Path.Combine(path, fileInfo.ToString());
+                files.SaveAs(Savepath);
+
+                family_Members.MemberAttach = "/Files/FamilyMember/" + fileInfo.ToString();
+              
                 db.Family_Members.Add(family_Members);
                 db.SaveChanges();
                 

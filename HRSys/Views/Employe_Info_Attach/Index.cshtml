@@ -83,13 +83,11 @@
                 @Html.DisplayNameFor(model => model.Cr_Date)
             </th>
 
-            <th>
-                @Html.DisplayNameFor(model => model.Employe.FIRSTNAME)
-            </th>
+           
             <th>
                 @Html.DisplayNameFor(model => model.AttachmentsType.AttachTypeName)
             </th>
-            <th></th>
+            @*<th></th>*@
         </tr>
 
         @foreach (var item in AttachList) {
@@ -106,16 +104,14 @@
             @Html.DisplayFor(modelItem => item.Cr_Date)
         </td>
 
-        <td>
-            @Html.DisplayFor(modelItem => item.Employe.FIRSTNAME)
-        </td>
+        
         <td>
             @Html.DisplayFor(modelItem => item.AttachmentsType.AttachTypeName)
         </td>
-        <td>
+        @*<td>
      
             <a href="@Url.Content("../" + item.Attach_Path)" target="_blank">open</a>
-</td>
+</td>*@
         @*<td>
                 @Html.ActionLink("Edit", "Edit", new { id=item.Employe_Info_Attach_Id }) |
                 @Html.ActionLink("Details", "Details", new { id=item.Employe_Info_Attach_Id }) |

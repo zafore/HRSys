@@ -209,6 +209,9 @@ namespace HRSys.Controllers
             ViewBag.Application_Id = ApplicationId;
                 var EmpId = int.Parse(User.GetEmpId());
             ViewBag.EmpId = EmpId;
+
+            var EmpEnfo = db.Employes.Where(x => x.Employe_Id == EmpId).FirstOrDefault();
+            var FullName = EmpEnfo.FIRSTNAME + " " + EmpEnfo.LASTNAME +" " +EmpEnfo.EMPLOYEE_NO;
             var Emp_Full_Name = User.GetFullName();
                 var modelData = db.Applications.Where(x => x.Application_In_Use == true && x.Application_Id == ApplicationId);
             var Level = db.Application_Levels.Where(x => x.Application_Id == ApplicationId && x.Application_Level_Index == 0 && x.Application_Level_InUse == true).First();
@@ -219,7 +222,7 @@ namespace HRSys.Controllers
 
                        Application_Id = x.Application_Id,
                        Application_In_Use = x.Application_In_Use,
-                       FullName = Emp_Full_Name,
+                       FullName = FullName,
                        EmpId = EmpId,
                        Application_Name_Ar = x.Application_Name_Ar,
                        Application_Name_Eng = x.Application_Name_Eng,

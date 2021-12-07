@@ -28,5 +28,7 @@ namespace HRSys.Models
         public Nullable<int> Countmonth { get; set; }
         public Nullable<int> worthydays { get; set; }
         public Nullable<int> Remaining_Days { get; set; }
+        public Nullable<int> Taken_Days { get; set; }
+        public Nullable<int> AnnualLeaveDays { get; set; }
     }
 }

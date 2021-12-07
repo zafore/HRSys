@@ -10,40 +10,31 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.START_DATE)
+                @Html.DisplayNameFor(model => model.LEAVE_TYPE_ID)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.END_DATE)
+                @Html.DisplayNameFor(model => model.START_DATE)
             </th>
-
+           
         
             <th>
                 @Html.DisplayNameFor(model => model.Return_Date)
             </th>
 
-            <th>
-                @Html.DisplayNameFor(model => model.Return_Note)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.LEAVE_Note)
-            </th>
+    
             <th>
                 @Html.DisplayNameFor(model => model.LEAVE_Dayes)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Worthy_Days)
+                @Html.DisplayNameFor(model => model.CR_DATE)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Remaining_Days)
+                @Html.DisplayNameFor(model => model.Is_Return)
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Employe.FIRSTNAME)
-            </th>
+          
 
 
-            <th>
-                @Html.DisplayNameFor(model => model.LEAVE_TYPE.LEAVE_TYPE_NAME)
-            </th>
+           
           <th></th>
         </tr>
     </thead>
@@ -52,15 +43,12 @@
         {
             <tr>
                 <td>
+                    @Html.DisplayFor(modelItem => item.LEAVE_TYPE.LEAVE_TYPE_NAME)
+                </td>
+                <td>
 @if (item.START_DATE != null)
 {
                     @item.START_DATE.ToString("yyyy-MM-dd")
-}
-                </td>
-                <td>
-@if (item.END_DATE != null)
-{
-                    @item.END_DATE.Value.ToString("yyyy-MM-dd")
 }
                 </td>
 
@@ -71,28 +59,28 @@
                     }
                 </td>
 
-                <td>
-                    @Html.DisplayFor(modelItem => item.Return_Note)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.LEAVE_Note)
-                </td>
+               
                 <td>
                     @Html.DisplayFor(modelItem => item.LEAVE_Dayes)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.Worthy_Days)
+                    @if(@item.CR_DATE!=null)
+                    {
+                    @item.CR_DATE.Value.ToString("yyyy-MM-dd")
+                    }
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.Remaining_Days)
+         @if(item.Is_Return.Value)
+         {
+             <label> Is Return</label>
+         }
+         else
+         {
+            <label>  Returned</label>
+         }
                 </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Employe.FIRSTNAME)
-                </td>
-
-                <td>
-                    @Html.DisplayFor(modelItem => item.LEAVE_TYPE.LEAVE_TYPE_NAME)
-                </td>
+               
+               
                 <td>
 @if (Request.IsAuthenticated && (User.IsInRole("Admin") || User.IsInRole("HRAdmin")))
 {

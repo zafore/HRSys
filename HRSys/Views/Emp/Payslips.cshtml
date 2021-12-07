@@ -7,7 +7,7 @@
     <button style="text-align:right" class="btn btn-primary h4" id="btnPayslipsPrint">Print <i class="flaticon2-print"></i></button>
 </div>
 <div class="col-md-12" id="divPayslipPrint">
-    <h3>PaySlip For Current Month</h3>
+    <h3>PaySlip For @DateTime.Now.ToString("MMMM") </h3>
 @{
     decimal? Credit = 0;
     decimal? debit = 0;

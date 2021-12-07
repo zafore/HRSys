@@ -169,15 +169,29 @@ namespace HRSys.Controllers
             {
                 return View(model);
             }
-
+            var userinfo = db.AspNetUsers.Where(x => x.UserName == model.UserName).FirstOrDefault();
             // This doesn't count login failures towards account lockout
             // To enable password failures to trigger account lockout, change to shouldLockout: true
             var result = await SignInManager.PasswordSignInAsync(model.UserName, model.Password, model.RememberMe, shouldLockout: false);
             Session["Passward"] = model.Password;
+          
+        
+            
+            
+            
             switch (result)
             {
                 case SignInStatus.Success:
-                    return RedirectToLocal(returnUrl);
+                    {
+                        UserLog Usermodel = new UserLog();
+                        Usermodel.Employe_Id = userinfo.Employe.Employe_Id;
+                        Usermodel.ActionDate = System.DateTime.Now;
+                        Usermodel.PageId = 2;
+                        Usermodel.Note = "Login";
+                        db.UserLogs.Add(Usermodel);
+                        db.SaveChanges();
+                        return RedirectToLocal(returnUrl);
+                    }
                 case SignInStatus.LockedOut:
                     return View("Lockout");
                 case SignInStatus.RequiresVerification:
@@ -573,6 +587,7 @@ namespace HRSys.Controllers
                         //{
                         //    return Redirect(returnUrl);
                         //}
+
                         return RedirectToAction("Index", "Home");
             
         }
