@@ -30,6 +30,7 @@ namespace HRSys.Models
         public string ItemSerialNo { get; set; }
         public Nullable<int> CURRENCY_ID { get; set; }
         public Nullable<int> RequestId { get; set; }
+        public string CovenantMasterCode { get; set; }
     
         public virtual CovenantType CovenantType { get; set; }
         public virtual CURRENCY CURRENCY { get; set; }

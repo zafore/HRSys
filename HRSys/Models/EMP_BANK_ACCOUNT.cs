@@ -24,5 +24,8 @@ namespace HRSys.Models
         public string UP_USERID { get; set; }
         public string EMP_ACCOUNT_NO { get; set; }
         public string Emp_IBAN { get; set; }
+    
+        public virtual BANK BANK { get; set; }
+        public virtual Employe Employe { get; set; }
     }
 }

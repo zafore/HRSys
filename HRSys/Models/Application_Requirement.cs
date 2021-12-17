@@ -18,6 +18,7 @@ namespace HRSys.Models
         public Application_Requirement()
         {
             this.Application_Requirement_Details = new HashSet<Application_Requirement_Details>();
+            this.ApplicationProcuderDetails = new HashSet<ApplicationProcuderDetail>();
             this.Request_Details = new HashSet<Request_Details>();
             this.Request_Details_Attach = new HashSet<Request_Details_Attach>();
         }
@@ -37,6 +38,8 @@ namespace HRSys.Models
         public Nullable<bool> In_Start { get; set; }
         public Nullable<int> Application_Level_Id { get; set; }
         public Nullable<int> DisplaylinkId { get; set; }
+        public string FixId { get; set; }
+        public string FnRun { get; set; }
     
         public virtual Application_Levels Application_Levels { get; set; }
         public virtual Application Application { get; set; }
@@ -46,6 +49,8 @@ namespace HRSys.Models
         public virtual DisplayLink DisplayLink { get; set; }
         public virtual Shared_Table Shared_Table { get; set; }
         public virtual Tool Tool { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ApplicationProcuderDetail> ApplicationProcuderDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Request_Details> Request_Details { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

@@ -12,6 +12,8 @@ using System.IO;
 
 namespace HRSys.Controllers
 {
+    [OutputCache(Duration = 0)]
+    [Authorize]
     public class Employe_Info_AttachController : Controller
     {
         private saudicor_HREntities db = new saudicor_HREntities();

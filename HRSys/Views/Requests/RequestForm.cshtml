@@ -98,12 +98,12 @@
 
                                 @if (Req.Tools_Id == 2)
                                 {
-                                                <input type = "number" class="form-control" name="[@i].S_Value" required=@Req.Is_Required />
+                                                <input type = "number" class="form-control" id="@Req.FixId" name="[@i].S_Value" required=@Req.Is_Required />
 
                                 }
                                 @if (Req.Tools_Id == 3)
                                 {
-                                                <input type = "date" class="form-control" name="[@i].S_Date" required=@Req.Is_Required />
+                                                <input type = "date"  min="@DateTime.Now.ToString("yyyy-MM-dd")"  class="form-control" id="@Req.FixId" onchange="@Req.FnRun" name="[@i].S_Date" required=@Req.Is_Required />
 
 
                                 }
@@ -287,6 +287,25 @@
 
 
 
+<script>
+    function Fndate()
+    {
+        var Fdate = document.getElementById('Fdate').value;
+        var Tdate = document.getElementById('Tdate').value;
+        var date1 = new Date(Fdate);
+        var date2 = new Date(Tdate);
+
+        // To calculate the time difference of two dates
+        var Difference_In_Time = date2.getTime() - date1.getTime();
+
+        // To calculate the no. of days between two dates
+        var Difference_In_Days = Difference_In_Time / (1000 * 3600 * 24);
+        $("#LeaveDays").empty();
+        document.getElementById("LeaveDays").value = Difference_In_Days;
+      
+     
+    }
+</script>
 
 @Html.Partial("_Request")
 @*<link href="~/assets/plugins/multipleselect/multiple-select.css" rel="stylesheet" />

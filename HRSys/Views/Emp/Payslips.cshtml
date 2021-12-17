@@ -7,64 +7,114 @@
     <button style="text-align:right" class="btn btn-primary h4" id="btnPayslipsPrint">Print <i class="flaticon2-print"></i></button>
 </div>
 <div class="col-md-12" id="divPayslipPrint">
-    <h3>PaySlip For @DateTime.Now.ToString("MMMM") </h3>
+    <h3>PaySlip For the Month of @DateTime.Now.ToString("MMMM") @DateTime.Now.ToString("yyyy") </h3>
 @{
     decimal? Credit = 0;
     decimal? debit = 0;
     decimal? total = 0;
 
-    <table class="table table-striped dataTable no-footer" id="tableWithExportOptions" role="grid" aria-describedby="tableWithExportOptions_info">
-        <thead>
-            <tr class="gradeA odd" role="row">
-                <td style="font-weight: bold; width: 25%"></td>
-                <td style="width: 5%"></td>
-                <td style="width: 30%;font-weight: bold; text-align: left">Earnings</td>
-                <td style="width: 30%;font-weight: bold; text-align: left">Deductions</td>
-                <td style="width: 5%;font-weight: bold; text-align: left"></td>
+
+
+    
+
+        <table class="table" style="width:100%;border-style:groove;" >
+            <tr style="background-color:#83cb94;text-align:center;font-size:20px  ">
+                <td style="border-style:groove;">EARNINGS</td>
+                <td style="border-style:groove;">DEDUCTIONS</td>
             </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
+            <tr>
+                <td style="border-style:groove;width:50%">
+                    <table class="table table-borderless" style="width:100%">
+                        <tr> <td></td><td style="text-align:right;font-size:18px;"><label style="text-align:center">Amount is SAR</label></td> </tr>
+                        @foreach (var item in Model.Where(x => x.IsPrivilege == true))
+                        {
 
-<tr class="gradeA odd" role="row">
-                <td style="font-weight: bold; width: 25%">@item.ActionName</td>
-                <td style="width: 5%">|</td>
-                <td style="width: 30%; text-align: left">
-                   @string.Format("{0:0,0.00}", item.Credit)
+                        <tr>
+                            <td style="font-weight: bold; text-align:left; ">@item.ActionName</td>
+
+                            <td style="text-align: right; ">
+                                @string.Format("{0:0,0.00}", item.Credit)
+                            </td>
+                            @{Credit += item.Credit;}
+                           
+                            
+                        </tr>
+                        }
+                      
+                    </table>
                 </td>
-                <td style="width: 30%; text-align: left">
-                   @string.Format("{0:0,0.00}", item.debit)
+                <td style="border-style:groove; width:50%">
+                    <table class="table table-borderless" style="width:100%;">
+                        <tr> <td></td><td style="text-align:right;font-size:18px;"> <label style="text-align:center">Amount is SAR</label> </td> </tr>
+                        @foreach (var item in Model.Where(x => x.IsPrivilege == false))
+                        {
+
+                            <tr>
+                                <td style="font-weight: bold;text-align:left;">@item.ActionName</td>
+
+                                <td style="text-align:right; ">
+                                    @string.Format("{0:0,0.00}", item.debit)
+                                </td>
+                                @{debit += item.debit;}
+                            </tr>
+                        }
+                       
+                    </table>
                 </td>
-    <td style="width: 5%;font-weight: bold; text-align: left"></td>
             </tr>
+            <tr style="text-align:center;border-style:groove;">
+                <td style="text-align:center;border-style:groove;">
+                <table  class="table table-borderless" style="text-align:center;width:100%; border-style:none; "  >
+                    <tr style="text-align:center;font-size:20px">
+                        <td>Total Earnings:</td>
+                        <td>SAR @string.Format("{0:0,0.00}", Credit)</td>
+                    </tr>
+                </table>
+                
+                
+                </td>
+                <td style="text-align:center;border-style:groove;"><table class="table table-borderless" style="width:100%;text-align:center;border-style:none;">
+    <tr style="text-align:center;font-size:20px">
+        <td>Total Deductions:</td>
+        <td>SAR @string.Format("{0:0,0.00}", debit)</td>
+    </tr>
+                                                                       @{total = Credit - debit;}
+</table>
+             
+                    
+                </td>
+               
 
-                Credit += item.Credit;
-                debit += item.debit;
-                total = Credit - debit;
-            }
-
-            </tbody>
-        <tfoot>
-            <tr style="font-weight: bold;">
+            </tr>
           
-                <td style="width: 25%">Total</td>
-                <td style="width: 5%"></td>
-                <td style="width: 30%; text-align: left">   @string.Format("{0:0,0.00}", Credit)</td>
-                <td style="width: 30%; text-align: left"> @string.Format("{0:0,0.00}", debit)</td>
-                <td style="width: 10%; text-align: left"> @string.Format("{0:0,0.00}", total)</td>
-</tr>
-        </tfoot>
-        
+          
+      
         </table>
+        <div style="background-color:#2d6a3b;width:50%; text-align:right;margin-left:50% "   >
+            <table class="table table-borderless" style="width:100%;text-align:center">
+                <tr style="text-align:center;font-size:20px;color:#ffffff">
+                    <td>Net Amount:</td>
+                    <td style="text-align: left;">SAR @string.Format("{0:0,0.00}", total)</td>
+                </tr>
+            </table>
+        </div>
+        <div style="text-align:center">
+            <p>This payslip contains confidential information intended only for the individual named above. Disclosure of this information is strictly prohibited and is against the Company policy.</p>
+            <p>This is a computer-generated statement and does not require any stamp or signature. For any query, please contact the HR Team at hr@desert-technologies.com.</p>
+        </div>
+    
+    
                 }
             </div>
+
+<script src="~/Scripts/jquery-1.10.2.js"></script>
 <script type="text/javascript">
     $(function () {
         try
         {
             $("#btnPayslipsPrint").click(function () {
-                var EmpInfo = $("#divEmpHeader").html()
+               
+                var EmpInfo = $("#divEmpHeaderNoimg").html()
                 var contents = $("#divPayslipPrint").html();
                 var frame1 = $('<iframe />');
                 frame1[0].name = "frame1";

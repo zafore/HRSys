@@ -26,6 +26,7 @@ namespace HRSys.Models
         public bool DEDUCTION_MAST_STATUS_ID { get; set; }
         public string Cr_UserId { get; set; }
         public Nullable<System.DateTime> Cr_Date { get; set; }
+        public Nullable<bool> PayDisplay { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Emp_DEDUCTION> Emp_DEDUCTION { get; set; }

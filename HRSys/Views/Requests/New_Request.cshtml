@@ -30,7 +30,7 @@
                                         <span class="input-group-addon"><i class="glyphicon glyphicon-search"></i></span>
 
 
-                                        @Html.DropDownList("Department_Id", null, "--Select Department--", new { onchange = "GetRequestList();", @class = "form-control" })
+                                        @Html.DropDownList("Department_Id", null, "Select Department", new { onchange = "GetRequestList();", @class = "form-control" })
 
                                     </div>
                                 </div>
@@ -43,7 +43,7 @@
 
 
                                        
-                                        <select class="form-control" id="ApplicationId" name="ApplicationId" required><option value="">--Select--</option>
+                                        <select class="form-control" id="ApplicationId" name="ApplicationId" required><option value="">Select Request</option>
                                         </select>
 </div>
                                 </div>
@@ -53,7 +53,7 @@
                                 <label class="col-md-4 control-label"></label>
                                 <div class="col-md-4 selectContainer">
                                     <div class="input-group">
-                                        <button type="submit" class="btn btn-warning">SUBMIT<span class="glyphicon glyphicon-send"></span></button>
+                                        <button type="submit" class="btn btn-warning">Next<span class="glyphicon glyphicon-send"></span></button>
 
                                     </div>
                                 </div>

@@ -47,6 +47,8 @@
                     </div>
                 </div>
 
+               
+
                 <div class="form-group">
                     @Html.LabelFor(model => model.IdCardNo, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
@@ -54,9 +56,13 @@
                         @Html.ValidationMessageFor(model => model.IdCardNo, "", new { @class = "text-danger" })
                     </div>
                 </div>
-
-
-
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PassportNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.PassportNo, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.PassportNo, "", new { @class = "text-danger" })
+                    </div>
+                </div>
                 <div class="form-group">
                     @Html.LabelFor(model => model.GenderId, htmlAttributes: new { @class = "control-label col-md-2" })
                     <div class="col-md-10">
@@ -88,7 +94,13 @@
                         @Html.ValidationMessageFor(model => model.MemberAttach, "", new { @class = "text-danger" })
                     </div>
                 </div>
-               
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PassportAttach, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        <input type="file" name="PassportAttach" class="form-control" accept="image/png, image/jpeg"  />
+                        @Html.ValidationMessageFor(model => model.PassportAttach, "", new { @class = "text-danger" })
+                    </div>
+                </div>
                 <div class="form-group">
                     <div class="col-md-offset-2 col-md-10">
                         <input type="submit" value="Create" class="btn btn-success" />
@@ -125,9 +137,12 @@
                             <th>
                                 @Html.DisplayNameFor(model => model.IdCardNo)
                             </th>
-                            
+                            <th>
+                                @Html.DisplayNameFor(model => model.PassportNo)
+                            </th>
+
                            
-                            <th></th>
+                          
                         </tr>
                     </thead>
                     <tbody>
@@ -144,10 +159,11 @@
                         @Html.DisplayFor(modelItem => item.RelativeType.RelativeTypeName)
                     </td>
                     <td>
-                        @Html.DisplayFor(modelItem => item.IdCardNo)
+          
+                        <a href="@Url.Content("../" + item.MemberAttach)" target="_blank">@item.IdCardNo</a>
                     </td>
                    
-                    <td><a href="@Url.Content("../" + item.MemberAttach)" target="_blank">open</a></td>
+                    <td><a href="@Url.Content("../" + item.PassportAttach)" target="_blank">@item.PassportNo</a></td>
                
                 </tr>
                 }

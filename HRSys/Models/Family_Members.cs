@@ -29,6 +29,8 @@ namespace HRSys.Models
         public Nullable<System.DateTime> ID_Expiry_Date { get; set; }
         public Nullable<int> Relative_TypeId { get; set; }
         public string MemberAttach { get; set; }
+        public string PassportNo { get; set; }
+        public string PassportAttach { get; set; }
     
         public virtual GENDER GENDER { get; set; }
         public virtual RelativeType RelativeType { get; set; }

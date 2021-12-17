@@ -11,6 +11,8 @@ using Microsoft.AspNet.Identity;
 
 namespace HRSys.Controllers
 {
+    [OutputCache(Duration = 0)]
+    [Authorize]
     public class Emp_DEDUCTIONController : Controller
     {
         private saudicor_HREntities db = new saudicor_HREntities();
@@ -36,15 +38,15 @@ namespace HRSys.Controllers
         public JsonResult AddEmpDEDUCTION(Emp_DEDUCTION emp_DEDUCTION,int DEDUCTIONType,DateTime? DEDUCTIONForMonth )
         {
             try
-            {
+            { var userid = User.Identity.GetUserId();
                 if (DEDUCTIONType == 1)
                 {
-                    var model = db.Pr_Add_Emp_DEDUCTION(emp_DEDUCTION.EMPID, emp_DEDUCTION.DEDUCTION_MAST_Id, User.Identity.GetUserId(), emp_DEDUCTION.DED_AMOUNT).ToList();
+                    var model = db.Pr_Add_Emp_DEDUCTION(emp_DEDUCTION.EMPID, emp_DEDUCTION.DEDUCTION_MAST_Id, userid, emp_DEDUCTION.DED_AMOUNT).ToList();
                 }
                 else
                 {
                     var getDate = DateTime.Parse(DEDUCTIONForMonth.ToString());
-                    db.Pr_Add_Emp_DEDUCTION_Temp(emp_DEDUCTION.EMPID, emp_DEDUCTION.DEDUCTION_MAST_Id, User.Identity.GetUserId(), emp_DEDUCTION.DED_AMOUNT, getDate.Month, getDate.Year, null);
+                    db.Pr_Add_Emp_DEDUCTION_Temp(emp_DEDUCTION.EMPID, emp_DEDUCTION.DEDUCTION_MAST_Id, userid, emp_DEDUCTION.DED_AMOUNT, getDate.Month, getDate.Year, null);
                 }
                     var Rmodel = db.Pr_Get_Emp_DEDUCTION(emp_DEDUCTION.EMPID).ToList();
                 return Json(Rmodel, JsonRequestBehavior.AllowGet);

@@ -26,7 +26,26 @@
         {
             alert(ex);
                 }
-            }
+    }
+
+    function LoadFamilyList() {
+        try {
+            StartLoader();
+            var EMPID = document.getElementById("EMPID").value;
+            var Url = '@Url.Action("List", "Family_Members")';
+            var DataReslt = $.get(Url, { EmpId: EMPID });
+            DataReslt.done(function (data) {
+                $("#DivFamily").empty();
+                $("#DivFamily").append(data);
+                EndLoader();
+            });
+
+
+        }
+        catch (ex) {
+            alert(ex);
+        }
+    }
             function Load_EmpEdit()
             {
                 try

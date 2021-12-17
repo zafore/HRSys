@@ -19,9 +19,10 @@ using System.Web.Mvc;
 using HRSys.Models;
 
 namespace HRSys.Controllers
-{ 
-   [Authorize]
-        
+{
+    [OutputCache(Duration = 0)]
+    [Authorize]
+
     public class RequestsController : Controller
     {
 
@@ -117,7 +118,8 @@ namespace HRSys.Controllers
             public int? Shared_Table_Id { get; set; }
             public string Tool_Name { get; set; }
             public string Column_Name_Value { get; set; }
-            
+            public string FixId { get; set; }
+            public string FnRun { get; set; }
             public Displaylink Displaylinks { get; set; }
             public IEnumerable<Requerment_Detail> Requerment_Details { get; set; }
             public IEnumerable<Shared_Data> Shared_Datas { get; set; }
@@ -173,7 +175,7 @@ namespace HRSys.Controllers
         public ActionResult New_Request()
         {
            
-                ViewBag.Department_Id = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng");
+                ViewBag.Department_Id = new SelectList(db.PrgetDepartmentinWorkFlow(), "Department_Id", "Department_Name_Eng");
                 return View();
           
         }
@@ -240,6 +242,7 @@ namespace HRSys.Controllers
                                Is_Required = r.Is_Required,
                                Shared_Table_Id = r.Shared_Table_Id,
                                Tools_Id = r.Tools_Id,
+                               FixId=r.FixId,FnRun=r.FnRun,
                                Displaylinks =db.DisplayLinks.Where(t=>t.DisplaylinkId==r.DisplaylinkId).Select(t=> new Displaylink { DisplayFunction=t.DisplayFunction,DisplaylinkId=t.DisplaylinkId,DisplaylinkName=t.DisplaylinkName}).FirstOrDefault(),
                                Requerment_Details = db.Application_Requirement_Details.Where(d => d.Application_Requirement_Id == r.Application_Requirement_Id ).Select(d => new Requerment_Detail
                                {
@@ -836,7 +839,36 @@ namespace HRSys.Controllers
 
         }
 
-        
+       public void Runprocedure(int EmpId,int Request_ID,int Application_Level_Id)
+        {
+            DataTable dt = new DataTable();
+            var Level = db.Application_Levels.Where(x => x.Application_Level_Id == Application_Level_Id).FirstOrDefault();
+            var LevelDetail = db.ApplicationProcuderDetails.Where(x => x.Application_Level_Id == Application_Level_Id).ToList();
+            var Details = db.FnRequest_Details(Request_ID).ToList();
+            foreach (var item in LevelDetail)
+            {
+                dt.Columns.Add(item.ColumnName, typeof(string));
+            }
+            DataRow row = dt.NewRow();
+            foreach (var item in LevelDetail)
+            {
+                string Value = Details.Where(x => x.Application_Requirement_Id == item.Application_Requirement_Id).Select(m => m.S_Value.ToString()).FirstOrDefault().ToString();
+                row[item.ColumnName] = Value;
+               
+            }
+            dt.Rows.Add(row);
+
+            var parameter = new SqlParameter("@InsertTable", SqlDbType.Structured);
+            parameter.TypeName = Level.TBName;
+            parameter.Value = dt;
+
+            var PEmpId = new SqlParameter("@EmpId",SqlDbType.NVarChar);
+            PEmpId.Value = EmpId;
+            var PRequest_ID = new SqlParameter("@Request_ID", SqlDbType.NVarChar);
+            PRequest_ID.Value = Request_ID;
+            string Exqu = "exec " + Level.ProcuderName + " @InsertTable,@EmpId,@Request_ID";
+            db.Database.ExecuteSqlCommand(Exqu, parameter, PEmpId, PRequest_ID);
+        }
         
         protected override void Dispose(bool disposing)
         {

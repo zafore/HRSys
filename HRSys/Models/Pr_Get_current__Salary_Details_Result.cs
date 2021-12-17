@@ -64,5 +64,6 @@ namespace HRSys.Models
         public string Note { get; set; }
         public Nullable<int> Emp_Privilege_Temp_Id { get; set; }
         public Nullable<int> Emp_DEDUCTION_Temp_Id { get; set; }
+        public Nullable<bool> IsPrivilege { get; set; }
     }
 }

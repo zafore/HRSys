@@ -70,26 +70,27 @@
     <br />
     <br />
     <table class="table table-striped">
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Attach_Name)
-            </th>
-           
-            <th>
-                @Html.DisplayNameFor(model => model.Note)
-            </th>
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Attach_Name)
+                </th>
 
-            <th>
-                @Html.DisplayNameFor(model => model.Cr_Date)
-            </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Note)
+                </th>
 
-           
-            <th>
-                @Html.DisplayNameFor(model => model.AttachmentsType.AttachTypeName)
-            </th>
-            @*<th></th>*@
-        </tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Cr_Date)
+                </th>
 
+
+                <th>
+                    @Html.DisplayNameFor(model => model.AttachmentsType.AttachTypeName)
+                </th>
+                @*<th></th>*@
+            </tr>
+        </thead>
         @foreach (var item in AttachList) {
     <tr>
         <td>
@@ -106,8 +107,8 @@
 
         
         <td>
-            @Html.DisplayFor(modelItem => item.AttachmentsType.AttachTypeName)
-        </td>
+            <a href="@Url.Content("../" + item.Attach_Path)" target="_blank">   @Html.DisplayFor(modelItem => item.AttachmentsType.AttachTypeName)</a>
+</td>
         @*<td>
      
             <a href="@Url.Content("../" + item.Attach_Path)" target="_blank">open</a>

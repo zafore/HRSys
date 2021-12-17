@@ -13,13 +13,14 @@
             @Html.ActionLink("Create New", "Create")
         </p>
         <table class="table">
-            <tr>
-                <th>
-                    @Html.DisplayNameFor(model => model.BANK_NAME)
-                </th>
-                <th></th>
-            </tr>
-
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.BANK_NAME)
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
             @foreach (var item in Model)
             {
                 <tr>

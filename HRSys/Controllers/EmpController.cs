@@ -15,6 +15,7 @@ using System.IO;
 namespace HRSys.Controllers
 {
     [Authorize]
+    [OutputCache(Duration = 0)]
     public class EmpController : Controller
     {
         private saudicor_HREntities db = new saudicor_HREntities();
@@ -34,6 +35,7 @@ namespace HRSys.Controllers
             ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name");
             ViewBag.CompId = new SelectList(db.COMPANYPROFILEs, "COMPID", "COMPNAME");
             ViewBag.DIVISIONID = new SelectList(db.DIVISIONs, "DIVISIONID", "DIVISION_NAME");
+            ViewBag.GradeId = new SelectList(db.Grades, "GradeId", "GradeName");
             ViewBag.Managers = db.Employes.ToList();
             ViewBag.Employeslist = db.Employes.Where(x=> DbFunctions.TruncateTime(x.Cr_Date)== DbFunctions.TruncateTime(System.DateTime.Now)).Include(e => e.GENDER).Include(e => e.MINISTRYCARDTYPE).ToList();
             return View();
@@ -171,6 +173,7 @@ namespace HRSys.Controllers
             ViewBag.JOB_DESCRIPTION_ID = new SelectList(db.JOB_DESCRIPTION, "JOB_DESCRIPTION_ID", "JOB_TITLE");
             ViewBag.PRIVILEGE_ID = new SelectList(db.LEVEL_PRIVILEGES, "PRIVILEGE_ID", "PRIVILEGE_NAME");
             ViewBag.DEDUCTION_MAST_Id = new SelectList(db.DEDUCTION_MAST, "DEDUCTION_MAST_Id", "DEDUCTION_MAST_NAME");
+            ViewBag.GradeId = new SelectList(db.Grades, "GradeId", "GradeName");
             ViewBag.EmpInfo = db.FnEmpInfoEmpId(id).FirstOrDefault();
             return View(Employe);
           
@@ -180,15 +183,16 @@ namespace HRSys.Controllers
         {
 
            var id = int.Parse(User.GetEmpId());
-            ViewBag.GENDER_ID = new SelectList(db.GENDERs, "GENDER_ID", "GENDER_Name_ar");
-            ViewBag.MINISTRYCARDTYPE_Id = new SelectList(db.MINISTRYCARDTYPEs, "MINISTRYCARDTYPE_Id", "MINISTRYCARDTYPE_Name");
-            ViewBag.Nationality_Id = new SelectList(db.Nationalities, "Nationality_Id", "Nationality_Name");
-            ViewBag.BLOODTYPEID = new SelectList(db.BLOODTYPEs, "BLOODTYPEID", "BLOODTYPE1");
-            ViewBag.eMPLOYEMENTs = db.EMPLOYEMENTs.Where(x => x.EMPID == id).Include(e => e.Department).Include(e => e.Employe).Include(e => e.GRADE_LEVEL).Include(e => e.GRADE_LEVEL1).Include(e => e.JOB_DESCRIPTION).ToList();
-            ViewBag.DEPT_ID = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng");
-            ViewBag.JOB_DESCRIPTION_ID = new SelectList(db.JOB_DESCRIPTION, "JOB_DESCRIPTION_ID", "JOB_TITLE");
-            ViewBag.PRIVILEGE_ID = new SelectList(db.LEVEL_PRIVILEGES, "PRIVILEGE_ID", "PRIVILEGE_NAME");
-            ViewBag.DEDUCTION_MAST_Id = new SelectList(db.DEDUCTION_MAST, "DEDUCTION_MAST_Id", "DEDUCTION_MAST_NAME");
+            //ViewBag.GENDER_ID = new SelectList(db.GENDERs, "GENDER_ID", "GENDER_Name_ar");
+            //ViewBag.MINISTRYCARDTYPE_Id = new SelectList(db.MINISTRYCARDTYPEs, "MINISTRYCARDTYPE_Id", "MINISTRYCARDTYPE_Name");
+            //ViewBag.Nationality_Id = new SelectList(db.Nationalities, "Nationality_Id", "Nationality_Name");
+            //ViewBag.BLOODTYPEID = new SelectList(db.BLOODTYPEs, "BLOODTYPEID", "BLOODTYPE1");
+            //ViewBag.eMPLOYEMENTs = db.EMPLOYEMENTs.Where(x => x.EMPID == id).Include(e => e.Department).Include(e => e.Employe).Include(e => e.GRADE_LEVEL).Include(e => e.GRADE_LEVEL1).Include(e => e.JOB_DESCRIPTION).ToList();
+            //ViewBag.DEPT_ID = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng");
+            //ViewBag.JOB_DESCRIPTION_ID = new SelectList(db.JOB_DESCRIPTION, "JOB_DESCRIPTION_ID", "JOB_TITLE");
+            //ViewBag.PRIVILEGE_ID = new SelectList(db.LEVEL_PRIVILEGES, "PRIVILEGE_ID", "PRIVILEGE_NAME");
+            //ViewBag.DEDUCTION_MAST_Id = new SelectList(db.DEDUCTION_MAST, "DEDUCTION_MAST_Id", "DEDUCTION_MAST_NAME");
+            //ViewBag.GradeId = new SelectList(db.Grades, "GradeId", "GradeName");
             var Employe = db.Employes.Find(id);
             ViewBag.EmpInfo = db.FnEmpInfoEmpId(id).FirstOrDefault();
             return View(Employe);
@@ -269,9 +273,10 @@ namespace HRSys.Controllers
             
             if (ModelState.IsValid)
             {
-                
+               
                 Employe.Cr_UserId= User.Identity.GetUserId();
                 Employe.Cr_Date = System.DateTime.Now;
+                Employe.HRPolicy = false;
                 db.Employes.Add(Employe);
                 db.SaveChanges();
                 if (DEPT_ID != null)
@@ -324,15 +329,23 @@ namespace HRSys.Controllers
                 }
 
 
-                return RedirectToAction("Index");
+               
             }
 
-            ViewBag.GENDER_ID = new SelectList(db.GENDERs, "GENDER_ID", "GENDER_Name_ar", Employe.GENDER_ID);
-            ViewBag.MINISTRYCARDTYPE_Id = new SelectList(db.MINISTRYCARDTYPEs, "MINISTRYCARDTYPE_Id", "MINISTRYCARDTYPE_Name", Employe.MINISTRYCARDTYPE_Id);
-            ViewBag.Nationality_Id = new SelectList(db.Nationalities, "Nationality_Id", "Nationality_Name", Employe.Nationality_Id);
+            ViewBag.GENDER_ID = new SelectList(db.GENDERs, "GENDER_ID", "GENDER_Name_ar");
+            ViewBag.MINISTRYCARDTYPE_Id = new SelectList(db.MINISTRYCARDTYPEs, "MINISTRYCARDTYPE_Id", "MINISTRYCARDTYPE_Name");
+            ViewBag.Nationality_Id = new SelectList(db.Nationalities, "Nationality_Id", "Nationality_Name");
             ViewBag.BLOODTYPEID = new SelectList(db.BLOODTYPEs, "BLOODTYPEID", "BLOODTYPE1");
+            ViewBag.DEPT_ID = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng");
+            ViewBag.JOB_DESCRIPTION_ID = new SelectList(db.JOB_DESCRIPTION, "JOB_DESCRIPTION_ID", "JOB_TITLE");
+            ViewBag.Religion_Id = new SelectList(db.Religions, "Religion_Id", "Religion_Name");
+            ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name");
+            ViewBag.CompId = new SelectList(db.COMPANYPROFILEs, "COMPID", "COMPNAME");
+            ViewBag.DIVISIONID = new SelectList(db.DIVISIONs, "DIVISIONID", "DIVISION_NAME");
+            ViewBag.GradeId = new SelectList(db.Grades, "GradeId", "GradeName");
             ViewBag.Managers = db.Employes.ToList();
-            return View(Employe);
+            ViewBag.Employeslist = db.Employes.Where(x => DbFunctions.TruncateTime(x.Cr_Date) == DbFunctions.TruncateTime(System.DateTime.Now)).Include(e => e.GENDER).Include(e => e.MINISTRYCARDTYPE).ToList();
+            return PartialView("Creat");
         }
         public class DIVISIONInfo
         {
@@ -442,6 +455,7 @@ namespace HRSys.Controllers
             ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name", Employe.Social_status_Id);
             ViewBag.Managers = db.Employes.ToList();
             ViewBag.selectedManager = db.EmpManagers.Where(x=>x.Employe_Id==id & x.InUse==true).FirstOrDefault();
+            ViewBag.GradeId = new SelectList(db.Grades, "GradeId", "GradeName",Employe.GradeId);
             return View(Employe);
         }
         public ActionResult EmpFullInfo(int? id)
@@ -480,7 +494,9 @@ namespace HRSys.Controllers
             ViewBag.Religion_Id = new SelectList(db.Religions, "Religion_Id", "Religion_Name", Employe.Religion_Id);
             ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name", Employe.Social_status_Id);
             ViewBag.Managers = db.Employes.ToList();
+            ViewBag.GradeId = new SelectList(db.Grades, "GradeId", "GradeName", Employe.GradeId);
             ViewBag.selectedManager = db.EmpManagers.Where(x => x.Employe_Id == id & x.InUse == true).FirstOrDefault();
+            ViewBag.EMP_BANK_ACCOUNT = db.EMP_BANK_ACCOUNT.Where(x => x.EMPID == id && x.IS_VALID == true).FirstOrDefault();
             return View(Employe);
         }
         // POST: Employes/Edit/5
@@ -519,12 +535,55 @@ namespace HRSys.Controllers
                     }
                 }
             }
-            if (ModelState.IsValid)
-            {
-                db.Entry(Employe).State = EntityState.Modified;
-                db.SaveChanges();
+            //if (ModelState.IsValid)
+            //{
+            var Employe_Id=Employe.Employe_Id;
+            var EmpData = db.Employes.Where(x => x.Employe_Id == Employe_Id).First();
+            EmpData.ADDRESS = Employe.ADDRESS;
+            EmpData.Arabic_Name = Employe.Arabic_Name;
+            EmpData.AttendNo = Employe.AttendNo;
+            EmpData.BIRTHDATE = Employe.BIRTHDATE;
+            EmpData.Border_Number = Employe.Border_Number;
+            EmpData.CompId = Employe.CompId;
+            EmpData.EMAILADDRESS = Employe.EMAILADDRESS;
+            EmpData.EMPLOYEE_NO = Employe.EMPLOYEE_NO;
+            EmpData.EMPLOYMENT_DATE = Employe.EMPLOYMENT_DATE;
+            EmpData.FIRSTNAME = Employe.FIRSTNAME;
+            EmpData.FNameAr = Employe.FNameAr;
+            EmpData.GENDER_ID = Employe.GENDER_ID;
+            EmpData.Identity_Card_End_Date = Employe.Identity_Card_End_Date;
+            EmpData.Identity_Location = Employe.Identity_Location;
+            EmpData.Identity_Profession = Employe.Identity_Profession;
+            EmpData.LASTNAME = Employe.LASTNAME;
+            EmpData.LNameAr = Employe.LNameAr;
+            EmpData.MIDDLENAME = Employe.MIDDLENAME;
+            EmpData.MINISTRYCARDNO = Employe.MINISTRYCARDNO;
+            EmpData.MINISTRYCARDNO_Expire = Employe.MINISTRYCARDNO_Expire;
+            EmpData.MINISTRYCARDNO_From = Employe.MINISTRYCARDNO_From;
+            EmpData.MINISTRYCARDTYPE_Id = Employe.MINISTRYCARDTYPE_Id;
+            EmpData.MNameAr = Employe.MNameAr;
+            EmpData.Mobile = Employe.Mobile;
+            EmpData.NationalAddress = Employe.NationalAddress;
+            EmpData.Nationality_Id = Employe.Nationality_Id;
+            EmpData.National_address = Employe.National_address;
+            EmpData.Passport_End_Date = Employe.Passport_End_Date;
+            EmpData.Passport_No = Employe.Passport_No;
+            EmpData.RelationOne = Employe.RelationOne;
+            EmpData.RelationTwo = Employe.RelationTwo;
+            EmpData.Relative_Person_One_Name = Employe.Relative_Person_One_Name;
+            EmpData.Relative_Person_One_Tel = Employe.Relative_Person_One_Tel;
+            EmpData.Relative_Person_Two_Name = Employe.Relative_Person_Two_Name;
+            EmpData.Relative_Person_Two_Tel = Employe.Relative_Person_Two_Tel;
+            EmpData.Religion_Id = Employe.Religion_Id;
+            EmpData.Social_status_Id = Employe.Social_status_Id;
+            EmpData.TELEPHONE = Employe.TELEPHONE;
+            EmpData.GradeId = Employe.GradeId;
+            EmpData.HealthInsurance = Employe.HealthInsurance;
+            if (Employe.PHOTO !=null)
+            EmpData.PHOTO = Employe.PHOTO;
+            db.SaveChanges();
                
-            }
+            //}
          
             var Deparment = db.EMPLOYEMENTs.Where(x => x.EMPID == Employe.Employe_Id && x.IS_USED == true).FirstOrDefault();
             if(Deparment ==null|| Deparment.DEPT_ID != DEPT_ID || Deparment.JOB_DESCRIPTION_ID!= JOB_DESCRIPTION_ID)
@@ -568,6 +627,7 @@ namespace HRSys.Controllers
             ViewBag.JOB_DESCRIPTION_ID = new SelectList(db.JOB_DESCRIPTION, "JOB_DESCRIPTION_ID", "JOB_TITLE", Deparment.JOB_DESCRIPTION_ID);
             ViewBag.Managers = db.Employes.ToList();
             ViewBag.selectedManager = db.EmpManagers.Where(x => x.Employe_Id == Employe.Employe_Id & x.InUse == true).FirstOrDefault();
+            ViewBag.GradeId = new SelectList(db.Grades, "GradeId", "GradeName", Employe.GradeId);
             Employe Model = db.Employes.Find(Employe.Employe_Id);
             return PartialView("Edit", Model);
         }

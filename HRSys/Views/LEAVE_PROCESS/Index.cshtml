@@ -18,7 +18,7 @@
            
         
             <th>
-                @Html.DisplayNameFor(model => model.Return_Date)
+                @Html.DisplayNameFor(model => model.END_DATE)
             </th>
 
     
@@ -26,11 +26,9 @@
                 @Html.DisplayNameFor(model => model.LEAVE_Dayes)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.CR_DATE)
+                @Html.DisplayNameFor(model => model.Return_Date)
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Is_Return)
-            </th>
+            
           
 
 
@@ -55,7 +53,7 @@
                 <td>
                     @if(item.Return_Date !=null)
                     {
-                    @item.Return_Date.Value.ToString("yyyy-MM-dd")
+                    @item.END_DATE.Value.ToString("yyyy-MM-dd")
                     }
                 </td>
 
@@ -64,21 +62,12 @@
                     @Html.DisplayFor(modelItem => item.LEAVE_Dayes)
                 </td>
                 <td>
-                    @if(@item.CR_DATE!=null)
+                    @if(item.Return_Date != null)
                     {
-                    @item.CR_DATE.Value.ToString("yyyy-MM-dd")
+                    @item.Return_Date.Value.ToString("yyyy-MM-dd")
                     }
                 </td>
-                <td>
-         @if(item.Is_Return.Value)
-         {
-             <label> Is Return</label>
-         }
-         else
-         {
-            <label>  Returned</label>
-         }
-                </td>
+                
                
                
                 <td>

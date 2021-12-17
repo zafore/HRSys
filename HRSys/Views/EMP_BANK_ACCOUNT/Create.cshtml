@@ -56,9 +56,11 @@
                     var EMPID = document.getElementById("EMPID").value;
                     var BANK_ID = document.getElementById('BANK_ID').value;
                     var EMP_ACCOUNT_NO = document.getElementById('EMP_ACCOUNT_NO').value;
+                    var Emp_IBAN = document.getElementById('Emp_IBAN').value;
+                    
 
                     var url = '@Url.Action("AddEmpBank")';
-                    var Result = $.get(url, { EMPID, BANK_ID, EMP_ACCOUNT_NO });
+                    var Result = $.get(url, { EMPID:EMPID, BANK_ID: BANK_ID, EMP_ACCOUNT_NO: EMP_ACCOUNT_NO, Emp_IBAN: Emp_IBAN });
                     Result.done(function (data) {
                         EMP_ACCOUNT_NO = "";
                         BANK_ID = "";

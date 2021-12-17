@@ -11,6 +11,8 @@ using Microsoft.AspNet.Identity;
 
 namespace HRSys.Controllers
 {
+    [OutputCache(Duration = 0)]
+    [Authorize]
     public class CovenantMastersController : Controller
     {
         private saudicor_HREntities db = new saudicor_HREntities();

@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 
 namespace HRSys.Controllers
 {
+    [OutputCache(Duration = 0)]
     [Authorize]
     public class DashboardController : Controller
     {

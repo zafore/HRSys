@@ -10,6 +10,7 @@ using HRSys.Models;
 
 namespace HRSys.Controllers
 {
+    [OutputCache(Duration = 0)]
     [Authorize]
     public class ManageController : Controller
     {

@@ -77,7 +77,7 @@ namespace HRSys.Models
         public string EMPLOYEE_NO { get; set; }
         [Display(Name = "Company")]
         public Nullable<int> CompId { get; set; }
-        [Display(Name = "ID Exp. Date")]
+        [Display(Name = "Expiry Date")]
         public Nullable<System.DateTime> MINISTRYCARDNO_Expire { get; set; }
         [Display(Name = "Nationality")]
         public Nullable<int> Nationality_Id { get; set; }
@@ -101,7 +101,7 @@ namespace HRSys.Models
         public DateTime EMPLOYMENT_DATE { get; set; }
         [Display(Name = "Card Exp. Date")]
         public DateTime Identity_Card_End_Date { get; set; }
-        [Display(Name = "Passport Exp. Date")]
+        [Display(Name = "Expiry Date")]
         public DateTime Passport_End_Date { get; set; }
         [Display(Name = "Passport No.")]
         public string Passport_No { get; set; }
@@ -119,7 +119,10 @@ namespace HRSys.Models
         public string NationalAddress { get; set; }
         [Display(Name = "Mobile No.")]
         public string Mobile { get; set; }
+        [Display(Name = "Grade")]
+        public int GradeId { get; set; }
         
+
 
     }
  
@@ -203,7 +206,7 @@ namespace HRSys.Models
         public Nullable<System.DateTime> CR_DATE { get; set; }
         [Display(Name = "Status")]
         public Nullable<bool> Is_Return { get; set; }
-        [Display(Name = "Return Date")]
+        [Display(Name = "Resumption Date")]
         public Nullable<System.DateTime> Return_Date { get; set; }
         [Display(Name = "Return Cr User")]
         public string Return_UserId { get; set; }
@@ -213,7 +216,7 @@ namespace HRSys.Models
         public string Return_Note { get; set; }
         [Display(Name = "Leave Note")]
         public string LEAVE_Note { get; set; }
-        [Display(Name = "Leave Days")]
+        [Display(Name = "No. of Days")]
         public Nullable<int> LEAVE_Dayes { get; set; }
         [Display(Name = "Worthy Days")]
         public Nullable<int> Worthy_Days { get; set; }
@@ -472,8 +475,9 @@ namespace HRSys.Models
     {
         [Display(Name = "Bank")]
         public int BANK_ID { get; set; }
-        [Display(Name = "Bank")]
+        [Display(Name = "Bank Name")]
         public string BANK_NAME { get; set; }
+     
     }
 
     [MetadataType(typeof(EMP_BANK_ACCOUNTMeta))]
@@ -488,7 +492,7 @@ namespace HRSys.Models
         public int EMP_BANK_ACCOUNT_ID { get; set; }
         [Display(Name = "Employe")]
         public Nullable<int> EMPID { get; set; }
-        [Display(Name = "Bank")]
+        [Display(Name = "Bank Name")]
         public Nullable<int> BANK_ID { get; set; }
         [Display(Name = "Is Valid")]
         public Nullable<bool> IS_VALID { get; set; }
@@ -497,9 +501,9 @@ namespace HRSys.Models
         public string CR_USERID { get; set; }
         public Nullable<System.DateTime> UP_DATE { get; set; }
         public string UP_USERID { get; set; }
-        [Display(Name = "Account No")]
+        [Display(Name = "Account No.")]
         public string EMP_ACCOUNT_NO { get; set; }
-        [Display(Name = "IBAN No")]
+        [Display(Name = "IBAN")]
         public string Emp_IBAN { get; set; }
         
     }
@@ -531,6 +535,12 @@ namespace HRSys.Models
         public int Relative_TypeId { get; set; }
         [Display(Name = "Id/Iqama Attach")]
         public string MemberAttach { get; set; }
+
+        [Display(Name = "Passport No.")]
+        public string PassportNo { get; set; }
+        [Display(Name = "Passport Attach")]
+        public string PassportAttach { get; set; }
+
     }
     [MetadataType(typeof(Pr_Search_EmpData))]
     public partial class Pr_Search_Emp_Result
@@ -644,11 +654,11 @@ namespace HRSys.Models
         public int CovenantMasterId { get; set; }
         [Display(Name = "Asset Type")]
         public int CovenantTypeId { get; set; }
-        [Display(Name = "Asset Name")]
+        [Display(Name = "Asset Description")]
         public string CovenantName { get; set; }
-        [Display(Name = "Receive Date")]
+        [Display(Name = "Date Given to Employee")]
         public System.DateTime ReceivedDate { get; set; }
-        [Display(Name = "Return Date")]
+        [Display(Name = "Asset Date Returned to Company")]
         public Nullable<System.DateTime> ReturnDate { get; set; }
         [Display(Name = "Return")]
         public Nullable<bool> IsReturn { get; set; }
@@ -666,13 +676,15 @@ namespace HRSys.Models
         public string CovenantNote { get; set; }
         [Display(Name = "Return Note")]
         public string ReturnNote { get; set; }
-        [Display(Name = "Item Serial No.")]
+        [Display(Name = "Serial No.")]
         public string ItemSerialNo { get; set; }
         [Display(Name = "Currency")]
         public Nullable<int> CURRENCY_ID { get; set; }
         [Display(Name = "Request No.")]
         public Nullable<int> RequestId { get; set; }
 
+        [Display(Name = "Asset Code")]
+        public string CovenantMasterCode { get; set; }
     }
     [MetadataType(typeof(ReligionMetaData))]
     public partial class Religion

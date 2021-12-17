@@ -11,6 +11,8 @@ using Microsoft.AspNet.Identity;
 
 namespace HRSys.Controllers
 {
+    [OutputCache(Duration = 0)]
+    [Authorize]
     public class Application_Level_AssignedController : Controller
     {
         private saudicor_HREntities db = new saudicor_HREntities();
@@ -25,6 +27,7 @@ namespace HRSys.Controllers
             ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
             ViewBag.LevelInfo = db.Application_Levels.Where(x => x.Application_Level_Id == Application_Level_Id).FirstOrDefault();
             ViewBag.Application_Level_Assigned = db.Application_Level_Assigned.Where(x=>x.Application_Level_Id== Application_Level_Id).ToList();
+            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
             ViewBag.Assigned_To_Manager_Type_Id = new SelectList(db.Manager_Types, "Manager_Type_Id", "Manager_Type_Eng");
             return View();
         }
@@ -61,7 +64,7 @@ namespace HRSys.Controllers
         // more details see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create([Bind(Include = "Application_Level_Assigned_Id,Application_Level_Id,Assigned_To_Emp_Id,Assigned_To_Manager_Type_Id,Assigned_In_Use,Cr_Date,Cr_Emp_Id,Up_Date,Up_Emp_Id")] Application_Level_Assigned application_Level_Assigned,int? AssignedEmp_Id)
+        public ActionResult Create( Application_Level_Assigned application_Level_Assigned,int? AssignedEmp_Id)
         {
             if (ModelState.IsValid)
             {
@@ -74,7 +77,7 @@ namespace HRSys.Controllers
                     application_Level_Assigned.Assigned_To_Manager_Type_Id = null;
                 db.Application_Level_Assigned.Add(application_Level_Assigned);
                 db.SaveChanges();
-            
+              
             }
 
             ViewBag.Application_Level_Assigned_Id = new SelectList(db.Application_Level_Assigned, "Application_Level_Assigned_Id", "Cr_Emp_Id");
@@ -83,7 +86,9 @@ namespace HRSys.Controllers
             ViewBag.Cr_Emp_Id = new SelectList(db.AspNetUsers, "Id", "Email");
             ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
             ViewBag.LevelInfo = db.Application_Levels.Where(x => x.Application_Level_Id == application_Level_Assigned.Application_Level_Id).FirstOrDefault();
-            ViewBag.Application_Level_Assigned = db.Application_Level_Assigned.Where(x => x.Application_Level_Id == application_Level_Assigned.Application_Level_Id).Include(x=>x.Employe).ToList();
+            ViewBag.Application_Level_Assigned = db.Application_Level_Assigned.Where(x=>x.Application_Level_Id== application_Level_Assigned.Application_Level_Id).ToList();
+            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
+            ViewBag.Assigned_To_Manager_Type_Id = new SelectList(db.Manager_Types, "Manager_Type_Id", "Manager_Type_Eng");
             return PartialView("Index");
         }
 
@@ -157,7 +162,9 @@ namespace HRSys.Controllers
             ViewBag.Cr_Emp_Id = new SelectList(db.AspNetUsers, "Id", "Email");
             ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
             ViewBag.LevelInfo = db.Application_Levels.Where(x => x.Application_Level_Id == application_Level_Assigned.Application_Level_Id).FirstOrDefault();
-            ViewBag.Application_Level_Assigned = db.Application_Level_Assigned.Where(x => x.Application_Level_Id == application_Level_Assigned.Application_Level_Id).Include(x => x.Employe).ToList();
+            ViewBag.Application_Level_Assigned = db.Application_Level_Assigned.Where(x => x.Application_Level_Id == application_Level_Assigned.Application_Level_Id).ToList();
+            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
+            ViewBag.Assigned_To_Manager_Type_Id = new SelectList(db.Manager_Types, "Manager_Type_Id", "Manager_Type_Eng");
             return PartialView("Index");
         }
 

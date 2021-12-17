@@ -23,6 +23,7 @@ namespace HRSys.Models
         public int PRIVILEGE_ID { get; set; }
         public string PRIVILEGE_NAME { get; set; }
         public Nullable<int> COMPID { get; set; }
+        public Nullable<bool> PayDisplay { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PRIVILEGE_AMOUNT> PRIVILEGE_AMOUNT { get; set; }

@@ -10,6 +10,8 @@ using HRSys.Models;
 
 namespace HRSys.Controllers
 {
+    [OutputCache(Duration = 0)]
+    [Authorize]
     public class SalaryController : Controller
     {
         private saudicor_HREntities db = new saudicor_HREntities();

@@ -184,10 +184,11 @@
 
             var html = "";
             html += "<table class='table table-bordered text-center  ' id='tbLEAVEworthy' > <thead> <tr>";
-            html += '<th>Previous Leave Balance</th>';
-            html += '<th>Annual Leave per</th>';
-            html += '<th>Taken Days during Current Year</th>';
-            html += '<th> Remaining Leave Available </th>';
+            html += '<th>Carry Forward Days</th>';
+            html += '<th>Annual Leave for Current Year</th>';
+            html += '<th>Total Days Available</th>';
+            html += '<th>Leave Taken to Date</th>';
+            html += '<th>Remaining Days</th>';
 
 
             html += " </tr> </thead>";
@@ -195,10 +196,12 @@
             $.each(data, function (key, v) {
 
                 html += "<tr>";
-                html += "<td>" + v.Remaining_Days + "</td>";
-                html += "<td>30</td>";
-                html += "<td>" + v.Taken_Days + "</td>";
+                html += "<td>" + v.ForwardDays + "</td>";
+                html += "<td>" + v.AnnualBalance + "</td>";
                 html += "<td>" + v.worthydays + "</td>";
+                html += "<td>" + v.Taken_Days + "</td>";
+                html += "<td>" + v.TotalRemainingDays + "</td>";
+
                 html += "</tr>";
             }
             );

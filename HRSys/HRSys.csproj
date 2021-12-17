@@ -263,6 +263,9 @@
     <Compile Include="Models\Application.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\ApplicationProcuderDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Application_Levels.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -446,6 +449,9 @@
     <Compile Include="Models\FnEmpMasterSalary_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\FnRequest_Details_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Fn_Emp_Info_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -514,6 +520,9 @@
     </Compile>
     <Compile Include="Models\Get_All_Request_Not_End_Result.cs">
       <DependentUpon>AttendModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Grade.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\GRADE_LEVEL.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -592,6 +601,9 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\PrGetDeparmentDashboard_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrgetDepartmentinWorkFlow_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\PrGetEmpNationaleDetail_Result.cs">
@@ -1665,6 +1677,7 @@
     <Content Include="Views\Emp\Attendees.cshtml" />
     <Content Include="Views\Family_Members\CreateNew.cshtml" />
     <Content Include="Views\Emp\EmpFullInfo.cshtml" />
+    <Content Include="Views\Family_Members\List.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

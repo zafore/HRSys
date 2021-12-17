@@ -13,14 +13,31 @@
     <div style="text-align:right;text-align:right; ">
         <div class="row ">
             <div class="col-6">
-                <div class="mt-20 h2 bold text-left ">@Model.FIRSTNAME  @Model.LASTNAME  </div>
-                <div class="mt-2 h2 bold text-left ">@Model.EMPLOYEE_NO </div>
+
+                <table class="table-borderless mt-2" style="border-style:none;">
+                    <tr>
+                        <td style="text-align:left">Employee No:</td>
+                        <td style="text-align:left">@Model.EMPLOYEE_NO</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left">Employee Name:</td>
+                        <td style="text-align:left">@Model.FIRSTNAME @Model.MIDDLENAME  @Model.LASTNAME</td>
+                    </tr>
+                    <tr style="text-align:left">
+                        <td style="text-align:left">Title:</td>
+                        <td style="text-align:left">@EmpInfo.JOB_TITLE</td>
+                    </tr>
+                    <tr style="text-align:left">
+                        <td style="text-align:left">Department:</td>
+                        <td style="text-align:left">@EmpInfo.DEPT_NAME</td>
+                    </tr>
+                </table>
             </div>
             <div class="col-6">
-                <div class="mt-20 h2 bold text-right ">
+                <div class="mt-0 h2 bold text-right ">
 
                     @if (Model.PHOTO != null)
-            {
+                    {
                         <img src="@Url.Content("../" + Model.PHOTO)" width="100" height="100" onclick="openfile()" alt="" />
                     }
                     else
@@ -40,7 +57,38 @@
         </div>
     </div>
 </div>
+<div style="display:none;" class="pull-right" id="divEmpHeaderNoimg" dir="rtl">
 
+
+    <div style="text-align:right;text-align:right; ">
+        <div class="row ">
+            <div class="col-6">
+
+                <table class="table-borderless mt-2" style="border-style:none;">
+                    <tr>
+                        <td style="text-align:left">Employee No:</td>
+                        <td style="text-align:left">@Model.EMPLOYEE_NO</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left">Employee Name:</td>
+                        <td style="text-align:left">@Model.FIRSTNAME @Model.MIDDLENAME  @Model.LASTNAME</td>
+                    </tr>
+                    <tr style="text-align:left">
+                        <td style="text-align:left">Title:</td>
+                        <td style="text-align:left">@EmpInfo.JOB_TITLE</td>
+                    </tr>
+                    <tr style="text-align:left">
+                        <td style="text-align:left">Department:</td>
+                        <td style="text-align:left">@EmpInfo.DEPT_NAME</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="col-6">
+
+            </div>
+        </div>
+    </div>
+</div>
 <input type="hidden" id="EMPID" name="EMPID" value="@Model.Employe_Id" />
 <div class="card card-custom" >
     <div class="card-body" >
@@ -58,25 +106,25 @@
 
 
                         @using (Ajax.BeginForm("UpdatePhoto", "Emp", new AjaxOptions()
-{
+                        {
 
 
-    InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
+                            InsertionMode = System.Web.Mvc.Ajax.InsertionMode.Replace,
 
 
-    OnComplete = " GetUserInfo();location.reload();"
-}, new { enctype = "multipart/form-data" }))
-{
+                            OnComplete = " GetUserInfo();location.reload();"
+                        }, new { enctype = "multipart/form-data" }))
+                        {
 
-                    if (Model.PHOTO != null)
-                    {
+                            if (Model.PHOTO != null)
+                            {
                     <img src="@Url.Content("../" + Model.PHOTO)" width="100" height="100" onclick="openfile()" alt="" />
-                    }
-                    else
-                    {
+                            }
+                            else
+                            {
                     <img src="@Url.Content("~/Imgs/12.jpg")" width="100" height="100" onclick="openfile()" alt="" />
 
-                    }
+                            }
                     <button type="submit" name="Submitdata" id="Submitdata" style="display:none"></button>
 
 }
@@ -99,20 +147,20 @@
 
                                 <span class="navi-link p-0 pb-2 mt-4">
                                     <span class="navi-icon mr-1">
-                                        <span class="svg-icon svg-icon-lg svg-icon">
+                                        @*<span class="svg-icon svg-icon-lg svg-icon">*@
                                             <!--begin::Svg Icon | path:assets/media/svg/icons/Communication/Mail-notification.svg-->
 
-                                            <i class="icon-2x text-dark-50 flaticon2-sheet" ></i>
+                                            @*<i class="icon-2x text-dark-50 flaticon2-sheet" ></i>*@
 
-
+                                            <i class="icon-xl la la-boxes"></i>
 
                                             <!--end::Svg Icon-->
-                                        </span>
+                                        @*</span>*@
                                     </span>
                                     <span class="navi-text text-muted text-hover-primary">  @EmpInfo.JOB_TITLE  </span>
                                 </span>
 
-                                <span class="navi-link p-0 pb-2 mt-4">
+                                <span class="navi-link p-0 pb-2 ">
                                     <span class="navi-icon mr-1">
                                         <i class="icon-xl fas fa-user-tie"></i>
                                       
@@ -131,6 +179,12 @@
                                         <i class="icon-xl far fa-envelope " ></i>
                                     </span>
                                     <span class="navi-text text-muted text-hover-primary">  @Model.EMAILADDRESS  </span>
+                                </span>
+                                <span class="navi-link p-0 pb-2 ">
+                                    <span class="navi-icon mr-1">
+                                        <i class="icon-2x text-dark-50 flaticon-star"></i>
+                                    </span>
+                                    <span class="navi-text text-muted text-hover-primary"> @if(Model.Grade !=null){ @Model.Grade.GradeName}  </span>
                                 </span>
 
                             </a>
@@ -171,7 +225,7 @@
                         <span class="nav-text h5">Employee Information</span>
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item" onclick="GetPayslip();">
                     <a class="nav-link" data-toggle="tab" href="#Payslips">
                         <span class="nav-icon"><i class="icon-xl la la-clipboard-list"></i></span>
                         <span class="nav-text h5">Payslips</span>
@@ -184,7 +238,7 @@
                         <span class="nav-text h5">Deduction</span>
                     </a>
                 </li>*@
-                <li class="nav-item">
+                <li class="nav-item" onclick="Get_LEAVE_worthy(); GetVacationsList();">
                     <a class="nav-link" data-toggle="tab" href="#Vacations">
                         <span class="nav-icon"><i class="icon-xl la la-plane-departure"></i></span>
                         <span class="nav-text h5">Leaves</span>
@@ -196,13 +250,13 @@
                         <span class="nav-text h5">Bank</span>
                     </a>
                 </li>*@
-                <li class="nav-item">
+                <li class="nav-item"onclick="LoadFamilyList();">
                     <a class="nav-link" data-toggle="tab" href="#Family">
                         <span class="nav-icon"><i class="icon-xl la la-group"></i></span>
                         <span class="nav-text h5">Dependents</span>
                     </a>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item" onclick=" GetCovenant();">
                     <a class="nav-link" data-toggle="tab" href="#Covenant">
                         <span class="nav-icon"><i class="icon-xl la la-clipboard-list"></i></span>
                         <span class="nav-text h5">Assets</span>
@@ -210,12 +264,12 @@
                 </li>
              
                 
-                <li class="nav-item">
+                @*<li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#Documents">
                         <span class="nav-icon"><i class="icon-xl la la-folder-open"></i></span>
                         <span class="nav-text h5">Documents Center</span>
                     </a>
-                </li>
+                </li>*@
 
             </ul>
         </div>
@@ -284,9 +338,9 @@
                 <div id="DivPayslips"></div>
             </div>
             
-            <div class="tab-pane fade" id="Documents" role="tabpanel" aria-labelledby="Documents">
+            @*<div class="tab-pane fade" id="Documents" role="tabpanel" aria-labelledby="Documents">
             <div id="DivAttach"></div>
-            </div>
+            </div>*@
 
         </div>
     </div>
@@ -301,17 +355,17 @@
                 
                 GetEmpFullInfo();
                 //GetEmpPrint();
-                GetPayslip();
+               //-- GetPayslip();
                 //GetPrivileges();
                 //GetDeduction();
-                Get_LEAVE_worthy();
+               //-- Get_LEAVE_worthy();
                 //Get_Create_worthy();
-                GetVacationsList();
+               //-- GetVacationsList();
                 //GetBankLCreate();
                 //GetBankList();
-                LoadFamily();
-                GetCovenant();
-                GetEmpAttach();
+               //-- LoadFamilyList();
+               //-- GetCovenant();
+               // GetEmpAttach();
              
             }
             catch(e)
@@ -325,15 +379,25 @@
 <script>
     function GetEmployment()
     {
-        var EMPID = document.getElementById("EMPID").value;
-        var Url = '@Url.Action("GetEmployment", "EMPLOYEMENTs")';
-        $.getJSON(Url, { EMPID }, function (result) {
+        try
 
-            TbEmployment(result);
+        {
+            StartLoader();
+            var EMPID = document.getElementById("EMPID").value;
+            var Url = '@Url.Action("GetEmployment", "EMPLOYEMENTs")';
+            $.getJSON(Url, { EMPID }, function (result) {
 
+                TbEmployment(result);
+                EndLoader();
+            }
+
+            );
         }
-
-        );
+        catch(e)
+        {
+            EndLoader();
+          
+        }
 
     }
     function GetEmpFullInfo() {
@@ -386,41 +450,65 @@
 
     }
     function Get_LEAVE_worthy() {
-        var EMPID = document.getElementById("EMPID").value;
-        var Url = '@Url.Action("Get_LEAVE_worthy", "LEAVE_PROCESS")';
-        $.getJSON(Url, { EMPID }, function (result) {
+        try
+        {
+            StartLoader();
+            var EMPID = document.getElementById("EMPID").value;
+            var Url = '@Url.Action("Get_LEAVE_worthy", "LEAVE_PROCESS")';
+            $.getJSON(Url, { EMPID }, function (result) {
 
-            TbLEAVE_worthy(result);
+                TbLEAVE_worthy(result);
+                EndLoader();
+            }
 
+            );
         }
-
-        );
+        catch(e)
+        {
+            EndLoader();
+        }
 
     }
     function Get_Create_worthy() {
-        var EMPID = document.getElementById("EMPID").value;
-        var Url = '@Url.Action("Create", "LEAVE_PROCESS")';
-        $.get(Url, { EMPID }).done(function (result)
+        try
         {
+            StartLoader();
+            var EMPID = document.getElementById("EMPID").value;
+            var Url = '@Url.Action("Create", "LEAVE_PROCESS")';
+            $.get(Url, { EMPID }).done(function (result)
+            {
 
-            $("#CrateVacations").empty();
-            $("#CrateVacations").append(result);
+                $("#CrateVacations").empty();
+                $("#CrateVacations").append(result);
+                EndLoader();
 
+            }
 
+            );
         }
-
-        );
+        catch(e)
+        {
+            EndLoader();
+        }
 
     }
     function GetVacationsList() {
-        var EMPID = document.getElementById("EMPID").value;
-        var url = '@Url.Action("Index", "LEAVE_PROCESS")';
-        var Result = $.get(url, { EMPID });
-        Result.done(function (data) {
-            $("#VacationsList").empty();
-            $("#VacationsList").append(data);
-
-        });
+        try
+        {
+            StartLoader();
+            var EMPID = document.getElementById("EMPID").value;
+            var url = '@Url.Action("Index", "LEAVE_PROCESS")';
+            var Result = $.get(url, { EMPID });
+            Result.done(function (data) {
+                $("#VacationsList").empty();
+                $("#VacationsList").append(data);
+                EndLoader();
+            });
+        }
+        catch(e)
+        {
+            EndLoader();
+        }
 
     }
 
@@ -447,15 +535,22 @@
 
     }
     function GetCovenant() {
-        var EMPID = document.getElementById("EMPID").value;
-        var url = '@Url.Action("List", "CovenantMasters")';
-        var Result = $.get(url, { EmpId: EMPID });
-        Result.done(function (data) {
-            $("#DivCovenant").empty();
-            $("#DivCovenant").append(data);
-
-        });
-
+        try
+        {
+            StartLoader();
+            var EMPID = document.getElementById("EMPID").value;
+            var url = '@Url.Action("List", "CovenantMasters")';
+            var Result = $.get(url, { EmpId: EMPID });
+            Result.done(function (data) {
+                $("#DivCovenant").empty();
+                $("#DivCovenant").append(data);
+                EndLoader();
+            });
+        }
+        catch(e)
+        {
+            EndLoader();
+        }
     }
     function GetEmpPrint() {
         var EmpId = document.getElementById("EMPID").value;
@@ -469,14 +564,22 @@
 
     }
     function GetPayslip() {
-        var EmpId = document.getElementById("EMPID").value;
-        var url = '@Url.Action("Payslips")';
-        var Result = $.get(url, { EmpId: EmpId });
-        Result.done(function (data) {
-            $("#DivPayslips").empty();
-            $("#DivPayslips").append(data);
-
-        });
+        try
+        {
+            StartLoader();
+            var EmpId = document.getElementById("EMPID").value;
+            var url = '@Url.Action("Payslips")';
+            var Result = $.get(url, { EmpId: EmpId });
+            Result.done(function (data) {
+                $("#DivPayslips").empty();
+                $("#DivPayslips").append(data);
+                EndLoader();
+            });
+        }
+        catch(e)
+        {
+            EndLoader();
+        }
 
     }
 </script>
@@ -580,7 +683,7 @@
         try {
 
             var html = "";
-            html += "<table class='table table-separate table-head-custom table-checkable' width='100%' id='tbPrivilegesList'> <thead> <tr>";
+            html += "<table class='table ' width='100%' id='tbPrivilegesList'> <thead> <tr>";
 
             html += '<th> @Html.DisplayNameFor(model => model.Emp_Privilege_Master.FirstOrDefault().PRIVILEGE_ID)  </th>';
             html += '<th> Privilege AMOUNT </th>';
@@ -650,10 +753,11 @@
 
             var html = "";
             html += "<table class='table table-bordered text-center  ' id='tbLEAVEworthy' > <thead> <tr>";
-            html += '<th>Previous Leave Balance</th>';
-            html += '<th>Annual Leave per</th>';
-            html += '<th>Taken Days during Current Year</th>';
-            html += '<th> Remaining Leave Available </th>';
+            html += '<th>Carry Forward Days</th>';
+            html += '<th>Annual Leave for Current Year</th>';
+            html += '<th>Total Days Available</th>';
+            html += '<th>Leave Taken to Date</th>';
+            html += '<th>Remaining Days</th>';
 
 
             html += " </tr> </thead>";
@@ -661,10 +765,12 @@
             $.each(data, function (key, v) {
 
                 html += "<tr>";
-                html += "<td>" + v.Remaining_Days + "</td>";
-                html += "<td>30</td>";
-                html += "<td>" + v.Taken_Days + "</td>";
+                html += "<td>" + v.ForwardDays + "</td>";
+                html += "<td>" + v.AnnualBalance + "</td>";
                 html += "<td>" + v.worthydays + "</td>";
+                html += "<td>" + v.Taken_Days + "</td>";
+                html += "<td>" + v.TotalRemainingDays + "</td>";
+
                 html += "</tr>";
             }
             );
@@ -731,7 +837,7 @@
         try {
 
             var html = "";
-            html += "<table class='table table-separate table-head-custom table-checkable' id='tbDEDUCTIONList'> <thead> <tr>";
+            html += "<table class='table ' id='tbDEDUCTIONList'> <thead> <tr>";
 
             html += '<th> @Html.DisplayNameFor(model => model.Emp_DEDUCTION.FirstOrDefault().DEDUCTION_MAST_Id)  </th>';
             html += '<th> Deduction AMOUNT </th>';

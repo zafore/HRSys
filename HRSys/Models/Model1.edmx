@@ -5,6 +5,147 @@
     <!-- SSDL content -->
     <edmx:StorageModels>
     <Schema Namespace="saudicor_HRModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'dtappsc1_HR.db_owner.Active_List_of_Members_18_10_2021' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="Active_List_of_Members_18_10_2021">
+          <Property Name="Bupa_ID" Type="int" />
+          <Property Name="ID_No" Type="bigint" />
+          <Property Name="Title" Type="nvarchar" MaxLength="4" />
+          <Property Name="Member_Name" Type="nvarchar" MaxLength="38" />
+          <Property Name="Member_Effective_Date" Type="datetime" />
+          <Property Name="Contract_No" Type="int" />
+          <Property Name="POLICY_NO" Type="int" />
+          <Property Name="Customer_Name" Type="nvarchar" MaxLength="52" />
+          <Property Name="Birth_Date" Type="datetime" />
+          <Property Name="Gender" Type="nvarchar" MaxLength="1" />
+          <Property Name="Relationship" Type="nvarchar" MaxLength="8" />
+          <Property Name="Relationship_Code" Type="nvarchar" MaxLength="1" />
+          <Property Name="Member_Type" Type="nvarchar" MaxLength="1" />
+          <Property Name="Main_Membership_No" Type="int" />
+          <Property Name="Marital_Status" Type="nvarchar" MaxLength="7" />
+          <Property Name="Scheme" Type="nvarchar" MaxLength="40" />
+          <Property Name="Job_Name" Type="nvarchar" MaxLength="39" />
+          <Property Name="Job_Code" Type="int" />
+          <Property Name="ID_Type" Type="int" />
+          <Property Name="ID_Expiry_Date" Type="datetime" />
+          <Property Name="District_Name" Type="nvarchar" MaxLength="9" />
+          <Property Name="District_Code" Type="int" />
+          <Property Name="Sponsor_ID" Type="bigint" />
+          <Property Name="Main_Member_National_Iqama_ID" Type="bigint" />
+          <Property Name="Nationality_Name" Type="nvarchar" MaxLength="31" />
+          <Property Name="Nationality_Code" Type="int" />
+          <Property Name="Mobile_No" Type="int" />
+          <Property Name="Email" Type="nvarchar" MaxLength="36" />
+          <Property Name="Phone" Type="int" />
+          <Property Name="Address" Type="nvarchar" MaxLength="49" />
+          <Property Name="Region" Type="int" />
+          <Property Name="Class_ID" Type="int" />
+          <Property Name="Class_Description" Type="nvarchar" MaxLength="16" />
+          <Property Name="Staff_Number" Type="int" />
+          <Property Name="Department" Type="int" />
+          <Property Name="Branch_Code" Type="int" />
+          <Property Name="Branch_Description" Type="nvarchar" MaxLength="11" />
+          <Property Name="Bank_Name" Type="nvarchar" MaxLength="26" />
+          <Property Name="Bank_Account" Type="bigint" />
+          <Property Name="IBAN" Type="nvarchar" MaxLength="24" />
+          <Property Name="CCHI_Policy_Status" Type="nvarchar" MaxLength="1" />
+          <Property Name="Policy_Upload_Date" Type="int" />
+          <Property Name="Member_CCHI_Status" Type="nvarchar" MaxLength="1" />
+          <Property Name="Member_CCHI_Upload_Date" Type="datetime" />
+          <Property Name="Member_Reject_Reason" Type="int" />
+          <Property Name="Additional_Number" Type="int" />
+          <Property Name="Building_Number" Type="int" />
+          <Property Name="District" Type="int" />
+          <Property Name="Post_Code" Type="int" />
+          <Property Name="Street_Name" Type="int" />
+        </EntityType>-->
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'dtappsc1_HR.db_owner.Boba' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="Boba">
+          <Property Name="IDNO" Type="nvarchar(max)" />
+          <Property Name="Name" Type="nvarchar(max)" />
+          <Property Name="effectDate" Type="nvarchar(max)" />
+          <Property Name="ContraclNo" Type="nvarchar(max)" />
+          <Property Name="PlicyNo" Type="nvarchar(max)" />
+          <Property Name="gender" Type="nvarchar(max)" />
+          <Property Name="Relationship" Type="nvarchar(max)" />
+          <Property Name="Mainmemberboba" Type="nvarchar(max)" />
+          <Property Name="maritStatus" Type="nvarchar(max)" />
+          <Property Name="MainMemberId" Type="nvarchar(max)" />
+          <Property Name="Mobile" Type="nvarchar(max)" />
+          <Property Name="Email" Type="nvarchar(max)" />
+        </EntityType>-->
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'dtappsc1_HR.db_owner.DepFac' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="DepFac">
+          <Property Name="Name" Type="nvarchar" MaxLength="28" />
+          <Property Name="EMPLOYEMENT_ID" Type="int" />
+          <Property Name="EMPID" Type="int" />
+          <Property Name="DEPT_ID" Type="int" />
+          <Property Name="Manager" Type="nvarchar" MaxLength="13" />
+        </EntityType>-->
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'dtappsc1_HR.db_owner.Emp_Dep_1_2' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="Emp_Dep_1_2">
+          <Property Name="Emp_No" Type="int" />
+          <Property Name="Employee_Name" Type="nvarchar" MaxLength="42" />
+          <Property Name="Company" Type="nvarchar" MaxLength="3" />
+          <Property Name="Department" Type="nvarchar" MaxLength="20" />
+          <Property Name="Manager_L1" Type="nvarchar" MaxLength="31" />
+          <Property Name="Manager_L2" Type="nvarchar" MaxLength="31" />
+          <Property Name="Manager_L3" Type="nvarchar" MaxLength="25" />
+          <Property Name="Division" Type="nvarchar" MaxLength="20" />
+          <Property Name="Department_1" Type="nvarchar" MaxLength="10" />
+          <Property Name="Section" Type="nvarchar" MaxLength="5" />
+          <Property Name="Company_Head" Type="nvarchar" MaxLength="5" />
+          <Property Name="Division_Head" Type="nvarchar" MaxLength="4" />
+          <Property Name="Department_Head" Type="nvarchar" MaxLength="5" />
+          <Property Name="Section_Head" Type="nvarchar" MaxLength="4" />
+        </EntityType>-->
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'dtappsc1_HR.db_owner.TempBanks' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="TempBanks">
+          <Property Name="EmpNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="Banks" Type="nvarchar" MaxLength="50" />
+          <Property Name="Iban" Type="nvarchar" MaxLength="50" />
+        </EntityType>-->
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'dtappsc1_HR.db_owner.TempEmpInfo' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="TempEmpInfo">
+          <Property Name="EmpNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="EmpNameAr" Type="nvarchar" MaxLength="50" />
+          <Property Name="EmpNameEng" Type="nvarchar" MaxLength="50" />
+          <Property Name="Department" Type="nvarchar" MaxLength="50" />
+          <Property Name="Nationaltiy" Type="nvarchar" MaxLength="50" />
+          <Property Name="ProffInEqama" Type="nvarchar" MaxLength="50" />
+          <Property Name="JobTitle" Type="nvarchar" MaxLength="50" />
+          <Property Name="Grade" Type="nvarchar" MaxLength="50" />
+          <Property Name="IDNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="IDExpDate" Type="date" />
+          <Property Name="Gender" Type="nvarchar" MaxLength="50" />
+          <Property Name="Passport" Type="nvarchar" MaxLength="50" />
+          <Property Name="GosNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="GosSalary" Type="nvarchar" MaxLength="50" />
+          <Property Name="JoinDate" Type="date" />
+          <Property Name="DateBirth" Type="date" />
+          <Property Name="status" Type="nvarchar" MaxLength="50" />
+        </EntityType>-->
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'dtappsc1_HR.db_owner.tempSalary' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="tempSalary">
+          <Property Name="id" Type="int" />
+          <Property Name="EmpNo" Type="int" />
+          <Property Name="EmployeeNameAr" Type="nvarchar" MaxLength="50" />
+          <Property Name="EmployeeNameEng" Type="nvarchar" MaxLength="50" />
+          <Property Name="Basic Salary" Type="money" />
+          <Property Name="Housing Allowance" Type="money" />
+          <Property Name="Transportation Allowance" Type="money" />
+          <Property Name="Other Allowance" Type="money" />
+          <Property Name="BasicSalaryId" Type="int" />
+          <Property Name="HousingAllowanceId" Type="int" />
+          <Property Name="TransportationAllowanceId" Type="int" />
+          <Property Name="OtherAllowanceId" Type="int" />
+        </EntityType>-->
         <EntityType Name="UserLog">
           <Key>
             <PropertyRef Name="UserLogId" />
@@ -56,6 +197,8 @@
           <Property Name="Application_Level_InUse" Type="bit" />
           <Property Name="Application_Level_Up_Date" Type="date" />
           <Property Name="Application_Level_Up_EmpId" Type="int" />
+          <Property Name="ProcuderName" Type="nvarchar" MaxLength="50" />
+          <Property Name="TBName" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="Application_Requirement">
           <Key>
@@ -76,6 +219,8 @@
           <Property Name="In_Start" Type="bit" />
           <Property Name="Application_Level_Id" Type="int" />
           <Property Name="DisplaylinkId" Type="int" />
+          <Property Name="FixId" Type="nvarchar" MaxLength="50" />
+          <Property Name="FnRun" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="Application_Requirement_Details">
           <Key>
@@ -89,6 +234,15 @@
           <Property Name="Cr_Emp_Id" Type="int" Nullable="false" />
           <Property Name="Up_Date" Type="datetime" />
           <Property Name="Up_Emp_Id" Type="int" />
+        </EntityType>
+        <EntityType Name="ApplicationProcuderDetail">
+          <Key>
+            <PropertyRef Name="ProcuderDetailId" />
+          </Key>
+          <Property Name="ProcuderDetailId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Application_Level_Id" Type="int" Nullable="false" />
+          <Property Name="Application_Requirement_Id" Type="int" Nullable="false" />
+          <Property Name="ColumnName" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="Applications">
           <Key>
@@ -354,6 +508,7 @@
           <Property Name="ItemSerialNo" Type="nvarchar" MaxLength="50" />
           <Property Name="CURRENCY_ID" Type="int" />
           <Property Name="RequestId" Type="int" />
+          <Property Name="CovenantMasterCode" Type="nvarchar(max)" />
         </EntityType>
         <EntityType Name="CovenantType">
           <Key>
@@ -385,6 +540,7 @@
           <Property Name="DEDUCTION_MAST_STATUS_ID" Type="bit" Nullable="false" />
           <Property Name="Cr_UserId" Type="nvarchar" MaxLength="128" />
           <Property Name="Cr_Date" Type="datetime" />
+          <Property Name="PayDisplay" Type="bit" />
         </EntityType>
         <EntityType Name="Department">
           <Key>
@@ -665,6 +821,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="LNameAr" Type="nvarchar" MaxLength="50" />
           <Property Name="HealthInsurance" Type="nvarchar" MaxLength="50" />
           <Property Name="NationalAddress" Type="nvarchar" MaxLength="50" />
+          <Property Name="GradeId" Type="int" />
         </EntityType>
         <EntityType Name="Employe_Info_Attach">
           <Key>
@@ -751,14 +908,23 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="ID_Expiry_Date" Type="date" />
           <Property Name="Relative_TypeId" Type="int" />
           <Property Name="MemberAttach" Type="nvarchar(max)" />
+          <Property Name="PassportNo" Type="nvarchar(max)" />
+          <Property Name="PassportAttach" Type="nvarchar(max)" />
         </EntityType>
         <EntityType Name="GENDER">
           <Key>
             <PropertyRef Name="GENDER_ID" />
           </Key>
-          <Property Name="GENDER_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GENDER_ID" Type="int" Nullable="false" />
           <Property Name="GENDER_Name_ar" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="GENDER_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Grade">
+          <Key>
+            <PropertyRef Name="GradeId" />
+          </Key>
+          <Property Name="GradeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GradeName" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="GRADE_LEVEL">
           <Key>
@@ -891,6 +1057,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="PRIVILEGE_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="PRIVILEGE_NAME" Type="varchar" MaxLength="50" />
           <Property Name="COMPID" Type="int" />
+          <Property Name="PayDisplay" Type="bit" />
         </EntityType>
         <EntityType Name="LOANS_TYPE">
           <Key>
@@ -1135,6 +1302,20 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="version" Type="int" />
           <Property Name="definition" Type="varbinary(max)" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'dtappsc1_HR.dbo.Temp' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="Temp">
+          <Property Name="AttendNo" Type="int" />
+          <Property Name="EmpNo" Type="int" />
+        </EntityType>-->
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="TempStartDate">
+          <Property Name="id" Type="nvarchar" MaxLength="50" />
+          <Property Name="EmpNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="StartDate" Type="date" />
+        </EntityType>-->
         <EntityType Name="Tools">
           <Key>
             <PropertyRef Name="Tools_Id" />
@@ -1347,6 +1528,30 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             </Principal>
             <Dependent Role="Application_Requirement">
               <PropertyRef Name="Tools_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ApplicationProcuderDetail_Application_Levels">
+          <End Role="Application_Levels" Type="Self.Application_Levels" Multiplicity="1" />
+          <End Role="ApplicationProcuderDetail" Type="Self.ApplicationProcuderDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Application_Levels">
+              <PropertyRef Name="Application_Level_Id" />
+            </Principal>
+            <Dependent Role="ApplicationProcuderDetail">
+              <PropertyRef Name="Application_Level_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ApplicationProcuderDetail_Application_Requirement">
+          <End Role="Application_Requirement" Type="Self.Application_Requirement" Multiplicity="1" />
+          <End Role="ApplicationProcuderDetail" Type="Self.ApplicationProcuderDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Application_Requirement">
+              <PropertyRef Name="Application_Requirement_Id" />
+            </Principal>
+            <Dependent Role="ApplicationProcuderDetail">
+              <PropertyRef Name="Application_Requirement_Id" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1874,6 +2079,30 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_EMP_BANK_ACCOUNT_BANKS">
+          <End Role="BANKS" Type="Self.BANKS" Multiplicity="0..1" />
+          <End Role="EMP_BANK_ACCOUNT" Type="Self.EMP_BANK_ACCOUNT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANKS">
+              <PropertyRef Name="BANK_ID" />
+            </Principal>
+            <Dependent Role="EMP_BANK_ACCOUNT">
+              <PropertyRef Name="BANK_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EMP_BANK_ACCOUNT_Employe">
+          <End Role="Employe" Type="Self.Employe" Multiplicity="0..1" />
+          <End Role="EMP_BANK_ACCOUNT" Type="Self.EMP_BANK_ACCOUNT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employe">
+              <PropertyRef Name="Employe_Id" />
+            </Principal>
+            <Dependent Role="EMP_BANK_ACCOUNT">
+              <PropertyRef Name="EMPID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_EMP_CERTIFICATE_COMPANYPROFILE">
           <End Role="COMPANYPROFILE" Type="Self.COMPANYPROFILE" Multiplicity="0..1" />
           <End Role="EMP_CERTIFICATE" Type="Self.EMP_CERTIFICATE" Multiplicity="*" />
@@ -2137,6 +2366,18 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             </Principal>
             <Dependent Role="Employe">
               <PropertyRef Name="Social_status_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employe_Grade">
+          <End Role="Grade" Type="Self.Grade" Multiplicity="0..1" />
+          <End Role="Employe" Type="Self.Employe" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Grade">
+              <PropertyRef Name="GradeId" />
+            </Principal>
+            <Dependent Role="Employe">
+              <PropertyRef Name="GradeId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2924,12 +3165,31 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Function Name="FnRequest_Details" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner">
+          <Parameter Name="Request_ID" Type="int" Mode="In" />
+          <ReturnType>
+            <CollectionType>
+              <RowType>
+                <Property Name="Request_Details_Id" Type="int" Nullable="false" />
+                <Property Name="Application_Requirement_Id" Type="int" Nullable="false" />
+                <Property Name="Request_ID" Type="int" />
+                <Property Name="S_Application_Req_Details_Id" Type="int" />
+                <Property Name="S_Shared_Table_Id" Type="int" />
+                <Property Name="S_Shared_Table_Id_Value" Type="int" />
+                <Property Name="S_Value" Type="text" />
+                <Property Name="S_Date" Type="datetime" />
+                <Property Name="Request_Level_Id" Type="int" />
+              </RowType>
+            </CollectionType>
+          </ReturnType>
+        </Function>
         <Function Name="PrAgePer" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
         <Function Name="PrDashboardHeader" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
         <Function Name="PrDirectManagerEmps" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner">
           <Parameter Name="ManagerId" Type="int" Mode="In" />
         </Function>
         <Function Name="PrGetDeparmentDashboard" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
+        <Function Name="PrgetDepartmentinWorkFlow" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
         <Function Name="PrGetEmpNationaleDetail" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner">
           <Parameter Name="Nationality_Id" Type="int" Mode="In" />
         </Function>
@@ -3609,6 +3869,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <EntitySet Name="Application_Levels" EntityType="Self.Application_Levels" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Application_Requirement" EntityType="Self.Application_Requirement" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Application_Requirement_Details" EntityType="Self.Application_Requirement_Details" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ApplicationProcuderDetail" EntityType="Self.ApplicationProcuderDetail" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Applications" EntityType="Self.Applications" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Archives_master" EntityType="Self.Archives_master" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AspNetRoles" EntityType="Self.AspNetRoles" Schema="dbo" store:Type="Tables" />
@@ -3658,6 +3919,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <EntitySet Name="Error_message" EntityType="Self.Error_message" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Family_Members" EntityType="Self.Family_Members" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="GENDER" EntityType="Self.GENDER" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Grade" EntityType="Self.Grade" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="GRADE_LEVEL" EntityType="Self.GRADE_LEVEL" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Installment" EntityType="Self.Installment" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Insurance" EntityType="Self.Insurance" Schema="dbo" store:Type="Tables" />
@@ -3762,6 +4024,14 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <AssociationSet Name="FK_Application_Requirement_Tools" Association="Self.FK_Application_Requirement_Tools">
             <End Role="Tools" EntitySet="Tools" />
             <End Role="Application_Requirement" EntitySet="Application_Requirement" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ApplicationProcuderDetail_Application_Levels" Association="Self.FK_ApplicationProcuderDetail_Application_Levels">
+            <End Role="Application_Levels" EntitySet="Application_Levels" />
+            <End Role="ApplicationProcuderDetail" EntitySet="ApplicationProcuderDetail" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ApplicationProcuderDetail_Application_Requirement" Association="Self.FK_ApplicationProcuderDetail_Application_Requirement">
+            <End Role="Application_Requirement" EntitySet="Application_Requirement" />
+            <End Role="ApplicationProcuderDetail" EntitySet="ApplicationProcuderDetail" />
           </AssociationSet>
           <AssociationSet Name="FK_Applications_AspNetUsers" Association="Self.FK_Applications_AspNetUsers">
             <End Role="AspNetUsers" EntitySet="AspNetUsers" />
@@ -3935,6 +4205,14 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             <End Role="USERACCOUNT" EntitySet="USERACCOUNT" />
             <End Role="DIVISION" EntitySet="DIVISION" />
           </AssociationSet>
+          <AssociationSet Name="FK_EMP_BANK_ACCOUNT_BANKS" Association="Self.FK_EMP_BANK_ACCOUNT_BANKS">
+            <End Role="BANKS" EntitySet="BANKS" />
+            <End Role="EMP_BANK_ACCOUNT" EntitySet="EMP_BANK_ACCOUNT" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EMP_BANK_ACCOUNT_Employe" Association="Self.FK_EMP_BANK_ACCOUNT_Employe">
+            <End Role="Employe" EntitySet="Employe" />
+            <End Role="EMP_BANK_ACCOUNT" EntitySet="EMP_BANK_ACCOUNT" />
+          </AssociationSet>
           <AssociationSet Name="FK_EMP_CERTIFICATE_COMPANYPROFILE" Association="Self.FK_EMP_CERTIFICATE_COMPANYPROFILE">
             <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILE" />
             <End Role="EMP_CERTIFICATE" EntitySet="EMP_CERTIFICATE" />
@@ -4021,6 +4299,10 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           </AssociationSet>
           <AssociationSet Name="FK_EMPINFO_Social_status" Association="Self.FK_EMPINFO_Social_status">
             <End Role="Social_status" EntitySet="Social_status" />
+            <End Role="Employe" EntitySet="Employe" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employe_Grade" Association="Self.FK_Employe_Grade">
+            <End Role="Grade" EntitySet="Grade" />
             <End Role="Employe" EntitySet="Employe" />
           </AssociationSet>
           <AssociationSet Name="FK_Employe_Info_Attach_AttachmentsType" Association="Self.FK_Employe_Info_Attach_AttachmentsType">
@@ -4467,27 +4749,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             <Parameter Name="CR_USERID" Mode="In" Type="String" />
             <Parameter Name="DED_AMOUNT" Mode="In" Type="Decimal" />
           </FunctionImport>
-          <FunctionImport Name="Pr_Get_current__Salary_Details" ReturnType="Collection(saudicor_HRModel.Pr_Get_current__Salary_Details_Result)">
-            <Parameter Name="Month" Mode="In" Type="Int32" />
-            <Parameter Name="Year" Mode="In" Type="Int32" />
-            <Parameter Name="Name" Mode="In" Type="String" />
-            <Parameter Name="MINISTRYCARDNO" Mode="In" Type="String" />
-            <Parameter Name="EMPLOYEE_NO" Mode="In" Type="String" />
-            <Parameter Name="DEPT_ID" Mode="In" Type="Int32" />
-            <Parameter Name="JOB_DESCRIPTION_ID" Mode="In" Type="Int32" />
-            <Parameter Name="Nationality_Id" Mode="In" Type="Int32" />
-            <Parameter Name="FMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
-            <Parameter Name="TMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
-            <Parameter Name="MINISTRYCARDTYPE_Id" Mode="In" Type="Int32" />
-            <Parameter Name="UserId" Mode="In" Type="String" />
-            <Parameter Name="FEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
-            <Parameter Name="TEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
-            <Parameter Name="EMPID" Mode="In" Type="Int32" />
-            <Parameter Name="GENDER_ID" Mode="In" Type="Int32" />
-            <Parameter Name="COMPID" Mode="In" Type="Int32" />
-            <Parameter Name="DIVISIONID" Mode="In" Type="Int32" />
-            <Parameter Name="EMPSTATUSID" Mode="In" Type="Int32" />
-          </FunctionImport>
           <FunctionImport Name="Pr_Add_Emp_DEDUCTION_Temp">
             <Parameter Name="EMPID" Mode="In" Type="Int32" />
             <Parameter Name="DEDUCTION_MAST_Id" Mode="In" Type="Int32" />
@@ -4541,12 +4802,58 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             <Parameter Name="DIVISIONID" Mode="In" Type="Int32" />
             <Parameter Name="EMPSTATUSID" Mode="In" Type="String" />
           </FunctionImport>
+          <FunctionImport Name="PrLoginInfo" ReturnType="Collection(saudicor_HRModel.PrLoginInfo_Result)" />
+          <FunctionImport Name="Pr_Get_current__Salary_Details" ReturnType="Collection(saudicor_HRModel.Pr_Get_current__Salary_Details_Result)">
+            <Parameter Name="Month" Mode="In" Type="Int32" />
+            <Parameter Name="Year" Mode="In" Type="Int32" />
+            <Parameter Name="Name" Mode="In" Type="String" />
+            <Parameter Name="MINISTRYCARDNO" Mode="In" Type="String" />
+            <Parameter Name="EMPLOYEE_NO" Mode="In" Type="String" />
+            <Parameter Name="DEPT_ID" Mode="In" Type="Int32" />
+            <Parameter Name="JOB_DESCRIPTION_ID" Mode="In" Type="Int32" />
+            <Parameter Name="Nationality_Id" Mode="In" Type="Int32" />
+            <Parameter Name="FMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="TMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="MINISTRYCARDTYPE_Id" Mode="In" Type="Int32" />
+            <Parameter Name="UserId" Mode="In" Type="String" />
+            <Parameter Name="FEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="TEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+            <Parameter Name="GENDER_ID" Mode="In" Type="Int32" />
+            <Parameter Name="COMPID" Mode="In" Type="Int32" />
+            <Parameter Name="DIVISIONID" Mode="In" Type="Int32" />
+            <Parameter Name="EMPSTATUSID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="PrgetDepartmentinWorkFlow" ReturnType="Collection(saudicor_HRModel.PrgetDepartmentinWorkFlow_Result)" />
+          <FunctionImport Name="Pr_Get_LEAVE_worthy" ReturnType="Collection(saudicor_HRModel.Pr_Get_LEAVE_worthy_Result)">
+            <Parameter Name="Name" Mode="In" Type="String" />
+            <Parameter Name="MINISTRYCARDNO" Mode="In" Type="String" />
+            <Parameter Name="EMPLOYEE_NO" Mode="In" Type="String" />
+            <Parameter Name="DEPT_ID" Mode="In" Type="Int32" />
+            <Parameter Name="JOB_DESCRIPTION_ID" Mode="In" Type="Int32" />
+            <Parameter Name="Nationality_Id" Mode="In" Type="Int32" />
+            <Parameter Name="FMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="TMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="MINISTRYCARDTYPE_Id" Mode="In" Type="Int32" />
+            <Parameter Name="UserId" Mode="In" Type="String" />
+            <Parameter Name="FEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="TEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+            <Parameter Name="GENDER_ID" Mode="In" Type="Int32" />
+            <Parameter Name="COMPID" Mode="In" Type="Int32" />
+            <Parameter Name="DIVISIONID" Mode="In" Type="Int32" />
+            <Parameter Name="EMPSTATUSID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="FnRequest_Details" IsComposable="true" ReturnType="Collection(saudicor_HRModel.FnRequest_Details_Result)">
+          <Parameter Name="Request_ID" Mode="In" Type="Int32" />
+          </FunctionImport>
           <EntitySet Name="UserLogs" EntityType="saudicor_HRModel.UserLog" />
           <EntitySet Name="C__MigrationHistory" EntityType="saudicor_HRModel.C__MigrationHistory" />
           <EntitySet Name="Application_Level_Assigned" EntityType="saudicor_HRModel.Application_Level_Assigned" />
           <EntitySet Name="Application_Levels" EntityType="saudicor_HRModel.Application_Levels" />
           <EntitySet Name="Application_Requirement" EntityType="saudicor_HRModel.Application_Requirement" />
           <EntitySet Name="Application_Requirement_Details" EntityType="saudicor_HRModel.Application_Requirement_Details" />
+          <EntitySet Name="ApplicationProcuderDetails" EntityType="saudicor_HRModel.ApplicationProcuderDetail" />
           <EntitySet Name="Applications" EntityType="saudicor_HRModel.Application" />
           <EntitySet Name="Archives_master" EntityType="saudicor_HRModel.Archives_master" />
           <EntitySet Name="AspNetRoles" EntityType="saudicor_HRModel.AspNetRole" />
@@ -4596,6 +4903,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <EntitySet Name="Error_message" EntityType="saudicor_HRModel.Error_message" />
           <EntitySet Name="Family_Members" EntityType="saudicor_HRModel.Family_Members" />
           <EntitySet Name="GENDERs" EntityType="saudicor_HRModel.GENDER" />
+          <EntitySet Name="Grades" EntityType="saudicor_HRModel.Grade" />
           <EntitySet Name="GRADE_LEVEL" EntityType="saudicor_HRModel.GRADE_LEVEL" />
           <EntitySet Name="Installments" EntityType="saudicor_HRModel.Installment" />
           <EntitySet Name="Insurances" EntityType="saudicor_HRModel.Insurance" />
@@ -4663,6 +4971,10 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             <End Role="Application_Levels" EntitySet="Application_Levels" />
             <End Role="Application_Requirement" EntitySet="Application_Requirement" />
           </AssociationSet>
+          <AssociationSet Name="FK_ApplicationProcuderDetail_Application_Levels" Association="saudicor_HRModel.FK_ApplicationProcuderDetail_Application_Levels">
+            <End Role="Application_Levels" EntitySet="Application_Levels" />
+            <End Role="ApplicationProcuderDetail" EntitySet="ApplicationProcuderDetails" />
+          </AssociationSet>
           <AssociationSet Name="FK_Request_Level_Application_Levels" Association="saudicor_HRModel.FK_Request_Level_Application_Levels">
             <End Role="Application_Levels" EntitySet="Application_Levels" />
             <End Role="Request_Level" EntitySet="Request_Level" />
@@ -4690,6 +5002,10 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <AssociationSet Name="FK_Application_Requirement_Tools" Association="saudicor_HRModel.FK_Application_Requirement_Tools">
             <End Role="Tool" EntitySet="Tools" />
             <End Role="Application_Requirement" EntitySet="Application_Requirement" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ApplicationProcuderDetail_Application_Requirement" Association="saudicor_HRModel.FK_ApplicationProcuderDetail_Application_Requirement">
+            <End Role="Application_Requirement" EntitySet="Application_Requirement" />
+            <End Role="ApplicationProcuderDetail" EntitySet="ApplicationProcuderDetails" />
           </AssociationSet>
           <AssociationSet Name="FK_Request_Details_Application_Requirement" Association="saudicor_HRModel.FK_Request_Details_Application_Requirement">
             <End Role="Application_Requirement" EntitySet="Application_Requirement" />
@@ -4810,6 +5126,10 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <AssociationSet Name="FK_BANK_BRANCHS_BANKS" Association="saudicor_HRModel.FK_BANK_BRANCHS_BANKS">
             <End Role="BANK" EntitySet="BANKS" />
             <End Role="BANK_BRANCHS" EntitySet="BANK_BRANCHS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EMP_BANK_ACCOUNT_BANKS" Association="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_BANKS">
+            <End Role="BANK" EntitySet="BANKS" />
+            <End Role="EMP_BANK_ACCOUNT" EntitySet="EMP_BANK_ACCOUNT" />
           </AssociationSet>
           <AssociationSet Name="FK_CERTIFICATE_TYPE_COMPANYPROFILE" Association="saudicor_HRModel.FK_CERTIFICATE_TYPE_COMPANYPROFILE">
             <End Role="COMPANYPROFILE" EntitySet="COMPANYPROFILEs" />
@@ -4947,6 +5267,10 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             <End Role="DIVISION" EntitySet="DIVISIONs" />
             <End Role="StructureManager" EntitySet="StructureManagers" />
           </AssociationSet>
+          <AssociationSet Name="FK_EMP_BANK_ACCOUNT_Employe" Association="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_Employe">
+            <End Role="Employe" EntitySet="Employes" />
+            <End Role="EMP_BANK_ACCOUNT" EntitySet="EMP_BANK_ACCOUNT" />
+          </AssociationSet>
           <AssociationSet Name="FK_EMP_CERTIFICATE_EMPINFO" Association="saudicor_HRModel.FK_EMP_CERTIFICATE_EMPINFO">
             <End Role="Employe" EntitySet="Employes" />
             <End Role="EMP_CERTIFICATE" EntitySet="EMP_CERTIFICATE" />
@@ -5013,6 +5337,10 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           </AssociationSet>
           <AssociationSet Name="FK_EMPINFO_Social_status" Association="saudicor_HRModel.FK_EMPINFO_Social_status">
             <End Role="Social_status" EntitySet="Social_status" />
+            <End Role="Employe" EntitySet="Employes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employe_Grade" Association="saudicor_HRModel.FK_Employe_Grade">
+            <End Role="Grade" EntitySet="Grades" />
             <End Role="Employe" EntitySet="Employes" />
           </AssociationSet>
           <AssociationSet Name="FK_Employe_Info_Attach_Employe" Association="saudicor_HRModel.FK_Employe_Info_Attach_Employe">
@@ -5207,26 +5535,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             <End Role="USERACCOUNT" EntitySet="USERACCOUNTs" />
             <End Role="TRAINER" EntitySet="TRAINERS" />
           </AssociationSet>
-          <FunctionImport Name="PrLoginInfo" ReturnType="Collection(saudicor_HRModel.PrLoginInfo_Result)" />
-          <FunctionImport Name="Pr_Get_LEAVE_worthy" ReturnType="Collection(saudicor_HRModel.Pr_Get_LEAVE_worthy_Result)">
-            <Parameter Name="Name" Mode="In" Type="String" />
-            <Parameter Name="MINISTRYCARDNO" Mode="In" Type="String" />
-            <Parameter Name="EMPLOYEE_NO" Mode="In" Type="String" />
-            <Parameter Name="DEPT_ID" Mode="In" Type="Int32" />
-            <Parameter Name="JOB_DESCRIPTION_ID" Mode="In" Type="Int32" />
-            <Parameter Name="Nationality_Id" Mode="In" Type="Int32" />
-            <Parameter Name="FMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
-            <Parameter Name="TMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
-            <Parameter Name="MINISTRYCARDTYPE_Id" Mode="In" Type="Int32" />
-            <Parameter Name="UserId" Mode="In" Type="String" />
-            <Parameter Name="FEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
-            <Parameter Name="TEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
-            <Parameter Name="EMPID" Mode="In" Type="Int32" />
-            <Parameter Name="GENDER_ID" Mode="In" Type="Int32" />
-            <Parameter Name="COMPID" Mode="In" Type="Int32" />
-            <Parameter Name="DIVISIONID" Mode="In" Type="Int32" />
-            <Parameter Name="EMPSTATUSID" Mode="In" Type="Int32" />
-          </FunctionImport>
           </EntityContainer>
         <ComplexType Name="Fn_Emp_Info_Result">
           <Property Type="Int32" Name="EMPID" Nullable="true" />
@@ -5768,59 +6076,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Type="String" Name="DEDUCTION_MAST_DESC" Nullable="true" MaxLength="50" />
           <Property Type="Boolean" Name="DEDUCTION_MAST_STATUS_ID" Nullable="true" />
         </ComplexType>
-        <ComplexType Name="Pr_Get_current__Salary_Details_Result">
-          <Property Type="Int32" Name="EMPID" Nullable="true" />
-          <Property Type="String" Name="FIRSTNAME" Nullable="true" />
-          <Property Type="String" Name="MIDDLENAME" Nullable="true" />
-          <Property Type="String" Name="LASTNAME" Nullable="true" />
-          <Property Type="String" Name="TELEPHONE" Nullable="true" />
-          <Property Type="String" Name="EMAILADDRESS" Nullable="true" />
-          <Property Type="DateTime" Name="BIRTHDATE" Nullable="true" />
-          <Property Type="DateTime" Name="CRDATE" Nullable="true" />
-          <Property Type="String" Name="UserId" Nullable="true" />
-          <Property Type="Int32" Name="BLOODTYPEID" Nullable="true" />
-          <Property Type="String" Name="PHOTO" Nullable="true" />
-          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" />
-          <Property Type="Int32" Name="MINISTRYCARDTYPE_Id" Nullable="true" />
-          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" />
-          <Property Type="Int32" Name="CompId" Nullable="true" />
-          <Property Type="DateTime" Name="MINISTRYCARDNO_Expire" Nullable="true" />
-          <Property Type="String" Name="MINISTRYCARDNO_From" Nullable="true" />
-          <Property Type="Int32" Name="Nationality_Id" Nullable="true" />
-          <Property Type="String" Name="Relative_Person_One_Name" Nullable="true" />
-          <Property Type="String" Name="Relative_Person_Two_Name" Nullable="true" />
-          <Property Type="String" Name="Relative_Person_One_Tel" Nullable="true" />
-          <Property Type="String" Name="Relative_Person_Two_Tel" Nullable="true" />
-          <Property Type="Int32" Name="GENDER_ID" Nullable="true" />
-          <Property Type="Int32" Name="EMPLOYEMENT_ID" Nullable="true" />
-          <Property Type="String" Name="ACNO" Nullable="true" />
-          <Property Type="Boolean" Name="IS_USED" Nullable="true" />
-          <Property Type="Int32" Name="EMPLOYMENT_STATUS_ID" Nullable="true" />
-          <Property Type="Int32" Name="JOB_DESCRIPTION_ID" Nullable="true" />
-          <Property Type="DateTime" Name="EMPLOYMENT_DATE" Nullable="true" />
-          <Property Type="Int32" Name="DEPT_ID" Nullable="true" />
-          <Property Type="Int32" Name="DIVISIONID" Nullable="true" />
-          <Property Type="String" Name="DEPT_NAME" Nullable="true" />
-          <Property Type="String" Name="BLOODTYPE" Nullable="true" />
-          <Property Type="String" Name="GENDER_Name_ar" Nullable="true" />
-          <Property Type="String" Name="GENDER_Name" Nullable="true" />
-          <Property Type="String" Name="EMPSTATUSNAME" Nullable="true" />
-          <Property Type="String" Name="Nationality_Name" Nullable="true" />
-          <Property Type="String" Name="MINISTRYCARDTYPE_Name" Nullable="true" />
-          <Property Type="String" Name="JOB_TITLE" Nullable="true" />
-          <Property Type="String" Name="JOB_DESCRIPTION" Nullable="true" />
-          <Property Type="Boolean" Name="HEAD_OF_OFFICE" Nullable="true" />
-          <Property Type="Int32" Name="age" Nullable="true" />
-          <Property Type="String" Name="ActionName" Nullable="true" />
-          <Property Type="Int32" Name="ActionID" Nullable="true" />
-          <Property Type="Decimal" Name="Credit" Nullable="true" Precision="19" />
-          <Property Type="Decimal" Name="debit" Nullable="true" Precision="19" />
-          <Property Type="Int32" Name="Action_Temp_Id" Nullable="true" />
-          <Property Type="Int32" Name="DEDUCTION_MAST_Id" Nullable="true" />
-          <Property Type="String" Name="Note" Nullable="true" />
-          <Property Type="Int32" Name="Emp_Privilege_Temp_Id" Nullable="true" />
-          <Property Type="Int32" Name="Emp_DEDUCTION_Temp_Id" Nullable="true" />
-        </ComplexType>
         <ComplexType Name="Pr_Get_Emp_DEDUCTION_Result">
           <Property Type="Int32" Name="DEDUCTION_AMOUNT_ID" Nullable="true" />
           <Property Type="Int32" Name="EMPID" Nullable="true" />
@@ -6043,6 +6298,110 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Type="Int32" Name="Department_Id" Nullable="true" />
           <Property Type="Int32" Name="Section_Id" Nullable="true" />
         </ComplexType>
+        <ComplexType Name="PrLoginInfo_Result">
+          <Property Type="Int32" Name="UserLogId" Nullable="false" />
+          <Property Type="Int32" Name="Employe_Id" Nullable="false" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="Column1" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="PageId" Nullable="true" />
+          <Property Type="String" Name="Note" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Pr_Get_current__Salary_Details_Result">
+          <Property Type="Int32" Name="EMPID" Nullable="true" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" />
+          <Property Type="String" Name="TELEPHONE" Nullable="true" />
+          <Property Type="String" Name="EMAILADDRESS" Nullable="true" />
+          <Property Type="DateTime" Name="BIRTHDATE" Nullable="true" />
+          <Property Type="DateTime" Name="CRDATE" Nullable="true" />
+          <Property Type="String" Name="UserId" Nullable="true" />
+          <Property Type="Int32" Name="BLOODTYPEID" Nullable="true" />
+          <Property Type="String" Name="PHOTO" Nullable="true" />
+          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" />
+          <Property Type="Int32" Name="MINISTRYCARDTYPE_Id" Nullable="true" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" />
+          <Property Type="Int32" Name="CompId" Nullable="true" />
+          <Property Type="DateTime" Name="MINISTRYCARDNO_Expire" Nullable="true" />
+          <Property Type="String" Name="MINISTRYCARDNO_From" Nullable="true" />
+          <Property Type="Int32" Name="Nationality_Id" Nullable="true" />
+          <Property Type="String" Name="Relative_Person_One_Name" Nullable="true" />
+          <Property Type="String" Name="Relative_Person_Two_Name" Nullable="true" />
+          <Property Type="String" Name="Relative_Person_One_Tel" Nullable="true" />
+          <Property Type="String" Name="Relative_Person_Two_Tel" Nullable="true" />
+          <Property Type="Int32" Name="GENDER_ID" Nullable="true" />
+          <Property Type="Int32" Name="EMPLOYEMENT_ID" Nullable="true" />
+          <Property Type="String" Name="ACNO" Nullable="true" />
+          <Property Type="Boolean" Name="IS_USED" Nullable="true" />
+          <Property Type="Int32" Name="EMPLOYMENT_STATUS_ID" Nullable="true" />
+          <Property Type="Int32" Name="JOB_DESCRIPTION_ID" Nullable="true" />
+          <Property Type="DateTime" Name="EMPLOYMENT_DATE" Nullable="true" />
+          <Property Type="Int32" Name="DEPT_ID" Nullable="true" />
+          <Property Type="Int32" Name="DIVISIONID" Nullable="true" />
+          <Property Type="String" Name="DEPT_NAME" Nullable="true" />
+          <Property Type="String" Name="BLOODTYPE" Nullable="true" />
+          <Property Type="String" Name="GENDER_Name_ar" Nullable="true" />
+          <Property Type="String" Name="GENDER_Name" Nullable="true" />
+          <Property Type="String" Name="EMPSTATUSNAME" Nullable="true" />
+          <Property Type="String" Name="Nationality_Name" Nullable="true" />
+          <Property Type="String" Name="MINISTRYCARDTYPE_Name" Nullable="true" />
+          <Property Type="String" Name="JOB_TITLE" Nullable="true" />
+          <Property Type="String" Name="JOB_DESCRIPTION" Nullable="true" />
+          <Property Type="Boolean" Name="HEAD_OF_OFFICE" Nullable="true" />
+          <Property Type="Int32" Name="age" Nullable="true" />
+          <Property Type="String" Name="ActionName" Nullable="true" />
+          <Property Type="Int32" Name="ActionID" Nullable="true" />
+          <Property Type="Decimal" Name="Credit" Nullable="true" Precision="19" />
+          <Property Type="Decimal" Name="debit" Nullable="true" Precision="19" />
+          <Property Type="Int32" Name="Action_Temp_Id" Nullable="true" />
+          <Property Type="Int32" Name="DEDUCTION_MAST_Id" Nullable="true" />
+          <Property Type="String" Name="Note" Nullable="true" />
+          <Property Type="Int32" Name="Emp_Privilege_Temp_Id" Nullable="true" />
+          <Property Type="Int32" Name="Emp_DEDUCTION_Temp_Id" Nullable="true" />
+          <Property Type="Boolean" Name="IsPrivilege" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="PrgetDepartmentinWorkFlow_Result">
+          <Property Type="Int32" Name="Department_Id" Nullable="false" />
+          <Property Type="Int32" Name="DIVISIONID" Nullable="false" />
+          <Property Type="String" Name="Department_Name_Eng" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="STATUS_ID" Nullable="true" />
+          <Property Type="Int32" Name="DEPT_CRE_UID" Nullable="true" />
+          <Property Type="DateTime" Name="DEPT_CRE_DATE" Nullable="true" />
+          <Property Type="String" Name="Department_Name_Ar" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="Pr_Get_LEAVE_worthy_Result">
+          <Property Type="Int32" Name="EMPID" Nullable="true" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" />
+          <Property Type="String" Name="TELEPHONE" Nullable="true" />
+          <Property Type="String" Name="EMAILADDRESS" Nullable="true" />
+          <Property Type="String" Name="UserId" Nullable="true" />
+          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" />
+          <Property Type="DateTime" Name="EMPLOYMENT_DATE" Nullable="true" />
+          <Property Type="String" Name="LastReturn" Nullable="true" />
+          <Property Type="Int32" Name="CountDays" Nullable="true" />
+          <Property Type="Int32" Name="Countmonth" Nullable="true" />
+          <Property Type="Int32" Name="worthydays" Nullable="false" />
+          <Property Type="Int32" Name="Remaining_Days" Nullable="true" />
+          <Property Type="Int32" Name="Taken_Days" Nullable="false" />
+          <Property Type="Int32" Name="AnnualLeaveDays" Nullable="false" />
+          <Property Type="Int32" Name="ForwardDays" Nullable="true" />
+          <Property Type="Int32" Name="TotalRemainingDays" Nullable="true" />
+          <Property Type="Int32" Name="AnnualBalance" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="FnRequest_Details_Result">
+          <Property Type="Int32" Name="Request_Details_Id" Nullable="false" />
+          <Property Type="Int32" Name="Application_Requirement_Id" Nullable="false" />
+          <Property Type="Int32" Name="Request_ID" Nullable="true" />
+          <Property Type="Int32" Name="S_Application_Req_Details_Id" Nullable="true" />
+          <Property Type="Int32" Name="S_Shared_Table_Id" Nullable="true" />
+          <Property Type="Int32" Name="S_Shared_Table_Id_Value" Nullable="true" />
+          <Property Type="String" Name="S_Value" Nullable="true" MaxLength="Max" />
+          <Property Type="DateTime" Name="S_Date" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="Request_Level_Id" Nullable="true" />
+        </ComplexType>
         <EntityType Name="UserLog">
           <Key>
             <PropertyRef Name="UserLogId" />
@@ -6099,10 +6458,13 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="Application_Level_InUse" Type="Boolean" />
           <Property Name="Application_Level_Up_Date" Type="DateTime" Precision="0" />
           <Property Name="Application_Level_Up_EmpId" Type="Int32" />
+          <Property Name="ProcuderName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TBName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Application_Level_Assigned" Relationship="saudicor_HRModel.FK_Application_Level_Assigned_Application_Levels" FromRole="Application_Levels" ToRole="Application_Level_Assigned" />
           <NavigationProperty Name="Application" Relationship="saudicor_HRModel.FK_Application_Levels_Applications1" FromRole="Application_Levels" ToRole="Application" />
           <NavigationProperty Name="Archives_master" Relationship="saudicor_HRModel.FK_Application_Levels_Archives_master" FromRole="Application_Levels" ToRole="Archives_master" />
           <NavigationProperty Name="Application_Requirement" Relationship="saudicor_HRModel.FK_Application_Requirement_Application_Levels" FromRole="Application_Levels" ToRole="Application_Requirement" />
+          <NavigationProperty Name="ApplicationProcuderDetails" Relationship="saudicor_HRModel.FK_ApplicationProcuderDetail_Application_Levels" FromRole="Application_Levels" ToRole="ApplicationProcuderDetail" />
           <NavigationProperty Name="Request_Level" Relationship="saudicor_HRModel.FK_Request_Level_Application_Levels" FromRole="Application_Levels" ToRole="Request_Level" />
         </EntityType>
         <EntityType Name="Application_Requirement">
@@ -6124,6 +6486,8 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="In_Start" Type="Boolean" />
           <Property Name="Application_Level_Id" Type="Int32" />
           <Property Name="DisplaylinkId" Type="Int32" />
+          <Property Name="FixId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FnRun" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Application_Levels" Relationship="saudicor_HRModel.FK_Application_Requirement_Application_Levels" FromRole="Application_Requirement" ToRole="Application_Levels" />
           <NavigationProperty Name="Application" Relationship="saudicor_HRModel.FK_Application_Requirement_Applications1" FromRole="Application_Requirement" ToRole="Application" />
           <NavigationProperty Name="Archives_master" Relationship="saudicor_HRModel.FK_Application_Requirement_Archives_master" FromRole="Application_Requirement" ToRole="Archives_master" />
@@ -6131,6 +6495,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <NavigationProperty Name="DisplayLink" Relationship="saudicor_HRModel.FK_Application_Requirement_DisplayLink" FromRole="Application_Requirement" ToRole="DisplayLink" />
           <NavigationProperty Name="Shared_Table" Relationship="saudicor_HRModel.FK_Application_Requirement_Shared_Table" FromRole="Application_Requirement" ToRole="Shared_Table" />
           <NavigationProperty Name="Tool" Relationship="saudicor_HRModel.FK_Application_Requirement_Tools" FromRole="Application_Requirement" ToRole="Tool" />
+          <NavigationProperty Name="ApplicationProcuderDetails" Relationship="saudicor_HRModel.FK_ApplicationProcuderDetail_Application_Requirement" FromRole="Application_Requirement" ToRole="ApplicationProcuderDetail" />
           <NavigationProperty Name="Request_Details" Relationship="saudicor_HRModel.FK_Request_Details_Application_Requirement" FromRole="Application_Requirement" ToRole="Request_Details" />
           <NavigationProperty Name="Request_Details_Attach" Relationship="saudicor_HRModel.FK_Request_Details_Attach_Application_Requirement" FromRole="Application_Requirement" ToRole="Request_Details_Attach" />
         </EntityType>
@@ -6148,6 +6513,17 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="Up_Emp_Id" Type="Int32" />
           <NavigationProperty Name="Application_Requirement" Relationship="saudicor_HRModel.FK_Application_Requirement_Details_Application_Requirement" FromRole="Application_Requirement_Details" ToRole="Application_Requirement" />
           <NavigationProperty Name="Request_Details" Relationship="saudicor_HRModel.FK_Request_Details_Application_Requirement_Details" FromRole="Application_Requirement_Details" ToRole="Request_Details" />
+        </EntityType>
+        <EntityType Name="ApplicationProcuderDetail">
+          <Key>
+            <PropertyRef Name="ProcuderDetailId" />
+          </Key>
+          <Property Name="ProcuderDetailId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Application_Level_Id" Type="Int32" Nullable="false" />
+          <Property Name="Application_Requirement_Id" Type="Int32" Nullable="false" />
+          <Property Name="ColumnName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Application_Levels" Relationship="saudicor_HRModel.FK_ApplicationProcuderDetail_Application_Levels" FromRole="ApplicationProcuderDetail" ToRole="Application_Levels" />
+          <NavigationProperty Name="Application_Requirement" Relationship="saudicor_HRModel.FK_ApplicationProcuderDetail_Application_Requirement" FromRole="ApplicationProcuderDetail" ToRole="Application_Requirement" />
         </EntityType>
         <EntityType Name="Application">
           <Key>
@@ -6343,6 +6719,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="BankShortName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="BANK_ACCOUNT" Relationship="saudicor_HRModel.FK_BANK_ACCOUNT_BANKS" FromRole="BANK" ToRole="BANK_ACCOUNT" />
           <NavigationProperty Name="BANK_BRANCHS" Relationship="saudicor_HRModel.FK_BANK_BRANCHS_BANKS" FromRole="BANK" ToRole="BANK_BRANCHS" />
+          <NavigationProperty Name="EMP_BANK_ACCOUNT" Relationship="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_BANKS" FromRole="BANK" ToRole="EMP_BANK_ACCOUNT" />
         </EntityType>
         <EntityType Name="BLOODTYPE">
           <Key>
@@ -6477,6 +6854,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="ItemSerialNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="CURRENCY_ID" Type="Int32" />
           <Property Name="RequestId" Type="Int32" />
+          <Property Name="CovenantMasterCode" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="CovenantType" Relationship="saudicor_HRModel.FK_CovenantMaster_CovenantType" FromRole="CovenantMaster" ToRole="CovenantType" />
           <NavigationProperty Name="CURRENCY" Relationship="saudicor_HRModel.FK_CovenantMaster_Currency" FromRole="CovenantMaster" ToRole="CURRENCY" />
           <NavigationProperty Name="Employe" Relationship="saudicor_HRModel.FK_CovenantMaster_Employe" FromRole="CovenantMaster" ToRole="Employe" />
@@ -6516,6 +6894,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="DEDUCTION_MAST_STATUS_ID" Type="Boolean" Nullable="false" />
           <Property Name="Cr_UserId" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="Cr_Date" Type="DateTime" Precision="3" />
+          <Property Name="PayDisplay" Type="Boolean" />
           <NavigationProperty Name="Emp_DEDUCTION" Relationship="saudicor_HRModel.FK_Emp_DEDUCTION_DEDUCTION_MAST" FromRole="DEDUCTION_MAST" ToRole="Emp_DEDUCTION" />
         </EntityType>
         <EntityType Name="Department">
@@ -6592,6 +6971,8 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="UP_USERID" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <Property Name="EMP_ACCOUNT_NO" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Emp_IBAN" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="BANK" Relationship="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_BANKS" FromRole="EMP_BANK_ACCOUNT" ToRole="BANK" />
+          <NavigationProperty Name="Employe" Relationship="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_Employe" FromRole="EMP_BANK_ACCOUNT" ToRole="Employe" />
         </EntityType>
         <EntityType Name="EMP_CERTIFICATE">
           <Key>
@@ -6810,6 +7191,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="LNameAr" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="HealthInsurance" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="NationalAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GradeId" Type="Int32" />
           <NavigationProperty Name="Application_Level_Assigned" Relationship="saudicor_HRModel.FK_Application_Level_Assigned_Employe" FromRole="Employe" ToRole="Application_Level_Assigned" />
           <NavigationProperty Name="AspNetUsers" Relationship="saudicor_HRModel.FK_AspNetUsers_Employe" FromRole="Employe" ToRole="AspNetUser" />
           <NavigationProperty Name="AttachmentDetails" Relationship="saudicor_HRModel.FK_AttachmentDetail_Employe" FromRole="Employe" ToRole="AttachmentDetail" />
@@ -6819,6 +7201,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <NavigationProperty Name="CovenantMasters" Relationship="saudicor_HRModel.FK_CovenantMaster_Employe" FromRole="Employe" ToRole="CovenantMaster" />
           <NavigationProperty Name="CovenantMasters1" Relationship="saudicor_HRModel.FK_CovenantMaster_Employe1" FromRole="Employe" ToRole="CovenantMaster" />
           <NavigationProperty Name="DepManagers" Relationship="saudicor_HRModel.FK_DepManager_Employe" FromRole="Employe" ToRole="DepManager" />
+          <NavigationProperty Name="EMP_BANK_ACCOUNT" Relationship="saudicor_HRModel.FK_EMP_BANK_ACCOUNT_Employe" FromRole="Employe" ToRole="EMP_BANK_ACCOUNT" />
           <NavigationProperty Name="EMP_CERTIFICATE" Relationship="saudicor_HRModel.FK_EMP_CERTIFICATE_EMPINFO" FromRole="Employe" ToRole="EMP_CERTIFICATE" />
           <NavigationProperty Name="Emp_DEDUCTION" Relationship="saudicor_HRModel.FK_Emp_DEDUCTION_Employe" FromRole="Employe" ToRole="Emp_DEDUCTION" />
           <NavigationProperty Name="Emp_Privilege_Master" Relationship="saudicor_HRModel.FK_Emp_Privilege_Master_Employe" FromRole="Employe" ToRole="Emp_Privilege_Master" />
@@ -6826,6 +7209,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <NavigationProperty Name="MINISTRYCARDTYPE" Relationship="saudicor_HRModel.FK_EMPINFO_MINISTRYCARDTYPE" FromRole="Employe" ToRole="MINISTRYCARDTYPE" />
           <NavigationProperty Name="Religion" Relationship="saudicor_HRModel.FK_EMPINFO_Religion" FromRole="Employe" ToRole="Religion" />
           <NavigationProperty Name="Social_status" Relationship="saudicor_HRModel.FK_EMPINFO_Social_status" FromRole="Employe" ToRole="Social_status" />
+          <NavigationProperty Name="Grade" Relationship="saudicor_HRModel.FK_Employe_Grade" FromRole="Employe" ToRole="Grade" />
           <NavigationProperty Name="Employe_Info_Attach" Relationship="saudicor_HRModel.FK_Employe_Info_Attach_Employe" FromRole="Employe" ToRole="Employe_Info_Attach" />
           <NavigationProperty Name="Nationality" Relationship="saudicor_HRModel.FK_Employe_Nationality" FromRole="Employe" ToRole="Nationality" />
           <NavigationProperty Name="EMPLOYEMENTs" Relationship="saudicor_HRModel.FK_EMPLOYEMENT_EMPINFO" FromRole="Employe" ToRole="EMPLOYEMENT" />
@@ -6951,6 +7335,8 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="ID_Expiry_Date" Type="DateTime" Precision="0" />
           <Property Name="Relative_TypeId" Type="Int32" />
           <Property Name="MemberAttach" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PassportNo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="PassportAttach" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="GENDER" Relationship="saudicor_HRModel.FK_Family_Members_GENDER" FromRole="Family_Members" ToRole="GENDER" />
           <NavigationProperty Name="RelativeType" Relationship="saudicor_HRModel.FK_Family_Members_RelativeType" FromRole="Family_Members" ToRole="RelativeType" />
           <NavigationProperty Name="InsuranceDetails" Relationship="saudicor_HRModel.FK_InsuranceDetails_Family_Members" FromRole="Family_Members" ToRole="InsuranceDetail" />
@@ -6959,11 +7345,19 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Key>
             <PropertyRef Name="GENDER_ID" />
           </Key>
-          <Property Name="GENDER_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GENDER_ID" Type="Int32" Nullable="false" />
           <Property Name="GENDER_Name_ar" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="GENDER_Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Employes" Relationship="saudicor_HRModel.FK_EMPINFO_GENDER" FromRole="GENDER" ToRole="Employe" />
           <NavigationProperty Name="Family_Members" Relationship="saudicor_HRModel.FK_Family_Members_GENDER" FromRole="GENDER" ToRole="Family_Members" />
+        </EntityType>
+        <EntityType Name="Grade">
+          <Key>
+            <PropertyRef Name="GradeId" />
+          </Key>
+          <Property Name="GradeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GradeName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Employes" Relationship="saudicor_HRModel.FK_Employe_Grade" FromRole="Grade" ToRole="Employe" />
         </EntityType>
         <EntityType Name="GRADE_LEVEL">
           <Key>
@@ -7121,6 +7515,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <Property Name="PRIVILEGE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="PRIVILEGE_NAME" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="COMPID" Type="Int32" />
+          <Property Name="PayDisplay" Type="Boolean" />
           <NavigationProperty Name="PRIVILEGE_AMOUNT" Relationship="saudicor_HRModel.FK_PRIVILEGE_AMOUNT_LEVEL_PRIVILEGES" FromRole="LEVEL_PRIVILEGES" ToRole="PRIVILEGE_AMOUNT" />
         </EntityType>
         <EntityType Name="LOANS_TYPE">
@@ -7598,6 +7993,18 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_ApplicationProcuderDetail_Application_Levels">
+          <End Type="saudicor_HRModel.Application_Levels" Role="Application_Levels" Multiplicity="1" />
+          <End Type="saudicor_HRModel.ApplicationProcuderDetail" Role="ApplicationProcuderDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Application_Levels">
+              <PropertyRef Name="Application_Level_Id" />
+            </Principal>
+            <Dependent Role="ApplicationProcuderDetail">
+              <PropertyRef Name="Application_Level_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Request_Level_Application_Levels">
           <End Type="saudicor_HRModel.Application_Levels" Role="Application_Levels" Multiplicity="0..1" />
           <End Type="saudicor_HRModel.Request_Level" Role="Request_Level" Multiplicity="*" />
@@ -7681,6 +8088,18 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             </Principal>
             <Dependent Role="Application_Requirement">
               <PropertyRef Name="Tools_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ApplicationProcuderDetail_Application_Requirement">
+          <End Type="saudicor_HRModel.Application_Requirement" Role="Application_Requirement" Multiplicity="1" />
+          <End Type="saudicor_HRModel.ApplicationProcuderDetail" Role="ApplicationProcuderDetail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Application_Requirement">
+              <PropertyRef Name="Application_Requirement_Id" />
+            </Principal>
+            <Dependent Role="ApplicationProcuderDetail">
+              <PropertyRef Name="Application_Requirement_Id" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -8050,6 +8469,18 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
               <PropertyRef Name="BANK_ID" />
             </Principal>
             <Dependent Role="BANK_BRANCHS">
+              <PropertyRef Name="BANK_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EMP_BANK_ACCOUNT_BANKS">
+          <End Type="saudicor_HRModel.BANK" Role="BANK" Multiplicity="0..1" />
+          <End Type="saudicor_HRModel.EMP_BANK_ACCOUNT" Role="EMP_BANK_ACCOUNT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK">
+              <PropertyRef Name="BANK_ID" />
+            </Principal>
+            <Dependent Role="EMP_BANK_ACCOUNT">
               <PropertyRef Name="BANK_ID" />
             </Dependent>
           </ReferentialConstraint>
@@ -8462,6 +8893,18 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_EMP_BANK_ACCOUNT_Employe">
+          <End Type="saudicor_HRModel.Employe" Role="Employe" Multiplicity="0..1" />
+          <End Type="saudicor_HRModel.EMP_BANK_ACCOUNT" Role="EMP_BANK_ACCOUNT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employe">
+              <PropertyRef Name="Employe_Id" />
+            </Principal>
+            <Dependent Role="EMP_BANK_ACCOUNT">
+              <PropertyRef Name="EMPID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_EMP_CERTIFICATE_EMPINFO">
           <End Type="saudicor_HRModel.Employe" Role="Employe" Multiplicity="0..1" />
           <End Type="saudicor_HRModel.EMP_CERTIFICATE" Role="EMP_CERTIFICATE" Multiplicity="*" />
@@ -8665,6 +9108,18 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             </Principal>
             <Dependent Role="Employe">
               <PropertyRef Name="Social_status_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employe_Grade">
+          <End Type="saudicor_HRModel.Grade" Role="Grade" Multiplicity="0..1" />
+          <End Type="saudicor_HRModel.Employe" Role="Employe" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Grade">
+              <PropertyRef Name="GradeId" />
+            </Principal>
+            <Dependent Role="Employe">
+              <PropertyRef Name="GradeId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -9246,33 +9701,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <ComplexType Name="PrLoginInfo_Result">
-          <Property Type="Int32" Name="UserLogId" Nullable="false" />
-          <Property Type="Int32" Name="Employe_Id" Nullable="false" />
-          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
-          <Property Type="DateTime" Name="Column1" Nullable="true" Precision="23" />
-          <Property Type="Int32" Name="PageId" Nullable="true" />
-          <Property Type="String" Name="Note" Nullable="true" />
-        </ComplexType>
-        <ComplexType Name="Pr_Get_LEAVE_worthy_Result">
-          <Property Type="Int32" Name="EMPID" Nullable="true" />
-          <Property Type="String" Name="FIRSTNAME" Nullable="true" />
-          <Property Type="String" Name="MIDDLENAME" Nullable="true" />
-          <Property Type="String" Name="LASTNAME" Nullable="true" />
-          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" />
-          <Property Type="String" Name="TELEPHONE" Nullable="true" />
-          <Property Type="String" Name="EMAILADDRESS" Nullable="true" />
-          <Property Type="String" Name="UserId" Nullable="true" />
-          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" />
-          <Property Type="DateTime" Name="EMPLOYMENT_DATE" Nullable="true" />
-          <Property Type="String" Name="LastReturn" Nullable="true" />
-          <Property Type="Int32" Name="CountDays" Nullable="true" />
-          <Property Type="Int32" Name="Countmonth" Nullable="true" />
-          <Property Type="Int32" Name="worthydays" Nullable="true" />
-          <Property Type="Int32" Name="Remaining_Days" Nullable="true" />
-          <Property Type="Int32" Name="Taken_Days" Nullable="true" />
-          <Property Type="Int32" Name="AnnualLeaveDays" Nullable="true" />
-        </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -9929,63 +10357,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Pr_Get_current__Salary_Details" FunctionName="saudicor_HRModel.Store.Pr_Get_current__Salary_Details">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Get_current__Salary_Details_Result">
-                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
-                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
-                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
-                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
-                <ScalarProperty Name="TELEPHONE" ColumnName="TELEPHONE" />
-                <ScalarProperty Name="EMAILADDRESS" ColumnName="EMAILADDRESS" />
-                <ScalarProperty Name="BIRTHDATE" ColumnName="BIRTHDATE" />
-                <ScalarProperty Name="CRDATE" ColumnName="CRDATE" />
-                <ScalarProperty Name="UserId" ColumnName="UserId" />
-                <ScalarProperty Name="BLOODTYPEID" ColumnName="BLOODTYPEID" />
-                <ScalarProperty Name="PHOTO" ColumnName="PHOTO" />
-                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
-                <ScalarProperty Name="MINISTRYCARDTYPE_Id" ColumnName="MINISTRYCARDTYPE_Id" />
-                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
-                <ScalarProperty Name="CompId" ColumnName="CompId" />
-                <ScalarProperty Name="MINISTRYCARDNO_Expire" ColumnName="MINISTRYCARDNO_Expire" />
-                <ScalarProperty Name="MINISTRYCARDNO_From" ColumnName="MINISTRYCARDNO_From" />
-                <ScalarProperty Name="Nationality_Id" ColumnName="Nationality_Id" />
-                <ScalarProperty Name="Relative_Person_One_Name" ColumnName="Relative_Person_One_Name" />
-                <ScalarProperty Name="Relative_Person_Two_Name" ColumnName="Relative_Person_Two_Name" />
-                <ScalarProperty Name="Relative_Person_One_Tel" ColumnName="Relative_Person_One_Tel" />
-                <ScalarProperty Name="Relative_Person_Two_Tel" ColumnName="Relative_Person_Two_Tel" />
-                <ScalarProperty Name="GENDER_ID" ColumnName="GENDER_ID" />
-                <ScalarProperty Name="EMPLOYEMENT_ID" ColumnName="EMPLOYEMENT_ID" />
-                <ScalarProperty Name="ACNO" ColumnName="ACNO" />
-                <ScalarProperty Name="IS_USED" ColumnName="IS_USED" />
-                <ScalarProperty Name="EMPLOYMENT_STATUS_ID" ColumnName="EMPLOYMENT_STATUS_ID" />
-                <ScalarProperty Name="JOB_DESCRIPTION_ID" ColumnName="JOB_DESCRIPTION_ID" />
-                <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
-                <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
-                <ScalarProperty Name="DIVISIONID" ColumnName="DIVISIONID" />
-                <ScalarProperty Name="DEPT_NAME" ColumnName="DEPT_NAME" />
-                <ScalarProperty Name="BLOODTYPE" ColumnName="BLOODTYPE" />
-                <ScalarProperty Name="GENDER_Name_ar" ColumnName="GENDER_Name_ar" />
-                <ScalarProperty Name="GENDER_Name" ColumnName="GENDER_Name" />
-                <ScalarProperty Name="EMPSTATUSNAME" ColumnName="EMPSTATUSNAME" />
-                <ScalarProperty Name="Nationality_Name" ColumnName="Nationality_Name" />
-                <ScalarProperty Name="MINISTRYCARDTYPE_Name" ColumnName="MINISTRYCARDTYPE_Name" />
-                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
-                <ScalarProperty Name="JOB_DESCRIPTION" ColumnName="JOB_DESCRIPTION" />
-                <ScalarProperty Name="HEAD_OF_OFFICE" ColumnName="HEAD_OF_OFFICE" />
-                <ScalarProperty Name="age" ColumnName="age" />
-                <ScalarProperty Name="ActionName" ColumnName="ActionName" />
-                <ScalarProperty Name="ActionID" ColumnName="ActionID" />
-                <ScalarProperty Name="Credit" ColumnName="Credit" />
-                <ScalarProperty Name="debit" ColumnName="debit" />
-                <ScalarProperty Name="Action_Temp_Id" ColumnName="Action_Temp_Id" />
-                <ScalarProperty Name="DEDUCTION_MAST_Id" ColumnName="DEDUCTION_MAST_Id" />
-                <ScalarProperty Name="Note" ColumnName="Note" />
-                <ScalarProperty Name="Emp_Privilege_Temp_Id" ColumnName="Emp_Privilege_Temp_Id" />
-                <ScalarProperty Name="Emp_DEDUCTION_Temp_Id" ColumnName="Emp_DEDUCTION_Temp_Id" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="Pr_Add_Emp_DEDUCTION_Temp" FunctionName="saudicor_HRModel.Store.Pr_Add_Emp_DEDUCTION_Temp" />
           <FunctionImportMapping FunctionImportName="Pr_Get_Emp_DEDUCTION" FunctionName="saudicor_HRModel.Store.Pr_Get_Emp_DEDUCTION">
             <ResultMapping>
@@ -10257,6 +10628,130 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrLoginInfo" FunctionName="saudicor_HRModel.Store.PrLoginInfo">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.PrLoginInfo_Result">
+                <ScalarProperty Name="UserLogId" ColumnName="UserLogId" />
+                <ScalarProperty Name="Employe_Id" ColumnName="Employe_Id" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="Column1" ColumnName="Column1" />
+                <ScalarProperty Name="PageId" ColumnName="PageId" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Get_current__Salary_Details" FunctionName="saudicor_HRModel.Store.Pr_Get_current__Salary_Details">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Get_current__Salary_Details_Result">
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="TELEPHONE" ColumnName="TELEPHONE" />
+                <ScalarProperty Name="EMAILADDRESS" ColumnName="EMAILADDRESS" />
+                <ScalarProperty Name="BIRTHDATE" ColumnName="BIRTHDATE" />
+                <ScalarProperty Name="CRDATE" ColumnName="CRDATE" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="BLOODTYPEID" ColumnName="BLOODTYPEID" />
+                <ScalarProperty Name="PHOTO" ColumnName="PHOTO" />
+                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
+                <ScalarProperty Name="MINISTRYCARDTYPE_Id" ColumnName="MINISTRYCARDTYPE_Id" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="CompId" ColumnName="CompId" />
+                <ScalarProperty Name="MINISTRYCARDNO_Expire" ColumnName="MINISTRYCARDNO_Expire" />
+                <ScalarProperty Name="MINISTRYCARDNO_From" ColumnName="MINISTRYCARDNO_From" />
+                <ScalarProperty Name="Nationality_Id" ColumnName="Nationality_Id" />
+                <ScalarProperty Name="Relative_Person_One_Name" ColumnName="Relative_Person_One_Name" />
+                <ScalarProperty Name="Relative_Person_Two_Name" ColumnName="Relative_Person_Two_Name" />
+                <ScalarProperty Name="Relative_Person_One_Tel" ColumnName="Relative_Person_One_Tel" />
+                <ScalarProperty Name="Relative_Person_Two_Tel" ColumnName="Relative_Person_Two_Tel" />
+                <ScalarProperty Name="GENDER_ID" ColumnName="GENDER_ID" />
+                <ScalarProperty Name="EMPLOYEMENT_ID" ColumnName="EMPLOYEMENT_ID" />
+                <ScalarProperty Name="ACNO" ColumnName="ACNO" />
+                <ScalarProperty Name="IS_USED" ColumnName="IS_USED" />
+                <ScalarProperty Name="EMPLOYMENT_STATUS_ID" ColumnName="EMPLOYMENT_STATUS_ID" />
+                <ScalarProperty Name="JOB_DESCRIPTION_ID" ColumnName="JOB_DESCRIPTION_ID" />
+                <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
+                <ScalarProperty Name="DEPT_ID" ColumnName="DEPT_ID" />
+                <ScalarProperty Name="DIVISIONID" ColumnName="DIVISIONID" />
+                <ScalarProperty Name="DEPT_NAME" ColumnName="DEPT_NAME" />
+                <ScalarProperty Name="BLOODTYPE" ColumnName="BLOODTYPE" />
+                <ScalarProperty Name="GENDER_Name_ar" ColumnName="GENDER_Name_ar" />
+                <ScalarProperty Name="GENDER_Name" ColumnName="GENDER_Name" />
+                <ScalarProperty Name="EMPSTATUSNAME" ColumnName="EMPSTATUSNAME" />
+                <ScalarProperty Name="Nationality_Name" ColumnName="Nationality_Name" />
+                <ScalarProperty Name="MINISTRYCARDTYPE_Name" ColumnName="MINISTRYCARDTYPE_Name" />
+                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
+                <ScalarProperty Name="JOB_DESCRIPTION" ColumnName="JOB_DESCRIPTION" />
+                <ScalarProperty Name="HEAD_OF_OFFICE" ColumnName="HEAD_OF_OFFICE" />
+                <ScalarProperty Name="age" ColumnName="age" />
+                <ScalarProperty Name="ActionName" ColumnName="ActionName" />
+                <ScalarProperty Name="ActionID" ColumnName="ActionID" />
+                <ScalarProperty Name="Credit" ColumnName="Credit" />
+                <ScalarProperty Name="debit" ColumnName="debit" />
+                <ScalarProperty Name="Action_Temp_Id" ColumnName="Action_Temp_Id" />
+                <ScalarProperty Name="DEDUCTION_MAST_Id" ColumnName="DEDUCTION_MAST_Id" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="Emp_Privilege_Temp_Id" ColumnName="Emp_Privilege_Temp_Id" />
+                <ScalarProperty Name="Emp_DEDUCTION_Temp_Id" ColumnName="Emp_DEDUCTION_Temp_Id" />
+                <ScalarProperty Name="IsPrivilege" ColumnName="IsPrivilege" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrgetDepartmentinWorkFlow" FunctionName="saudicor_HRModel.Store.PrgetDepartmentinWorkFlow">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.PrgetDepartmentinWorkFlow_Result">
+                <ScalarProperty Name="Department_Id" ColumnName="Department_Id" />
+                <ScalarProperty Name="DIVISIONID" ColumnName="DIVISIONID" />
+                <ScalarProperty Name="Department_Name_Eng" ColumnName="Department_Name_Eng" />
+                <ScalarProperty Name="STATUS_ID" ColumnName="STATUS_ID" />
+                <ScalarProperty Name="DEPT_CRE_UID" ColumnName="DEPT_CRE_UID" />
+                <ScalarProperty Name="DEPT_CRE_DATE" ColumnName="DEPT_CRE_DATE" />
+                <ScalarProperty Name="Department_Name_Ar" ColumnName="Department_Name_Ar" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Pr_Get_LEAVE_worthy" FunctionName="saudicor_HRModel.Store.Pr_Get_LEAVE_worthy">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Get_LEAVE_worthy_Result">
+                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="TELEPHONE" ColumnName="TELEPHONE" />
+                <ScalarProperty Name="EMAILADDRESS" ColumnName="EMAILADDRESS" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
+                <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
+                <ScalarProperty Name="LastReturn" ColumnName="LastReturn" />
+                <ScalarProperty Name="CountDays" ColumnName="CountDays" />
+                <ScalarProperty Name="Countmonth" ColumnName="Countmonth" />
+                <ScalarProperty Name="worthydays" ColumnName="worthydays" />
+                <ScalarProperty Name="Remaining_Days" ColumnName="Remaining_Days" />
+                <ScalarProperty Name="Taken_Days" ColumnName="Taken_Days" />
+                <ScalarProperty Name="AnnualLeaveDays" ColumnName="AnnualLeaveDays" />
+                <ScalarProperty Name="ForwardDays" ColumnName="ForwardDays" />
+                <ScalarProperty Name="TotalRemainingDays" ColumnName="TotalRemainingDays" />
+                <ScalarProperty Name="AnnualBalance" ColumnName="AnnualBalance" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="FnRequest_Details" FunctionName="saudicor_HRModel.Store.FnRequest_Details">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.FnRequest_Details_Result">
+                <ScalarProperty Name="Request_Details_Id" ColumnName="Request_Details_Id" />
+                <ScalarProperty Name="Application_Requirement_Id" ColumnName="Application_Requirement_Id" />
+                <ScalarProperty Name="Request_ID" ColumnName="Request_ID" />
+                <ScalarProperty Name="S_Application_Req_Details_Id" ColumnName="S_Application_Req_Details_Id" />
+                <ScalarProperty Name="S_Shared_Table_Id" ColumnName="S_Shared_Table_Id" />
+                <ScalarProperty Name="S_Shared_Table_Id_Value" ColumnName="S_Shared_Table_Id_Value" />
+                <ScalarProperty Name="S_Value" ColumnName="S_Value" />
+                <ScalarProperty Name="S_Date" ColumnName="S_Date" />
+                <ScalarProperty Name="Request_Level_Id" ColumnName="Request_Level_Id" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
           <EntitySetMapping Name="UserLogs">
             <EntityTypeMapping TypeName="saudicor_HRModel.UserLog">
               <MappingFragment StoreEntitySet="UserLog">
@@ -10296,6 +10791,8 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <EntitySetMapping Name="Application_Levels">
             <EntityTypeMapping TypeName="saudicor_HRModel.Application_Levels">
               <MappingFragment StoreEntitySet="Application_Levels">
+                <ScalarProperty Name="TBName" ColumnName="TBName" />
+                <ScalarProperty Name="ProcuderName" ColumnName="ProcuderName" />
                 <ScalarProperty Name="Application_Level_Up_EmpId" ColumnName="Application_Level_Up_EmpId" />
                 <ScalarProperty Name="Application_Level_Up_Date" ColumnName="Application_Level_Up_Date" />
                 <ScalarProperty Name="Application_Level_InUse" ColumnName="Application_Level_InUse" />
@@ -10315,6 +10812,8 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <EntitySetMapping Name="Application_Requirement">
             <EntityTypeMapping TypeName="saudicor_HRModel.Application_Requirement">
               <MappingFragment StoreEntitySet="Application_Requirement">
+                <ScalarProperty Name="FnRun" ColumnName="FnRun" />
+                <ScalarProperty Name="FixId" ColumnName="FixId" />
                 <ScalarProperty Name="DisplaylinkId" ColumnName="DisplaylinkId" />
                 <ScalarProperty Name="Application_Level_Id" ColumnName="Application_Level_Id" />
                 <ScalarProperty Name="In_Start" ColumnName="In_Start" />
@@ -10344,6 +10843,16 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
                 <ScalarProperty Name="App_Req_D_Value" ColumnName="App_Req_D_Value" />
                 <ScalarProperty Name="Application_Requirement_Id" ColumnName="Application_Requirement_Id" />
                 <ScalarProperty Name="Application_Req_Details_Id" ColumnName="Application_Req_Details_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ApplicationProcuderDetails">
+            <EntityTypeMapping TypeName="saudicor_HRModel.ApplicationProcuderDetail">
+              <MappingFragment StoreEntitySet="ApplicationProcuderDetail">
+                <ScalarProperty Name="ColumnName" ColumnName="ColumnName" />
+                <ScalarProperty Name="Application_Requirement_Id" ColumnName="Application_Requirement_Id" />
+                <ScalarProperty Name="Application_Level_Id" ColumnName="Application_Level_Id" />
+                <ScalarProperty Name="ProcuderDetailId" ColumnName="ProcuderDetailId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -10613,6 +11122,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <EntitySetMapping Name="CovenantMasters">
             <EntityTypeMapping TypeName="saudicor_HRModel.CovenantMaster">
               <MappingFragment StoreEntitySet="CovenantMaster">
+                <ScalarProperty Name="CovenantMasterCode" ColumnName="CovenantMasterCode" />
                 <ScalarProperty Name="RequestId" ColumnName="RequestId" />
                 <ScalarProperty Name="CURRENCY_ID" ColumnName="CURRENCY_ID" />
                 <ScalarProperty Name="ItemSerialNo" ColumnName="ItemSerialNo" />
@@ -10657,6 +11167,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <EntitySetMapping Name="DEDUCTION_MAST">
             <EntityTypeMapping TypeName="saudicor_HRModel.DEDUCTION_MAST">
               <MappingFragment StoreEntitySet="DEDUCTION_MAST">
+                <ScalarProperty Name="PayDisplay" ColumnName="PayDisplay" />
                 <ScalarProperty Name="Cr_Date" ColumnName="Cr_Date" />
                 <ScalarProperty Name="Cr_UserId" ColumnName="Cr_UserId" />
                 <ScalarProperty Name="DEDUCTION_MAST_STATUS_ID" ColumnName="DEDUCTION_MAST_STATUS_ID" />
@@ -10884,6 +11395,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <EntitySetMapping Name="Employes">
             <EntityTypeMapping TypeName="saudicor_HRModel.Employe">
               <MappingFragment StoreEntitySet="Employe">
+                <ScalarProperty Name="GradeId" ColumnName="GradeId" />
                 <ScalarProperty Name="NationalAddress" ColumnName="NationalAddress" />
                 <ScalarProperty Name="HealthInsurance" ColumnName="HealthInsurance" />
                 <ScalarProperty Name="LNameAr" ColumnName="LNameAr" />
@@ -11016,6 +11528,8 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <EntitySetMapping Name="Family_Members">
             <EntityTypeMapping TypeName="saudicor_HRModel.Family_Members">
               <MappingFragment StoreEntitySet="Family_Members">
+                <ScalarProperty Name="PassportAttach" ColumnName="PassportAttach" />
+                <ScalarProperty Name="PassportNo" ColumnName="PassportNo" />
                 <ScalarProperty Name="MemberAttach" ColumnName="MemberAttach" />
                 <ScalarProperty Name="Relative_TypeId" ColumnName="Relative_TypeId" />
                 <ScalarProperty Name="ID_Expiry_Date" ColumnName="ID_Expiry_Date" />
@@ -11034,6 +11548,14 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
                 <ScalarProperty Name="GENDER_Name" ColumnName="GENDER_Name" />
                 <ScalarProperty Name="GENDER_Name_ar" ColumnName="GENDER_Name_ar" />
                 <ScalarProperty Name="GENDER_ID" ColumnName="GENDER_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Grades">
+            <EntityTypeMapping TypeName="saudicor_HRModel.Grade">
+              <MappingFragment StoreEntitySet="Grade">
+                <ScalarProperty Name="GradeName" ColumnName="GradeName" />
+                <ScalarProperty Name="GradeId" ColumnName="GradeId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -11173,6 +11695,7 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
           <EntitySetMapping Name="LEVEL_PRIVILEGES">
             <EntityTypeMapping TypeName="saudicor_HRModel.LEVEL_PRIVILEGES">
               <MappingFragment StoreEntitySet="LEVEL_PRIVILEGES">
+                <ScalarProperty Name="PayDisplay" ColumnName="PayDisplay" />
                 <ScalarProperty Name="COMPID" ColumnName="COMPID" />
                 <ScalarProperty Name="PRIVILEGE_NAME" ColumnName="PRIVILEGE_NAME" />
                 <ScalarProperty Name="PRIVILEGE_ID" ColumnName="PRIVILEGE_ID" />
@@ -11522,41 +12045,6 @@ warning 6002: The table/view 'dtappsc1_HR.dbo.Emp_DEDUCTION_Temp' does not have 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <FunctionImportMapping FunctionImportName="PrLoginInfo" FunctionName="saudicor_HRModel.Store.PrLoginInfo">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="saudicor_HRModel.PrLoginInfo_Result">
-                <ScalarProperty Name="UserLogId" ColumnName="UserLogId" />
-                <ScalarProperty Name="Employe_Id" ColumnName="Employe_Id" />
-                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
-                <ScalarProperty Name="Column1" ColumnName="Column1" />
-                <ScalarProperty Name="PageId" ColumnName="PageId" />
-                <ScalarProperty Name="Note" ColumnName="Note" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="Pr_Get_LEAVE_worthy" FunctionName="saudicor_HRModel.Store.Pr_Get_LEAVE_worthy">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="saudicor_HRModel.Pr_Get_LEAVE_worthy_Result">
-                <ScalarProperty Name="EMPID" ColumnName="EMPID" />
-                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
-                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
-                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
-                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
-                <ScalarProperty Name="TELEPHONE" ColumnName="TELEPHONE" />
-                <ScalarProperty Name="EMAILADDRESS" ColumnName="EMAILADDRESS" />
-                <ScalarProperty Name="UserId" ColumnName="UserId" />
-                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
-                <ScalarProperty Name="EMPLOYMENT_DATE" ColumnName="EMPLOYMENT_DATE" />
-                <ScalarProperty Name="LastReturn" ColumnName="LastReturn" />
-                <ScalarProperty Name="CountDays" ColumnName="CountDays" />
-                <ScalarProperty Name="Countmonth" ColumnName="Countmonth" />
-                <ScalarProperty Name="worthydays" ColumnName="worthydays" />
-                <ScalarProperty Name="Remaining_Days" ColumnName="Remaining_Days" />
-                <ScalarProperty Name="Taken_Days" ColumnName="Taken_Days" />
-                <ScalarProperty Name="AnnualLeaveDays" ColumnName="AnnualLeaveDays" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

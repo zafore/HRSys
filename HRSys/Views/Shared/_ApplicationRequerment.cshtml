@@ -318,19 +318,7 @@
         });
 
     }
-    function Change_ApplicationStatus(Application_Id) {
-
-       
-        var url = "@Url.Action("change_Application_status", "Applications")";
-        var request = $.getJSON(url + '/' + Application_Id);
-        request.done(function (Data) {
-            var Fdata = Data;
-            alert(Data);
-            location.reload();
-        });
-
-
-    }
+  
     function Change_ApplicationRequerment(Application_Requirement_Id) {
         var url = "../Applications/Requirment_Satus";
         var request = $.getJSON(url + '/' + Application_Requirement_Id);

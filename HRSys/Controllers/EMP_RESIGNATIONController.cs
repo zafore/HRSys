@@ -10,7 +10,9 @@ using HRSys.Models;
 using Microsoft.AspNet.Identity;
 
 namespace HRSys.Controllers
-{ [Authorize]
+{
+    [OutputCache(Duration = 0)]
+    [Authorize]
     public class EMP_RESIGNATIONController : Controller
     {
         private saudicor_HREntities db = new saudicor_HREntities();

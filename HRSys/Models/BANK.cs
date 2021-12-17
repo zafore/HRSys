@@ -19,6 +19,7 @@ namespace HRSys.Models
         {
             this.BANK_ACCOUNT = new HashSet<BANK_ACCOUNT>();
             this.BANK_BRANCHS = new HashSet<BANK_BRANCHS>();
+            this.EMP_BANK_ACCOUNT = new HashSet<EMP_BANK_ACCOUNT>();
         }
     
         public int BANK_ID { get; set; }
@@ -29,5 +30,7 @@ namespace HRSys.Models
         public virtual ICollection<BANK_ACCOUNT> BANK_ACCOUNT { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<BANK_BRANCHS> BANK_BRANCHS { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<EMP_BANK_ACCOUNT> EMP_BANK_ACCOUNT { get; set; }
     }
 }

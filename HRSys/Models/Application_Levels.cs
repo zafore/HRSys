@@ -19,6 +19,7 @@ namespace HRSys.Models
         {
             this.Application_Level_Assigned = new HashSet<Application_Level_Assigned>();
             this.Application_Requirement = new HashSet<Application_Requirement>();
+            this.ApplicationProcuderDetails = new HashSet<ApplicationProcuderDetail>();
             this.Request_Level = new HashSet<Request_Level>();
         }
     
@@ -35,6 +36,8 @@ namespace HRSys.Models
         public Nullable<bool> Application_Level_InUse { get; set; }
         public Nullable<System.DateTime> Application_Level_Up_Date { get; set; }
         public Nullable<int> Application_Level_Up_EmpId { get; set; }
+        public string ProcuderName { get; set; }
+        public string TBName { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application_Level_Assigned> Application_Level_Assigned { get; set; }
@@ -42,6 +45,8 @@ namespace HRSys.Models
         public virtual Archives_master Archives_master { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application_Requirement> Application_Requirement { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ApplicationProcuderDetail> ApplicationProcuderDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Request_Level> Request_Level { get; set; }
     }

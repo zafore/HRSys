@@ -18,6 +18,7 @@ using HRSys.Controllers;
 namespace WorkFlow.Controllers
 {
 
+    [OutputCache(Duration = 0)]
     [Authorize]
     public class ApplicationsController : Controller
     {

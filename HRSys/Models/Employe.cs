@@ -26,6 +26,7 @@ namespace HRSys.Models
             this.CovenantMasters = new HashSet<CovenantMaster>();
             this.CovenantMasters1 = new HashSet<CovenantMaster>();
             this.DepManagers = new HashSet<DepManager>();
+            this.EMP_BANK_ACCOUNT = new HashSet<EMP_BANK_ACCOUNT>();
             this.EMP_CERTIFICATE = new HashSet<EMP_CERTIFICATE>();
             this.Emp_DEDUCTION = new HashSet<Emp_DEDUCTION>();
             this.Emp_Privilege_Master = new HashSet<Emp_Privilege_Master>();
@@ -95,6 +96,7 @@ namespace HRSys.Models
         public string LNameAr { get; set; }
         public string HealthInsurance { get; set; }
         public string NationalAddress { get; set; }
+        public Nullable<int> GradeId { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application_Level_Assigned> Application_Level_Assigned { get; set; }
@@ -115,6 +117,8 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<DepManager> DepManagers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<EMP_BANK_ACCOUNT> EMP_BANK_ACCOUNT { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMP_CERTIFICATE> EMP_CERTIFICATE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Emp_DEDUCTION> Emp_DEDUCTION { get; set; }
@@ -124,6 +128,7 @@ namespace HRSys.Models
         public virtual MINISTRYCARDTYPE MINISTRYCARDTYPE { get; set; }
         public virtual Religion Religion { get; set; }
         public virtual Social_status Social_status { get; set; }
+        public virtual Grade Grade { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Employe_Info_Attach> Employe_Info_Attach { get; set; }
         public virtual Nationality Nationality { get; set; }

@@ -12,6 +12,8 @@ using HRSys.Models;
 
 namespace WorkFlow.Controllers
 {
+    [OutputCache(Duration = 0)]
+    [Authorize]
     public class Request_LevelController : Controller
     {
         private saudicor_HREntities db = new saudicor_HREntities();

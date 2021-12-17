@@ -10,6 +10,7 @@ using System.Web.Mvc;
 namespace HRSys.Controllers
 {
     [Authorize]
+    [OutputCache(Duration = 0)]
     public class HomeController : Controller
     {
         private saudicor_HREntities db = new saudicor_HREntities();
@@ -33,8 +34,8 @@ namespace HRSys.Controllers
                         //    return RedirectToAction("Index", "Dashboard");
                         //}
                         //else
-                        
-                            return RedirectToAction("MyDashboard", "Dashboard");
+                        return RedirectToAction("MyDetails", "Emp");
+                        //return RedirectToAction("MyDashboard", "Dashboard");
                     }
                     else
                         return RedirectToAction("Policy", "Account");
