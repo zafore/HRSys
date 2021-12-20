@@ -380,15 +380,15 @@ namespace HRSys.Models
         public int Employe_Info_Attach_Id { get; set; }
         [Display(Name = "Employee")]
         public int Employe_Id { get; set; }
-        [Display(Name = "Attachment Name")]
+        [Display(Name = "File Name")]
         public string Attach_Name { get; set; }
         [Display(Name = "Attached File")]
         public string Attach_Path { get; set; }
-
+        [Display(Name = "Notes")]
         public string Note { get; set; }
         [Display(Name = "User")]
         public int Cr_EmpId { get; set; }
-        [Display(Name = "Added Date")]
+        [Display(Name = "Date Added")]
         public System.DateTime Cr_Date { get; set; }
         public Nullable<int> Up_EmpId { get; set; }
         public Nullable<System.DateTime> Up_Date { get; set; }
@@ -658,7 +658,7 @@ namespace HRSys.Models
         public string CovenantName { get; set; }
         [Display(Name = "Date Given to Employee")]
         public System.DateTime ReceivedDate { get; set; }
-        [Display(Name = "Asset Date Returned to Company")]
+        [Display(Name = "Date Returned to Company")]
         public Nullable<System.DateTime> ReturnDate { get; set; }
         [Display(Name = "Return")]
         public Nullable<bool> IsReturn { get; set; }

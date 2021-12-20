@@ -22,14 +22,14 @@ namespace HRSys.Models
         public string EMAILADDRESS { get; set; }
         public string UserId { get; set; }
         public string MINISTRYCARDNO { get; set; }
-        public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
-        public string LastReturn { get; set; }
+        public string EMPLOYMENT_DATE { get; set; }
+        public Nullable<System.DateTime> LastReturn { get; set; }
         public Nullable<int> CountDays { get; set; }
         public Nullable<int> Countmonth { get; set; }
-        public int worthydays { get; set; }
+        public Nullable<int> worthydays { get; set; }
         public Nullable<int> Remaining_Days { get; set; }
-        public int Taken_Days { get; set; }
-        public int AnnualLeaveDays { get; set; }
+        public Nullable<int> Taken_Days { get; set; }
+        public Nullable<int> AnnualLeaveDays { get; set; }
         public Nullable<int> ForwardDays { get; set; }
         public Nullable<int> TotalRemainingDays { get; set; }
         public Nullable<int> AnnualBalance { get; set; }

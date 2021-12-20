@@ -835,11 +835,16 @@ namespace HRSys.Controllers
                 
 
             }
+            var Application_Level_Id = modelData.Application_Level_Id.Value;
+            var Request_ID = modelData.Request_ID.Value;
+            var Assigned_From_Emp_Id = modelData.Request.Assigned_From_Emp_Id.Value;
+            var Applicationlevel = db.Application_Levels.Where(x => x.Application_Level_Id == Application_Level_Id).FirstOrDefault();
+            if (Applicationlevel.ProcuderName != null)
+                Runprocedure(Assigned_From_Emp_Id, Request_ID, Application_Level_Id);
             return RedirectToAction("My_Inbox");
 
         }
-
-       public void Runprocedure(int EmpId,int Request_ID,int Application_Level_Id)
+        public void Runprocedure(int EmpId, int Request_ID, int Application_Level_Id)
         {
             DataTable dt = new DataTable();
             var Level = db.Application_Levels.Where(x => x.Application_Level_Id == Application_Level_Id).FirstOrDefault();
@@ -854,7 +859,7 @@ namespace HRSys.Controllers
             {
                 string Value = Details.Where(x => x.Application_Requirement_Id == item.Application_Requirement_Id).Select(m => m.S_Value.ToString()).FirstOrDefault().ToString();
                 row[item.ColumnName] = Value;
-               
+
             }
             dt.Rows.Add(row);
 
@@ -862,14 +867,15 @@ namespace HRSys.Controllers
             parameter.TypeName = Level.TBName;
             parameter.Value = dt;
 
-            var PEmpId = new SqlParameter("@EmpId",SqlDbType.NVarChar);
+            var PEmpId = new SqlParameter("@EmpId", SqlDbType.NVarChar);
             PEmpId.Value = EmpId;
             var PRequest_ID = new SqlParameter("@Request_ID", SqlDbType.NVarChar);
             PRequest_ID.Value = Request_ID;
             string Exqu = "exec " + Level.ProcuderName + " @InsertTable,@EmpId,@Request_ID";
             db.Database.ExecuteSqlCommand(Exqu, parameter, PEmpId, PRequest_ID);
         }
-        
+
+
         protected override void Dispose(bool disposing)
         {
             if (disposing)

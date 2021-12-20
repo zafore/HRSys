@@ -1057,6 +1057,16 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrgetDepartmentinWorkFlow_Result>("PrgetDepartmentinWorkFlow");
         }
     
+        [DbFunction("saudicor_HREntities", "FnRequest_Details")]
+        public virtual IQueryable<FnRequest_Details_Result> FnRequest_Details(Nullable<int> request_ID)
+        {
+            var request_IDParameter = request_ID.HasValue ?
+                new ObjectParameter("Request_ID", request_ID) :
+                new ObjectParameter("Request_ID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<FnRequest_Details_Result>("[saudicor_HREntities].[FnRequest_Details](@Request_ID)", request_IDParameter);
+        }
+    
         public virtual ObjectResult<Pr_Get_LEAVE_worthy_Result> Pr_Get_LEAVE_worthy(string name, string mINISTRYCARDNO, string eMPLOYEE_NO, Nullable<int> dEPT_ID, Nullable<int> jOB_DESCRIPTION_ID, Nullable<int> nationality_Id, Nullable<System.DateTime> fMINISTRYCARDNO_Expire, Nullable<System.DateTime> tMINISTRYCARDNO_Expire, Nullable<int> mINISTRYCARDTYPE_Id, string userId, Nullable<System.DateTime> fEMPLOYMENT_DATE, Nullable<System.DateTime> tEMPLOYMENT_DATE, Nullable<int> eMPID, Nullable<int> gENDER_ID, Nullable<int> cOMPID, Nullable<int> dIVISIONID, Nullable<int> eMPSTATUSID)
         {
             var nameParameter = name != null ?
@@ -1130,14 +1140,17 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Get_LEAVE_worthy_Result>("Pr_Get_LEAVE_worthy", nameParameter, mINISTRYCARDNOParameter, eMPLOYEE_NOParameter, dEPT_IDParameter, jOB_DESCRIPTION_IDParameter, nationality_IdParameter, fMINISTRYCARDNO_ExpireParameter, tMINISTRYCARDNO_ExpireParameter, mINISTRYCARDTYPE_IdParameter, userIdParameter, fEMPLOYMENT_DATEParameter, tEMPLOYMENT_DATEParameter, eMPIDParameter, gENDER_IDParameter, cOMPIDParameter, dIVISIONIDParameter, eMPSTATUSIDParameter);
         }
     
-        [DbFunction("saudicor_HREntities", "FnRequest_Details")]
-        public virtual IQueryable<FnRequest_Details_Result> FnRequest_Details(Nullable<int> request_ID)
+        public virtual int PrAddLeave(Nullable<int> empId, Nullable<int> request_ID)
         {
+            var empIdParameter = empId.HasValue ?
+                new ObjectParameter("EmpId", empId) :
+                new ObjectParameter("EmpId", typeof(int));
+    
             var request_IDParameter = request_ID.HasValue ?
                 new ObjectParameter("Request_ID", request_ID) :
                 new ObjectParameter("Request_ID", typeof(int));
     
-            return ((IObjectContextAdapter)this).ObjectContext.CreateQuery<FnRequest_Details_Result>("[saudicor_HREntities].[FnRequest_Details](@Request_ID)", request_IDParameter);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("PrAddLeave", empIdParameter, request_IDParameter);
         }
     }
 }

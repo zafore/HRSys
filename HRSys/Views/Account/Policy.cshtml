@@ -2,13 +2,16 @@
 
 @{ Layout = null;}
 <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
-<div style="width:100%; height:92%">
-    <iframe style="width:100%; height:92%" src="@Url.Content("~/Files/Policy/HRPolicy.pdf")" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+<div style="width:100%; height:92%" id="HRPolicy">
+    <iframe style="width:100%; height:92%" src="@Url.Content("~/Files/Policy/HR 1 - Conflict of Interest Policy.pdf")" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+</div>
+<div style="width:100%; height:92%; display:none;" id="HR2">
+    <iframe style="width:100%; height:92%" src="@Url.Content("~/Files/Policy/HR 2 - Code of Conduct Manual.pdf")" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
 </div>
 @using (Html.BeginForm())
 {
-if (Model.HRPolicy==null)
-{
+    //if (Model.HRPolicy==null)
+    //{
 <div class="container">
     <div class="row mg-b-20">
         <div class="parsley-input col-md-6" id="fnWrapper">
@@ -33,20 +36,33 @@ if (Model.HRPolicy==null)
     <label>
         <input type="checkbox" id="ck" onclick="agree()"> I read and accept the terms and conditions
     </label>
-    <input type="submit" id="btn" value="I agree to the terms and conditions" class="btn btn-success" disabled>
+    <input type="button" id="btnNext" value="Next" class="btn btn-success" onclick="Next()"  disabled>
+    <input type="submit" id="btn" value="I agree to the terms and conditions" class="btn btn-success" style="display:none;" disabled>
 </div>
     }
-}
+@*}*@
 <script src="~/Scripts/jquery-1.10.2.js"></script>
 <script>
     $('#ck').click(function () {
         //check if checkbox is checked
         if ($(this).is(':checked')) {
 
-            $('#btn').removeAttr('disabled'); //enable input
+            $('#btnNext').removeAttr('disabled'); //enable input
 
         } else {
-            $('#btn').attr('disabled', true); //disable input
+            $('#btnNext').attr('disabled', true); //disable input
         }
     });
+    function Next()
+    {
+        try
+        {
+            $("#HRPolicy").hide();
+            $("#HR2").show();
+        }
+        catch(ex)
+        {
+            alert(ex);
+        }
+    }
 </script>
