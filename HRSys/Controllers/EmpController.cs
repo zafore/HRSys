@@ -182,7 +182,7 @@ namespace HRSys.Controllers
         public ActionResult MyDetails()
         {
 
-           var id = int.Parse(User.GetEmpId());
+
             //ViewBag.GENDER_ID = new SelectList(db.GENDERs, "GENDER_ID", "GENDER_Name_ar");
             //ViewBag.MINISTRYCARDTYPE_Id = new SelectList(db.MINISTRYCARDTYPEs, "MINISTRYCARDTYPE_Id", "MINISTRYCARDTYPE_Name");
             //ViewBag.Nationality_Id = new SelectList(db.Nationalities, "Nationality_Id", "Nationality_Name");
@@ -193,6 +193,7 @@ namespace HRSys.Controllers
             //ViewBag.PRIVILEGE_ID = new SelectList(db.LEVEL_PRIVILEGES, "PRIVILEGE_ID", "PRIVILEGE_NAME");
             //ViewBag.DEDUCTION_MAST_Id = new SelectList(db.DEDUCTION_MAST, "DEDUCTION_MAST_Id", "DEDUCTION_MAST_NAME");
             //ViewBag.GradeId = new SelectList(db.Grades, "GradeId", "GradeName");
+            var id = int.Parse(User.GetEmpId());
             var Employe = db.Employes.Find(id);
             ViewBag.EmpInfo = db.FnEmpInfoEmpId(id).FirstOrDefault();
             return View(Employe);

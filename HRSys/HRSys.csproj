@@ -1457,12 +1457,12 @@
     <Content Include="Files\Policy\HR 1 - Conflict of Interest Policy.pdf" />
     <Content Include="Files\Policy\HR 2 - Code of Conduct Manual.pdf" />
     <Content Include="Files\Policy\HR 3 - Hiring Policy.pdf" />
-    <Content Include="Files\Policy\HR 4 - Prevention of Bullying &amp; Harassment Policy.pdf" />
+    <Content Include="Files\Policy\HR 4 -Harassment Policy.pdf" />
     <Content Include="Files\Policy\HR 5 - Air Ticket Entitlement Policy.pdf" />
     <Content Include="Files\Policy\HR 6 - Travel for Business Policy.pdf" />
     <Content Include="Files\Policy\HR 7 - Leave Entitlements Policy.pdf" />
     <Content Include="Files\Policy\HR 8 - Performance Appraisal Policy.pdf" />
-    <Content Include="Files\Policy\HR 9 - Employee Loans and Salary Advances Policy.pdf" />
+    <Content Include="Files\Policy\HR 9 - Employee Loans Policy.pdf" />
     <None Include="MvcSiteMapSchema.xsd">
       <SubType>Designer</SubType>
     </None>

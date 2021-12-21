@@ -56,34 +56,34 @@ var KTWizard2 = function () {
 		});
 
 		// Submit event
-		_wizardObj.on('submit', function (wizard) {
-			Swal.fire({
-				text: "All is good! Please confirm the form submission.",
-				icon: "success",
-				showCancelButton: true,
-				buttonsStyling: false,
-				confirmButtonText: "Yes, submit!",
-				cancelButtonText: "No, cancel",
-				customClass: {
-					confirmButton: "btn font-weight-bold btn-primary",
-					cancelButton: "btn font-weight-bold btn-default"
-				}
-			}).then(function (result) {
-				if (result.value) {
-					_formEl.submit(); // Submit form
-				} else if (result.dismiss === 'cancel') {
-					Swal.fire({
-						text: "Your form has not been submitted!.",
-						icon: "error",
-						buttonsStyling: false,
-						confirmButtonText: "Ok, got it!",
-						customClass: {
-							confirmButton: "btn font-weight-bold btn-primary",
-						}
-					});
-				}
-			});
-		});
+		//_wizardObj.on('submit', function (wizard) {
+		//	Swal.fire({
+		//	    text: "I read and accept the terms and conditions",
+		//		icon: "success",
+		//		showCancelButton: true,
+		//		buttonsStyling: false,
+		//		confirmButtonText: "Yes, submit!",
+		//		cancelButtonText: "No, cancel",
+		//		customClass: {
+		//			confirmButton: "btn font-weight-bold btn-primary",
+		//			cancelButton: "btn font-weight-bold btn-default"
+		//		}
+		//	}).then(function (result) {
+		//		if (result.value) {
+		//			_formEl.submit(); // Submit form
+		//		} else if (result.dismiss === 'cancel') {
+		//			Swal.fire({
+		//				text: "Your form has not been submitted!.",
+		//				icon: "error",
+		//				buttonsStyling: false,
+		//				confirmButtonText: "Ok, got it!",
+		//				customClass: {
+		//					confirmButton: "btn font-weight-bold btn-primary",
+		//				}
+		//			});
+		//		}
+		//	});
+		//});
 	}
 
 	var _initValidation = function () {
@@ -278,7 +278,212 @@ var KTWizard2 = function () {
 			}
 		));
 
-		// Step 5
+        /// 5
+        _validations.push(FormValidation.formValidation(
+			_formEl,
+			{
+				fields: {
+					locaddress1: {
+						validators: {
+							notEmpty: {
+								message: 'Address is required'
+							}
+						}
+					},
+					locpostcode: {
+						validators: {
+							notEmpty: {
+								message: 'Postcode is required'
+							}
+						}
+					},
+					loccity: {
+						validators: {
+							notEmpty: {
+								message: 'City is required'
+							}
+						}
+					},
+					locstate: {
+						validators: {
+							notEmpty: {
+								message: 'State is required'
+							}
+						}
+					},
+					loccountry: {
+						validators: {
+							notEmpty: {
+								message: 'Country is required'
+							}
+						}
+					}
+				},
+				plugins: {
+					trigger: new FormValidation.plugins.Trigger(),
+					// Bootstrap Framework Integration
+					bootstrap: new FormValidation.plugins.Bootstrap({
+						//eleInvalidClass: '',
+						eleValidClass: '',
+					})
+				}
+			}
+		));
+
+	    // Step 6
+        _validations.push(FormValidation.formValidation(
+         _formEl,
+         {
+             fields: {
+                 locaddress1: {
+                     validators: {
+                         notEmpty: {
+                             message: 'Address is required'
+                         }
+                     }
+                 },
+                 locpostcode: {
+                     validators: {
+                         notEmpty: {
+                             message: 'Postcode is required'
+                         }
+                     }
+                 },
+                 loccity: {
+                     validators: {
+                         notEmpty: {
+                             message: 'City is required'
+                         }
+                     }
+                 },
+                 locstate: {
+                     validators: {
+                         notEmpty: {
+                             message: 'State is required'
+                         }
+                     }
+                 },
+                 loccountry: {
+                     validators: {
+                         notEmpty: {
+                             message: 'Country is required'
+                         }
+                     }
+                 }
+             },
+             plugins: {
+                 trigger: new FormValidation.plugins.Trigger(),
+                 // Bootstrap Framework Integration
+                 bootstrap: new FormValidation.plugins.Bootstrap({
+                     //eleInvalidClass: '',
+                     eleValidClass: '',
+                 })
+             }
+         }
+     ));
+	    // Step 7
+        _validations.push(FormValidation.formValidation(
+ _formEl,
+ {
+     fields: {
+         locaddress1: {
+             validators: {
+                 notEmpty: {
+                     message: 'Address is required'
+                 }
+             }
+         },
+         locpostcode: {
+             validators: {
+                 notEmpty: {
+                     message: 'Postcode is required'
+                 }
+             }
+         },
+         loccity: {
+             validators: {
+                 notEmpty: {
+                     message: 'City is required'
+                 }
+             }
+         },
+         locstate: {
+             validators: {
+                 notEmpty: {
+                     message: 'State is required'
+                 }
+             }
+         },
+         loccountry: {
+             validators: {
+                 notEmpty: {
+                     message: 'Country is required'
+                 }
+             }
+         }
+     },
+     plugins: {
+         trigger: new FormValidation.plugins.Trigger(),
+         // Bootstrap Framework Integration
+         bootstrap: new FormValidation.plugins.Bootstrap({
+             //eleInvalidClass: '',
+             eleValidClass: '',
+         })
+     }
+ }
+));
+	    // Step 8
+        _validations.push(FormValidation.formValidation(
+ _formEl,
+ {
+     fields: {
+         locaddress1: {
+             validators: {
+                 notEmpty: {
+                     message: 'Address is required'
+                 }
+             }
+         },
+         locpostcode: {
+             validators: {
+                 notEmpty: {
+                     message: 'Postcode is required'
+                 }
+             }
+         },
+         loccity: {
+             validators: {
+                 notEmpty: {
+                     message: 'City is required'
+                 }
+             }
+         },
+         locstate: {
+             validators: {
+                 notEmpty: {
+                     message: 'State is required'
+                 }
+             }
+         },
+         loccountry: {
+             validators: {
+                 notEmpty: {
+                     message: 'Country is required'
+                 }
+             }
+         }
+     },
+     plugins: {
+         trigger: new FormValidation.plugins.Trigger(),
+         // Bootstrap Framework Integration
+         bootstrap: new FormValidation.plugins.Bootstrap({
+             //eleInvalidClass: '',
+             eleValidClass: '',
+         })
+     }
+ }
+));
+		// Step 7
 		_validations.push(FormValidation.formValidation(
 			_formEl,
 			{

@@ -56,21 +56,20 @@ namespace HRSys.Controllers
             return View(Emp);
         }
         [HttpPost]
-        public ActionResult Policy(String d)
+        public void Policy(string d)
         {
             var EmpId = int.Parse(User.GetEmpId());
             var Emp = db.Employes.Where(x => x.Employe_Id == EmpId).FirstOrDefault();
             Emp.HRPolicy = true;
             db.SaveChanges();
-
-          return   RedirectToAction("Index", "Home");
+          
         }
         [Authorize]
-        public ActionResult HRPolicy()
+        public ActionResult HRPolicy(int id)
         {
             var EmpId = int.Parse(User.GetEmpId());
             var Emp = db.Employes.Where(x => x.Employe_Id == EmpId).FirstOrDefault();
-
+            ViewBag.id = id;
             return View(Emp);
         }
         public ActionResult UserManagment()
