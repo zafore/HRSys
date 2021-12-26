@@ -303,13 +303,16 @@
                             <button type="button" class="btn btn-light-primary font-weight-bolder text-uppercase px-9 py-4" data-wizard-type="action-prev">Previous</button>
                         </div>
                         <div>
-                            <span style="margin-right:10px;font-size:20px">I read and accept the terms and conditions </span> 
+                            <label style="font-size:18px">
+                                <input type="checkbox" id="ck" onclick="agree()"> I have read and accept the policy
+                            </label>
 @using (Html.BeginForm())
 {  
     
-                            <button type="submit" class="btn btn-success font-weight-bolder text-uppercase px-9 py-4" data-wizard-type="action-submit" onclick="Save()" >Submit</button>
+                            <button type="submit" class="btn btn-success font-weight-bolder text-uppercase px-9 py-4" data-wizard-type="action-submit" onclick="Save()" id="btnSubmit" >Submit</button>
 }
-                            <button type="button" class="btn btn-primary font-weight-bolder text-uppercase px-9 py-4" data-wizard-type="action-next">Next</button>
+               
+                            <button type="button" class="btn btn-primary font-weight-bolder text-uppercase px-9 py-4" data-wizard-type="action-next" id="btnNext" disabled>Next</button>
                         </div>
                     </div>
                     <!--end: Wizard Actions-->
@@ -392,10 +395,18 @@
         if ($(this).is(':checked')) {
 
             $('#btnNext').removeAttr('disabled'); //enable input
+            $('#btnSubmit').removeAttr('disabled');
+            
 
         } else {
             $('#btnNext').attr('disabled', true); //disable input
+            $('#btnSubmit').attr('disabled', true);
         }
+    });
+    $('#btnNext').click(function () {
+        $('#btnNext').attr('disabled', true);
+        $('#btnSubmit').attr('disabled', true);
+        $('#ck').prop("checked", false);
     });
     function Next()
     {

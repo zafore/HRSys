@@ -33,15 +33,15 @@
             <table class="table table">
                 <thead class="label-danger">
                     <tr>
-                        <th>Employee Name</th>
-                        <th>Request Name</th>
-                        <th>Department</th>
+                        @*<th>Employee Name</th>*@
+                        <th>Request Type</th>
+                        <th>Request will be sent to</th>
 
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>@item.FullName</td>
+                        @*<td>@item.FullName</td>*@
                         <td>@item.Application_Name_Eng</td>
                         <td>@item.Department_Name_Eng</td>
                     </tr>
@@ -253,21 +253,38 @@
                                 }
                                 else
                                 {
-                                    if (directManager != null)
+                                    if (Level.LevelAssigns != null)
                                     {
-                                        
+                                        if (Level.LevelAssigns.First().Assigned_To_Manager_Type_Id !=null)
+                                        {
+
+
                                        <input type="hidden" value="@directManager.Manager_L1" name="Assigned_To_Emp_Id" />
+                                        }
+                                        else
+                                        {
+                                            <input type="hidden" value="@Level.LevelAssigns.First().Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" />
+                                        }
                                     }
                                     else
                                     {
-                                <input type="hidden" value="@Level.LevelAssigns.First().Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" />
+                                        <label for="file1">Select Next Level Assigned To</label>
+                                            <div id="divAssigned"></div>
+                                            <script type="text/javascript">
+                                   LoadEmp();
+                                            </script>
                                     }
+
                                 }
                             <br />
                             <br />
                             <hr />
 
                             <input type="submit" value="Send Request" class="btn btn-success pull-right" onclick="StartLoader();" />
+                            <a href="@Url.Action("New_Request","Requests")" class="btn btn-danger">Cancel</a>
+
+                                 
+
 
                         }
 

@@ -123,6 +123,8 @@ namespace HRSys.Models
         public virtual DbSet<UNIT> UNITS { get; set; }
         public virtual DbSet<USERACCOUNT> USERACCOUNTs { get; set; }
         public virtual DbSet<Emp_DEDUCTION_Temp> Emp_DEDUCTION_Temp { get; set; }
+        public virtual DbSet<Notification> Notifications { get; set; }
+        public virtual DbSet<Notifier> Notifiers { get; set; }
     
         public virtual int Add_Request_Level(Nullable<int> application_Level_Id, Nullable<int> request_ID, Nullable<int> assigned_To_Emp_Id, Nullable<int> request_Details_Status_Id)
         {
@@ -1151,6 +1153,58 @@ namespace HRSys.Models
                 new ObjectParameter("Request_ID", typeof(int));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("PrAddLeave", empIdParameter, request_IDParameter);
+        }
+    
+        public virtual int PrAddNotification(Nullable<int> notificationAppId, string notificationSubject, string notificationBody, Nullable<bool> sendEmail, Nullable<int> crEmpID, string controllerName, string pageName)
+        {
+            var notificationAppIdParameter = notificationAppId.HasValue ?
+                new ObjectParameter("NotificationAppId", notificationAppId) :
+                new ObjectParameter("NotificationAppId", typeof(int));
+    
+            var notificationSubjectParameter = notificationSubject != null ?
+                new ObjectParameter("NotificationSubject", notificationSubject) :
+                new ObjectParameter("NotificationSubject", typeof(string));
+    
+            var notificationBodyParameter = notificationBody != null ?
+                new ObjectParameter("NotificationBody", notificationBody) :
+                new ObjectParameter("NotificationBody", typeof(string));
+    
+            var sendEmailParameter = sendEmail.HasValue ?
+                new ObjectParameter("SendEmail", sendEmail) :
+                new ObjectParameter("SendEmail", typeof(bool));
+    
+            var crEmpIDParameter = crEmpID.HasValue ?
+                new ObjectParameter("CrEmpID", crEmpID) :
+                new ObjectParameter("CrEmpID", typeof(int));
+    
+            var controllerNameParameter = controllerName != null ?
+                new ObjectParameter("ControllerName", controllerName) :
+                new ObjectParameter("ControllerName", typeof(string));
+    
+            var pageNameParameter = pageName != null ?
+                new ObjectParameter("PageName", pageName) :
+                new ObjectParameter("PageName", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("PrAddNotification", notificationAppIdParameter, notificationSubjectParameter, notificationBodyParameter, sendEmailParameter, crEmpIDParameter, controllerNameParameter, pageNameParameter);
+        }
+    
+        public virtual ObjectResult<PrGetNotification_Result> PrGetNotification(Nullable<int> empId)
+        {
+            var empIdParameter = empId.HasValue ?
+                new ObjectParameter("EmpId", empId) :
+                new ObjectParameter("EmpId", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrGetNotification_Result>("PrGetNotification", empIdParameter);
+        }
+    
+        public virtual ObjectResult<Nullable<decimal>> PrIdExpiredNotification()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Nullable<decimal>>("PrIdExpiredNotification");
+        }
+    
+        public virtual ObjectResult<PrGetIdAlert_Result> PrGetIdAlert()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrGetIdAlert_Result>("PrGetIdAlert");
         }
     }
 }

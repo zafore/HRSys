@@ -169,6 +169,7 @@ namespace HRSys.Controllers
                 return View(model);
             }
             var userinfo = db.AspNetUsers.Where(x => x.UserName == model.UserName).FirstOrDefault();
+            var policy = db.Employes.Where(x => x.Employe_Id == userinfo.EMPID && x.HRPolicy == true).Any();
             // This doesn't count login failures towards account lockout
             // To enable password failures to trigger account lockout, change to shouldLockout: true
             var result = await SignInManager.PasswordSignInAsync(model.UserName, model.Password, model.RememberMe, shouldLockout: false);
@@ -182,13 +183,16 @@ namespace HRSys.Controllers
             {
                 case SignInStatus.Success:
                     {
-                        UserLog Usermodel = new UserLog();
-                        Usermodel.Employe_Id = userinfo.Employe.Employe_Id;
-                        Usermodel.ActionDate = System.DateTime.Now;
-                        Usermodel.PageId = 2;
-                        Usermodel.Note = "Login";
-                        db.UserLogs.Add(Usermodel);
-                        db.SaveChanges();
+                        if (policy)
+                        {
+                            UserLog Usermodel = new UserLog();
+                            Usermodel.Employe_Id = userinfo.Employe.Employe_Id;
+                            Usermodel.ActionDate = System.DateTime.Now;
+                            Usermodel.PageId = 2;
+                            Usermodel.Note = "Login";
+                            db.UserLogs.Add(Usermodel);
+                            db.SaveChanges();
+                        }
                         return RedirectToLocal(returnUrl);
                     }
                 case SignInStatus.LockedOut:
@@ -356,12 +360,20 @@ namespace HRSys.Controllers
        [Authorize]
         public ActionResult ResetPassword()
         {
-            var userid = User.Identity.GetUserId();
-            ViewBag.Password = Session["Passward"].ToString();
-            var model = db.AspNetUsers.Where(x=>x.Id== userid).Select(x => new ResetPasswordViewModel {Email=x.Email }).First();
+            try
+            {
+                var userid = User.Identity.GetUserId();
+                ViewBag.Password = Session["Passward"].ToString();
+                var model = db.AspNetUsers.Where(x => x.Id == userid).Select(x => new ResetPasswordViewModel { Email = x.Email }).First();
 
 
-            return View(model);
+                return View(model);
+            }
+            catch(Exception)
+            {
+                return RedirectToAction("LogOff");
+
+            }
         }
 
         //

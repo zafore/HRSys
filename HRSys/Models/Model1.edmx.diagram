@@ -249,6 +249,11 @@
         <AssociationConnector Association="saudicor_HRModel.FK_Request_Level_Assigned_Request_Level" />
         <AssociationConnector Association="saudicor_HRModel.FK_TRAINERS_USERACCOUNT" />
         <AssociationConnector Association="saudicor_HRModel.FK_TRAINERS_USERACCOUNT1" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Notification" Width="1.5" PointX="5.25" PointY="84.5" />
+        <EntityTypeShape EntityType="saudicor_HRModel.Notifier" Width="1.5" PointX="16.5" PointY="71.875" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Notification_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Notifier_Employe" />
+        <AssociationConnector Association="saudicor_HRModel.FK_Notifier_Notification" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

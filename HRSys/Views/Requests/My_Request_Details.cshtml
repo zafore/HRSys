@@ -17,16 +17,16 @@
             <thead class="label-danger">
                 <tr>
                     <th>Request #</th>
-                    <th>Employee Name</th>
-                    <th>Request Name</th>
-                    <th>To Department</th>
+                    @*<th>Employee Name</th>*@
+                    <th>Request Type</th>
+                    <th>Request will be sent to</th>
 
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td>@Model.First().Request_ID</td>
-                    <td>@Model.First().Request.Employe.FIRSTNAME</td>
+                    @*<td>@Model.First().Request.Employe.FIRSTNAME</td>*@
                         <td>@Model.First().Application_Levels.Application.Application_Name_Eng</td>
                         <td>@Model.First().Request.Application.Department.Department_Name_Eng</td>
                 </tr>
@@ -39,7 +39,7 @@
 
             <div class="box box-title">
                 <div class="box-header with-border label-primary ">
-                    <h3 class="box-title ">@Req.Application_Levels.Application_Level_Name</h3><p class="pull-right">Level Name </p>
+                    <h3 class="box-title ">@Req.Application_Levels.Application_Level_Name</h3>
 
                 </div>
 
@@ -47,8 +47,16 @@
                 <table class="table table-bordered ">
                     <tr>
                         @*<td> Time </td>*@
-                        <td>Date</td>
-                        <td>Assigned To</td>
+                        <td>Date & Time</td>
+                        @if (Req.Application_Levels.Application_Level_Index == 0)
+                        {
+                            <td>Requested by</td>
+                        }
+                        else
+                        {
+                            <td>Request Approval by</td>
+
+                        }
                     </tr>
                     <tbody>
                         <tr>
@@ -85,14 +93,14 @@
                                 @if (Detail.Application_Requirement.Tools_Id == 4)
                                 {
 
-                                        <select class="form-control" disabled  required>
-                                            <option value="">None</option>
+                                        <select class="form-control" style=""  required>
+                                            @*<option disabled value="">None</option>*@
                                            
                                             @foreach (var Drop in Detail.Application_Requirement.Application_Requirement_Details.Where(x=>x.Application_Req_Details_Id== Detail.S_Application_Req_Details_Id))
                                             {
                                                 if (Detail.S_Application_Req_Details_Id == Drop.Application_Req_Details_Id)
                                                 {
-                                                <option value="@Drop.Application_Req_Details_Id" selected >@Drop.App_Req_D_Value</option>
+                                                <option value="@Drop.Application_Req_Details_Id" disabled selected >@Drop.App_Req_D_Value</option>
 
                                                 }
                                             }

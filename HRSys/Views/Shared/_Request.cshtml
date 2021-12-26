@@ -93,7 +93,8 @@
 
     }
 
-    function LoadSharedTableSelected(SharedTableId,Svalue) {
+    function LoadSharedTableSelected(SharedTableId, Svalue) {
+        
         var ShareId = SharedTableId;
         var url = '@Url.Action("GetSharedTable", "Requests")';
         var DropData = $.getJSON(url + "/" + SharedTableId);
@@ -103,13 +104,13 @@
                 var html = '';
                 $.each(data, function (i, DropD) {
                     var tes = DropD.Drop_Name;
-                    if (Svalue = DropD.Drop_Id) {
+                    if (Svalue == DropD.Drop_Id) {
                         html += '<option  value="' + DropD.Drop_Id + ' "  selected >' + DropD.Drop_Name + '</option>'
                     }
-                    else
-                    {
-                        html += '<option  value="' + DropD.Drop_Id + ' " >' + DropD.Drop_Name + '</option>'
-                    }
+                    //else
+                    //{
+                    //    html += '<option  value="' + DropD.Drop_Id + ' " >' + DropD.Drop_Name + '</option>'
+                    //}
 
                 }
 
@@ -183,7 +184,7 @@
         try {
 
             var html = "";
-            html += "<table class='table table-bordered text-center  ' id='tbLEAVEworthy' > <thead> <tr>";
+            html += "<table class='table table-bordered text-center  ' id='tbLEAVEworthy' > <thead> <tr style='text-align:center'>";
             html += '<th>Carry Forward Days</th>';
             html += '<th>Annual Leave for Current Year</th>';
             html += '<th>Total Days Available</th>';

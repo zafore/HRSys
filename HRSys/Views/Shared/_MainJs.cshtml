@@ -6,12 +6,14 @@
 
     window.addEventListener("load", function (event) {
         LoadInboxCount();
+        LoadNotification();
     });
 
 
     setInterval(function () {
         LoadInboxCount();
-    }, 10000);
+        LoadNotification();
+    }, 110000);
 
     function LoadInboxCount()
     {
@@ -26,7 +28,20 @@
         );
 
     }
+    function LoadNotification()
+    {
+        var URL = "@Url.Action("GetNotification", "Home")";
+        $.get(URL,function(data)
+        {
+            $("#DivNotification").empty();
+            $("#DivNotification").append(data);
+            
+        }
+        
+        )
+       
 
+    }
 
     function cache_clear() {
         window.location.reload(true);

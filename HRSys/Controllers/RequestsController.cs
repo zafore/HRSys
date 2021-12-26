@@ -17,6 +17,7 @@ using System.Web;
 using System.Web.Mvc;
 
 using HRSys.Models;
+using System.Net.Mail;
 
 namespace HRSys.Controllers
 {
@@ -151,7 +152,8 @@ namespace HRSys.Controllers
             public int Application_Level_Assigned_Id { get; set; }
             public int Application_Level_Id { get; set; }
             public Nullable<int> Assigned_To_Emp_Id { get; set; }
-     
+            public Nullable<int> Assigned_To_Manager_Type_Id { get; set; }
+            
             public Nullable<bool> Assigned_In_Use { get; set; }
     
         }
@@ -319,7 +321,9 @@ namespace HRSys.Controllers
             AddNextLevel.In_Use = true;
             db.Request_Level.Add(AddNextLevel);
             db.SaveChanges();
-   
+            var LevelName = db.Application_Levels.Where(x=>x.Application_Level_Id== NextLevel.Application_Level_Id).FirstOrDefault();
+            var LevelN = LevelName.Application_Level_Name;
+            AddWorkFlowNotification(LevelN, EmployeId, Assigned_To_Emp_Id);
             int Request_Level_Id = AddRequestLevel.Request_Level_Id;
                     var Requestmodel = (from e in db.Request_Level where e.Request_Level_Id == Request_Level_Id select e).First();
                     int Application_Level_Index = Requestmodel.Application_Levels.Application_Level_Index;
@@ -405,9 +409,91 @@ namespace HRSys.Controllers
 
 
         }
-        // GET: Requests/Details/5
+        public bool AddWorkFlowNotification(string NotificationBody,int FromEmp,int ToEmp)
+        {
+            try
+            {
+                var Emp = db.Employes.Where(x => x.Employe_Id == ToEmp).First();
+                Notification model = new Models.Notification();
+                model.NotificationAppId = 2;
+                model.InUse = true;
+                model.NotificationSubject = "WorkFlow Request for "+ Emp.FIRSTNAME +' '+Emp.LASTNAME;
+                model.NotificationBody = "new WorkFlow Request Level: "+ NotificationBody;
+                model.CrEmpID = FromEmp;
+                model.CrDate = DateTime.Now.AddHours(9);
+                model.SendEmail = true;
+                model.ControllerName = "Requests";
+                model.PageName = "My_Inbox";
+                db.Notifications.Add(model);
+                db.SaveChanges();
+                Notifier Notifier = new Notifier();
+                Notifier.NotificationId = model.NotificationId;
+                Notifier.EmpId = ToEmp;
+                Notifier.IsRead = false;
+                db.Notifiers.Add(Notifier);
+                db.SaveChanges();
 
-        public ActionResult Details(int? id)
+                if (Emp.EMAILADDRESS != null)
+                {
+                   bool Resul= SendEmail(Emp.EMAILADDRESS, model.NotificationSubject, NotificationBody);
+                    if(Resul)
+                    {
+                        var isSend = db.Notifiers.Where(x => x.NotifierId == Notifier.NotifierId).First();
+                        isSend.IsSend = true;
+                        db.SaveChanges();
+
+                    }
+                        }
+                return true;
+            }
+            catch(Exception ex)
+            {
+                return false;
+            }
+
+        }
+        public bool SendEmail(string Email, string Subject, string Body)
+        {
+
+            MailMessage msg = new MailMessage();
+
+            //new MailAddress(
+            msg.To.Add(Email);
+
+
+            msg.From = new MailAddress("Notification@desert-technologies.com");
+            msg.Subject = Subject;
+            msg.Body = Body;
+            msg.IsBodyHtml = true;
+
+            SmtpClient client = new SmtpClient();
+            client.UseDefaultCredentials = false;
+            client.Credentials = new System.Net.NetworkCredential("Notification@desert-technologies.com", "techDes_951@");
+            //mySmtpClient.Credentials = New System.Net.NetworkCredential("email@domain.com", "password", "domain.com")
+            // client.Port = 587; // You can use Port 25 if 587 is blocked (mine is!)
+            client.Port = 587;
+
+            client.Host = "smtp.office365.com";
+            //client.DeliveryMethod = SmtpDeliveryMethod.Network;
+            client.EnableSsl = true;
+
+            try
+            {
+                client.Send(msg);
+                //lblText.Text = "Message Sent Succesfully";
+                return true;
+            }
+            catch (Exception ex)
+            {
+                return false;
+                // lblText.Text = ex.ToString();
+            }
+
+        }
+    
+    // GET: Requests/Details/5
+
+    public ActionResult Details(int? id)
         {
             if (id == null)
             {
@@ -825,6 +911,9 @@ namespace HRSys.Controllers
                 Request.Is_End = true;
                 Request.Request_Status_Id = 4;
                 db.SaveChanges();
+                var LevelName = db.Application_Levels.Where(x => x.Application_Level_Id == AddNextLevel.Application_Level_Id).Select(x=>x.Application_Level_Name).FirstOrDefault();
+
+                AddWorkFlowNotification(LevelName, Request.Assigned_From_Emp_Id.Value, Assigned_To_Emp_Id.Value);
             }
             else
             {
@@ -841,6 +930,7 @@ namespace HRSys.Controllers
             var Applicationlevel = db.Application_Levels.Where(x => x.Application_Level_Id == Application_Level_Id).FirstOrDefault();
             if (Applicationlevel.ProcuderName != null)
                 Runprocedure(Assigned_From_Emp_Id, Request_ID, Application_Level_Id);
+         
             return RedirectToAction("My_Inbox");
 
         }

@@ -25,7 +25,7 @@ namespace HRSys.Controllers
                 var LoginData = db.UserLogs.Where(x => x.Employe_Id == EmpId).Any();
                 if (LoginData)
                 {
-                    if (Emp.HRPolicy != null)
+                    if (Emp.HRPolicy == true)
                     {
 
                         //if (Request.IsAuthenticated || User.IsInRole("Admin") || (User.IsInRole("ReportManager") || User.IsInRole("HRAdmin")))
@@ -52,14 +52,46 @@ namespace HRSys.Controllers
 }
         
 
+public PartialViewResult GetNotification()
+        {
+            try
+            {
+                var EmpId = int.Parse(User.GetEmpId());
+                var model = db.PrGetNotification(EmpId).ToList();
+                return PartialView(model);
+            }
+            catch(Exception ex)
+            {
+                return null;
 
+            }
+        }
+        
+        public ActionResult Clear()
+        {
+            var EmpId = int.Parse(User.GetEmpId());
+            var Notifiction = db.Notifiers.Where(x=>x.EmpId== EmpId).ToList();
+            foreach(var item in Notifiction)
+            {
+                item.IsRead = true;
+                db.SaveChanges();
+            }
+            return RedirectToAction("Index");
+
+        }
         public ActionResult About()
         {
             ViewBag.Message = "Your application description page.";
 
             return View();
         }
+        public ActionResult IdAlert()
+        {
+            var model = db.PrGetIdAlert().ToList() ;
+            ViewBag.ListData= model;
+            return View();
 
+        }
         public ActionResult Contact()
         {
             ViewBag.Message = "Your contact page.";

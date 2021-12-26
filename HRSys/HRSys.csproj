@@ -588,6 +588,12 @@
     <Compile Include="Models\Nationality.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Notification.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Notifier.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\office.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -610,6 +616,12 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\PrGetEmpNationalities_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrGetIdAlert_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PrGetNotification_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\PRIVILEGE_AMOUNT.cs">
@@ -1687,6 +1699,8 @@
     <Content Include="Views\Family_Members\CreateNew.cshtml" />
     <Content Include="Views\Emp\EmpFullInfo.cshtml" />
     <Content Include="Views\Family_Members\List.cshtml" />
+    <Content Include="Views\Home\GetNotification.cshtml" />
+    <Content Include="Views\Home\IdAlert.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

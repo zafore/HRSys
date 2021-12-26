@@ -46,6 +46,8 @@ namespace HRSys.Models
             this.StructureManagers = new HashSet<StructureManager>();
             this.StructureManagers1 = new HashSet<StructureManager>();
             this.StructureManagers2 = new HashSet<StructureManager>();
+            this.Notifications = new HashSet<Notification>();
+            this.Notifiers = new HashSet<Notifier>();
         }
     
         public int Employe_Id { get; set; }
@@ -162,5 +164,9 @@ namespace HRSys.Models
         public virtual ICollection<StructureManager> StructureManagers1 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<StructureManager> StructureManagers2 { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Notification> Notifications { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Notifier> Notifiers { get; set; }
     }
 }

@@ -146,7 +146,7 @@ namespace WorkFlow.Controllers
                     FirstAp.Application_Id = application.Application_Id;
                     FirstAp.Application_Level_Index = 0;
                     FirstAp.Application_Level_InUse = true;
-                    FirstAp.Application_Level_Name = "Application Requirement";
+                    FirstAp.Application_Level_Name = "Request Details";
                     FirstAp.Can_Conversion = false;
                     FirstAp.Can_End_Request = true;
                     FirstAp.Can_Reject = false;
@@ -186,7 +186,7 @@ namespace WorkFlow.Controllers
             ViewBag.Department_Id = new SelectList(db.Departments, "Department_Id", "Department_Name_Eng", application.Department_Id);
             ViewBag.Section_Id = new SelectList(db.Sections, "Section_Id", "Section_Name_Eng", application.Section_Id);
             ViewBag.Tools_Id = new SelectList(db.Tools.Where (x=>x.Tool_In_Use==true), "Tools_Id", "Tool_Name", application.Section_Id);
-            ViewBag.Shared_Table_Id = new SelectList(db.Shared_Table, "Shared_Table_Id", "Shared_Table_Name", application);
+            ViewBag.Shared_Table_Id = new SelectList(db.Shared_Table, "Shared_Table_Id", "Shared_Table_Name_displayed", application);
          var Application_Level_Id= db.Application_Levels.Where(x => x.Application_Id == AppId ).First().Application_Level_Id;
             ViewBag.Application_Level_Id = Application_Level_Id;
             ViewBag.application_Requirement = db.Application_Requirement.Where(x => x.Application_Level_Id == Application_Level_Id && x.In_Start==true).ToList();
