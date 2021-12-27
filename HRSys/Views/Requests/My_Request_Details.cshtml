@@ -25,7 +25,7 @@
             </thead>
             <tbody>
                 <tr>
-                    <td>@Model.First().Request_ID</td>
+                    <td>@Model.First().Employe.EMPLOYEE_NO-@Model.First().Request_ID</td>
                     @*<td>@Model.First().Request.Employe.FIRSTNAME</td>*@
                         <td>@Model.First().Application_Levels.Application.Application_Name_Eng</td>
                         <td>@Model.First().Request.Application.Department.Department_Name_Eng</td>
@@ -57,6 +57,10 @@
                             <td>Request Approval by</td>
 
                         }
+@if (Req.Application_Levels.Application_Level_Index != 0)
+{
+                        <td>Status</td>
+}
                     </tr>
                     <tbody>
                         <tr>
@@ -65,7 +69,11 @@
                             @*{@((@Req.Action_Date - @Req.Assigned_Date).Value.TotalMinutes)}</td>*@
                             <td>@Req.Assigned_Date</td>
                             <td>@Req.Employe.FIRSTNAME  @Req.Employe.LASTNAME - @Req.Employe.EMPLOYEE_NO</td>
-                        </tr>
+@if (Req.Application_Levels.Application_Level_Index != 0)
+{
+                            <td>@Req.Request_Details_Status.Request_Details_Status_Eng</td>
+}
+</tr>
                     </tbody>
                 </table>
 

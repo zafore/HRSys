@@ -30,7 +30,7 @@
             </thead>
             <tbody>
                 <tr>
-                    <td>@Model.First().Request_ID</td>
+                    <td>@Model.First().Employe.EMPLOYEE_NO-@Model.First().Request_ID</td>
                     @*<td>@Model.First().Request.Employe.FIRSTNAME</td>*@
                     <td>@Model.First().Application_Levels.Application.Application_Name_Eng</td>
                     <td>@Model.First().Request.Application.Department.Department_Name_Eng</td>
@@ -63,7 +63,10 @@
                         <td>Request Approval by</td>
 
                      }
-                        <td>Decision</td>
+@if (Req.Application_Levels.Application_Level_Index != 0)
+{
+                        <td>Status</td>
+}
                     </tr>
                     <tbody>
                         <tr>
@@ -71,7 +74,10 @@
                             @*<td> @((@Req.Assigned_Date - @Req.Assigned_Date).Value.TotalHours)</td>*@
                             <td>@Req.Assigned_Date</td>
                             <td>@Req.Employe.FIRSTNAME</td>
+@if (Req.Application_Levels.Application_Level_Index != 0)
+{
                             <td>@Req.Request_Details_Status.Request_Details_Status_Eng</td>
+}
                     </tr>
                 </tbody>
             </table>
@@ -382,7 +388,7 @@
                                     <span class="input-group-addon"><i class="glyphicon glyphicon-pencil"></i></span>
 
                                     <select name="ActionStatus" id="ActionStatus" class="form-control">
-                                        <option value="5">Complete</option>
+                                        <option value="5">Approved</option>
                                         @foreach (var D in ViewBag.ActionR)
                                         {
 
@@ -396,16 +402,16 @@
 
 
 
-                                            if (D.Can_Reject)
+                                            if (D.Can_Reject || D.Can_End_Request)
                                             {
-                                                <option value="6">Reject</option>
+                                                <option value="6">Not approved</option>
 
                                             }
-                                            if (D.Can_End_Request)
+                                            @*if (D.Can_End_Request)
                                             {
-                                                <option value="4">End_Request</option>
+                                                <option value="4">End Request</option>
 
-                                            }
+                                            }*@
 
                                         }
 

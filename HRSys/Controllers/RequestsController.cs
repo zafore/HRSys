@@ -321,9 +321,17 @@ namespace HRSys.Controllers
             AddNextLevel.In_Use = true;
             db.Request_Level.Add(AddNextLevel);
             db.SaveChanges();
+          
             var LevelName = db.Application_Levels.Where(x=>x.Application_Level_Id== NextLevel.Application_Level_Id).FirstOrDefault();
-            var LevelN = LevelName.Application_Level_Name;
-            AddWorkFlowNotification(LevelN, EmployeId, Assigned_To_Emp_Id);
+            var EmpInfo = db.Employes.Where(x => x.Employe_Id == EmployeId).First();
+            var RequesterName = EmpInfo.FIRSTNAME + " " + EmpInfo.LASTNAME + "  " + EmpInfo.EMPLOYEE_NO+"-"+ model.Request_ID;
+            var body = "New Request waiting for you from " + RequesterName + " Request for " + LevelName.Application.Application_Name_Eng;
+            var subject = "New Request waiting for you from " + RequesterName;
+            AddWorkFlowNotification(subject, body, EmployeId, Assigned_To_Emp_Id);
+
+             body = "Your Request No. " + model.Request_ID + " Request for " + LevelName.Application.Application_Name_Eng + " is Pending ";
+             subject = "Your Request No. " + model.Request_ID + " Request for " + LevelName.Application.Application_Name_Eng + " is Pending ";
+            AddWorkFlowNotification(subject, body,null , Assigned_To_Emp_Id);
             int Request_Level_Id = AddRequestLevel.Request_Level_Id;
                     var Requestmodel = (from e in db.Request_Level where e.Request_Level_Id == Request_Level_Id select e).First();
                     int Application_Level_Index = Requestmodel.Application_Levels.Application_Level_Index;
@@ -409,7 +417,7 @@ namespace HRSys.Controllers
 
 
         }
-        public bool AddWorkFlowNotification(string NotificationBody,int FromEmp,int ToEmp)
+        public bool AddWorkFlowNotification(string NotificationSubject, string NotificationBody,int? FromEmp,int ToEmp)
         {
             try
             {
@@ -417,8 +425,8 @@ namespace HRSys.Controllers
                 Notification model = new Models.Notification();
                 model.NotificationAppId = 2;
                 model.InUse = true;
-                model.NotificationSubject = "WorkFlow Request for "+ Emp.FIRSTNAME +' '+Emp.LASTNAME;
-                model.NotificationBody = "new WorkFlow Request Level: "+ NotificationBody;
+                model.NotificationSubject = NotificationSubject;
+                model.NotificationBody = NotificationBody;
                 model.CrEmpID = FromEmp;
                 model.CrDate = DateTime.Now.AddHours(9);
                 model.SendEmail = true;
@@ -471,7 +479,7 @@ namespace HRSys.Controllers
             client.Credentials = new System.Net.NetworkCredential("Notification@desert-technologies.com", "techDes_951@");
             //mySmtpClient.Credentials = New System.Net.NetworkCredential("email@domain.com", "password", "domain.com")
             // client.Port = 587; // You can use Port 25 if 587 is blocked (mine is!)
-            client.Port = 587;
+            client.Port = 25;
 
             client.Host = "smtp.office365.com";
             //client.DeliveryMethod = SmtpDeliveryMethod.Network;
@@ -611,151 +619,7 @@ namespace HRSys.Controllers
             return Json(model, JsonRequestBehavior.AllowGet);
 
         }
-        //[HttpPost]
-        ////public ActionResult AddRequest(FormCollection collection)
-        //public ActionResult AddRequest(List<FormPost> collection)
-        //{
-        //    SqlConnection myConnection = new SqlConnection(db.Database.Connection.ConnectionString);
-        //    int RequestID;
-        //    int Application_Requirement_Id;
-        //    int applicationLevel;
-        //    if (Session["appId"] != null)
-        //    {
-
-
-        //        int ApplicationId = int.Parse(Session["appId"].ToString());
-        //        int EmployeId = int.Parse(User.Identity.GetUserId());
-        //        //var returnCode = new SqlParameter();
-        //        //returnCode.ParameterName = "@ReturnCode";
-        //        //returnCode.SqlDbType = SqlDbType.Int;
-        //        //returnCode.Direction = ParameterDirection.Output;
-
-
-        //        if (myConnection.State != ConnectionState.Open)
-        //            myConnection.Open();
-
-        //        SqlCommand cmdProc = new SqlCommand("Pr_Add_New_Request", myConnection);
-        //        cmdProc.CommandType = CommandType.StoredProcedure;
-
-        //        cmdProc.Parameters.AddWithValue("@appId", ApplicationId);
-        //        cmdProc.Parameters.AddWithValue("@EmpId", EmployeId);
-        //        var returnParameter = cmdProc.Parameters.Add("@ReturnVal", SqlDbType.Int);
-        //        returnParameter.Direction = ParameterDirection.ReturnValue;
-        //        cmdProc.ExecuteNonQuery();
-        //         RequestID = int.Parse(returnParameter.Value.ToString());
-             
-                
-        //        if (RequestID >= 150)
-        //        {
-        //            var appLevel = (from e in db.Application_Levels where e.Application_Id == ApplicationId && e.Application_Level_Index == 0 select e).First();
-        //            applicationLevel= appLevel.Application_Level_Id;
-        //            Request_Level AddRequestLevel = new Request_Level();
-        //            AddRequestLevel.Request_ID = RequestID;
-        //            AddRequestLevel.Assigned_Date = System.DateTime.Now;
-        //            AddRequestLevel.Request_Details_Status_Id = 8;
-        //            AddRequestLevel.Application_Level_Id = appLevel.Application_Level_Id;
-        //            AddRequestLevel.Assigned_To_Emp_Id = EmployeId;
-        //            AddRequestLevel.In_Use = true;
-        //            db.Request_Level.Add(AddRequestLevel);
-        //            db.SaveChanges();
-        //            int Request_Level_Id = AddRequestLevel.Request_Level_Id;
-        //            var Requestmodel = (from e in db.Request_Level where e.Request_Level_Id == Request_Level_Id select e).First();
-        //           int Application_Level_Index= Requestmodel.Application_Levels.Application_Level_Index;
-        //            foreach (var x in collection)
-        //            {
-        //                 Application_Requirement_Id = int.Parse(x.Application_Requirement_Id);
-        //                int? Application_Req_Details_Id = null;
-        //                int? S_Shared_Table_Id_Value = null;
-        //                int? sharedTableId = null;
-        //                int? NewDrop = null;
-        //                if (x.S_Shared_Table_Id_Value != 0)
-        //                {
-        //                    S_Shared_Table_Id_Value = x.S_Shared_Table_Id_Value;
-        //                    sharedTableId = db.Application_Requirement.Where(m => m.Application_Requirement_Id == Application_Requirement_Id).First().Shared_Table.Shared_Table_Id;
-
-
-        //                }
-        //                DateTime? S_Date = null;
-        //                if (x.S_Date != null)
-        //                    S_Date = DateTime.Parse(x.S_Date);
-        //                if (x.NewDrop != null)
-        //                    NewDrop = int.Parse(x.NewDrop);
-
-        //                db.Pr_Add_Request_Details(Application_Requirement_Id, RequestID, NewDrop, sharedTableId, x.S_Shared_Table_Id_Value.ToString(), x.S_Value, S_Date, Request_Level_Id);
-
-        //                if (x.Application_Req_Details_Id != null)
-        //                {
-        //                    foreach (var Details in x.Application_Req_Details_Id.Select((value, index) => new { value, index }))
-        //                    {
-        //                        // Details.value
-        //                        Check_List_Details CkD = new Check_List_Details();
-        //                        CkD.Application_Requirement_Id = Application_Requirement_Id;
-        //                        CkD.Check_List_Value = int.Parse(Details.value);
-        //                        CkD.Request_ID = RequestID;
-        //                        db.Check_List_Details.Add(CkD);
-        //                        db.SaveChanges();
-
-        //                    }
-
-
-        //                }
-        //                if (x.files != null)
-        //                {
-        //                    foreach (var file in x.files)
-        //                    {
-        //                        if (file != null)
-        //                        {
-        //                            if (file.ContentLength > 0)
-        //                            {
-        //                                var fileName = Path.GetFileName(file.FileName);
-        //                                string time = DateTime.Now.Day.ToString() + DateTime.Now.Month.ToString() + DateTime.Now.Year.ToString() + DateTime.Now.Hour.ToString() + DateTime.Now.Minute.ToString() + DateTime.Now.Millisecond.ToString();
-
-        //                                FileInfo fileInfo = new FileInfo(file.FileName);
-        //                                var FileName = time + fileInfo;
-
-        //                                var path = Path.Combine(Server.MapPath("~/Files"), FileName);
-        //                                file.SaveAs(path);
-        //                                db.Pr_Add_Request_Details_Attach(RequestID, Application_Requirement_Id, FileName, file.FileName, System.DateTime.Now, EmployeId, Request_Level_Id);
-
-
-        //                            }
-        //                        }
-        //                    }
-        //                }
-        //            }
-
-
-
-
-
-
-
-
-        //            db.Pr_Request_Level_Process(ApplicationId, RequestID,0 ,applicationLevel, 5, Request_Level_Id, EmployeId);
-
-        //            ViewBag.Success = true;
-        //            return Redirect(HttpContext.Request.UrlReferrer.AbsoluteUri);
-        //            //return RedirectToAction("Success");
-        //            // return RedirectToAction("My_Request");
-        //        }
-        //        else
-        //        {
-        //            ViewBag.Massage = db.Error_message.Where(e => e.Error_Id == RequestID).First().Error_Text;
-        //            return Redirect(HttpContext.Request.UrlReferrer.AbsoluteUri);
-
-        //        }
-
-        //    }
-        //    else
-        //    {
-        //        ViewBag.Massage = "Application Id not Found !!";
-        //        return Redirect(HttpContext.Request.UrlReferrer.AbsoluteUri);
-
-               
-        //    }
-
-        
-        //}
+      
         [MVCDecryptFilter(secret = "mySecret")]
         public ActionResult My_Request_Details(int AppId)
         {
@@ -892,36 +756,60 @@ namespace HRSys.Controllers
             modelData.Action_Date = System.DateTime.Now.AddHours(9);
             modelData.Request_Details_Status_Id = ActionStatus;
             db.SaveChanges();
-            var LevelData = db.Application_Levels.Where(x => x.Application_Level_Id == modelData.Application_Level_Id).FirstOrDefault();
-            //    db.Pr_Request_Level_Process(modelData.Request.Application_Id, modelData.Request_ID, modelData.Application_Levels.Application_Level_Index, modelData.Application_Level_Id, ActionStatus, modelData.Request_Level_Id, EmployeId);
-            var NextLevel = db.Fu_Next_Level(LevelData.Application_Id, LevelData.Application_Level_Index).FirstOrDefault();
-
-            if (NextLevel != null)
+            if (ActionStatus == 5)
             {
-                Request_Level AddNextLevel = new Request_Level();
-                AddNextLevel.Request_ID = modelData.Request_ID;
-                AddNextLevel.Assigned_Date = System.DateTime.Now.AddHours(9);
-                AddNextLevel.Assigned_To_Emp_Id = Assigned_To_Emp_Id;
-                AddNextLevel.Request_Details_Status_Id = 8;
-                AddNextLevel.Application_Level_Id = NextLevel.Application_Level_Id;
-                AddNextLevel.In_Use = true;
-                db.Request_Level.Add(AddNextLevel);
-                db.SaveChanges();
-                var Request = db.Requests.Where(x => x.Request_ID == modelData.Request_ID).First();
-                Request.Is_End = true;
-                Request.Request_Status_Id = 4;
-                db.SaveChanges();
-                var LevelName = db.Application_Levels.Where(x => x.Application_Level_Id == AddNextLevel.Application_Level_Id).Select(x=>x.Application_Level_Name).FirstOrDefault();
+                var LevelData = db.Application_Levels.Where(x => x.Application_Level_Id == modelData.Application_Level_Id).FirstOrDefault();
+                //    db.Pr_Request_Level_Process(modelData.Request.Application_Id, modelData.Request_ID, modelData.Application_Levels.Application_Level_Index, modelData.Application_Level_Id, ActionStatus, modelData.Request_Level_Id, EmployeId);
+                var NextLevel = db.Fu_Next_Level(LevelData.Application_Id, LevelData.Application_Level_Index).FirstOrDefault();
 
-                AddWorkFlowNotification(LevelName, Request.Assigned_From_Emp_Id.Value, Assigned_To_Emp_Id.Value);
-            }
-            else
+                if (NextLevel != null)
+                {
+                    Request_Level AddNextLevel = new Request_Level();
+                    AddNextLevel.Request_ID = modelData.Request_ID;
+                    AddNextLevel.Assigned_Date = System.DateTime.Now.AddHours(9);
+                    AddNextLevel.Assigned_To_Emp_Id = Assigned_To_Emp_Id;
+                    AddNextLevel.Request_Details_Status_Id = 8;
+                    AddNextLevel.Application_Level_Id = NextLevel.Application_Level_Id;
+                    AddNextLevel.In_Use = true;
+                    db.Request_Level.Add(AddNextLevel);
+                    db.SaveChanges();
+                    var Request = db.Requests.Where(x => x.Request_ID == modelData.Request_ID).First();
+                    Request.Is_End = true;
+                    Request.Request_Status_Id = 4;
+                    db.SaveChanges();
+                    var LevelName = db.Application_Levels.Where(x => x.Application_Level_Id == AddNextLevel.Application_Level_Id).FirstOrDefault();
+                    var EmpInfo = db.Employes.Where(x => x.Employe_Id == Request.Assigned_From_Emp_Id).First();
+                    var RequesterName = EmpInfo.FIRSTNAME + " " + EmpInfo.LASTNAME + "  " + EmpInfo.EMPLOYEE_NO + "-" + AddNextLevel.Request.Request_ID;
+                    var body = "New Request waiting for you from " + RequesterName + " Request for " + LevelName.Application.Application_Name_Eng;
+                    var subject = "New Request waiting for you from " + RequesterName;
+                    AddWorkFlowNotification(subject, body, Assigned_To_Emp_Id, Request.Assigned_From_Emp_Id.Value);
+
+
+                    body = "Your Request No. " + AddNextLevel.Request.Request_ID + " Request for " + LevelName.Application.Application_Name_Eng + " is " + modelData.Request_Details_Status.Request_Details_Status_Eng;
+                    subject = "Your Request No. " + AddNextLevel.Request.Request_ID + " is " + modelData.Request_Details_Status.Request_Details_Status_Eng;
+                    AddWorkFlowNotification(subject, body, null, Request.Assigned_From_Emp_Id.Value);
+                    //AddWorkFlowNotification(LevelName, Request.Assigned_From_Emp_Id.Value, Assigned_To_Emp_Id.Value);
+                }
+                else
+                {
+                    var Request = db.Requests.Where(x => x.Request_ID == modelData.Request_ID).First();
+                    Request.Is_End = true;
+                    Request.Request_Status_Id = 5;
+                    db.SaveChanges();
+                    var body = "Your Request No. " + Request.Request_ID + " Request for " + Request.Application.Application_Name_Eng + "  " + Request.Request_Status.Request_Status_Eng;
+                    var subject = "Your Request No. " + Request.Request_ID + "  " + Request.Request_Status.Request_Status_Eng;
+                    AddWorkFlowNotification(subject, body, null, Request.Assigned_From_Emp_Id.Value);
+
+                }
+            }else
             {
                 var Request = db.Requests.Where(x => x.Request_ID == modelData.Request_ID).First();
                 Request.Is_End = true;
                 Request.Request_Status_Id = 5;
                 db.SaveChanges();
-                
+                var body = "Your Request No. " + Request.Request_ID + " Request for " + Request.Application.Application_Name_Eng + "  " + modelData.Request_Details_Status.Request_Details_Status_Eng;
+                var subject = "Your Request No. " + Request.Request_ID + "  " + modelData.Request_Details_Status.Request_Details_Status_Eng;
+                AddWorkFlowNotification(subject, body, null, Request.Assigned_From_Emp_Id.Value);
 
             }
             var Application_Level_Id = modelData.Application_Level_Id.Value;
