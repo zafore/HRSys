@@ -2,7 +2,9 @@
 @model HRSys.Models.Application_Level_Assigned
 @{
     List<HRSys.Models.Application_Level_Assigned> Application_Level_Assigned = ViewBag.Application_Level_Assigned as List<HRSys.Models.Application_Level_Assigned>;
-    HRSys.Models.Application_Levels LevelInfo = ViewBag.LevelInfo as HRSys.Models.Application_Levels;    }
+    HRSys.Models.Application_Levels LevelInfo = ViewBag.LevelInfo as HRSys.Models.Application_Levels;
+    List<HRSys.Models.Employe> LisEmp= ViewBag.Assigned_To_Emp_Id as List<HRSys.Models.Employe>;
+      }
 
 
 <div id="DivLevelAssig">
@@ -53,8 +55,16 @@
                             <div class="input-group">
 
 
-                                @*<select id="Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" class="form-control"></select>*@
-                                @Html.DropDownList("Assigned_To_Emp_Id", null, "--Select Employee--", htmlAttributes: new { @class = "form-control" })
+                                <select id="Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" class="form-control">
+                                    @foreach(var item in LisEmp)
+                                    {
+                                        <option id="@item.Employe_Id">@item.FIRSTNAME @item.MIDDLENAME @item.LASTNAME-@item.EMPLOYEE_NO</option>
+
+                                    }
+
+
+                                </select>
+                                @*@Html.DropDownList("Assigned_To_Emp_Id", null, "--Select Employee--", htmlAttributes: new { @class = "form-control" })*@
                             </div>
 
 

@@ -6779,7 +6779,7 @@ td.hidden-lg {
   }
 }
 
-.visible-print {
+/*.visible-print {
   display: none !important;
 }
 
@@ -6790,10 +6790,10 @@ tr.visible-print {
 th.visible-print,
 td.visible-print {
   display: none !important;
-}
+}*/
 
-@media print {
-  .visible-print {
+/*@media print {*/
+  /*.visible-print {
     display: block !important;
   }
   tr.visible-print {
@@ -6812,5 +6812,8 @@ td.visible-print {
   th.hidden-print,
   td.hidden-print {
     display: none !important;
-  }
-}
+  }*/
+  
+
+
+/*}*/

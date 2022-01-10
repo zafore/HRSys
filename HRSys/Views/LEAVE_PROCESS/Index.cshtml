@@ -139,6 +139,9 @@
                 Result.done(function (data) {
                     $("#VacationsList").empty();
                     $("#VacationsList").append(data);
+                    Get_LEAVE_worthy();
+                    Get_Create_worthy();
+                    GetVacationsList();
                     EndLoader();
                 });
             }

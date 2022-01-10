@@ -580,6 +580,7 @@ namespace HRSys.Controllers
             EmpData.TELEPHONE = Employe.TELEPHONE;
             EmpData.GradeId = Employe.GradeId;
             EmpData.HealthInsurance = Employe.HealthInsurance;
+            EmpData.GOSINo = Employe.GOSINo;
             if (Employe.PHOTO !=null)
             EmpData.PHOTO = Employe.PHOTO;
             db.SaveChanges();

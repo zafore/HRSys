@@ -79,6 +79,8 @@
             Result.done(function (data) {
                 $("#CrateVacations").empty();
                 $("#CrateVacations").append(data);
+                Get_LEAVE_worthy();
+                Get_Create_worthy();
                 GetVacationsList();
             });
 

@@ -254,16 +254,35 @@
                                 else
                                 {
                                     if (Level.LevelAssigns != null)
-                                    {
-                                        if (Level.LevelAssigns.First().Assigned_To_Manager_Type_Id !=null)
+                                    { var Tomanager = Level.LevelAssigns.First().Assigned_To_Manager_Type_Id;
+                                        var ToEmp = Level.LevelAssigns.First().Assigned_To_Emp_Id;
+                                        if (Tomanager != null)
                                         {
 
-
+                                            if (directManager.Manager_L1 != null)
+                                            {
                                        <input type="hidden" value="@directManager.Manager_L1" name="Assigned_To_Emp_Id" />
+                                            }
+                                            else
+                                            {
+                                                <label for="file1">Select Next Level Assigned To</label>
+                                                <div id="divAssigned"></div>
+                                                <script type="text/javascript">
+                                   LoadEmp();
+                                                </script>
+                                            }
+                                        }
+                                        else if(ToEmp != null)
+                                        {
+                                            <input type="hidden" value="@ToEmp" name="Assigned_To_Emp_Id" id="Assigned_To_Emp_Id" />
                                         }
                                         else
                                         {
-                                            <input type="hidden" value="@Level.LevelAssigns.First().Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" />
+                                            <label for="file1">Select Next Level Assigned To</label>
+                                            <div id="divAssigned"></div>
+                                                <script type="text/javascript">
+                                   LoadEmp();
+                                                </script>
                                         }
                                     }
                                     else
@@ -318,7 +337,7 @@
         // To calculate the no. of days between two dates
         var Difference_In_Days = Difference_In_Time / (1000 * 3600 * 24);
         $("#LeaveDays").empty();
-        document.getElementById("LeaveDays").value = Difference_In_Days;
+        document.getElementById("LeaveDays").value = Difference_In_Days+1;
       
      
     }

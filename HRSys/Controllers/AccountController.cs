@@ -367,6 +367,7 @@ namespace HRSys.Controllers
                 var model = db.AspNetUsers.Where(x => x.Id == userid).Select(x => new ResetPasswordViewModel { Email = x.Email }).First();
 
 
+
                 return View(model);
             }
             catch(Exception)
@@ -374,6 +375,16 @@ namespace HRSys.Controllers
                 return RedirectToAction("LogOff");
 
             }
+        }
+        [AllowAnonymous]
+        public ActionResult ForgetPassword(string UserName, string password)
+        {
+            ApplicationUser user = UserManager.FindByName(UserName);
+            user.PasswordHash = UserManager.PasswordHasher.HashPassword(password);
+            var model = db.AspNetUsers.Where(x => x.UserName == UserName).First();
+            model.PasswordHash = user.PasswordHash;
+            db.SaveChanges();
+            return View();
         }
 
         //

@@ -55,6 +55,8 @@
                     <span class="menu-text">My Dashboard</span>
                 </a>
             </li>*@
+@if (Request.IsAuthenticated && (User.IsInRole("Admin") || User.IsInRole("EmpManager")  || User.IsInRole("DepManager")  ))
+{
             <li class="menu-item menu-item-active" aria-haspopup="true">
                 <a href="@Url.Action("DirectManager", "Dashboard")" class="menu-link">
                     <span class="svg-icon menu-icon">
@@ -71,7 +73,9 @@
                     <span class="menu-text">Manager Dashboard</span>
                 </a>
             </li>
-         
+
+}
+
             <li class="menu-item" aria-haspopup="true">
                 <a  href="@Url.Action("MyDetails", "Emp")" class="menu-link">
                     <span class="svg-icon menu-icon">

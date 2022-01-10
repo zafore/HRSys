@@ -1,10 +1,10 @@
 ﻿
 <script>
     function GetRequestList() {
-        var Dep = document.getElementById("Department_Id");
-        var DepId = Dep.value;
+        //var Dep = document.getElementById("Department_Id");
+        //var DepId = Dep.value;
         var url='@Url.Action("GetApplicationByDepId", "Requests")';
-        var ApplicationList = $.getJSON(url, { id:DepId });
+        var ApplicationList = $.getJSON(url);
         ApplicationList.done(function (data) {
 
             var html = ' ';

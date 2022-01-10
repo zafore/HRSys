@@ -191,9 +191,10 @@ namespace HRSys.Controllers
           
         }
         [HttpGet]
-        public JsonResult GetApplicationByDepId(int id)
+        public JsonResult GetApplicationByDepId(int? id)
         {
-           
+            if (id != null)
+            {
                 var model = db.Applications.Where(x => x.Department_Id == id && x.Application_In_Use == true).Select(x => new ApplicationList
                 {
                     ApplicationId = x.Application_Id,
@@ -202,6 +203,18 @@ namespace HRSys.Controllers
                 }
                 ).ToList();
                 return Json(model, JsonRequestBehavior.AllowGet);
+            }
+            else
+            {
+                var model = db.Applications.Where(x => x.Application_In_Use == true).Select(x => new ApplicationList
+                {
+                    ApplicationId = x.Application_Id,
+                    ApplicationName = x.Application_Name_Eng
+
+                }
+              ).ToList();
+                return Json(model, JsonRequestBehavior.AllowGet);
+            }
            
         }
         
@@ -256,7 +269,7 @@ namespace HRSys.Controllers
                                } ).ToList()
                            }).ToList(),
 
-                                LevelAssigns =db.Application_Level_Assigned.Where(s=>s.Application_Level_Id==l.Application_Level_Id && s.Assigned_In_Use==true).Select(s=> new LevelAssign { Application_Level_Assigned_Id=s.Application_Level_Assigned_Id, Application_Level_Id=s.Application_Level_Id, Assigned_In_Use=s.Assigned_In_Use, Assigned_To_Emp_Id=s.Assigned_To_Emp_Id }  ).ToList()
+                                LevelAssigns =db.Application_Level_Assigned.Where(s=>s.Application_Level_Id==l.Application_Level_Id && s.Assigned_In_Use==true).Select(s=> new LevelAssign { Application_Level_Assigned_Id=s.Application_Level_Assigned_Id, Application_Level_Id=s.Application_Level_Id, Assigned_In_Use=s.Assigned_In_Use, Assigned_To_Emp_Id=s.Assigned_To_Emp_Id,Assigned_To_Manager_Type_Id=s.Assigned_To_Manager_Type_Id }  ).ToList()
                        }).ToList()
                    }
                
@@ -321,17 +334,23 @@ namespace HRSys.Controllers
             AddNextLevel.In_Use = true;
             db.Request_Level.Add(AddNextLevel);
             db.SaveChanges();
-          
+           var AssignToList= db.Pr_Add_Level_Assign(appLevel.Application_Level_Id, EmployeId, AddNextLevel.Request_Level_Id).ToList();
+
+
+
             var LevelName = db.Application_Levels.Where(x=>x.Application_Level_Id== NextLevel.Application_Level_Id).FirstOrDefault();
             var EmpInfo = db.Employes.Where(x => x.Employe_Id == EmployeId).First();
             var RequesterName = EmpInfo.FIRSTNAME + " " + EmpInfo.LASTNAME + "  " + EmpInfo.EMPLOYEE_NO+"-"+ model.Request_ID;
             var body = "New Request waiting for you from " + RequesterName + " Request for " + LevelName.Application.Application_Name_Eng;
             var subject = "New Request waiting for you from " + RequesterName;
-            AddWorkFlowNotification(subject, body, EmployeId, Assigned_To_Emp_Id);
+            foreach (var item in AssignToList)
+            {
+                AddWorkFlowNotification(subject, body, EmployeId, item.Assigned_To_Emp_Id.Value);
+            }
 
              body = "Your Request No. " + model.Request_ID + " Request for " + LevelName.Application.Application_Name_Eng + " is Pending ";
              subject = "Your Request No. " + model.Request_ID + " Request for " + LevelName.Application.Application_Name_Eng + " is Pending ";
-            AddWorkFlowNotification(subject, body,null , Assigned_To_Emp_Id);
+            AddWorkFlowNotification(subject, body,null , EmployeId);
             int Request_Level_Id = AddRequestLevel.Request_Level_Id;
                     var Requestmodel = (from e in db.Request_Level where e.Request_Level_Id == Request_Level_Id select e).First();
                     int Application_Level_Index = Requestmodel.Application_Levels.Application_Level_Index;
@@ -422,11 +441,12 @@ namespace HRSys.Controllers
             try
             {
                 var Emp = db.Employes.Where(x => x.Employe_Id == ToEmp).First();
-                Notification model = new Models.Notification();
+                var URL = "<a href ='http://hr.dt-apps.com/'>http://hr.dt-apps.com/</a>";
+                 Notification model = new Models.Notification();
                 model.NotificationAppId = 2;
                 model.InUse = true;
                 model.NotificationSubject = NotificationSubject;
-                model.NotificationBody = NotificationBody;
+                model.NotificationBody = NotificationBody+" " + URL;
                 model.CrEmpID = FromEmp;
                 model.CrDate = DateTime.Now.AddHours(9);
                 model.SendEmail = true;
@@ -443,7 +463,7 @@ namespace HRSys.Controllers
 
                 if (Emp.EMAILADDRESS != null)
                 {
-                   bool Resul= SendEmail(Emp.EMAILADDRESS, model.NotificationSubject, NotificationBody);
+                   bool Resul= SendEmail(Emp.EMAILADDRESS, model.NotificationSubject, model.NotificationBody);
                     if(Resul)
                     {
                         var isSend = db.Notifiers.Where(x => x.NotifierId == Notifier.NotifierId).First();
@@ -471,7 +491,7 @@ namespace HRSys.Controllers
 
             msg.From = new MailAddress("Notification@desert-technologies.com");
             msg.Subject = Subject;
-            msg.Body = Body;
+            msg.Body = Body ;
             msg.IsBodyHtml = true;
 
             SmtpClient client = new SmtpClient();
@@ -782,7 +802,7 @@ namespace HRSys.Controllers
                     var RequesterName = EmpInfo.FIRSTNAME + " " + EmpInfo.LASTNAME + "  " + EmpInfo.EMPLOYEE_NO + "-" + AddNextLevel.Request.Request_ID;
                     var body = "New Request waiting for you from " + RequesterName + " Request for " + LevelName.Application.Application_Name_Eng;
                     var subject = "New Request waiting for you from " + RequesterName;
-                    AddWorkFlowNotification(subject, body, Assigned_To_Emp_Id, Request.Assigned_From_Emp_Id.Value);
+                    AddWorkFlowNotification(subject, body,  Request.Assigned_From_Emp_Id.Value, Assigned_To_Emp_Id.Value);
 
 
                     body = "Your Request No. " + AddNextLevel.Request.Request_ID + " Request for " + LevelName.Application.Application_Name_Eng + " is " + modelData.Request_Details_Status.Request_Details_Status_Eng;

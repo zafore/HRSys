@@ -1,6 +1,6 @@
 ﻿@model List<HRSys.Models.Pr_Get_current__Salary_Details_Result>
 
-
+<link href="~/css/Payslip.css" rel="stylesheet"/>
 
 <div style="text-align:right">
 
@@ -15,24 +15,24 @@
 
 
 
-    
 
-        <table class="table" style="width:100%;border-style:groove;" >
-            <tr style="background-color:#83cb94;text-align:center;font-size:20px  ">
-                <td style="border-style:groove;">EARNINGS</td>
-                <td style="border-style:groove;">DEDUCTIONS</td>
+
+        <table class="table" style="width:100%;border-style:groove; " >
+            <tr class="Tdf">
+                <td style="border-style:groove!important;">EARNINGS</td>
+                <td style="border-style:groove!important;">DEDUCTIONS</td>
             </tr>
             <tr>
-                <td style="border-style:groove;width:50%">
+                <td style="border-style:groove!important;width:50%!important;">
                     <table class="table table-borderless" style="width:100%">
                         <tr> <td></td><td style="text-align:right;font-size:18px;"><label style="text-align:center">Amount is SAR</label></td> </tr>
                         @foreach (var item in Model.Where(x => x.IsPrivilege == true))
                         {
 
                         <tr>
-                            <td style="font-weight: bold; text-align:left; ">@item.ActionName</td>
+                            <td style="font-weight: bold!important; text-align:left!important; ">@item.ActionName</td>
 
-                            <td style="text-align: right; ">
+                            <td style="text-align: right!important; ">
                                 @string.Format("{0:0,0.00}", item.Credit)
                             </td>
                             @{Credit += item.Credit;}
@@ -43,9 +43,9 @@
                       
                     </table>
                 </td>
-                <td style="border-style:groove; width:50%">
-                    <table class="table table-borderless" style="width:100%;">
-                        <tr> <td></td><td style="text-align:right;font-size:18px;"> <label style="text-align:center">Amount is SAR</label> </td> </tr>
+                <td style="border-style:groove!important; width:50%!important; vertical-align: top!important;">
+                    <table class="table table-borderless" style="width:100%!important; ">
+                        <tr> <td></td><td style="text-align:right!important;font-size:18px!important;"> <label style="text-align:center!important;">Amount is SAR</label> </td> </tr>
                         @foreach (var item in Model.Where(x => x.IsPrivilege == false))
                         {
 
@@ -90,11 +90,11 @@
           
       
         </table>
-        <div style="background-color:#2d6a3b;width:50%; text-align:right;margin-left:50% "   >
-            <table class="table table-borderless" style="width:100%;text-align:center">
-                <tr style="text-align:center;font-size:20px;color:#ffffff">
+        <div style="background-color:#2d6a3b!important;width:50%!important; text-align:right;margin-left:50%!important; "   >
+            <table class="table table-borderless" style="width:100%!important;text-align:center!important;">
+                <tr style="text-align:center!important;font-size:20px!important;color:#ffffff !important;">
                     <td>Net Amount:</td>
-                    <td style="text-align: left;">SAR @string.Format("{0:0,0.00}", total)</td>
+                    <td style="text-align: left!important;">SAR @string.Format("{0:0,0.00}", total)</td>
                 </tr>
             </table>
         </div>
@@ -124,11 +124,16 @@
                 frameDoc.document.open();
                 //Create a new HTML document.
                 frameDoc.document.write('<html><head><title> </title>');
-                frameDoc.document.write('</head><body> <div style="top:0"> <img src="../Imgs/logoNew.png" style="width:20%; " /></div>');
+                frameDoc.document.write('</head><body><style>article{-webkit-print-color-adjust: exact; background: #ffffff;    font-size:10px !important;}</style> <div style="top:0"> <img src="../Imgs/logoNew.png" style="width:20%; " /></div>');
                 //Append the external CSS file.
 
-
-                frameDoc.document.write('<link href="../assets/css/style.bundle.css" rel="stylesheet" type="text/css" /><link href="../Content/bootstrap.css" rel="stylesheet" type="text/css" /><link href="../assets/css/themes/layout/brand/dark.css" rel="stylesheet" type="text/css" /> ');
+               
+                
+                
+             
+                frameDoc.document.write('<link href="../css/Payslip.css"  rel="stylesheet"/> ');
+                //frameDoc.document.write(' <link href="~/Content/bootstrap.min.css" rel="stylesheet" />');
+                //frameDoc.document.write('<link href="../assets/css/style.bundle.css" rel="stylesheet" type="text/css" />')
                 //Append the DIV contents.
 
                 frameDoc.document.write(EmpInfo);

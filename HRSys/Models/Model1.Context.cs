@@ -577,13 +577,13 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Get_Employement_Result>("Pr_Get_Employement", eMPIDParameter);
         }
     
-        public virtual ObjectResult<Pr_Level_Assign_Result> Pr_Level_Assign(Nullable<int> application_Level_Id)
+        public virtual int Pr_Level_Assign(Nullable<int> application_Level_Id)
         {
             var application_Level_IdParameter = application_Level_Id.HasValue ?
                 new ObjectParameter("Application_Level_Id", application_Level_Id) :
                 new ObjectParameter("Application_Level_Id", typeof(int));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Level_Assign_Result>("Pr_Level_Assign", application_Level_IdParameter);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Level_Assign", application_Level_IdParameter);
         }
     
         public virtual int Pr_Next_Level(Nullable<int> application_Id, Nullable<int> current_Index)
@@ -1205,6 +1205,23 @@ namespace HRSys.Models
         public virtual ObjectResult<PrGetIdAlert_Result> PrGetIdAlert()
         {
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrGetIdAlert_Result>("PrGetIdAlert");
+        }
+    
+        public virtual ObjectResult<Pr_Add_Level_Assign_Result> Pr_Add_Level_Assign(Nullable<int> application_Level_Id, Nullable<int> empId, Nullable<int> request_Level_Id)
+        {
+            var application_Level_IdParameter = application_Level_Id.HasValue ?
+                new ObjectParameter("Application_Level_Id", application_Level_Id) :
+                new ObjectParameter("Application_Level_Id", typeof(int));
+    
+            var empIdParameter = empId.HasValue ?
+                new ObjectParameter("EmpId", empId) :
+                new ObjectParameter("EmpId", typeof(int));
+    
+            var request_Level_IdParameter = request_Level_Id.HasValue ?
+                new ObjectParameter("Request_Level_Id", request_Level_Id) :
+                new ObjectParameter("Request_Level_Id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Add_Level_Assign_Result>("Pr_Add_Level_Assign", application_Level_IdParameter, empIdParameter, request_Level_IdParameter);
         }
     }
 }

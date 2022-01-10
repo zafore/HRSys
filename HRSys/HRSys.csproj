@@ -669,6 +669,9 @@
     <Compile Include="Models\Pr_Add_Leave_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Pr_Add_Level_Assign_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Pr_Add_Privilege_Master_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -691,9 +694,6 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Pr_Get_LEAVE_worthy_Result.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Models\Pr_Level_Assign_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Pr_LoginSheet_By_Date_Result.cs">
@@ -1379,6 +1379,7 @@
     <Content Include="Cryptocurrency-Dashboard\Leftmenu\widgets.html" />
     <Content Include="css\gijgo.css" />
     <Content Include="css\gijgo.min.css" />
+    <Content Include="css\Payslip.css" />
     <Content Include="css\style.css" />
     <Content Include="favicon.ico" />
     <Content Include="Files\127202121153711512212_10151844582076016_1019561435_o.jpg" />

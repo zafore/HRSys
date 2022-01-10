@@ -30,7 +30,7 @@
             </thead>
             <tbody>
                 <tr>
-                    <td>@Model.First().Employe.EMPLOYEE_NO-@Model.First().Request_ID</td>
+                    <td>@Model.First().Request.Employe.EMPLOYEE_NO-@Model.First().Request_ID</td>
                     @*<td>@Model.First().Request.Employe.FIRSTNAME</td>*@
                     <td>@Model.First().Application_Levels.Application.Application_Name_Eng</td>
                     <td>@Model.First().Request.Application.Department.Department_Name_Eng</td>
@@ -229,15 +229,22 @@
                             @Html.Hidden("[" + i + "].EmployeId", (int)Req.Assigned_To_Emp_Id)
 
                             <div class="form-group">
-                                <label class="col-md-4 control-label">  @CurrentLevel.Column_Name_Value </label>
-                                <div class="col-md-4 selectContainer">
-                                    <div class="input-group">
-                                        <span class="input-group-addon"><i class="glyphicon glyphicon-pencil"></i></span>
+                                <label class="col-md-2 control-label">  @CurrentLevel.Column_Name_Value </label>
+                                <div class="col-md-10 selectContainer">
+                                    @*<div class="input-group">*@
+                                        @*<span class="input-group-addon"><i class="glyphicon glyphicon-pencil"></i></span>*@
 
                                         @if (CurrentLevel.Tools_Id == 1)
                                         {
-                                            <input type="text" class="form-control" name="[@i].S_Value" required />
+                                            if (CurrentLevel.Column_Name_Value != "Notes")
+                                            {
+                                            <input type="text" class="form-control" name="[@i].S_Value" required style="width:100%" />
+                                            }
+                                            else
+                                            {
 
+                                                <textarea name="[@i].S_Value" class="form-control" required rows="3" cols="10"></textarea>
+                                            }
                                         }
 
                                         @if (CurrentLevel.Tools_Id == 2)
@@ -331,7 +338,7 @@
                                             </script>
                                         }
                                     </div>
-                                </div>
+                               
                             </div>
 
                             i++;
@@ -404,6 +411,7 @@
 
                                             if (D.Can_Reject || D.Can_End_Request)
                                             {
+                                                   <option value="11">Re-submit</option>
                                                 <option value="6">Not approved</option>
 
                                             }
