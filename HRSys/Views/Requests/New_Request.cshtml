@@ -50,9 +50,10 @@
 
 
 
-                                            <select class="form-control" id="ApplicationId" name="ApplicationId" required>
+                                            <select class="form-control "  id="ApplicationId" name="ApplicationId" required>
                                                 <option value="">Select Request</option>
                                             </select>
+                                           
                                         </div>
                                     </div>
                                 </div>
@@ -82,6 +83,19 @@
 @Html.Partial("_Request")
 <script>
     $(document).ready(function () {
+        $('#Department_Id').select2({
+            placeholder: "Select",
+            allowClear: true
+        });
+        $('#ApplicationId').select2({
+            placeholder: "Select ",
+            allowClear: true
+        });
+        
+        //$('#Department_Id').select2({
+        //    placeholder: "Select a value",
+        //    data: data
+        //});
         GetRequestListNew();
     });
     function GetRequestListNew() {

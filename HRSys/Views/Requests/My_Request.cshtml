@@ -5,7 +5,7 @@
     //Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h2>My Request</h2>
+<h2>My Requests</h2>
 
 <div class="card">
     <table class="table table-bordered ">
@@ -23,8 +23,9 @@
             </th>
        
             <th>
-                Request Date
+                Request Date & Time
             </th>
+            <th>Decision</th>
             <th></th>
         </tr>
 
@@ -46,6 +47,12 @@
               
                 <td>
                     @Html.DisplayFor(modelItem => item.Request_Date)
+                </td>
+                <td>
+                    @if (item.Request_Level.Last() != null)
+                    {
+                        @item.Request_Level.Last().Request_Details_Status.Request_Details_Status_Eng;
+                    }
                 </td>
                 <td>
 

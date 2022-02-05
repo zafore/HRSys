@@ -134,7 +134,7 @@
                                 {
                                     if (Req.Requerment_Details != null)
                                     {
-                                <select name="[@i].NewDrop" class="form-control" required=@Req.Is_Required>
+                                <select name="[@i].NewDrop" class="form-control SSearch "  required="@Req.Is_Required">
                                    
                                     @foreach (var Drop in Req.Requerment_Details)
                                     {
@@ -162,7 +162,7 @@
                                 <script type="text/javascript">
                                                          LoadSharedTable(@Req.Application_Requirement_Id);
                                 </script>
-                                <select id="@Req.Application_Requirement_Id" name="[@i].S_Shared_Table_Id_Value" class="form-control" required=@Req.Is_Required></select>
+                                <select id="@Req.Application_Requirement_Id" class="form-control Ssearch"  name="[@i].S_Shared_Table_Id_Value" required="@Req.Is_Required"></select>
                                 @*<div id="@Req.Application_Requirement_Id">
 
 
@@ -246,7 +246,9 @@
                             if (Level.LevelAssigns.Count == 0)
                             {
                                 <label for="file1">Select Next Level Assigned To</label>
-                         <div id="divAssigned"></div>
+                         <div id="divAssigned">
+                             <select class='form-control Ssearch' id='Assigned_To_Emp_Id' name='Assigned_To_Emp_Id' required></select>
+                         </div>
                                 <script type="text/javascript">
                                    LoadEmp();
                                 </script>
@@ -266,7 +268,9 @@
                                             else
                                             {
                                                 <label for="file1">Select Next Level Assigned To</label>
-                                                <div id="divAssigned"></div>
+                                                <div id="divAssigned">
+                                                    <select class='form-control Ssearch' id='Assigned_To_Emp_Id' name='Assigned_To_Emp_Id' required></select>
+                                                </div>
                                                 <script type="text/javascript">
                                    LoadEmp();
                                                 </script>
@@ -279,7 +283,9 @@
                                         else
                                         {
                                             <label for="file1">Select Next Level Assigned To</label>
-                                            <div id="divAssigned"></div>
+                                            <div id="divAssigned">
+                                                <select class='form-control Ssearch' id='Assigned_To_Emp_Id' name='Assigned_To_Emp_Id' required></select>
+                                            </div>
                                                 <script type="text/javascript">
                                    LoadEmp();
                                                 </script>
@@ -288,7 +294,9 @@
                                     else
                                     {
                                         <label for="file1">Select Next Level Assigned To</label>
-                                            <div id="divAssigned"></div>
+                                            <div id="divAssigned">
+                                                <select class='form-control Ssearch' id='Assigned_To_Emp_Id' name='Assigned_To_Emp_Id' required></select>
+                                            </div>
                                             <script type="text/javascript">
                                    LoadEmp();
                                             </script>
@@ -323,7 +331,22 @@
 
 
 
+
+
+<script type="text/javascript">
+
+
+        $(document).ready(function () {
+           
+            $('.Ssearch').select2({
+               placeholder: "Select",
+            
+           });
+         
+        });
+</script>
 <script>
+
     function Fndate()
     {
         var Fdate = document.getElementById('Fdate').value;
@@ -344,5 +367,7 @@
 </script>
 
 @Html.Partial("_Request")
+
+
 @*<link href="~/assets/plugins/multipleselect/multiple-select.css" rel="stylesheet" />
 <script src="~/assets/plugins/multipleselect/multiple-select.js"></script>*@

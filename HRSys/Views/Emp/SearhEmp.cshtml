@@ -100,14 +100,14 @@
             </div>
             <div class="row mg-b-20">
                 <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
-                    <span> Emoloyment Date From</span>
+                    <span> Joining Date From</span>
 
                     <input type="date" name="FEMPLOYMENT_DATE" id="FEMPLOYMENT_DATE" class="form-control" required />
 
                 </div>
 
                 <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
-                    <span> Emoloyment Date To</span>
+                    <span> Joining Date To</span>
 
                     <input type="date" name="TEMPLOYMENT_DATE" id="TEMPLOYMENT_DATE" class="form-control" required />
 
@@ -202,18 +202,27 @@
 
           
                 </div>
+            <div class="row mg-b-20">
+
+                <div class="parsley-input col-md-6 mg-t-20 mg-md-t-0" id="lnWrapper">
+                    @Html.LabelFor(model => model.EMPLOYMENT_STATUS_ID, htmlAttributes: new { @class = "" })
+
+                    @Html.DropDownList("EMPLOYMENT_STATUS_ID", null, "--Select--", htmlAttributes: new { @class = "form-control" })
+
+                </div>
+            </div>
 
 
 
+        <br />
+        
 
-
-
-                <div class="mg-t-30 pull-left">
+                <div class="mg-t-10 pull-left">
                     <button class="btn btn-success pd-x-20" type="button" onclick="Search()">Search</button>
 
                     <input type="reset" value="Clear" class="btn btn-main-primary pd-x-20" id="btnClear" />
                 </div>
-
+          
             </div>
 
     </div>
@@ -396,8 +405,9 @@
             var FEMPLOYMENT_DATE = document.getElementById("FEMPLOYMENT_DATE").value;
             var TEMPLOYMENT_DATE = document.getElementById("TEMPLOYMENT_DATE").value;
             var Nationality_Id = document.getElementById("Nationality_Id").value;
+            var EMPSTATUSID = document.getElementById("EMPLOYMENT_STATUS_ID").value;
             
-            var Data = { Name, MINISTRYCARDNO, Employe_NO, DEPT_ID, JOB_DESCRIPTION_ID, FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id, GENDER_ID, FEMPLOYMENT_DATE, TEMPLOYMENT_DATE, Nationality_Id };
+            var Data = { Name, MINISTRYCARDNO, Employe_NO, DEPT_ID, JOB_DESCRIPTION_ID, FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id, GENDER_ID, FEMPLOYMENT_DATE, TEMPLOYMENT_DATE, Nationality_Id, EMPSTATUSID };
             $.getJSON(Url, Data, function (Result) {
                 DataList(Result);
             }

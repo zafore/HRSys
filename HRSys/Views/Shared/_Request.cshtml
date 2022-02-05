@@ -130,13 +130,13 @@
     function LoadEmp() {
 
         var url = '@Url.Action("SearchJson", "Emp")';
-        var DropData = $.getJSON(url);
+        var DropData = $.getJSON(url,{ EMPSTATUSID:1 });
         DropData.done(
 
             function (data) {
 
-                var $NewSele = $("<select class='form-control select' id='Assigned_To_Emp_Id' name='Assigned_To_Emp_Id' required ></select>");
-                $("#divAssigned").html($NewSele);
+                //var $NewSele = $("<select class='form-control Asign'  id='Assigned_To_Emp_Id' name='Assigned_To_Emp_Id' required ></select>");
+                //$("#divAssigned").html($NewSele);
                 var $select = document.getElementById('Assigned_To_Emp_Id');
 
 
@@ -145,13 +145,18 @@
 
                     var $option = $("<option>", { value: DropD.EMPID, text: DropD.FIRSTNAME + ' ' + DropD.LASTNAME + '-' + DropD.EMPLOYEE_NO });
                     $option.appendTo($select);
-                });
+                }).done(function (data) {
 
-
+                    $('#Assigned_To_Emp_Id').select2({
+                        placeholder: "Select",
+                        allowClear: true
+                    });
                 });
-        //$('#Assigned_To_Emp_Id').select2({
-        //    placeholder: "Select"
-        //});
+            
+              
+              
+                });
+      
 
 
 

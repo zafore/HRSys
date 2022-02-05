@@ -47,7 +47,7 @@
                 <table class="table table-bordered ">
                     <tr>
                         @*<td> Time </td>*@
-                        <td>Date & Time</td>
+                        <td>Request Date & Time</td>
                         @if (Req.Application_Levels.Application_Level_Index == 0)
                         {
                             <td>Requested by</td>
@@ -96,7 +96,10 @@
                                 }
                                 @if (Detail.Application_Requirement.Tools_Id == 3)
                                 {
-                                    <label class="form-control">@Detail.S_Date</label>
+                                    if (Detail.S_Date != null)
+                                    {
+                                    <label class="form-control">@Detail.S_Date.Value.ToString("dd-MM-yyyy")</label>
+                                    }
                                 }
                                 @if (Detail.Application_Requirement.Tools_Id == 4)
                                 {

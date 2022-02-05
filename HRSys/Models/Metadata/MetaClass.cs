@@ -97,7 +97,7 @@ namespace HRSys.Models
         public string RelationTwo { get; set; }
         [Display(Name = "Gender")]
         public Nullable<int> GENDER_ID { get; set; }
-        [Display(Name = "Employment Date")]
+        [Display(Name = "Joining Date")]
         public DateTime EMPLOYMENT_DATE { get; set; }
         [Display(Name = "Card Exp. Date")]
         public DateTime Identity_Card_End_Date { get; set; }
@@ -608,7 +608,7 @@ namespace HRSys.Models
         public Nullable<int> EMPLOYMENT_STATUS_ID { get; set; }
         [Display(Name = "JOB DESCRIPTION ID")]
         public Nullable<int> JOB_DESCRIPTION_ID { get; set; }
-        [Display(Name = "EMPLOYMENT DATE")]
+        [Display(Name = "Joining Date")]
         public Nullable<System.DateTime> EMPLOYMENT_DATE { get; set; }
         [Display(Name = "DEPT_ID")]
         public Nullable<int> DEPT_ID { get; set; }

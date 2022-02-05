@@ -635,7 +635,7 @@ namespace HRSys.Controllers
         public JsonResult GetSharedTable(int id)
         {
             var shareid = (from e in db.Application_Requirement where e.Application_Requirement_Id == id select e).First().Shared_Table_Id;
-         var model=   db.Pr_Shared_Tabel_Data().Where(q => q.Shared_Table_Id == shareid);
+         var model=   db.Pr_Shared_Tabel_Data().Where(q => q.Shared_Table_Id == shareid).OrderBy(x=>x.Drop_Name);
             return Json(model, JsonRequestBehavior.AllowGet);
 
         }
