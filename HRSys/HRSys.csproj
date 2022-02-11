@@ -341,6 +341,9 @@
     <Compile Include="Models\Check_List_Details.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\City.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\COMPANYPROFILE.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -547,6 +550,9 @@
     <Compile Include="Models\JOB_TITLE.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\LeaveOpenBalance.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\LEAVE_PROCESS.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -589,6 +595,9 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Notification.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\NotificationApp.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Notifier.cs">
@@ -802,6 +811,12 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\sysdiagram.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TbExpense.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TbExpenseDetail.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Tool.cs">
@@ -1702,6 +1717,8 @@
     <Content Include="Views\Family_Members\List.cshtml" />
     <Content Include="Views\Home\GetNotification.cshtml" />
     <Content Include="Views\Home\IdAlert.cshtml" />
+    <Content Include="Views\Requests\AddExpense.cshtml" />
+    <Content Include="Views\Requests\ExpenseDetails.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -39,6 +39,8 @@ namespace HRSys.Models
             this.EmpManagers3 = new HashSet<EmpManager>();
             this.InsuranceDetails = new HashSet<InsuranceDetail>();
             this.LEAVE_PROCESS = new HashSet<LEAVE_PROCESS>();
+            this.Notifications = new HashSet<Notification>();
+            this.Notifiers = new HashSet<Notifier>();
             this.Request_Level_Assigned = new HashSet<Request_Level_Assigned>();
             this.Requests = new HashSet<Request>();
             this.Request_Level = new HashSet<Request_Level>();
@@ -46,8 +48,6 @@ namespace HRSys.Models
             this.StructureManagers = new HashSet<StructureManager>();
             this.StructureManagers1 = new HashSet<StructureManager>();
             this.StructureManagers2 = new HashSet<StructureManager>();
-            this.Notifications = new HashSet<Notification>();
-            this.Notifiers = new HashSet<Notifier>();
         }
     
         public int Employe_Id { get; set; }
@@ -151,6 +151,10 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<LEAVE_PROCESS> LEAVE_PROCESS { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Notification> Notifications { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Notifier> Notifiers { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Request_Level_Assigned> Request_Level_Assigned { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Request> Requests { get; set; }
@@ -164,9 +168,5 @@ namespace HRSys.Models
         public virtual ICollection<StructureManager> StructureManagers1 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<StructureManager> StructureManagers2 { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Notification> Notifications { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Notifier> Notifiers { get; set; }
     }
 }

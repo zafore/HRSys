@@ -32,6 +32,7 @@ namespace HRSys.Models
         public Nullable<bool> InUse { get; set; }
     
         public virtual Employe Employe { get; set; }
+        public virtual NotificationApp NotificationApp { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Notifier> Notifiers { get; set; }
     }

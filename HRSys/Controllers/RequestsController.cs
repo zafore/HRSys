@@ -51,9 +51,19 @@ namespace HRSys.Controllers
             public string NewDrop { get; set; }
            
             public List<string> Application_Req_Details_Id { get; set; }
-            public IEnumerable<HttpPostedFileBase> files { get; set; }
+            public HttpPostedFileBase FileUpload { get; set; }
 
-          
+
+
+        }
+        public class ExpenseDetail
+        {
+            public System.DateTime ExpenseDate { get; set; }
+            public decimal Amount { get; set; }
+            public int CURRENCY_ID { get; set; }
+            public string ExpenseType { get; set; }
+            public string Description { get; set; }
+            public string InvoiceNo { get; set; }
 
         }
         public class FormPostDetails
@@ -124,6 +134,7 @@ namespace HRSys.Controllers
             public Displaylink Displaylinks { get; set; }
             public IEnumerable<Requerment_Detail> Requerment_Details { get; set; }
             public IEnumerable<Shared_Data> Shared_Datas { get; set; }
+            public bool? UseMin { get; set; }
         }
         public class Displaylink
         {
@@ -168,7 +179,7 @@ namespace HRSys.Controllers
         {
            
                 int EmpId = int.Parse(User.GetEmpId());
-            var requests = db.Requests.Include(r => r.Request_Status).Include(r => r.Application).Include(r => r.Employe).Include(r => r.Employe).Where(x=>x.Assigned_From_Emp_Id== EmpId );
+            var requests = db.Requests.Include(r=>r.Request_Level).Include(r => r.Request_Status).Include(r => r.Application).Include(r => r.Employe).Include(r => r.Employe).Where(x=>x.Assigned_From_Emp_Id== EmpId );
                 return View(requests.ToList());
           
         }
@@ -250,14 +261,15 @@ namespace HRSys.Controllers
                        {
                            Application_Id=l.Application_Id,Application_Level_Id=l.Application_Level_Id,Application_Level_Index=l.Application_Level_Index,Application_Level_InUse=l.Application_Level_InUse, Application_Level_Name=l.Application_Level_Name, Archives_master_Id=l.Archives_master_Id, Can_Conversion=l.Can_Conversion, Can_End_Request=l.Can_End_Request, Can_Reject=l.Can_Reject, Can_Return=l.Can_Return, Can_Show_Attach=l.Can_Show_Attach,
 
-                           Requerments = db.Application_Requirement.Where(r => r.Application_Level_Id == l.Application_Level_Id && r.In_Start == true && r.Application_Requirement_In_Use == true).Select(r => new ApplRequirement
+                           Requerments = db.Application_Requirement.Where(r => r.Application_Level_Id == l.Application_Level_Id && r.In_Start == true && r.Application_Requirement_In_Use == true).OrderBy(d=>d.DisplayIndex).Select(r => new ApplRequirement
                            {
                                Application_Requirement_Id = r.Application_Requirement_Id,
                                Column_Name_Value = r.Column_Name_Value,
                                Is_Required = r.Is_Required,
                                Shared_Table_Id = r.Shared_Table_Id,
                                Tools_Id = r.Tools_Id,
-                               FixId=r.FixId,FnRun=r.FnRun,
+                               UseMin=r.UseMin,
+                               FixId =r.FixId,FnRun=r.FnRun,
                                Displaylinks =db.DisplayLinks.Where(t=>t.DisplaylinkId==r.DisplaylinkId).Select(t=> new Displaylink { DisplayFunction=t.DisplayFunction,DisplaylinkId=t.DisplaylinkId,DisplaylinkName=t.DisplaylinkName}).FirstOrDefault(),
                                Requerment_Details = db.Application_Requirement_Details.Where(d => d.Application_Requirement_Id == r.Application_Requirement_Id ).Select(d => new Requerment_Detail
                                {
@@ -287,7 +299,7 @@ namespace HRSys.Controllers
           
         }
         [HttpPost]
-        public ActionResult RequestForm( List<FormPost>  collection, int Application_Id,int Assigned_To_Emp_Id)
+        public ActionResult RequestForm( List<FormPost>  collection, int Application_Id,int Assigned_To_Emp_Id, List<ExpenseDetail> TbExpenseDetails)
         {
 
             int EmployeId = int.Parse(User.GetEmpId());
@@ -307,11 +319,31 @@ namespace HRSys.Controllers
             int RequestID = model.Request_ID;
             int Application_Requirement_Id;
             int applicationLevel;
-         
+            var Expenses = TbExpenseDetails.Where(x => x.ExpenseType != null).ToList();
+            if (Expenses.Count > 0)
+            {
+                TbExpense addExp = new TbExpense();
+                addExp.Request_ID = RequestID;
+                db.TbExpenses.Add(addExp);
+                db.SaveChanges();
+
+                foreach (var item in Expenses)
+                {
+                    TbExpenseDetail Expdetails = new TbExpenseDetail();
+                    Expdetails.ExpenseType = item.ExpenseType;
+                    Expdetails.ExpenseId = addExp.ExpenseId;
+                    Expdetails.Amount = item.Amount;
+                    Expdetails.CURRENCY_ID = item.CURRENCY_ID;
+                    Expdetails.ExpenseDate = item.ExpenseDate;
+                    Expdetails.InvoiceNo = item.InvoiceNo;
+                    db.TbExpenseDetails.Add(Expdetails);
+                    db.SaveChanges();
+
+                }
+            }
+      
 
 
-             
-               
                     var appLevel = (from e in db.Application_Levels where e.Application_Id == Application_Id && e.Application_Level_Index == 0 select e).First();
                     applicationLevel = appLevel.Application_Level_Id;
                     Request_Level AddRequestLevel = new Request_Level();
@@ -393,28 +425,28 @@ namespace HRSys.Controllers
 
 
                         }
-                        if (x.files != null)
+                        if (x.FileUpload != null)
                         {
-                            foreach (var file in x.files)
-                            {
-                                if (file != null)
+                            //foreach (var file in x.files)
+                            //{
+                                if (x.FileUpload != null)
                                 {
-                                    if (file.ContentLength > 0)
+                                    if (x.FileUpload.ContentLength > 0)
                                     {
-                                        var fileName = Path.GetFileName(file.FileName);
+                                        var fileName = Path.GetFileName(x.FileUpload.FileName);
                                         string time = DateTime.Now.Day.ToString() + DateTime.Now.Month.ToString() + DateTime.Now.Year.ToString() + DateTime.Now.Hour.ToString() + DateTime.Now.Minute.ToString() + DateTime.Now.Millisecond.ToString();
 
-                                        FileInfo fileInfo = new FileInfo(file.FileName);
+                                        FileInfo fileInfo = new FileInfo(x.FileUpload.FileName);
                                         var FileName = time + fileInfo;
 
-                                        var path = Path.Combine(Server.MapPath("~/Files"), FileName);
-                                        file.SaveAs(path);
-                                        db.Pr_Add_Request_Details_Attach(RequestID, Application_Requirement_Id, FileName, file.FileName, System.DateTime.Now, EmployeId, Request_Level_Id);
+                                        var path = Path.Combine(Server.MapPath("~/Files/Request"), FileName);
+                            x.FileUpload.SaveAs(path);
+                                        db.Pr_Add_Request_Details_Attach(RequestID, Application_Requirement_Id, FileName, x.FileUpload.FileName, System.DateTime.Now, EmployeId, Request_Level_Id);
 
 
                                     }
                                 }
-                            }
+                            
                         }
                     }
 
@@ -668,8 +700,7 @@ namespace HRSys.Controllers
         [MVCDecryptFilter(secret = "mySecret")]
         public ActionResult Request_Process(int ReqLevel ,int Request_ID)
         {
-
-     
+           
                 var Request_Level_View = db.Request_Level.Where(x => x.Request_Level_Id == ReqLevel).Include(r => r.Application_Levels).Include(r => r.Employe).Include(r => r.Employe1).Include(r => r.Request);
                 var Application_Level_Id = Request_Level_View.First().Application_Level_Id;
                 var ActionR = db.Application_Levels.Where(x => x.Application_Level_Id == Application_Level_Id);
@@ -746,27 +777,27 @@ namespace HRSys.Controllers
 
 
                     }
-                    if (x.files != null)
+                    if (x.FileUpload != null)
                     {
-                        foreach (var file in x.files)
-                        {
-                            if (file != null)
+                        //foreach (var file in x.files)
+                        //{
+                            if (x.FileUpload != null)
                             {
-                                if (file.ContentLength > 0)
+                                if (x.FileUpload.ContentLength > 0)
                                 {
-                                    var fileName = Path.GetFileName(file.FileName);
+                                    var fileName = Path.GetFileName(x.FileUpload.FileName);
                                     string time = DateTime.Now.Day.ToString() + DateTime.Now.Month.ToString() + DateTime.Now.Year.ToString() + DateTime.Now.Hour.ToString() + DateTime.Now.Minute.ToString() + DateTime.Now.Millisecond.ToString();
 
-                                    FileInfo fileInfo = new FileInfo(file.FileName);
+                                    FileInfo fileInfo = new FileInfo(x.FileUpload.FileName);
                                     var FileName = time + fileInfo;
 
                                     var path = Path.Combine(Server.MapPath("~/Files"), FileName);
-                                    file.SaveAs(path);
-                                    db.Pr_Add_Request_Details_Attach(x.RequestID, Application_Requirement_Id, FileName, file.FileName, System.DateTime.Now.AddHours(9), x.EmployeId, x.Request_Level_Id);
+                                x.FileUpload.SaveAs(path);
+                                    db.Pr_Add_Request_Details_Attach(x.RequestID, Application_Requirement_Id, FileName, x.FileUpload.FileName, System.DateTime.Now.AddHours(9), x.EmployeId, x.Request_Level_Id);
 
 
                                 }
-                            }
+                            
                         }
                     }
                 }
@@ -873,7 +904,18 @@ namespace HRSys.Controllers
             db.Database.ExecuteSqlCommand(Exqu, parameter, PEmpId, PRequest_ID);
         }
 
+        public PartialViewResult AddExpense()
+        {
+            ViewBag.CURRENCY_ID = new SelectList(db.CURRENCies.Where(x => x.Is_Valid == true), "CURRENCY_ID", "CUR_NAME");
+            return PartialView();
+        }
 
+        public PartialViewResult ExpenseDetails(int Request_ID)
+        {
+            var ExpenseId = db.TbExpenses.Where(x => x.Request_ID == Request_ID).Select(x=>x.ExpenseId).FirstOrDefault();
+            var model = db.TbExpenseDetails.Where(x => x.ExpenseId == ExpenseId).ToList();
+            return PartialView(model);
+        }
         protected override void Dispose(bool disposing)
         {
             if (disposing)

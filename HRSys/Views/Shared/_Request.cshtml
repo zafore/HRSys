@@ -1,4 +1,4 @@
-﻿
+﻿﻿
 <script>
     function GetRequestList() {
         //var Dep = document.getElementById("Department_Id");
@@ -94,7 +94,7 @@
     }
 
     function LoadSharedTableSelected(SharedTableId, Svalue) {
-        
+
         var ShareId = SharedTableId;
         var url = '@Url.Action("GetSharedTable", "Requests")';
         var DropData = $.getJSON(url + "/" + SharedTableId);
@@ -152,11 +152,11 @@
                         allowClear: true
                     });
                 });
-            
-              
-              
+
+
+
                 });
-      
+
 
 
 
@@ -206,7 +206,7 @@
                 html += "<td>" + v.AnnualBalance + "</td>";
                 html += "<td>" + v.worthydays + "</td>";
                 html += "<td>" + v.Taken_Days + "</td>";
-                html += "<td>" + v.TotalRemainingDays + "</td>";
+                html += "<td>" + v.TotalRemainingDays + " <input type='hidden' id='LeaveDaysBalance' value='" + v.TotalRemainingDays + " ' /> </td>";
 
                 html += "</tr>";
             }
@@ -216,11 +216,72 @@
             html += "</tbody></table>";
             $(DivUl).empty();
             $(DivUl).append(html);
-           
+
 
         }
         catch (e) {
             alert(e);
+        }
+    }
+    function Travelingby()
+    {
+        try
+        {
+            var s = $("#8146").val();
+            if (s == 2065)
+            {
+
+                $('#Div8147').hide();
+				            Swal.fire("warning!", "You will submit Expenses Report when you return from  Business Travel!", "error");
+            }
+            else
+            {
+
+                $('#Div8147').show();
+            }
+
+        }
+        catch(ex)
+        {
+            alert(ex);
+        }
+    }
+
+    function AddExpense(empId, DivId, Request_ID) {
+        try {
+
+            var EMPID = empId;
+            var Url = '@Url.Action("AddExpense", "Requests")';
+            var DivUl = "#" + DivId;
+
+            if (Request_ID != null) {
+                var UrlDe = '@Url.Action("ExpenseDetails", "Requests")';
+                $.get(UrlDe, { Request_ID: Request_ID }, function (result) {
+
+
+
+                    $(DivUl).empty();
+                    $(DivUl).append(result);
+
+                });
+
+                
+            }
+            else {
+                $.get(Url, function (result) {
+
+
+
+                    $(DivUl).empty();
+                    $(DivUl).append(result);
+
+                });
+            }
+
+
+        }
+        catch (ex) {
+            alert(ex);
         }
     }
 </script>

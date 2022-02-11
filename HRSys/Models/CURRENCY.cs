@@ -18,6 +18,7 @@ namespace HRSys.Models
         public CURRENCY()
         {
             this.CovenantMasters = new HashSet<CovenantMaster>();
+            this.TbExpenseDetails = new HashSet<TbExpenseDetail>();
         }
     
         public int CURRENCY_ID { get; set; }
@@ -31,5 +32,7 @@ namespace HRSys.Models
         public virtual COMPANYPROFILE COMPANYPROFILE { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CovenantMaster> CovenantMasters { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TbExpenseDetail> TbExpenseDetails { get; set; }
     }
 }

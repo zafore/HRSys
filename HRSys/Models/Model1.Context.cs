@@ -27,6 +27,7 @@ namespace HRSys.Models
             throw new UnintentionalCodeFirstException();
         }
     
+        public virtual DbSet<LeaveOpenBalance> LeaveOpenBalances { get; set; }
         public virtual DbSet<UserLog> UserLogs { get; set; }
         public virtual DbSet<C__MigrationHistory> C__MigrationHistory { get; set; }
         public virtual DbSet<Application_Level_Assigned> Application_Level_Assigned { get; set; }
@@ -51,6 +52,7 @@ namespace HRSys.Models
         public virtual DbSet<BLOODTYPE> BLOODTYPEs { get; set; }
         public virtual DbSet<CERTIFICATE_TYPE> CERTIFICATE_TYPE { get; set; }
         public virtual DbSet<Check_List_Details> Check_List_Details { get; set; }
+        public virtual DbSet<City> Cities { get; set; }
         public virtual DbSet<COMPANYPROFILE> COMPANYPROFILEs { get; set; }
         public virtual DbSet<CONFIRMED_SALARIES> CONFIRMED_SALARIES { get; set; }
         public virtual DbSet<COURSE_DETAILS> COURSE_DETAILS { get; set; }
@@ -99,6 +101,9 @@ namespace HRSys.Models
         public virtual DbSet<Marital_status> Marital_status { get; set; }
         public virtual DbSet<MINISTRYCARDTYPE> MINISTRYCARDTYPEs { get; set; }
         public virtual DbSet<Nationality> Nationalities { get; set; }
+        public virtual DbSet<Notification> Notifications { get; set; }
+        public virtual DbSet<NotificationApp> NotificationApps { get; set; }
+        public virtual DbSet<Notifier> Notifiers { get; set; }
         public virtual DbSet<office> offices { get; set; }
         public virtual DbSet<PRIVILEGE_AMOUNT> PRIVILEGE_AMOUNT { get; set; }
         public virtual DbSet<PROCESSSTATU> PROCESSSTATUS { get; set; }
@@ -118,13 +123,13 @@ namespace HRSys.Models
         public virtual DbSet<Social_status> Social_status { get; set; }
         public virtual DbSet<StructureManager> StructureManagers { get; set; }
         public virtual DbSet<sysdiagram> sysdiagrams { get; set; }
+        public virtual DbSet<TbExpense> TbExpenses { get; set; }
+        public virtual DbSet<TbExpenseDetail> TbExpenseDetails { get; set; }
         public virtual DbSet<Tool> Tools { get; set; }
         public virtual DbSet<TRAINER> TRAINERS { get; set; }
         public virtual DbSet<UNIT> UNITS { get; set; }
         public virtual DbSet<USERACCOUNT> USERACCOUNTs { get; set; }
         public virtual DbSet<Emp_DEDUCTION_Temp> Emp_DEDUCTION_Temp { get; set; }
-        public virtual DbSet<Notification> Notifications { get; set; }
-        public virtual DbSet<Notifier> Notifiers { get; set; }
     
         public virtual int Add_Request_Level(Nullable<int> application_Level_Id, Nullable<int> request_ID, Nullable<int> assigned_To_Emp_Id, Nullable<int> request_Details_Status_Id)
         {

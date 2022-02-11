@@ -1,5 +1,5 @@
 ﻿<!--begin::Head-->
-<html>
+<html >
 <head>
     <base href="">
     <meta charset="utf-8" />
@@ -340,7 +340,7 @@
                     </div>
                     <!--end::Subheader-->
                     <!--begin::Entry-->
-                    <div class="d-flex flex-column-fluid">
+                    <div class="d-flex flex-column-fluid" id="changeParentContent">
                         <!--begin::Container-->
                         <div class="container-fluid">
                             <!--begin::Body-->
@@ -1015,14 +1015,20 @@
     <script src="https://code.highcharts.com/modules/exporting.js"></script>
     <script src="https://code.highcharts.com/modules/export-data.js"></script>
     <script src="https://code.highcharts.com/modules/accessibility.js"></script>
-
+    <script src="~/assets/js/pages/features/miscellaneous/sweetalert2.min.js"></script>
     @Html.Partial("_MainJs")
     @Html.Partial("_EmpJs")
 
     <script src="~/BLL/Loader.js"></script>
     <script>
 
-
+        var onSuccess = function (result) {
+            if (result.url) {
+                // if the server returned a JSON object containing an url 
+                // property we redirect the browser to that url
+                window.location.href = result.url;
+            }
+        }
 
 
 

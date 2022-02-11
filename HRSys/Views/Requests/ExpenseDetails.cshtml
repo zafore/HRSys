@@ -1,0 +1,47 @@
+﻿@model IEnumerable<HRSys.Models.TbExpenseDetail>
+
+@{  Decimal  Amount = 0;}
+<table class="table table-bordered ">
+    <thead>
+        <tr>
+            <th>Expense Type</th>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Currency</th>
+            <th>Invoice No</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ExpenseType)
+                </td>
+                <td>
+                    @item.ExpenseDate.ToString("dd-MM-yyyy")
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Amount)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CURRENCY.CUR_NAME)
+                </td>
+              
+                <td>
+                    @Html.DisplayFor(modelItem => item.InvoiceNo)
+                </td>
+               
+                
+                @{Amount = Amount+ item.Amount;}
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td> <label class="h3 label-info ">Total:</label> <input id="Total" value="@Amount" class="h5" disabled /></td>
+            <td></td>
+
+        </tr>
+    </tfoot>
+</table>

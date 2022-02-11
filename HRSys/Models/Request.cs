@@ -21,6 +21,7 @@ namespace HRSys.Models
             this.EMP_RESIGNATION = new HashSet<EMP_RESIGNATION>();
             this.Request_Details = new HashSet<Request_Details>();
             this.Request_Level = new HashSet<Request_Level>();
+            this.TbExpenses = new HashSet<TbExpense>();
         }
     
         public int Request_ID { get; set; }
@@ -44,5 +45,7 @@ namespace HRSys.Models
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Request_Level> Request_Level { get; set; }
         public virtual Request_Status Request_Status { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<TbExpense> TbExpenses { get; set; }
     }
 }

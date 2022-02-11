@@ -40,6 +40,8 @@ namespace HRSys.Models
         public Nullable<int> DisplaylinkId { get; set; }
         public string FixId { get; set; }
         public string FnRun { get; set; }
+        public Nullable<int> DisplayIndex { get; set; }
+        public Nullable<bool> UseMin { get; set; }
     
         public virtual Application_Levels Application_Levels { get; set; }
         public virtual Application Application { get; set; }

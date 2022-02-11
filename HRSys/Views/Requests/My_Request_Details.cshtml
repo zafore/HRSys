@@ -11,7 +11,7 @@
     <div class="form-horizontal">
 
 
-
+        <input type="hidden" id="Request_ID" value="@Model.First().Request_ID" />
 
         <table class="table  table-bordered">
             <thead class="label-danger">
@@ -164,12 +164,20 @@
 
                                 @if (Detail.Application_Requirement.Tools_Id == 8)
                                 {///Upload
-                                    <a href="@Url.Content("../" + Detail.S_Value )" target="_blank">open</a>
-                                @*<label for="file1">Filename:</label>
-                                    <input type="file" id="file1" class="form-control" />
+                                    if (Detail.Request_Level.Request_Details_Attach.Count > 0)
+                                    {
+                                        var attachinfo = Detail.Request_Level.Request_Details_Attach.ToList();
+                                        foreach (var item in attachinfo)
+                                        {
+                                            <a href="@Url.Content("~/Files/Request/" + item.Request_Details_Attach_Path)" target="_blank">@item.Request_Details_Attach_Name </a>
+                                        }
+                                    }
+                                    @*<label
+            @*<label for="file1">Filename:</label>
+                <input type="file" id="file1" class="form-control" />
 
-                                            <label for="file2" class="form-control">Filename:</label>
-                                            <input type="file" id="file2" class="form-control" />*@
+                        <label for="file2" class="form-control">Filename:</label>
+                        <input type="file" id="file2" class="form-control" />*@
 
                                 }
                                 @if (Detail.Application_Requirement.Tools_Id == 10)
@@ -181,9 +189,11 @@
         var Functionname = '@Detail.Application_Requirement.DisplayLink.DisplayFunction';
         var Emp = '@Detail.Request.Employe.Employe_Id';
         var DivId = '@Detail.Application_Requirement_Id';
-
-        // Call function:
-        window[Functionname](Emp, DivId);
+                                        var Request_ID=@Model.First().Request_ID;
+                                        // Call function:
+                                        window[Functionname](Emp, DivId,Request_ID);
+       
+        
                                     </script>
                                 }
                             </div>

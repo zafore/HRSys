@@ -1,0 +1,72 @@
+﻿@model HRSys.Models.TbExpense
+@{ 
+    Layout = null;
+    var itemsCount = 6;
+    var i = 0;
+ }
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Expense Type</th>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Currency</th>
+            <th>Invoice No</th>
+        </tr>
+    </thead>
+    <tbody>
+@for (int N = 0; N < itemsCount; N++)
+{
+        <tr>
+
+            <td><input type="text" class="form-control" name="TbExpenseDetails[@i].ExpenseType" /></td>
+            <td><input type="date" class="form-control" name="TbExpenseDetails[@i].ExpenseDate" /></td>
+            <td class="Amount"><input type="number" class="form-control Amount" name="TbExpenseDetails[@i].Amount" id="[@i].Amount" /></td>
+            <td>@Html.DropDownList("CURRENCY_ID", null, "--select--", htmlAttributes: new { @class = "form-control Req", Name = "TbExpenseDetails[" + @i+"].CURRENCY_ID" })</td>
+         
+            <td><input type="text" class="form-control" name="TbExpenseDetails[@i].InvoiceNo" /></td>
+           @{ i = N + 1;}
+        </tr>
+       
+}
+    </tbody>
+    <tfoot>
+        <tr>
+            <td> <label class="h3 label-info ">Total:</label> <input id="Total" class="h5" disabled /></td>
+            <td></td>
+           
+        </tr>
+    </tfoot>
+</table>
+<script>
+    try
+    {
+        $(".Amount").change(function () {
+            var sum = 0;
+            $('.Amount').each(function (i, obj) {
+
+
+                if ($.isNumeric(this.value)) {
+                    sum += parseFloat(this.value);
+                }
+
+            })
+            $('#Total').val(sum);
+            
+        });
+        //$('table input').on('input', function () {
+        //    var $tr = $(this).closest('tr'); // get tr which contains the input
+        //    var tot = 0; // variable to sore sum
+        //    $('#Amount').each(function () { // iterate over inputs
+        //        tot += Number($(this).val()) || 0; // parse and add value, if NaN then add 0
+        //    });
+        //    $('#Total', $tr).text(tot); // update last column value
+        //    alert(tot);
+        //}).trigger('input'); // trigger input to set initial value in column
+    }
+    catch(ex)
+    {
+        alert(ex);
+    }
+</script>
