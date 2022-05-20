@@ -18,12 +18,16 @@ namespace HRSys.Models
         public int ExpenseId { get; set; }
         public System.DateTime ExpenseDate { get; set; }
         public decimal Amount { get; set; }
-        public int CURRENCY_ID { get; set; }
+        public Nullable<decimal> VAT { get; set; }
+        public Nullable<decimal> AmountIncludingVAT { get; set; }
+        public Nullable<int> CURRENCY_ID { get; set; }
         public string ExpenseType { get; set; }
         public string Description { get; set; }
         public string InvoiceNo { get; set; }
+        public Nullable<int> VatID { get; set; }
     
         public virtual CURRENCY CURRENCY { get; set; }
         public virtual TbExpense TbExpense { get; set; }
+        public virtual Vat Vat1 { get; set; }
     }
 }

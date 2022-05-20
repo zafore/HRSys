@@ -1,20 +1,27 @@
 ﻿@model IEnumerable<HRSys.Models.TbExpenseDetail>
 
-@{  Decimal  Amount = 0;}
+@{  Decimal  Amount = 0;
+    Decimal VAT = 0;
+    Decimal AmountIncludingVAT = 0;
+
+
+    }
 <table class="table table-bordered ">
     <thead>
-        <tr>
+        <tr style="text-align:center">
             <th>Expense Type</th>
             <th>Date</th>
-            <th>Amount</th>
-            <th>Currency</th>
+            <th>Amount excluding VAT</th>
+   
+            <th>VAT</th>
+            <th>Amount Including VAT</th>
             <th>Invoice No</th>
         </tr>
     </thead>
     <tbody>
         @foreach (var item in Model)
         {
-            <tr>
+            <tr style="text-align:center">
                 <td>
                     @Html.DisplayFor(modelItem => item.ExpenseType)
                 </td>
@@ -25,22 +32,33 @@
                     @Html.DisplayFor(modelItem => item.Amount)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.CURRENCY.CUR_NAME)
+                    @Html.DisplayFor(modelItem => item.VAT)
                 </td>
-              
+                <td>
+                    @Html.DisplayFor(modelItem => item.AmountIncludingVAT)
+                </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.InvoiceNo)
                 </td>
                
                 
-                @{Amount = Amount+ item.Amount;}
+                @{Amount = Amount+ item.Amount;
+                    if (item.AmountIncludingVAT == null) { item.AmountIncludingVAT = 0; }
+                    if (item.VAT == null) { item.VAT = 0; }
+                    AmountIncludingVAT = AmountIncludingVAT + item.AmountIncludingVAT.Value;
+                    VAT = VAT + item.VAT.Value;
+                    }
             </tr>
-        }
+                    }
     </tbody>
     <tfoot>
-        <tr>
-            <td> <label class="h3 label-info ">Total:</label> <input id="Total" value="@Amount" class="h5" disabled /></td>
+        <tr style="background-color:#808080;color:#ffffff;text-align:center">
+            <td class="h1">Total:</td>
             <td></td>
+<td class="h3"> @Amount.ToString("0.00")</td>
+            <td class="h3"> @VAT.ToString("0.00")</td>
+            <td class="h3">  @AmountIncludingVAT.ToString("0.00")</td>
+            <td ></td>
 
         </tr>
     </tfoot>

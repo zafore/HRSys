@@ -25,7 +25,7 @@
         <input type="hidden" name="Application_Level_Id" value="@LevelInfo.Application_Level_Id" />
         <input type="hidden" name="Application_Id" value="@LevelInfo.Application_Id" />
         <div class="card">
-            <div class="card-header"><span class="pull-right clickable close-icon" onclick="ShowHide('DivLevelDetails', 'DivmainApp');" data-effect="fadeOut"><i class="fa fa-times"></i></span></div>
+            <div class="card-header"><span class="pull-right clickable close-icon" onclick="ShowHide('DivLevelDetails', 'DivmainApp')" data-effect="fadeOut"><i class="fa fa-times"></i></span></div>
 
             <div class="card-body">
 
@@ -55,16 +55,16 @@
                             <div class="input-group">
 
 
-                                <select id="Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" class="form-control">
-                                    @foreach(var item in LisEmp)
+                                @*<select id="Assigned_To_Emp_Id" name="Assigned_To_Emp_Id" class="form-control">
+                                    @foreach(var item in @)
                                     {
-                                        <option id="@item.Employe_Id">@item.FIRSTNAME @item.MIDDLENAME @item.LASTNAME-@item.EMPLOYEE_NO</option>
+                                        <option id="@item.Employe_Id">@item.FIRSTNAME</option>
 
                                     }
 
 
-                                </select>
-                                @*@Html.DropDownList("Assigned_To_Emp_Id", null, "--Select Employee--", htmlAttributes: new { @class = "form-control" })*@
+                                </select>*@
+                                @Html.DropDownList("Assigned_To_Emp_Id", null, "--Select Employee--", htmlAttributes: new { @class = "form-control" })
                             </div>
 
 
@@ -127,14 +127,14 @@ else
                     </div>
                     }
                     <script src="~/Scripts/jquery-1.10.2.js"></script>
-                    @Html.Partial("_AppLevel");
+                    @*@Html.Partial("_AppLevel")*@
                     <script>
 
                         $(document).ready(function () {
 
 
 
-                            GetEmpByDep();
+                           // GetEmpByDep();
                         });
                     </script>
                 </div>

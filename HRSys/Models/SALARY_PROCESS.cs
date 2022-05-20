@@ -19,6 +19,7 @@ namespace HRSys.Models
         {
             this.CONFIRMED_SALARIES = new HashSet<CONFIRMED_SALARIES>();
             this.EMP_SALARY_PROCESS = new HashSet<EMP_SALARY_PROCESS>();
+            this.SalaryProcessDetails = new HashSet<SalaryProcessDetail>();
         }
     
         public int SALARY_PROCESS_ID { get; set; }
@@ -32,5 +33,7 @@ namespace HRSys.Models
         public virtual ICollection<CONFIRMED_SALARIES> CONFIRMED_SALARIES { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<EMP_SALARY_PROCESS> EMP_SALARY_PROCESS { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<SalaryProcessDetail> SalaryProcessDetails { get; set; }
     }
 }

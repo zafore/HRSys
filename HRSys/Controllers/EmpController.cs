@@ -125,10 +125,56 @@ namespace HRSys.Controllers
             ViewBag.Social_status_Id = new SelectList(db.Social_status, "Social_status_Id", "Social_status_Name", model.Social_status_Id);
             return View(model);
         }
+        public class SalaryClass
+        {
+            public int? Month { get; set; }
+            public int? Year { get; set; }
+            public List<SalaryDetails> DetailList { get; set; }
+        }
+        public class SalaryDetails
+        {
+
+        
+       
+         
+        
+            public string ActionName { get; set; }
+            public int ActionID { get; set; }
+            public decimal? Credit { get; set; }
+            public decimal? debit { get; set; }
+      
+
+            public Nullable<bool> IsPrivilege { get; set; }
+        }
         public PartialViewResult Payslips(int EMPID)
         {
-            var model = db.Pr_Get_current__Salary_Details(System.DateTime.Now.Month, System.DateTime.Now.Year, null, null, null, null, null, null, null, null, null, null, null, null, EMPID, null, null, null, null).ToList();
-            return PartialView (model);
+            var Month = System.DateTime.Now.Month;
+            var Year = System.DateTime.Now.Year;
+            // var model = db.Pr_Get_current__Salary_Details(System.DateTime.Now.Month, System.DateTime.Now.Year, null, null, null, null, null, null, null, null, null, null, null, null, EMPID, null, null, null, null).ToList();
+            var ProcessSalary = db.SALARY_PROCESS.Where(x => x.Month == Month && x.Year == Year).Any();
+            if(ProcessSalary)
+            {
+                Month = System.DateTime.Now.AddMonths(-2).Month;
+                Year = System.DateTime.Now.AddMonths(-2).Year;
+
+            }
+            else
+            {
+                Month = System.DateTime.Now.AddMonths(-2).Month;
+                Year = System.DateTime.Now.AddMonths(-2).Year;
+
+            }
+            var model = db.PrGetSalaryProcessDetails(Month, Year, null, null, null, null, null, null, null, null, null, null, null, null, EMPID, null, null, null, null, true).ToList();
+            var GropupMonth = model.Select(x => new { x.Month, x.Year }).Distinct();
+            var Rmodel = GropupMonth.Select(x => new SalaryClass
+            {
+               Month= x.Month,
+                Year= x.Year,
+              DetailList = model.Where(d => d.Month == x.Month && d.Year == x.Year).Select(y=>  new SalaryDetails {ActionName=y.ActionName, Credit = y.Credit,debit=y.debit, IsPrivilege=y.IsPrivilege }).ToList()
+                
+            }).ToList();
+            ViewBag.SalaryList = Rmodel;
+            return PartialView (Rmodel);
         }
         [HttpPost]
         public ActionResult Contact(Employe emp)
@@ -241,9 +287,9 @@ namespace HRSys.Controllers
             ViewBag.BLOODTYPEID = new SelectList(db.BLOODTYPEs, "BLOODTYPEID", "BLOODTYPE1");
             return View();
         }
-        public ActionResult CreateUsers()
+        public void CreateUsers()
         {
-            var model = db.Employes.Where(x=>x.UserId ==null && x.EMPLOYEE_NO !=null).ToList();
+            var model = db.FnEmpNotRigisterdUser().ToList();
             foreach (var Employe in model)
             {
                 var user = new ApplicationUser { UserName = Employe.EMPLOYEE_NO,FullName=Employe.FIRSTNAME, Email = Employe.EMPLOYEE_NO + "@Dt.com",EMPID=Employe.Employe_Id};
@@ -251,8 +297,10 @@ namespace HRSys.Controllers
                 if (result.Succeeded)
                 {
                     //SignInManager.SignInAsync(user, isPersistent: false, rememberBrowser: false);
-                    Employe.UserId = user.Id;
+                    var Emp = db.Employes.Where(x => x.Employe_Id == Employe.Employe_Id).First();
+                    Emp.UserId = user.Id;
                     db.SaveChanges();
+                   
                     // For more information on how to enable account confirmation and password reset please visit http://go.microsoft.com/fwlink/?LinkID=320771
                     // Send an email with this link
                     // string code = await UserManager.GenerateEmailConfirmationTokenAsync(user.Id);
@@ -262,7 +310,7 @@ namespace HRSys.Controllers
                     // return RedirectToAction("Index", "Home");
                 }
             }
-            return View();
+            //return View();
         }
 
         // POST: Employes/Create
@@ -293,30 +341,30 @@ namespace HRSys.Controllers
                     model.EMPLOYMENT_STATUS_ID = 1;
                     db.EMPLOYEMENTs.Add(model);
                     db.SaveChanges();
-                 
 
+                    CreateUsers();
 
                 }
 
-                if (ModelState.IsValid)
-                {
-                    var user = new ApplicationUser { UserName = Employe.EMPLOYEE_NO, FullName = Employe.FIRSTNAME, Email = Employe.EMPLOYEE_NO + "@Dt.com",EMPID=Employe.Employe_Id };
-                    var result =  UserManager.Create(user, Employe.EMPLOYEE_NO);
-                    if (result.Succeeded)
-                    {
-                         //SignInManager.SignInAsync(user, isPersistent: false, rememberBrowser: false);
-                        Employe.UserId = user.Id;
-                        db.SaveChanges();
-                        // For more information on how to enable account confirmation and password reset please visit http://go.microsoft.com/fwlink/?LinkID=320771
-                        // Send an email with this link
-                        // string code = await UserManager.GenerateEmailConfirmationTokenAsync(user.Id);
-                        // var callbackUrl = Url.Action("ConfirmEmail", "Account", new { userId = user.Id, code = code }, protocol: Request.Url.Scheme);
-                        // await UserManager.SendEmailAsync(user.Id, "Confirm your account", "Please confirm your account by clicking <a href=\"" + callbackUrl + "\">here</a>");
+                //if (ModelState.IsValid)
+                //{
+                //    var user = new ApplicationUser { UserName = Employe.EMPLOYEE_NO, FullName = Employe.FIRSTNAME, Email = Employe.EMPLOYEE_NO + "@Dt.com",EMPID=Employe.Employe_Id };
+                //    var result =  UserManager.Create(user, Employe.EMPLOYEE_NO);
+                //    if (result.Succeeded)
+                //    {
+                //         //SignInManager.SignInAsync(user, isPersistent: false, rememberBrowser: false);
+                //        Employe.UserId = user.Id;
+                //        db.SaveChanges();
+                //        // For more information on how to enable account confirmation and password reset please visit http://go.microsoft.com/fwlink/?LinkID=320771
+                //        // Send an email with this link
+                //        // string code = await UserManager.GenerateEmailConfirmationTokenAsync(user.Id);
+                //        // var callbackUrl = Url.Action("ConfirmEmail", "Account", new { userId = user.Id, code = code }, protocol: Request.Url.Scheme);
+                //        // await UserManager.SendEmailAsync(user.Id, "Confirm your account", "Please confirm your account by clicking <a href=\"" + callbackUrl + "\">here</a>");
 
-                        // return RedirectToAction("Index", "Home");
-                    }
-                    //AddErrors(result);
-                }
+                //        // return RedirectToAction("Index", "Home");
+                //    }
+                //    //AddErrors(result);
+                //}
                 if(Manager_L1 !=null)
                 {
                     EmpManager Empmanager = new EmpManager();

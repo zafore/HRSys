@@ -221,20 +221,20 @@
 
 <br />
 <br />
-<div class="row">
+
     <div class="card">
-        <div class="card-body" style="width:'100%'">
+        <div class="card-body" >
             <div class="main-content-label mg-b-12">
 
             </div>
             <div id="DivEmpList">
           
-
+         
             </div>
         </div>
     </div>
 
-</div>
+
 <script src="~/Scripts/jquery-1.10.2.js"></script>
 
 <script>
@@ -277,6 +277,7 @@
         try
         {
             var UrlEdit = '@Url.Action("UserRoles", "Account")';
+           
             var html="";
             html += "<table class='table table-striped' id='example1' style=' width: 100%;'> <thead> <tr>";
 
@@ -288,7 +289,7 @@
             html += '<th>@Html.DisplayNameFor(model => model.MINISTRYCARDNO)  </th>';
             html += '<th>@Html.DisplayNameFor(model => model.EMPLOYMENT_DATE)  </th>';
    
-
+            html += '<th>  </th>';
             html += '<th>  </th>';
             html += " </tr> </thead>";
             html += "<tbody>";
@@ -303,9 +304,12 @@
                 html += "<td>" + v.TELEPHONE + "</td>";
                 html += "<td>" + v.EMAILADDRESS + "</td>";
                 html += "<td>" + v.MINISTRYCARDNO + "</td>";
-                html += "<td>" +moment(v.EMPLOYMENT_DATE).format("YYYY-MM-DD")  + "</td>";
-        
+                html += "<td>" + moment(v.EMPLOYMENT_DATE).format("YYYY-MM-DD") + "</td>";
+                html += "<td>    <button class='btn btn-danger'  onclick='ResetPassword(" + v.EMPLOYEE_NO + "," + v.EMPLOYEE_NO + ")'> Reset Password</button></td>";
                 html += "<td> <a href=" + Url + " class='btn btn-info'>Roles</a></td>";
+         
+
+                
                 html += "</tr>";
             }
             );
@@ -342,6 +346,21 @@
         {
             alert(ex);
             console.log(ex);
+        }
+    }
+    function ResetPassword(UserName, password)
+    {
+        try
+        {
+            var UrlRes = '@Url.Action("ForgetPassword", "Account")';
+            $.get(UrlRes, { UserName: UserName, password: password }, function (data) {
+
+               alert('User Password Reset Done');
+            });
+        }
+        catch(e)
+        {
+            console.log(e);
         }
     }
 </script>

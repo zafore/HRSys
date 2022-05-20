@@ -13,6 +13,7 @@ namespace HRSys.Models
     
     public partial class Pr_User_Roles_Result
     {
+        public int UserRoleId { get; set; }
         public string UserId { get; set; }
         public string RoleId { get; set; }
         public string Name { get; set; }

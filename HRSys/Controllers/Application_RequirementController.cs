@@ -63,7 +63,8 @@ namespace HRSys.Controllers
         {
             if (ModelState.IsValid)
             {
-                application_Requirement.In_Start = false;
+                application_Requirement.Application_Requirement_In_Use = true;
+                  application_Requirement.In_Start = false;
                 application_Requirement.Cr_Emp_Id = int.Parse(User.GetEmpId());
                 application_Requirement.Cr_Date = System.DateTime.Now;
                 db.Application_Requirement.Add(application_Requirement);

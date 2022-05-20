@@ -14,6 +14,12 @@ namespace HRSys.Models
     
     public partial class Request_Details
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Request_Details()
+        {
+            this.Request_Details_Attach = new HashSet<Request_Details_Attach>();
+        }
+    
         public int Request_Details_Id { get; set; }
         public int Application_Requirement_Id { get; set; }
         public Nullable<int> Request_ID { get; set; }
@@ -27,6 +33,8 @@ namespace HRSys.Models
         public virtual Application_Requirement Application_Requirement { get; set; }
         public virtual Application_Requirement_Details Application_Requirement_Details { get; set; }
         public virtual Request Request { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Request_Details_Attach> Request_Details_Attach { get; set; }
         public virtual Request_Details Request_Details1 { get; set; }
         public virtual Request_Details Request_Details2 { get; set; }
         public virtual Request_Level Request_Level { get; set; }

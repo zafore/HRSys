@@ -14,6 +14,12 @@ namespace HRSys.Models
     
     public partial class Emp_Privilege_Temp
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Emp_Privilege_Temp()
+        {
+            this.SalaryProcessDetails = new HashSet<SalaryProcessDetail>();
+        }
+    
         public int Emp_Privilege_Temp_Id { get; set; }
         public int PRIVILEGE_ID { get; set; }
         public int EMPID { get; set; }
@@ -27,5 +33,7 @@ namespace HRSys.Models
         public string Emp_Privilege_Temp_Note { get; set; }
     
         public virtual AspNetUser AspNetUser { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<SalaryProcessDetail> SalaryProcessDetails { get; set; }
     }
 }

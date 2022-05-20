@@ -19,6 +19,7 @@ namespace HRSys.Models
         {
             this.CONFIRMED_SALARIES = new HashSet<CONFIRMED_SALARIES>();
             this.Installments = new HashSet<Installment>();
+            this.SalaryProcessDetails = new HashSet<SalaryProcessDetail>();
         }
     
         public int DEDUCTION_AMOUNT_ID { get; set; }
@@ -36,5 +37,7 @@ namespace HRSys.Models
         public virtual Employe Employe { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Installment> Installments { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<SalaryProcessDetail> SalaryProcessDetails { get; set; }
     }
 }

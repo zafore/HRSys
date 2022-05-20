@@ -7,6 +7,7 @@ using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using HRSys.Models;
+using Microsoft.AspNet.Identity;
 
 namespace HRSys.Controllers
 {
@@ -36,6 +37,124 @@ namespace HRSys.Controllers
         {
             var model = db.Pr_Get_current__Salary_sumary(System.DateTime.Now.Month, System.DateTime.Now.Year, Name, MINISTRYCARDNO, Employe_NO, DEPT_ID, JOB_DESCRIPTION_ID, Nationality_Id, FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id, UserId, FEMPLOYMENT_DATE, TEMPLOYMENT_DATE, EMPID, GENDER_ID, COMPID, DIVISIONID, EMPSTATUSID).ToList();
             return Json(model, JsonRequestBehavior.AllowGet);
+
+        }
+        public ActionResult SalaryConfirm(int? Month,int? Year)
+        {
+            if(Month ==null)
+            {
+                Month = System.DateTime.Now.Month;
+                Year = System.DateTime.Now.Year;
+            }
+            ViewBag.Month = Month;
+            ViewBag.Year = Year;
+            var model = db.Pr_GetcurrentSalarysumaryTotal(Month, Year, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1).FirstOrDefault();
+            ViewBag.IsConfirm = db.SALARY_PROCESS.Where(x => x.Month == Month && x.Year == Year).Any();
+            return View(model);
+        }
+        public PartialViewResult CofirmSalary(int Month, int Year)
+        {
+            int EmployeId = int.Parse(User.GetEmpId());
+            var check=   db.SALARY_PROCESS.Where(x => x.Month == Month && x.Year == Year).Any();
+            if(check==false)
+            {
+                SALARY_PROCESS Smodel = new SALARY_PROCESS();
+                Smodel.Cr_Date = DateTime.Now;
+                Smodel.Cr_EmpId = EmployeId;
+                Smodel.Month = Month;
+                Smodel.Year = Year;
+                db.SALARY_PROCESS.Add(Smodel);
+                db.SaveChanges();
+                db.Pr_GetcurrentSalary_DetailsForConfirm(Month, Year, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1, Smodel.SALARY_PROCESS_ID);
+
+            }
+            if (Month == null)
+            {
+                Month = System.DateTime.Now.Month;
+                Year = System.DateTime.Now.Year;
+            }
+            ViewBag.Month = Month;
+            ViewBag.Year = Year;
+            var model = db.Pr_GetcurrentSalarysumaryTotal(Month, Year, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1).FirstOrDefault();
+            ViewBag.IsConfirm = db.SALARY_PROCESS.Where(x => x.Month == Month && x.Year == Year).Any();
+            return PartialView("SalaryConfirm", model);
+        }
+
+        public JsonResult  SalaryToConfirmJson(int Month,int Year, string Name, string MINISTRYCARDNO, string Employe_NO, int? DEPT_ID, int? JOB_DESCRIPTION_ID, int? Nationality_Id, DateTime? FMINISTRYCARDNO_Expire, DateTime? TMINISTRYCARDNO_Expire, int? MINISTRYCARDTYPE_Id, string UserId, DateTime? FEMPLOYMENT_DATE, DateTime? TEMPLOYMENT_DATE, int? EMPID, int? GENDER_ID, int? COMPID, int? DIVISIONID, int? EMPSTATUSID)
+        {
+
+            var SalaryProcess = db.SALARY_PROCESS.Where(x => x.Month == Month && x.Year == Year).Any();
+            if (SalaryProcess == false)
+            {
+                var model = db.Pr_Get_current__Salary_sumary(Month, Year, Name, MINISTRYCARDNO, Employe_NO, DEPT_ID, JOB_DESCRIPTION_ID, Nationality_Id, FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id, UserId, FEMPLOYMENT_DATE, TEMPLOYMENT_DATE, EMPID, GENDER_ID, COMPID, DIVISIONID, 1).ToList();
+                var Dep = model.Select(x => new { x.DEPT_ID, x.DEPT_NAME }).Distinct();
+                var Detail = db.Pr_Get_current__Salary_Details(Month, Year, Name, MINISTRYCARDNO, Employe_NO, DEPT_ID, JOB_DESCRIPTION_ID, Nationality_Id, FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id, UserId, FEMPLOYMENT_DATE, TEMPLOYMENT_DATE, EMPID, GENDER_ID, COMPID, DIVISIONID, 1).ToList();
+                var Salary = Dep.Select(d => new
+                {
+                    d.DEPT_ID,
+                    d.DEPT_NAME,
+                    salaryInfo = model.Where(x => x.DEPT_ID == d.DEPT_ID).Select(x => new
+                    {
+                        x.ACNO,
+                        x.age,
+                        x.BIRTHDATE,
+                        x.BLOODTYPE,
+                        x.BLOODTYPEID,
+                        x.CompId,
+                        x.CRDATE,
+                        x.Credit,
+                        x.debit,
+                        x.DEPT_ID,
+                        x.DEPT_NAME,
+                        x.DIVISIONID,
+                        x.EMAILADDRESS,
+                        x.EMPID,
+                        x.EMPLOYEE_NO,
+                        x.EMPLOYEMENT_ID,
+                        x.EMPLOYMENT_DATE,
+                        x.EMPLOYMENT_STATUS_ID,
+                        x.EMPSTATUSNAME,
+                        x.FIRSTNAME,
+                        x.GENDER_ID,
+                        x.GENDER_Name,
+                        x.GENDER_Name_ar,
+                        x.HEAD_OF_OFFICE,
+                        x.IS_USED,
+                        x.JOB_DESCRIPTION,
+                        x.JOB_DESCRIPTION_ID,
+                        x.JOB_TITLE,
+                        x.LASTNAME,
+                        x.MIDDLENAME,
+                        x.MINISTRYCARDNO,
+                        x.MINISTRYCARDNO_Expire,
+                        x.MINISTRYCARDNO_From,
+                        x.MINISTRYCARDTYPE_Id,
+                        x.MINISTRYCARDTYPE_Name,
+                        x.Nationality_Id,
+                        x.Nationality_Name,
+                        x.PHOTO,
+                        x.Relative_Person_One_Name,
+                        x.Relative_Person_One_Tel,
+                        x.Relative_Person_Two_Name,
+                        x.Relative_Person_Two_Tel,
+                        x.TELEPHONE,
+                        x.Total,
+                        x.UserId,
+                        details = Detail.Where(sd => sd.EMPID == x.EMPID).Select(sd => new { sd.Credit, sd.debit, sd.ActionName }).ToList()
+
+
+
+
+                    }).ToList()
+                }).ToList();
+                return Json(new { Salary, Satatus = 1 }, JsonRequestBehavior.AllowGet);
+            }
+            else
+            {
+                return Json(new { Satatus = 0 }, JsonRequestBehavior.AllowGet);
+
+            }
+
 
         }
         // GET: Salary/Details/5

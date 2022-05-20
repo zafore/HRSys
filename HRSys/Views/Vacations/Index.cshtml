@@ -3,6 +3,11 @@
 @{
     ViewBag.Title = "Index";
     Layout = "~/Views/Shared/_Layout.cshtml";
+    var IsAdmin = false;
+    if(User.IsInRole("Admin") || User.IsInRole("HRAdmin"))
+    {
+        IsAdmin = true;
+    }
 }
 
 
@@ -276,20 +281,21 @@
         try
         {
             var UrlEdit = '@Url.Action("EmpDetails","Emp")';
-            var html="";
+            var html = "";
+            var IsAdmin = '@IsAdmin';
+           
             html += "<table class='table table-striped' id='example1'> <thead> <tr>";
 
             html +=  '<th>@Html.DisplayNameFor(model => model.FIRSTNAME)  </th>';
             html += '<th>@Html.DisplayNameFor(model => model.LASTNAME)  </th>';
             html += '<th>@Html.DisplayNameFor(model => model.EMPLOYEE_NO)  </th>';
-            html += '<th>@Html.DisplayNameFor(model => model.TELEPHONE)  </th>';
-            html += '<th>@Html.DisplayNameFor(model => model.EMAILADDRESS)  </th>';
-            html += '<th>@Html.DisplayNameFor(model => model.MINISTRYCARDNO)  </th>';
-            html += '<th>@Html.DisplayNameFor(model => model.EMPLOYMENT_DATE)  </th>';
-            html += '<th> Last Return  </th>';
-            html += '<th> Last Vacation Days  </th>';
-            html += '<th> Worthy Days  </th>';
-            html += '<th> Remaining Days  </th>';
+ 
+
+            html += '<th>Carry Forward Days</th>';
+            html += '<th>Annual Leave for Current Year</th>';
+            html += '<th>Total Days Available</th>';
+            html += '<th>Leave Taken to Date</th>';
+            html += '<th>Remaining Days</th>';
            
             html += '<th>  </th>';
             html += " </tr> </thead>";
@@ -302,16 +308,15 @@
                 html += "<td>" + v.FIRSTNAME + "</td>";
                 html += "<td>" + v.LASTNAME + "</td>";
                 html += "<td>" + v.EMPLOYEE_NO + "</td>";
-                html += "<td>" + v.TELEPHONE + "</td>";
-                html += "<td>" + v.EMAILADDRESS + "</td>";
-                html += "<td>" + v.MINISTRYCARDNO + "</td>";
-                html += "<td>" + moment(v.EMPLOYMENT_DATE).format("YYYY-MM-DD") + "</td>";
-     
-                html += "<td>" + v.LastReturn + "</td>";
-                html += "<td>" + v.CountDays + "</td>";
+ 
+                html += "<td>" + v.ForwardDays + "</td>";
+                html += "<td>" + v.AnnualBalance + "</td>";
                 html += "<td>" + v.worthydays + "</td>";
-                html += "<td>" + v.Remaining_Days + "</td>";
-                html += "<td> <a href=" + Url + " class='btn btn-info'>Details</a></td>";
+                html += "<td>" + v.Taken_Days + "</td>";
+                html += "<td>" + v.TotalRemainingDays + "</td>";
+                if (IsAdmin=='True') {
+                    html += "<td> <a href=" + Url + " class='btn btn-info'>Details</a></td>";
+                } else { html += "<td> </td>";}
                 html += "</tr>";
             }
             );

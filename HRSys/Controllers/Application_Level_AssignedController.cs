@@ -26,8 +26,8 @@ namespace HRSys.Controllers
             ViewBag.Cr_Emp_Id = new SelectList(db.AspNetUsers, "Id", "Email");
             //ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
             ViewBag.LevelInfo = db.Application_Levels.Where(x => x.Application_Level_Id == Application_Level_Id).FirstOrDefault();
-            ViewBag.Application_Level_Assigned = db.Application_Level_Assigned.Where(x=>x.Application_Level_Id== Application_Level_Id).ToList();
-            ViewBag.Assigned_To_Emp_Id = db.Employes.ToList();
+            ViewBag.Application_Level_Assigned = db.Application_Level_Assigned.Where(x=>x.Application_Level_Id== Application_Level_Id).Include(x=>x.Employe).ToList();
+            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes.Select(x => new { x.Employe_Id, FIRSTNAME = x.FIRSTNAME +" "+  x.MIDDLENAME +" " +x.LASTNAME }).ToList(), "Employe_Id", "FIRSTNAME"); 
             ViewBag.Assigned_To_Manager_Type_Id = new SelectList(db.Manager_Types, "Manager_Type_Id", "Manager_Type_Eng");
             return View();
         }
@@ -86,10 +86,10 @@ namespace HRSys.Controllers
             ViewBag.Cr_Emp_Id = new SelectList(db.AspNetUsers, "Id", "Email");
           
             ViewBag.LevelInfo = db.Application_Levels.Where(x => x.Application_Level_Id == application_Level_Assigned.Application_Level_Id).FirstOrDefault();
-            ViewBag.Application_Level_Assigned = db.Application_Level_Assigned.Where(x=>x.Application_Level_Id== application_Level_Assigned.Application_Level_Id).ToList();
+            ViewBag.Application_Level_Assigned = db.Application_Level_Assigned.Where(x=>x.Application_Level_Id== application_Level_Assigned.Application_Level_Id).Include(x => x.Employe).ToList();
           
             ViewBag.Assigned_To_Manager_Type_Id = new SelectList(db.Manager_Types, "Manager_Type_Id", "Manager_Type_Eng");
-            ViewBag.Assigned_To_Emp_Id = db.Employes.ToList();
+            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes.Select(x => new { x.Employe_Id, FIRSTNAME = x.FIRSTNAME + " " + x.MIDDLENAME + " " + x.LASTNAME }).ToList(), "Employe_Id", "FIRSTNAME");
             return PartialView("Index");
         }
 
@@ -109,7 +109,7 @@ namespace HRSys.Controllers
             ViewBag.Application_Level_Assigned_Id = new SelectList(db.Application_Level_Assigned, "Application_Level_Assigned_Id", "Cr_Emp_Id", application_Level_Assigned.Application_Level_Assigned_Id);
             ViewBag.Application_Level_Id = new SelectList(db.Application_Levels, "Application_Level_Id", "Application_Level_Name", application_Level_Assigned.Application_Level_Id);
             ViewBag.Cr_Emp_Id = new SelectList(db.AspNetUsers, "Id", "Email", application_Level_Assigned.Cr_Emp_Id);
-            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME", application_Level_Assigned.Assigned_To_Emp_Id);
+            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes.Select(x => new { x.Employe_Id, FIRSTNAME = x.FIRSTNAME + " " + x.MIDDLENAME + " " + x.LASTNAME }).ToList(), "Employe_Id", "FIRSTNAME");
             return View(application_Level_Assigned);
         }
 
@@ -164,7 +164,7 @@ namespace HRSys.Controllers
             ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
             ViewBag.LevelInfo = db.Application_Levels.Where(x => x.Application_Level_Id == application_Level_Assigned.Application_Level_Id).FirstOrDefault();
             ViewBag.Application_Level_Assigned = db.Application_Level_Assigned.Where(x => x.Application_Level_Id == application_Level_Assigned.Application_Level_Id).ToList();
-            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
+            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes.Select(x => new { x.Employe_Id, FIRSTNAME = x.FIRSTNAME + " " + x.MIDDLENAME + " " + x.LASTNAME }).ToList(), "Employe_Id", "FIRSTNAME");
             ViewBag.Assigned_To_Manager_Type_Id = new SelectList(db.Manager_Types, "Manager_Type_Id", "Manager_Type_Eng");
             return PartialView("Index");
         }

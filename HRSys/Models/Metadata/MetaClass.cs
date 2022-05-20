@@ -1293,6 +1293,24 @@ namespace HRSys.Models
 
 
     }
+    [MetadataType(typeof(SubstitutionalMetaData))]
+    public partial class SubstitutionalEmp
+    {
+
+
+    }
+    public class SubstitutionalMetaData
+    {
+        [Display(Name = "From Employee")]
+        public int EmpID { get; set; }
+        [Display(Name = "To Employee")]
+        public int ToEmpId { get; set; }
+        [Display(Name = "From Date")]
+        public System.DateTime FromDate { get; set; }
+        [Display(Name = "To Date")]
+        public System.DateTime ToDate { get; set; }
+
+    }
     //public class MachineMetaData
     //{
     ///arabic

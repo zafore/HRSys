@@ -18,6 +18,7 @@ namespace HRSys.Models
         public DEDUCTION_MAST()
         {
             this.Emp_DEDUCTION = new HashSet<Emp_DEDUCTION>();
+            this.SalaryProcessDetails = new HashSet<SalaryProcessDetail>();
         }
     
         public int DEDUCTION_MAST_Id { get; set; }
@@ -30,5 +31,7 @@ namespace HRSys.Models
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Emp_DEDUCTION> Emp_DEDUCTION { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<SalaryProcessDetail> SalaryProcessDetails { get; set; }
     }
 }

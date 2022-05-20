@@ -36,7 +36,7 @@ namespace Notifications
                   
                     var Email = "";
                     var Count = 0;
-                    foreach (var address in SendInfo)
+                    foreach (var address in SendInfo.Where(x=>x.EMAILADDRESS !=null))
                     {
                         if (Count > 0)
                             Email += ",";

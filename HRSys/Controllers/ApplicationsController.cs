@@ -217,15 +217,15 @@ namespace WorkFlow.Controllers
             return RedirectToAction("Edit",new { AppId = App_R.Application_Id});
         }
         [HttpGet]
-        public JsonResult Requirment_Satus(int? id)
+        public JsonResult Requirment_Satus(int? Application_Requirement_Id)
         {
-            var model = (from e in db.Application_Requirement where e.Application_Requirement_Id == id select e).First();
+            var model = (from e in db.Application_Requirement where e.Application_Requirement_Id == Application_Requirement_Id select e).First();
             if (model.Application_Requirement_In_Use)
                 model.Application_Requirement_In_Use = false;
             else
                 model.Application_Requirement_In_Use = true;
             db.SaveChanges();
-            return Json(id, JsonRequestBehavior.AllowGet);
+            return Json(Application_Requirement_Id, JsonRequestBehavior.AllowGet);
 
          //   return Redirect(HttpContext.Request.UrlReferrer.AbsoluteUri);
         }
@@ -297,6 +297,7 @@ namespace WorkFlow.Controllers
                 model.Can_Return = App_L.Can_Return;
                 model.Can_Show_Attach = App_L.Can_Show_Attach;
                 model.Application_Level_InUse = App_L.Application_Level_InUse;
+                model.Application_Level_Index = App_L.Application_Level_Index;
                 model.Application_Level_Up_Date = System.DateTime.Now;
                 model.Application_Level_Up_EmpId =  int.Parse(User.GetEmpId())  ;
                 db.SaveChanges();
@@ -375,8 +376,8 @@ namespace WorkFlow.Controllers
             return View(application);
         }
         public JsonResult GetLevelassign(int id)
-        {
-            var model = db.Fu_Get_Application_Level_Assigned(id).Select(x => new LevelAss
+        { var EmpId = int.Parse(User.GetEmpId());
+            var model = db.Fu_Get_Application_Level_Assigned(id, EmpId).Select(x => new LevelAss
             {
                 level_ID = x.Application_Level_Assigned_Id
             , Emp_Name = x.Emp_Full_Name,
@@ -581,6 +582,28 @@ namespace WorkFlow.Controllers
             return Json( Msg,JsonRequestBehavior.AllowGet);
 
            // return Redirect(HttpContext.Request.UrlReferrer.AbsoluteUri);
+        }
+        public ActionResult Substitutional()
+        {
+            ViewBag.ListSub = db.SubstitutionalEmps.ToList().OrderBy(x=>x.SubstitutionalEmpId).ToList();
+            return View();
+        }
+        [HttpPost]
+        public ActionResult Substitutional(SubstitutionalEmp Emp)
+        {
+            Emp.CrDate = DateTime.Now;
+            Emp.CrUserId = int.Parse(User.GetEmpId());
+            db.SubstitutionalEmps.Add(Emp);
+            db.SaveChanges();
+            return Redirect("Substitutional");
+      
+        }
+        public ActionResult DeleteSubstitutional(int SubstitutionalEmpId)
+        {
+           var  model= db.SubstitutionalEmps.Where(x=>x.SubstitutionalEmpId== SubstitutionalEmpId).FirstOrDefault();
+            db.SubstitutionalEmps.Remove(model);
+            db.SaveChanges();
+            return Redirect("Substitutional");
         }
         protected override void Dispose(bool disposing)
         {

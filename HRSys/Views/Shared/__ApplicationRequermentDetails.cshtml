@@ -85,6 +85,15 @@
             alert(ex);
         }
     }
+    function Change_ApplicationRequerment(Application_Requirement_Id) {
+        var url = '@Url.Action("Requirment_Satus", "Applications")';
+        $.getJSON(url ,{ Application_Requirement_Id:Application_Requirement_Id},function(Data){
+       
 
+            location.reload();
+        });
+
+
+    }
 
 </script>

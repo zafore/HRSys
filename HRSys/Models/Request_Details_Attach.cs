@@ -22,8 +22,10 @@ namespace HRSys.Models
         public System.DateTime Cr_Date { get; set; }
         public int Cr_Emp_Id { get; set; }
         public Nullable<int> Request_Level_Id { get; set; }
+        public Nullable<int> Request_Details_Id { get; set; }
     
         public virtual Application_Requirement Application_Requirement { get; set; }
+        public virtual Request_Details Request_Details { get; set; }
         public virtual Request_Level Request_Level { get; set; }
     }
 }

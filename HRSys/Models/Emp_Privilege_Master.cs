@@ -18,6 +18,7 @@ namespace HRSys.Models
         public Emp_Privilege_Master()
         {
             this.CONFIRMED_SALARIES = new HashSet<CONFIRMED_SALARIES>();
+            this.SalaryProcessDetails = new HashSet<SalaryProcessDetail>();
         }
     
         public int Emp_Privilege_Id { get; set; }
@@ -34,5 +35,7 @@ namespace HRSys.Models
         public virtual Emp_Privilege_Master Emp_Privilege_Master1 { get; set; }
         public virtual Emp_Privilege_Master Emp_Privilege_Master2 { get; set; }
         public virtual Employe Employe { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<SalaryProcessDetail> SalaryProcessDetails { get; set; }
     }
 }

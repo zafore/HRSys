@@ -15,7 +15,8 @@ using System.IO;
 
 namespace HRSys.Controllers
 {
-    [Authorize]
+    //[Authorize]
+    [OutputCache(NoStore = true, Duration = 0)]
     public class AccountController : Controller
     {
         private saudicor_HREntities db = new saudicor_HREntities();
@@ -101,6 +102,19 @@ namespace HRSys.Controllers
             ViewBag.RoleList = model;
             return View();
         }
+        public PartialViewResult DeleteUserRoles(int id,int EMPID)
+        {
+            var Ckmodel = db.AspNetUserRoles.Where(x => x.UserRoleId == id).First();
+            db.AspNetUserRoles.Remove(Ckmodel);
+            db.SaveChanges();
+            var emp = db.Employes.Where(x => x.Employe_Id == EMPID).First();
+            var model = db.Pr_User_Roles(EMPID).ToList();
+            ViewBag.UserId = emp.AspNetUsers.First().Id;
+            ViewBag.RoleId = new SelectList(db.AspNetRoles, "Id", "Name");
+            ViewBag.EmpId = EMPID;
+            ViewBag.RoleList = model;
+            return PartialView("UserRoles");
+        }
         [HttpPost]
         public ActionResult UserRoles(AspNetUserRole AspNetUserRole, int EmpId)
         {
@@ -174,11 +188,11 @@ namespace HRSys.Controllers
             // To enable password failures to trigger account lockout, change to shouldLockout: true
             var result = await SignInManager.PasswordSignInAsync(model.UserName, model.Password, model.RememberMe, shouldLockout: false);
             Session["Passward"] = model.Password;
-          
+
         
-            
-            
-            
+
+
+
             switch (result)
             {
                 case SignInStatus.Success:
@@ -207,6 +221,25 @@ namespace HRSys.Controllers
             }
             ModelState.AddModelError("Login", "Invalid login attempt.");
             return View(model);
+        }
+        [AllowAnonymous]
+       
+        //[EnableCors("AllowSpecificOrigin")]
+        //[ValidateAntiForgeryToken] - Whats the point? F**k security 
+        public async Task<ActionResult> LoginEx(string name,   string actionName,string controllerName)
+        {
+
+            var user = await UserManager.FindByNameAsync(name);
+
+            if (user != null)
+            {
+
+                await SignInManager.SignInAsync(user, true, true);
+
+                return RedirectToAction (actionName, controllerName);
+            }
+
+            return View();
         }
 
         //
@@ -603,14 +636,14 @@ namespace HRSys.Controllers
 
         private ActionResult RedirectToLocal(string returnUrl)
         {
-            
-              
-                        //if (Url.IsLocalUrl(returnUrl))
-                        //{
-                        //    return Redirect(returnUrl);
-                        //}
 
-                        return RedirectToAction("Index", "Home");
+
+            //if (Url.IsLocalUrl(returnUrl))
+            //{
+            //    return Redirect(returnUrl);
+            //}
+     
+                       return RedirectToAction("Index", "Home");
             
         }
 

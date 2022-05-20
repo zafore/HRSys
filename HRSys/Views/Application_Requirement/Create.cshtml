@@ -170,11 +170,11 @@
                         <td>
                             @if (itemS.Application_Requirement_In_Use)
                             {
-                                <button id="2" class="btn btn-danger" value="@itemS.Application_Requirement_Id" onclick="Change_ApplicationRequerment(value);">Disable</button>
+                                <button id="2" class="btn btn-danger" value="@itemS.Application_Requirement_Id" onclick="Change_ApplicationRequerment(@itemS.Application_Requirement_Id);">Disable</button>
                             }
                             else
                             {
-                                <button id="2" class="btn btn-success" value="@itemS.Application_Requirement_Id" onclick="Change_ApplicationRequerment(value);">Enable</button>
+                                <button id="2" class="btn btn-success" value="@itemS.Application_Requirement_Id" onclick="Change_ApplicationRequerment(@itemS.Application_Requirement_Id);">Enable</button>
 
                             }
                         </td>

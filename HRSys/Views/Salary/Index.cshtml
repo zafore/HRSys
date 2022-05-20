@@ -3,6 +3,11 @@
 @{
     ViewBag.Title = "Index";
     Layout = "~/Views/Shared/_Layout.cshtml";
+    var IsAdmin = false;
+    if (User.IsInRole("Admin") || User.IsInRole("HRAdmin"))
+    {
+        IsAdmin = true;
+    }
 }
 
 
@@ -435,6 +440,7 @@
             $.each(data,function(key, v)
 
             {
+                var IsAdmin = '@IsAdmin';
                 var Url =UrlEdit+ "?id=" +v.EMPID;
                 html += "<tr>";
                 html += "<td>" + v.FIRSTNAME + "</td>";
@@ -450,7 +456,9 @@
                 html += "<td>" + v.Credit.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</td>";
                 html += "<td>" + v.debit.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,') + "</td>";
                 html += "<td>" + v.Total.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,'); + "</td>";
-                html += "<td> <a href=" + Url + " class='btn btn-info'>Details</a></td>";
+                if (IsAdmin == 'True') {
+                    html += "<td> <a href=" + Url + " class='btn btn-info'>Details</a></td>";
+                } else { html += "<td> </td>"; }
                 html += "</tr>";
             }
             );

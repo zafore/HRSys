@@ -14,6 +14,13 @@ namespace HRSys.Models
     
     public partial class Emp_DEDUCTION_Temp
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Emp_DEDUCTION_Temp()
+        {
+            this.SalaryProcessDetails = new HashSet<SalaryProcessDetail>();
+            this.SalaryProcessDetails1 = new HashSet<SalaryProcessDetail>();
+        }
+    
         public int Emp_DEDUCTION_Temp_Id { get; set; }
         public int DEDUCTION_MAST_Id { get; set; }
         public int EMPID { get; set; }
@@ -25,5 +32,10 @@ namespace HRSys.Models
         public int For_Month { get; set; }
         public int For_year { get; set; }
         public string Emp_DEDUCTION_Temp_Note { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<SalaryProcessDetail> SalaryProcessDetails { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<SalaryProcessDetail> SalaryProcessDetails1 { get; set; }
     }
 }

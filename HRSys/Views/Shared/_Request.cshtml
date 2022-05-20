@@ -68,18 +68,24 @@
     }
     function LoadSharedTable(SharedTableId) {
         var ShareId = SharedTableId;
+        
         var url = '@Url.Action("GetSharedTable", "Requests")';
         var DropData = $.getJSON(url+"/" + SharedTableId);
         DropData.done(
 
             function (data) {
                 var html = '<option value="" >--Select--</option>';
+
                 $.each(data, function (i, DropD) {
                     var tes = DropD.Drop_Name;
                     html += '<option  value="' + DropD.Drop_Id + ' " >' + DropD.Drop_Name + '</option>'
                 }
-
+               
                 );
+                if (SharedTableId == 8144 || SharedTableId == 8145)
+                {
+                     html += '<option value="505" >other</option>';
+                }
                 //html += '</select>';
                 var Div = "#" + ShareId;
                 $(Div).empty();
@@ -284,4 +290,50 @@
             alert(ex);
         }
     }
+    function AddNewCity()
+    {
+        try
+        {
+            var DropCityFrom = $("#8144").val();
+            var DropCityTo = $("#8145").val();
+            if (DropCityFrom == 505 || DropCityTo == 505) {
+
+
+             
+                var Url = "@Url.Action("AddCity", "Cities")";
+                $.get(Url, function (data) {
+                    $("#DivRequestDetail").empty();
+                    $("#DivRequestDetail").append(data)
+                    ShowHide('DivRequestForm', 'DivRequestDetail');
+                })
+                //alert(DropCityFrom);
+                //alert(DropCityTo);
+            }
+        }
+        catch(e)
+        {
+            alert(e);
+        }
+    }
+
+    function GetRequirementOrder(empId, DivId) {
+        try {
+            var Request_ID = $("#Request_ID").val();
+            var EMPID = empId;
+            var Url = '@Url.Action("GetRequirementOrder", "Requests")';
+            $.get(Url, { Request_ID: Request_ID }, function (result) {
+                var DivUl = "#" + DivId
+                $(DivUl).empty();
+                $(DivUl).append(result);
+
+            });
+
+
+
+        }
+        catch (ex) {
+            alert(ex);
+        }
+    }
+    
 </script>

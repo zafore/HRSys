@@ -33,6 +33,9 @@ namespace HRSys.Models
         public Nullable<bool> Is_End { get; set; }
         public Nullable<bool> Is_Complate { get; set; }
         public Nullable<System.DateTime> Complate_Date { get; set; }
+        public Nullable<bool> IsDeleted { get; set; }
+        public Nullable<System.DateTime> DeletedDate { get; set; }
+        public string DeletedUser { get; set; }
     
         public virtual Application Application { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

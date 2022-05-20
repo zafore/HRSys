@@ -196,11 +196,11 @@
                                     <td>
                                         @if (itemS.Application_Requirement_In_Use)
                                         {
-                                            <button id="2" class="btn btn-danger" value="@itemS.Application_Requirement_Id" onclick="Change_ApplicationRequerment(value);">Disable</button>
+                                            <button id="2" class="btn btn-danger" value="@itemS.Application_Requirement_Id" onclick="Change_ApplicationRequerment(@itemS.Application_Requirement_Id);">Disable</button>
                                         }
                                         else
                                         {
-                                            <button id="2" class="btn btn-success" value="@itemS.Application_Requirement_Id" onclick="Change_ApplicationRequerment(value);">Enable</button>
+                                            <button id="2" class="btn btn-success" value="@itemS.Application_Requirement_Id" onclick="Change_ApplicationRequerment(@itemS.Application_Requirement_Id);">Enable</button>
 
                                         }
                                     </td>
@@ -302,6 +302,7 @@
                             </th>
                             <th></th>
                             <th></th>
+                            <th></th>
                         </tr>
                         <tbody class="connectedSortable">
                             @foreach (var itemL in Model.Application_Levels.OrderBy(x => x.Application_Level_Index))
@@ -311,6 +312,7 @@
 
                                 <tr class="table1">
                                     <td>@itemL.Application_Level_Id</td>
+                                   
                                     @using (@Html.BeginForm("Update_AppLevel", "Applications", FormMethod.Post))
                                 {
 
@@ -318,7 +320,7 @@
                                             @itemL.Application_Level_Name
                                             <input type="hidden" value="@itemL.Application_Id" name="Application_Id" />
                                             <input type="hidden" value="@itemL.Application_Level_Id" name="Application_Level_Id" />
-
+                                     
                                         </td>
                                         <td>
                                             <select name="Application_Level_InUse" class="form-control selectpicker">
@@ -377,11 +379,15 @@
                                                 </td>
 
                                                 <td>
-                                                    <button type="submit" name="submit" id="Update" class="btn btn-success" onclick="Covert()">Update</button>
+                                                    <input type="number" name="Application_Level_Index" value="@itemL.Application_Level_Index" class="form-control" />
+                                                </td>
+
+                                                <td>
+                                                    <button type="submit" name="submit" id="Update" class="btn btn-success" >Update</button>
 
 
                                                 </td>
-                                }
+                                    }
                                     <td><button  class="btn btn-info" onclick="LevelRequermentAssign(@itemL.Application_Level_Id)">Assign To  </button></td>
                                     <td> <button id="BtnTools" class="btn btn-danger" onclick="LevelRequerment(@itemL.Application_Level_Id)">Add Tools   </button>  </td>
 
@@ -421,6 +427,7 @@
 
 @Html.Partial("__ApplicationRequermentDetails")
 @Html.Partial("_AppLevel")
+
 <script>
     $(document).ready(function () {
         GetDesplayLinkData();

@@ -1,4 +1,4 @@
-@charset "UTF-8";
+﻿@charset "UTF-8";
 /*!
  * Bootstrap v4.6.0 (https://getbootstrap.com/)
  * Copyright 2011-2021 The Bootstrap Authors
@@ -81815,11 +81815,13 @@ body.swal2-height-auto {
   color: #FFA800;
 }
 .swal2-icon.swal2-error {
-  border-color: #F64E60;
-  color: #F64E60;
+  border-color:#F9C70C;
+       /*#F64E60;*/
+  color:#f5fba7;
 }
 .swal2-icon.swal2-error [class^=swal2-x-mark-line] {
-  background-color: rgba(246, 78, 96, 0.75);
+  background-color:#F9C70C;
+       /*rgba(246, 78, 96, 0.75);*/
 }
 .swal2-icon.swal2-success {
   border-color: #1BC5BD;

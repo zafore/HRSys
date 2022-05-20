@@ -24,7 +24,7 @@
 
 @foreach (var item in ApplicationData)
 {
-    <div class="card">
+    <div class="card" id="DivRequestForm" >
         <div class="form-horizontal">
 
 
@@ -67,7 +67,7 @@
                                 }, new { enctype = "multipart/form-data" }))
                                 {*@
                             @*onclick="*@
-                            @using (Html.BeginForm("RequestForm", "Requests", FormMethod.Post, new { onsubmit="StartLoader()", enctype = "multipart /form-data" }))
+                            @using (Html.BeginForm("RequestForm", "Requests", FormMethod.Post, new { enctype = "multipart/form-data", onsubmit = "StartLoader()" }))
                             {
 
                                 <input type="hidden" name="Application_Id" value="@ViewBag.Application_Id" />
@@ -168,7 +168,7 @@
             <script type="text/javascript">
                                                          LoadSharedTable(@Req.Application_Requirement_Id);
             </script>
-                                                            <select id="@Req.Application_Requirement_Id" class="form-control Ssearch" name="[@i].S_Shared_Table_Id_Value" required=@Req.Is_Required></select>
+                                                            <select id="@Req.Application_Requirement_Id" class="form-control Ssearch" name="[@i].S_Shared_Table_Id_Value" required=@Req.Is_Required onchange="@Req.FnRun"></select>
                                                             @*<div id="@Req.Application_Requirement_Id">
 
 
@@ -221,16 +221,16 @@
     @if (Req.Tools_Id == 8)
     {///Upload
         <div class="row" style="width:100%">
-            <div class="col-11"><input type="file"  required=@Req.Is_Required name="[@i].FileUpload" id="file1" class="form-control" accept="image/jpeg,application/pdf" /></div>
-            <div class="col-1"><label style="font-size:10px;color:red;margin-top:0;" for="file1">Only PDF and JPG files are accepted</label></div>
+            <div class="col-11"><input type="file"   name="[@i].files" id="file1" class="form-control" accept="image/jpeg,application/pdf" multiple="multiple" required="@Req.Is_Required" /></div>
+            <div class=""> &nbsp;&nbsp;&nbsp;<label style="font-size:15px;color:red;margin-top:0;" for="file1">Only PDF and JPG files are accepted</label></div>
         </div>
-        
-    
-                                                       
-                    
 
 
-                                                    }
+
+
+    }
+
+
                                                     @if (Req.Tools_Id == 10)
                                                     {
 
@@ -324,7 +324,7 @@
                                 <hr />
 
                                 <input type="submit" value="Send Request" class="btn btn-success pull-right"  />
-                                <a href="@Url.Action(" New_Request","Requests")" class="btn btn-danger">Cancel</a>
+                                <a href="@Url.Action("New_Request","Requests")" class="btn btn-danger">Cancel</a>
 
 
 
@@ -345,11 +345,19 @@
 
 
 
-
+<div id="DivRequestDetail"></div>
 
 
 <script>
-            $('INPUT[type="file"]').change(function () {
+    $('INPUT[type="file"]').change(function () {
+
+        if (typeof ($("file")[0].files) != "undefined") {
+            var size = parseFloat($("#fileUpload")[0].files[0].size / 1024).toFixed(2);
+            alert(size + " KB.");
+        } else {
+            alert("This browser does not support HTML5.");
+        }
+
                 var ext = this.value.match(/\.(.+)$/)[1];
                 switch (ext) {
                     case 'jpg':
@@ -367,7 +375,7 @@
             });
 </script>
 <script type="text/javascript">
-
+  
     $("#LeaveDays").keyup(function () {
 		try
 		{

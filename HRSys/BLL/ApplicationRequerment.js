@@ -363,13 +363,3 @@ function Change_Level_Requerment(item)
 
 
 //}
-function Change_ApplicationRequerment(Application_Requirement_Id) {
-    var url = "../Applications/Requirment_Satus";
-    var request = $.getJSON(url + '/' + Application_Requirement_Id);
-    request.done(function (Data) {
-   
-        location.reload();
-    });
-
-
-}
