@@ -26,6 +26,8 @@ namespace HRSys.Models
         public Nullable<int> LEAVE_DURATION_DAYS { get; set; }
         public Nullable<System.DateTime> Cr_Date { get; set; }
         public string Cr_UserId { get; set; }
+        public Nullable<int> VacationTypeId { get; set; }
+        public string Description { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<LEAVE_PROCESS> LEAVE_PROCESS { get; set; }

@@ -229,6 +229,18 @@
 
 
     }
+                                                    @if (Req.Tools_Id == 11)
+                                                    {///Upload
+                                                        <div class="row" style="width:100%">
+                                                            <div class="col-11"><input type="file" name="[@i].files" id="file1" class="form-control"  multiple="multiple" required="@Req.Is_Required" /></div>
+
+                                                        </div>
+
+
+
+
+                                                    }
+
 
 
                                                     @if (Req.Tools_Id == 10)

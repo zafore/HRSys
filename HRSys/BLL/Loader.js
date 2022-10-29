@@ -28,6 +28,15 @@ function Done() {
         timer: 1500
     });
 }
+function DoneMsg(msg) {
+    Swal.fire({
+        position: 'center',
+        icon: 'success',
+        title: msg,
+        showConfirmButton: false,
+        timer: 2500
+    });
+}
 function disableScroll() {
   if (window.addEventListener) // older FF
       window.addEventListener('DOMMouseScroll', preventDefault, false);

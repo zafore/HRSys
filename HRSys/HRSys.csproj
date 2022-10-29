@@ -249,6 +249,7 @@
     <Compile Include="Controllers\Application_RequirementController.cs" />
     <Compile Include="Controllers\Application_Requirement_DetailsController.cs" />
     <Compile Include="Controllers\Archives_masterController.cs" />
+    <Compile Include="Controllers\AttendController.cs" />
     <Compile Include="Controllers\BANKsController.cs" />
     <Compile Include="Controllers\CitiesController.cs" />
     <Compile Include="Controllers\CovenantMastersController.cs" />
@@ -703,6 +704,9 @@
     <Compile Include="Models\PrReportLateDays_Result.cs">
       <DependentUpon>AttendModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\PrRequestArchive_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\PrTodayAttend_Result.cs">
       <DependentUpon>AttendModel.tt</DependentUpon>
     </Compile>
@@ -888,6 +892,9 @@
     </Compile>
     <Compile Include="Models\UserInfo.cs" />
     <Compile Include="Models\UserLog.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\VacationType.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Vat.cs">
@@ -1784,12 +1791,15 @@
     <Content Include="Views\Applications\Substitutional.cshtml" />
     <Content Include="Views\Requests\GetRequirementOrder.cshtml" />
     <Content Include="Views\Requests\WorkFlowReport.cshtml" />
+    <Content Include="Views\Requests\RedirectRequest.cshtml" />
+    <Content Include="Views\Requests\RequestArchive.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="assets\js\" />
     <Folder Include="assets\media\" />
     <Folder Include="Files\FamilyMember\" />
+    <Folder Include="Views\Attend\" />
     <Folder Include="Views\Request_Level\" />
   </ItemGroup>
   <ItemGroup>

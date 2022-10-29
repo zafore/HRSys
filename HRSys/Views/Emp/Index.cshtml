@@ -229,8 +229,16 @@
                                     Job Title
                                 </label>
 
-                                @Html.DropDownList("JOB_DESCRIPTION_ID", null, "--select--", htmlAttributes: new { @class = "form-control Req", @required = "required" })
+                                @*@Html.DropDownList("JOB_DESCRIPTION_ID", null, "--select--", htmlAttributes: new { @class = "form-control selectpicker Req", @required = "required", @data-size= "7", @data-live-search="true" })*@
 
+
+                                <select class="form-control selectpicker" name="JOB_DESCRIPTION_ID" data-size="7" data-live-search="true">
+                                    <option value="">Select</option>
+                                    @foreach (var item in ViewBag.JOB_DESCRIPTION_ID)
+                                    {
+                                        <option value="@item.Value"> @item.Text</option>
+                                    }
+                                </select>
                             </div>
                             <div class="parsley-input col-md-4 mg-t-20 mg-md-t-0" id="lnWrapper">
                                 <label> Joining Date</label>

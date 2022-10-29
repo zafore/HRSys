@@ -194,7 +194,7 @@
 
                                         }
 
-                                        @if (Detail.Application_Requirement.Tools_Id == 8)
+                                        @if (Detail.Application_Requirement.Tools_Id == 8 || Detail.Application_Requirement.Tools_Id == 11)
                                         {///Upload
 
                                             if (Detail.Request_Details_Attach.Count > 0)
@@ -277,23 +277,23 @@
                             {
                                 if (CurrentLevel.Column_Name_Value != "Notes")
                                 {
-                                    <input type="text" class="form-control" name="[@i].S_Value" required style="width:100%" />
+                                    <input type="text" class="form-control" name="[@i].S_Value"  style="width:100%" required="@CurrentLevel.Is_Required" />
                                 }
                                 else
                                 {
 
-                                    <textarea name="[@i].S_Value" class="form-control" required rows="3" cols="10"></textarea>
+                                    <textarea name="[@i].S_Value" class="form-control"  rows="3" cols="10" required></textarea>
                                 }
                             }
 
                             @if (CurrentLevel.Tools_Id == 2)
                             {
-                                <input type="number" class="form-control" name="[@i].S_Value" CurrentLeveluired />
+                                <input type="number" class="form-control" name="[@i].S_Value" CurrentLeveluired required="@CurrentLevel.Is_Required" />
 
                             }
                             @if (CurrentLevel.Tools_Id == 3)
                             {
-                                <input type="date" class="form-control" name="[@i].S_Date" CurrentLeveluired />
+                                <input type="date" class="form-control" name="[@i].S_Date" CurrentLeveluired  required="@CurrentLevel.Is_Required"/>
 
 
                             }
@@ -301,7 +301,7 @@
                             {
                                 if (CurrentLevel.Tool != null)
                                 {
-                                    <select name="[@i].NewDrop" id="[@i].NewDrop" class="form-control Ssearch" required>
+                                    <select name="[@i].NewDrop" id="[@i].NewDrop" class="form-control Ssearch" required="@CurrentLevel.Is_Required">
                                         <option value="">None</option>
                                         @foreach (var Drop in CurrentLevel.Application_Requirement_Details)
                                         {
@@ -326,7 +326,7 @@
                                     <script type="text/javascript">
                                         LoadSharedTable(@CurrentLevel.Application_Requirement_Id);
                                     </script>
-                                                <select id="@CurrentLevel.Application_Requirement_Id" name="[@i].S_Shared_Table_Id_Value" class="form-control Ssearch" required></select>
+                                                <select id="@CurrentLevel.Application_Requirement_Id" name="[@i].S_Shared_Table_Id_Value" class="form-control Ssearch" required="@CurrentLevel.Is_Required"></select>
 
 
 
@@ -348,20 +348,21 @@
 
                             @if (CurrentLevel.Tools_Id == 7)
                             {///CheckBox From Data Base
-                                <input class="form-control" type="checkbox" name="[@i].S_Shared_Table_Id_Value" />
+                                <input class="form-control" type="checkbox" name="[@i].S_Shared_Table_Id_Value" required="@CurrentLevel.Is_Required" />
 
                             }
 
-                            @if (CurrentLevel.Tools_Id == 8)
+                            @if (CurrentLevel.Tools_Id == 8 || CurrentLevel.Tools_Id == 11)
                             {///Upload
 
                                 <label for="file1">Filename:</label>
-                                            <input type="file" name="[@i].files" id="file1" class="form-control" multiple />
+                                            <input type="file" name="[@i].files" id="file1" class="form-control" multiple required="@CurrentLevel.Is_Required" />
 
                                             @*<label for="file2" class="form-control">Filename:</label>
                                             <input type="file" name="[@i].files" id="file2" class="form-control" />*@
 
                             }
+
                             @if (CurrentLevel.Tools_Id == 10)
                             {
 
@@ -460,9 +461,11 @@
                                     <div class="form-group">
                                         <label class="control-label col-md-2">Next Level Assigned To</label>
                                         <div class="col-md-10">
-
+                                            @if(NextLeveleAssgin.First().Employe !=null)
+                                            {
                                             <label class="form-control">@NextLeveleAssgin.First().Employe.FIRSTNAME  @NextLeveleAssgin.First().Employe.LASTNAME  @NextLeveleAssgin.First().Employe.EMPLOYEE_NO </label>
                                             <input type="hidden" name="Assigned_To_Emp_Id" value="@NextLeveleAssgin.First().Assigned_To_Emp_Id" />
+                                            }
                                         </div>
                                     </div>
                                 }

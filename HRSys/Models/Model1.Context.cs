@@ -133,6 +133,7 @@ namespace HRSys.Models
         public virtual DbSet<UNIT> UNITS { get; set; }
         public virtual DbSet<USERACCOUNT> USERACCOUNTs { get; set; }
         public virtual DbSet<Vat> Vats { get; set; }
+        public virtual DbSet<VacationType> VacationTypes { get; set; }
     
         public virtual int Add_Request_Level(Nullable<int> application_Level_Id, Nullable<int> request_ID, Nullable<int> assigned_To_Emp_Id, Nullable<int> request_Details_Status_Id)
         {
@@ -1645,6 +1646,80 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Nullable<int>>("PrConfirmRequirementOrder", empIdParameter, request_IDParameter);
         }
     
+        public virtual int Pr_Add_Request_Details_Attach(Nullable<int> request_Details_Id, Nullable<int> request_ID, Nullable<int> application_Requirement_Id, string request_Details_Attach_Path, string request_Details_Attach_Name, Nullable<System.DateTime> cr_Date, Nullable<int> emp_Id, Nullable<int> request_Level_Id)
+        {
+            var request_Details_IdParameter = request_Details_Id.HasValue ?
+                new ObjectParameter("Request_Details_Id", request_Details_Id) :
+                new ObjectParameter("Request_Details_Id", typeof(int));
+    
+            var request_IDParameter = request_ID.HasValue ?
+                new ObjectParameter("Request_ID", request_ID) :
+                new ObjectParameter("Request_ID", typeof(int));
+    
+            var application_Requirement_IdParameter = application_Requirement_Id.HasValue ?
+                new ObjectParameter("Application_Requirement_Id", application_Requirement_Id) :
+                new ObjectParameter("Application_Requirement_Id", typeof(int));
+    
+            var request_Details_Attach_PathParameter = request_Details_Attach_Path != null ?
+                new ObjectParameter("Request_Details_Attach_Path", request_Details_Attach_Path) :
+                new ObjectParameter("Request_Details_Attach_Path", typeof(string));
+    
+            var request_Details_Attach_NameParameter = request_Details_Attach_Name != null ?
+                new ObjectParameter("Request_Details_Attach_Name", request_Details_Attach_Name) :
+                new ObjectParameter("Request_Details_Attach_Name", typeof(string));
+    
+            var cr_DateParameter = cr_Date.HasValue ?
+                new ObjectParameter("Cr_Date", cr_Date) :
+                new ObjectParameter("Cr_Date", typeof(System.DateTime));
+    
+            var emp_IdParameter = emp_Id.HasValue ?
+                new ObjectParameter("Emp_Id", emp_Id) :
+                new ObjectParameter("Emp_Id", typeof(int));
+    
+            var request_Level_IdParameter = request_Level_Id.HasValue ?
+                new ObjectParameter("Request_Level_Id", request_Level_Id) :
+                new ObjectParameter("Request_Level_Id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Add_Request_Details_Attach", request_Details_IdParameter, request_IDParameter, application_Requirement_IdParameter, request_Details_Attach_PathParameter, request_Details_Attach_NameParameter, cr_DateParameter, emp_IdParameter, request_Level_IdParameter);
+        }
+    
+        public virtual ObjectResult<Pr_Add_Request_Details_Result> Pr_Add_Request_Details(Nullable<int> application_Requirement_Id, Nullable<int> request_ID, Nullable<int> s_Application_Req_Details_Id, Nullable<int> s_Shared_Table_Id, string s_Shared_Table_Id_Value, string s_Value, Nullable<System.DateTime> s_Date, Nullable<int> request_Level_Id)
+        {
+            var application_Requirement_IdParameter = application_Requirement_Id.HasValue ?
+                new ObjectParameter("Application_Requirement_Id", application_Requirement_Id) :
+                new ObjectParameter("Application_Requirement_Id", typeof(int));
+    
+            var request_IDParameter = request_ID.HasValue ?
+                new ObjectParameter("Request_ID", request_ID) :
+                new ObjectParameter("Request_ID", typeof(int));
+    
+            var s_Application_Req_Details_IdParameter = s_Application_Req_Details_Id.HasValue ?
+                new ObjectParameter("S_Application_Req_Details_Id", s_Application_Req_Details_Id) :
+                new ObjectParameter("S_Application_Req_Details_Id", typeof(int));
+    
+            var s_Shared_Table_IdParameter = s_Shared_Table_Id.HasValue ?
+                new ObjectParameter("S_Shared_Table_Id", s_Shared_Table_Id) :
+                new ObjectParameter("S_Shared_Table_Id", typeof(int));
+    
+            var s_Shared_Table_Id_ValueParameter = s_Shared_Table_Id_Value != null ?
+                new ObjectParameter("S_Shared_Table_Id_Value", s_Shared_Table_Id_Value) :
+                new ObjectParameter("S_Shared_Table_Id_Value", typeof(string));
+    
+            var s_ValueParameter = s_Value != null ?
+                new ObjectParameter("S_Value", s_Value) :
+                new ObjectParameter("S_Value", typeof(string));
+    
+            var s_DateParameter = s_Date.HasValue ?
+                new ObjectParameter("S_Date", s_Date) :
+                new ObjectParameter("S_Date", typeof(System.DateTime));
+    
+            var request_Level_IdParameter = request_Level_Id.HasValue ?
+                new ObjectParameter("Request_Level_Id", request_Level_Id) :
+                new ObjectParameter("Request_Level_Id", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Add_Request_Details_Result>("Pr_Add_Request_Details", application_Requirement_IdParameter, request_IDParameter, s_Application_Req_Details_IdParameter, s_Shared_Table_IdParameter, s_Shared_Table_Id_ValueParameter, s_ValueParameter, s_DateParameter, request_Level_IdParameter);
+        }
+    
         public virtual ObjectResult<PrAllRequest_Result> PrAllRequest(Nullable<int> request_ID, string name, string mINISTRYCARDNO, string eMPLOYEE_NO, Nullable<int> dEPT_ID, Nullable<int> jOB_DESCRIPTION_ID, Nullable<int> nationality_Id, Nullable<System.DateTime> fMINISTRYCARDNO_Expire, Nullable<System.DateTime> tMINISTRYCARDNO_Expire, Nullable<int> mINISTRYCARDTYPE_Id, string userId, Nullable<System.DateTime> fEMPLOYMENT_DATE, Nullable<System.DateTime> tEMPLOYMENT_DATE, Nullable<int> eMPID, Nullable<int> gENDER_ID, Nullable<int> cOMPID, Nullable<int> dIVISIONID, Nullable<int> eMPSTATUSID)
         {
             var request_IDParameter = request_ID.HasValue ?
@@ -1722,78 +1797,81 @@ namespace HRSys.Models
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrAllRequest_Result>("PrAllRequest", request_IDParameter, nameParameter, mINISTRYCARDNOParameter, eMPLOYEE_NOParameter, dEPT_IDParameter, jOB_DESCRIPTION_IDParameter, nationality_IdParameter, fMINISTRYCARDNO_ExpireParameter, tMINISTRYCARDNO_ExpireParameter, mINISTRYCARDTYPE_IdParameter, userIdParameter, fEMPLOYMENT_DATEParameter, tEMPLOYMENT_DATEParameter, eMPIDParameter, gENDER_IDParameter, cOMPIDParameter, dIVISIONIDParameter, eMPSTATUSIDParameter);
         }
     
-        public virtual int Pr_Add_Request_Details_Attach(Nullable<int> request_Details_Id, Nullable<int> request_ID, Nullable<int> application_Requirement_Id, string request_Details_Attach_Path, string request_Details_Attach_Name, Nullable<System.DateTime> cr_Date, Nullable<int> emp_Id, Nullable<int> request_Level_Id)
+        public virtual ObjectResult<PrRequestArchive_Result> PrRequestArchive(Nullable<int> request_ID, string name, string mINISTRYCARDNO, string eMPLOYEE_NO, Nullable<int> dEPT_ID, Nullable<int> jOB_DESCRIPTION_ID, Nullable<int> nationality_Id, Nullable<System.DateTime> fMINISTRYCARDNO_Expire, Nullable<System.DateTime> tMINISTRYCARDNO_Expire, Nullable<int> mINISTRYCARDTYPE_Id, string userId, Nullable<System.DateTime> fEMPLOYMENT_DATE, Nullable<System.DateTime> tEMPLOYMENT_DATE, Nullable<int> eMPID, Nullable<int> gENDER_ID, Nullable<int> cOMPID, Nullable<int> dIVISIONID, Nullable<int> eMPSTATUSID)
         {
-            var request_Details_IdParameter = request_Details_Id.HasValue ?
-                new ObjectParameter("Request_Details_Id", request_Details_Id) :
-                new ObjectParameter("Request_Details_Id", typeof(int));
-    
             var request_IDParameter = request_ID.HasValue ?
                 new ObjectParameter("Request_ID", request_ID) :
                 new ObjectParameter("Request_ID", typeof(int));
     
-            var application_Requirement_IdParameter = application_Requirement_Id.HasValue ?
-                new ObjectParameter("Application_Requirement_Id", application_Requirement_Id) :
-                new ObjectParameter("Application_Requirement_Id", typeof(int));
+            var nameParameter = name != null ?
+                new ObjectParameter("Name", name) :
+                new ObjectParameter("Name", typeof(string));
     
-            var request_Details_Attach_PathParameter = request_Details_Attach_Path != null ?
-                new ObjectParameter("Request_Details_Attach_Path", request_Details_Attach_Path) :
-                new ObjectParameter("Request_Details_Attach_Path", typeof(string));
+            var mINISTRYCARDNOParameter = mINISTRYCARDNO != null ?
+                new ObjectParameter("MINISTRYCARDNO", mINISTRYCARDNO) :
+                new ObjectParameter("MINISTRYCARDNO", typeof(string));
     
-            var request_Details_Attach_NameParameter = request_Details_Attach_Name != null ?
-                new ObjectParameter("Request_Details_Attach_Name", request_Details_Attach_Name) :
-                new ObjectParameter("Request_Details_Attach_Name", typeof(string));
+            var eMPLOYEE_NOParameter = eMPLOYEE_NO != null ?
+                new ObjectParameter("EMPLOYEE_NO", eMPLOYEE_NO) :
+                new ObjectParameter("EMPLOYEE_NO", typeof(string));
     
-            var cr_DateParameter = cr_Date.HasValue ?
-                new ObjectParameter("Cr_Date", cr_Date) :
-                new ObjectParameter("Cr_Date", typeof(System.DateTime));
+            var dEPT_IDParameter = dEPT_ID.HasValue ?
+                new ObjectParameter("DEPT_ID", dEPT_ID) :
+                new ObjectParameter("DEPT_ID", typeof(int));
     
-            var emp_IdParameter = emp_Id.HasValue ?
-                new ObjectParameter("Emp_Id", emp_Id) :
-                new ObjectParameter("Emp_Id", typeof(int));
+            var jOB_DESCRIPTION_IDParameter = jOB_DESCRIPTION_ID.HasValue ?
+                new ObjectParameter("JOB_DESCRIPTION_ID", jOB_DESCRIPTION_ID) :
+                new ObjectParameter("JOB_DESCRIPTION_ID", typeof(int));
     
-            var request_Level_IdParameter = request_Level_Id.HasValue ?
-                new ObjectParameter("Request_Level_Id", request_Level_Id) :
-                new ObjectParameter("Request_Level_Id", typeof(int));
+            var nationality_IdParameter = nationality_Id.HasValue ?
+                new ObjectParameter("Nationality_Id", nationality_Id) :
+                new ObjectParameter("Nationality_Id", typeof(int));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Pr_Add_Request_Details_Attach", request_Details_IdParameter, request_IDParameter, application_Requirement_IdParameter, request_Details_Attach_PathParameter, request_Details_Attach_NameParameter, cr_DateParameter, emp_IdParameter, request_Level_IdParameter);
-        }
+            var fMINISTRYCARDNO_ExpireParameter = fMINISTRYCARDNO_Expire.HasValue ?
+                new ObjectParameter("FMINISTRYCARDNO_Expire", fMINISTRYCARDNO_Expire) :
+                new ObjectParameter("FMINISTRYCARDNO_Expire", typeof(System.DateTime));
     
-        public virtual ObjectResult<Pr_Add_Request_Details_Result> Pr_Add_Request_Details(Nullable<int> application_Requirement_Id, Nullable<int> request_ID, Nullable<int> s_Application_Req_Details_Id, Nullable<int> s_Shared_Table_Id, string s_Shared_Table_Id_Value, string s_Value, Nullable<System.DateTime> s_Date, Nullable<int> request_Level_Id)
-        {
-            var application_Requirement_IdParameter = application_Requirement_Id.HasValue ?
-                new ObjectParameter("Application_Requirement_Id", application_Requirement_Id) :
-                new ObjectParameter("Application_Requirement_Id", typeof(int));
+            var tMINISTRYCARDNO_ExpireParameter = tMINISTRYCARDNO_Expire.HasValue ?
+                new ObjectParameter("TMINISTRYCARDNO_Expire", tMINISTRYCARDNO_Expire) :
+                new ObjectParameter("TMINISTRYCARDNO_Expire", typeof(System.DateTime));
     
-            var request_IDParameter = request_ID.HasValue ?
-                new ObjectParameter("Request_ID", request_ID) :
-                new ObjectParameter("Request_ID", typeof(int));
+            var mINISTRYCARDTYPE_IdParameter = mINISTRYCARDTYPE_Id.HasValue ?
+                new ObjectParameter("MINISTRYCARDTYPE_Id", mINISTRYCARDTYPE_Id) :
+                new ObjectParameter("MINISTRYCARDTYPE_Id", typeof(int));
     
-            var s_Application_Req_Details_IdParameter = s_Application_Req_Details_Id.HasValue ?
-                new ObjectParameter("S_Application_Req_Details_Id", s_Application_Req_Details_Id) :
-                new ObjectParameter("S_Application_Req_Details_Id", typeof(int));
+            var userIdParameter = userId != null ?
+                new ObjectParameter("UserId", userId) :
+                new ObjectParameter("UserId", typeof(string));
     
-            var s_Shared_Table_IdParameter = s_Shared_Table_Id.HasValue ?
-                new ObjectParameter("S_Shared_Table_Id", s_Shared_Table_Id) :
-                new ObjectParameter("S_Shared_Table_Id", typeof(int));
+            var fEMPLOYMENT_DATEParameter = fEMPLOYMENT_DATE.HasValue ?
+                new ObjectParameter("FEMPLOYMENT_DATE", fEMPLOYMENT_DATE) :
+                new ObjectParameter("FEMPLOYMENT_DATE", typeof(System.DateTime));
     
-            var s_Shared_Table_Id_ValueParameter = s_Shared_Table_Id_Value != null ?
-                new ObjectParameter("S_Shared_Table_Id_Value", s_Shared_Table_Id_Value) :
-                new ObjectParameter("S_Shared_Table_Id_Value", typeof(string));
+            var tEMPLOYMENT_DATEParameter = tEMPLOYMENT_DATE.HasValue ?
+                new ObjectParameter("TEMPLOYMENT_DATE", tEMPLOYMENT_DATE) :
+                new ObjectParameter("TEMPLOYMENT_DATE", typeof(System.DateTime));
     
-            var s_ValueParameter = s_Value != null ?
-                new ObjectParameter("S_Value", s_Value) :
-                new ObjectParameter("S_Value", typeof(string));
+            var eMPIDParameter = eMPID.HasValue ?
+                new ObjectParameter("EMPID", eMPID) :
+                new ObjectParameter("EMPID", typeof(int));
     
-            var s_DateParameter = s_Date.HasValue ?
-                new ObjectParameter("S_Date", s_Date) :
-                new ObjectParameter("S_Date", typeof(System.DateTime));
+            var gENDER_IDParameter = gENDER_ID.HasValue ?
+                new ObjectParameter("GENDER_ID", gENDER_ID) :
+                new ObjectParameter("GENDER_ID", typeof(int));
     
-            var request_Level_IdParameter = request_Level_Id.HasValue ?
-                new ObjectParameter("Request_Level_Id", request_Level_Id) :
-                new ObjectParameter("Request_Level_Id", typeof(int));
+            var cOMPIDParameter = cOMPID.HasValue ?
+                new ObjectParameter("COMPID", cOMPID) :
+                new ObjectParameter("COMPID", typeof(int));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Pr_Add_Request_Details_Result>("Pr_Add_Request_Details", application_Requirement_IdParameter, request_IDParameter, s_Application_Req_Details_IdParameter, s_Shared_Table_IdParameter, s_Shared_Table_Id_ValueParameter, s_ValueParameter, s_DateParameter, request_Level_IdParameter);
+            var dIVISIONIDParameter = dIVISIONID.HasValue ?
+                new ObjectParameter("DIVISIONID", dIVISIONID) :
+                new ObjectParameter("DIVISIONID", typeof(int));
+    
+            var eMPSTATUSIDParameter = eMPSTATUSID.HasValue ?
+                new ObjectParameter("EMPSTATUSID", eMPSTATUSID) :
+                new ObjectParameter("EMPSTATUSID", typeof(int));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrRequestArchive_Result>("PrRequestArchive", request_IDParameter, nameParameter, mINISTRYCARDNOParameter, eMPLOYEE_NOParameter, dEPT_IDParameter, jOB_DESCRIPTION_IDParameter, nationality_IdParameter, fMINISTRYCARDNO_ExpireParameter, tMINISTRYCARDNO_ExpireParameter, mINISTRYCARDTYPE_IdParameter, userIdParameter, fEMPLOYMENT_DATEParameter, tEMPLOYMENT_DATEParameter, eMPIDParameter, gENDER_IDParameter, cOMPIDParameter, dIVISIONIDParameter, eMPSTATUSIDParameter);
         }
     }
 }

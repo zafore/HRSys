@@ -21,7 +21,7 @@ namespace HRSys.Models
         public Nullable<int> Application_Level_Index { get; set; }
         public Nullable<int> Assigned_From_Emp_Id { get; set; }
         public Nullable<int> Request_Status_Id { get; set; }
-        public string Request_Date { get; set; }
+        public Nullable<System.DateTime> Request_Date { get; set; }
         public string End_Date { get; set; }
         public Nullable<bool> Is_End { get; set; }
         public Nullable<bool> Is_Complate { get; set; }

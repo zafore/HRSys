@@ -72,8 +72,9 @@ namespace HRSys.Controllers
                 var lEAVE_PROCESS = db.LEAVE_PROCESS.Where(x=>x.LEAVE_PROCESS_ID == model.LEAVE_PROCESS_ID).FirstOrDefault(); 
              
                 ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID");
-                ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID");
-                ViewBag.LEAVE_TYPE_ID = new SelectList(db.LEAVE_TYPE, "LEAVE_TYPE_ID", "LEAVE_TYPE_NAME");
+
+                var LeaveType = db.LEAVE_TYPE.Where(x => x.VacationTypeId != 3).Select(x => new { LEAVE_TYPE_ID = x.LEAVE_TYPE_ID, LEAVE_TYPE_NAME = x.LEAVE_TYPE_NAME + " " + x.Description }).ToList();
+                ViewBag.LEAVE_TYPE_ID = new SelectList(LeaveType, "LEAVE_TYPE_ID", "LEAVE_TYPE_NAME");
                 return PartialView("Get_Return", lEAVE_PROCESS);
             }
             catch(Exception e)
@@ -104,8 +105,9 @@ namespace HRSys.Controllers
             var lEAVE_PROCESS = db.LEAVE_PROCESS.Where(x => x.EMPID == EMPID && x.Is_Return!=true).FirstOrDefault();
             ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME");
             ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID");
-            ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID");
-            ViewBag.LEAVE_TYPE_ID = new SelectList(db.LEAVE_TYPE, "LEAVE_TYPE_ID", "LEAVE_TYPE_NAME");
+            //ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID");
+            var LeaveType = db.LEAVE_TYPE.Where(x => x.VacationTypeId != 3).Select(x => new { LEAVE_TYPE_ID= x.LEAVE_TYPE_ID, LEAVE_TYPE_NAME = x.LEAVE_TYPE_NAME + " " + x.Description }).ToList();
+            ViewBag.LEAVE_TYPE_ID = new SelectList(LeaveType, "LEAVE_TYPE_ID", "LEAVE_TYPE_NAME");
             if (lEAVE_PROCESS != null)
             {
                 return PartialView("Get_Return", lEAVE_PROCESS);
@@ -133,8 +135,9 @@ namespace HRSys.Controllers
 
             ViewBag.Employe_Id = new SelectList(db.Employes, "EMPID", "FIRSTNAME", lEAVE_PROCESS.EMPID);
             ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID", lEAVE_PROCESS.LEAVE_PROCESS_ID);
-            ViewBag.LEAVE_PROCESS_ID = new SelectList(db.LEAVE_PROCESS, "LEAVE_PROCESS_ID", "CR_USERID", lEAVE_PROCESS.LEAVE_PROCESS_ID);
-            ViewBag.LEAVE_TYPE_ID = new SelectList(db.LEAVE_TYPE, "LEAVE_TYPE_ID", "LEAVE_TYPE_NAME", lEAVE_PROCESS.LEAVE_TYPE_ID);
+
+            var LeaveType = db.LEAVE_TYPE.Where(x => x.VacationTypeId != 3).Select(x => new { LEAVE_TYPE_ID = x.LEAVE_TYPE_ID, LEAVE_TYPE_NAME = x.LEAVE_TYPE_NAME + " " + x.Description }).ToList();
+            ViewBag.LEAVE_TYPE_ID = new SelectList(LeaveType, "LEAVE_TYPE_ID", "LEAVE_TYPE_NAME");
             return View(lEAVE_PROCESS);
         }
 

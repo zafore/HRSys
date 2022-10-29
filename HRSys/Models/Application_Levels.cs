@@ -38,6 +38,8 @@ namespace HRSys.Models
         public Nullable<int> Application_Level_Up_EmpId { get; set; }
         public string ProcuderName { get; set; }
         public string TBName { get; set; }
+        public string Notification { get; set; }
+        public Nullable<bool> HiddenLevel { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Application_Level_Assigned> Application_Level_Assigned { get; set; }

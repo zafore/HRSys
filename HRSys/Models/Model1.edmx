@@ -224,6 +224,8 @@ warning 6013: The table/view 'dtappsc1_HR.db_owner.tmp' does not have a primary 
           <Property Name="Application_Level_Up_EmpId" Type="int" />
           <Property Name="ProcuderName" Type="nvarchar" MaxLength="50" />
           <Property Name="TBName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Notification" Type="nvarchar" MaxLength="50" />
+          <Property Name="HiddenLevel" Type="bit" />
         </EntityType>
         <EntityType Name="Application_Requirement">
           <Key>
@@ -1075,6 +1077,8 @@ warning 6013: The table/view 'dtappsc1_HR.db_owner.tmp' does not have a primary 
           <Property Name="LEAVE_DURATION_DAYS" Type="int" />
           <Property Name="Cr_Date" Type="datetime" />
           <Property Name="Cr_UserId" Type="nvarchar" MaxLength="128" />
+          <Property Name="VacationTypeId" Type="int" />
+          <Property Name="Description" Type="nvarchar(max)" />
         </EntityType>
         <EntityType Name="LEVEL_PRIVILEGES">
           <Key>
@@ -1488,6 +1492,14 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <Property Name="SECURITYANSWER" Type="varchar" MaxLength="50" />
           <Property Name="EMPID" Type="int" />
           <Property Name="ISOP" Type="bit" />
+        </EntityType>
+        <EntityType Name="VacationType">
+          <Key>
+            <PropertyRef Name="VacationTypeId" />
+          </Key>
+          <Property Name="VacationTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="VacationTypeName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="VacationTypeInUse" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="Vat">
           <Key>
@@ -4498,6 +4510,26 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <Parameter Name="DIVISIONID" Type="int" Mode="In" />
           <Parameter Name="EMPSTATUSID" Type="nvarchar(max)" Mode="In" />
         </Function>
+        <Function Name="PrRequestArchive" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Request_ID" Type="int" Mode="In" />
+          <Parameter Name="Name" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="MINISTRYCARDNO" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="EMPLOYEE_NO" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="DEPT_ID" Type="int" Mode="In" />
+          <Parameter Name="JOB_DESCRIPTION_ID" Type="int" Mode="In" />
+          <Parameter Name="Nationality_Id" Type="int" Mode="In" />
+          <Parameter Name="FMINISTRYCARDNO_Expire" Type="date" Mode="In" />
+          <Parameter Name="TMINISTRYCARDNO_Expire" Type="date" Mode="In" />
+          <Parameter Name="MINISTRYCARDTYPE_Id" Type="int" Mode="In" />
+          <Parameter Name="UserId" Type="nvarchar(max)" Mode="In" />
+          <Parameter Name="FEMPLOYMENT_DATE" Type="date" Mode="In" />
+          <Parameter Name="TEMPLOYMENT_DATE" Type="date" Mode="In" />
+          <Parameter Name="EMPID" Type="int" Mode="In" />
+          <Parameter Name="GENDER_ID" Type="int" Mode="In" />
+          <Parameter Name="COMPID" Type="int" Mode="In" />
+          <Parameter Name="DIVISIONID" Type="int" Mode="In" />
+          <Parameter Name="EMPSTATUSID" Type="int" Mode="In" />
+        </Function>
         <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <EntityContainer Name="saudicor_HRModelStoreContainer">
           <EntitySet Name="LeaveOpenBalance" EntityType="Self.LeaveOpenBalance" Schema="db_owner" store:Type="Tables" />
@@ -4605,6 +4637,7 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <EntitySet Name="TRAINERS" EntityType="Self.TRAINERS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UNITS" EntityType="Self.UNITS" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="USERACCOUNT" EntityType="Self.USERACCOUNT" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VacationType" EntityType="Self.VacationType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Vat" EntityType="Self.Vat" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK_Application_Level_Assigned_Application_Level_Assigned" Association="Self.FK_Application_Level_Assigned_Application_Level_Assigned">
             <End Role="Application_Level_Assigned" EntitySet="Application_Level_Assigned" />
@@ -5678,26 +5711,6 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
             <Parameter Name="EmpId" Mode="In" Type="Int32" />
             <Parameter Name="Request_ID" Mode="In" Type="Int32" />
           </FunctionImport>
-          <FunctionImport Name="PrAllRequest" ReturnType="Collection(saudicor_HRModel.PrAllRequest_Result)">
-            <Parameter Name="Request_ID" Mode="In" Type="Int32" />
-            <Parameter Name="Name" Mode="In" Type="String" />
-            <Parameter Name="MINISTRYCARDNO" Mode="In" Type="String" />
-            <Parameter Name="EMPLOYEE_NO" Mode="In" Type="String" />
-            <Parameter Name="DEPT_ID" Mode="In" Type="Int32" />
-            <Parameter Name="JOB_DESCRIPTION_ID" Mode="In" Type="Int32" />
-            <Parameter Name="Nationality_Id" Mode="In" Type="Int32" />
-            <Parameter Name="FMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
-            <Parameter Name="TMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
-            <Parameter Name="MINISTRYCARDTYPE_Id" Mode="In" Type="Int32" />
-            <Parameter Name="UserId" Mode="In" Type="String" />
-            <Parameter Name="FEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
-            <Parameter Name="TEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
-            <Parameter Name="EMPID" Mode="In" Type="Int32" />
-            <Parameter Name="GENDER_ID" Mode="In" Type="Int32" />
-            <Parameter Name="COMPID" Mode="In" Type="Int32" />
-            <Parameter Name="DIVISIONID" Mode="In" Type="Int32" />
-            <Parameter Name="EMPSTATUSID" Mode="In" Type="Int32" />
-          </FunctionImport>
           <EntitySet Name="LeaveOpenBalances" EntityType="saudicor_HRModel.LeaveOpenBalance" />
           <EntitySet Name="UserLogs" EntityType="saudicor_HRModel.UserLog" />
           <EntitySet Name="C__MigrationHistory" EntityType="saudicor_HRModel.C__MigrationHistory" />
@@ -6492,6 +6505,47 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
             <Parameter Name="S_Date" Mode="In" Type="DateTime" />
             <Parameter Name="Request_Level_Id" Mode="In" Type="Int32" />
           </FunctionImport>
+          <FunctionImport Name="PrAllRequest" ReturnType="Collection(saudicor_HRModel.PrAllRequest_Result)">
+            <Parameter Name="Request_ID" Mode="In" Type="Int32" />
+            <Parameter Name="Name" Mode="In" Type="String" />
+            <Parameter Name="MINISTRYCARDNO" Mode="In" Type="String" />
+            <Parameter Name="EMPLOYEE_NO" Mode="In" Type="String" />
+            <Parameter Name="DEPT_ID" Mode="In" Type="Int32" />
+            <Parameter Name="JOB_DESCRIPTION_ID" Mode="In" Type="Int32" />
+            <Parameter Name="Nationality_Id" Mode="In" Type="Int32" />
+            <Parameter Name="FMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="TMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="MINISTRYCARDTYPE_Id" Mode="In" Type="Int32" />
+            <Parameter Name="UserId" Mode="In" Type="String" />
+            <Parameter Name="FEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="TEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+            <Parameter Name="GENDER_ID" Mode="In" Type="Int32" />
+            <Parameter Name="COMPID" Mode="In" Type="Int32" />
+            <Parameter Name="DIVISIONID" Mode="In" Type="Int32" />
+            <Parameter Name="EMPSTATUSID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="PrRequestArchive" ReturnType="Collection(saudicor_HRModel.PrRequestArchive_Result)">
+            <Parameter Name="Request_ID" Mode="In" Type="Int32" />
+            <Parameter Name="Name" Mode="In" Type="String" />
+            <Parameter Name="MINISTRYCARDNO" Mode="In" Type="String" />
+            <Parameter Name="EMPLOYEE_NO" Mode="In" Type="String" />
+            <Parameter Name="DEPT_ID" Mode="In" Type="Int32" />
+            <Parameter Name="JOB_DESCRIPTION_ID" Mode="In" Type="Int32" />
+            <Parameter Name="Nationality_Id" Mode="In" Type="Int32" />
+            <Parameter Name="FMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="TMINISTRYCARDNO_Expire" Mode="In" Type="DateTime" />
+            <Parameter Name="MINISTRYCARDTYPE_Id" Mode="In" Type="Int32" />
+            <Parameter Name="UserId" Mode="In" Type="String" />
+            <Parameter Name="FEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="TEMPLOYMENT_DATE" Mode="In" Type="DateTime" />
+            <Parameter Name="EMPID" Mode="In" Type="Int32" />
+            <Parameter Name="GENDER_ID" Mode="In" Type="Int32" />
+            <Parameter Name="COMPID" Mode="In" Type="Int32" />
+            <Parameter Name="DIVISIONID" Mode="In" Type="Int32" />
+            <Parameter Name="EMPSTATUSID" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <EntitySet Name="VacationTypes" EntityType="saudicor_HRModel.VacationType" />
           </EntityContainer>
         <ComplexType Name="Fn_Emp_Info_Result">
           <Property Type="Int32" Name="EMPID" Nullable="true" />
@@ -7680,39 +7734,6 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <Property Type="String" Name="NationalAddress" Nullable="true" MaxLength="50" />
           <Property Type="Int32" Name="GradeId" Nullable="true" />
         </ComplexType>
-        <ComplexType Name="PrAllRequest_Result">
-          <Property Type="Int32" Name="Request_ID" Nullable="true" />
-          <Property Type="String" Name="Request_Status_Eng" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="Application_Name_Eng" Nullable="true" MaxLength="50" />
-          <Property Type="Int32" Name="Application_Id" Nullable="true" />
-          <Property Type="String" Name="Application_Level_Name" Nullable="true" MaxLength="50" />
-          <Property Type="Int32" Name="Application_Level_Index" Nullable="true" />
-          <Property Type="Int32" Name="Assigned_From_Emp_Id" Nullable="true" />
-          <Property Type="Int32" Name="Request_Status_Id" Nullable="true" />
-          <Property Type="String" Name="Request_Date" Nullable="true" MaxLength="10" />
-          <Property Type="String" Name="End_Date" Nullable="true" MaxLength="10" />
-          <Property Type="Boolean" Name="Is_End" Nullable="true" />
-          <Property Type="Boolean" Name="Is_Complate" Nullable="true" />
-          <Property Type="String" Name="Complate_Date" Nullable="true" MaxLength="10" />
-          <Property Type="String" Name="FullName" Nullable="true" MaxLength="152" />
-          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" />
-          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" />
-          <Property Type="String" Name="JOB_TITLE" Nullable="true" />
-          <Property Type="Int32" Name="Request_Level_Id" Nullable="true" />
-          <Property Type="Int32" Name="Application_Level_Id" Nullable="true" />
-          <Property Type="String" Name="AssignFrom" Nullable="true" />
-          <Property Type="Int32" Name="Assigned_To_Emp_Id" Nullable="true" />
-          <Property Type="DateTime" Name="Assigned_Date" Nullable="true" Precision="23" />
-          <Property Type="Int32" Name="Request_Details_Status_Id" Nullable="true" />
-          <Property Type="Int32" Name="Conversion_To_Emp_Id" Nullable="true" />
-          <Property Type="DateTime" Name="Action_Date" Nullable="true" Precision="23" />
-          <Property Type="Boolean" Name="In_Use" Nullable="true" />
-          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="MIDDLENAME" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="LASTNAME" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="Request_Details_Status_Ar" Nullable="true" MaxLength="50" />
-          <Property Type="String" Name="Request_Details_Status_Eng" Nullable="true" MaxLength="50" />
-        </ComplexType>
         <EntityType Name="LeaveOpenBalance">
           <Key>
             <PropertyRef Name="LeaveOpenBalanceId" />
@@ -7785,6 +7806,8 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <NavigationProperty Name="Application_Requirement" Relationship="saudicor_HRModel.FK_Application_Requirement_Application_Levels" FromRole="Application_Levels" ToRole="Application_Requirement" />
           <NavigationProperty Name="ApplicationProcuderDetails" Relationship="saudicor_HRModel.FK_ApplicationProcuderDetail_Application_Levels" FromRole="Application_Levels" ToRole="ApplicationProcuderDetail" />
           <NavigationProperty Name="Request_Level" Relationship="saudicor_HRModel.FK_Request_Level_Application_Levels" FromRole="Application_Levels" ToRole="Request_Level" />
+          <Property Name="Notification" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="HiddenLevel" Type="Boolean" />
         </EntityType>
         <EntityType Name="Application_Requirement">
           <Key>
@@ -8866,6 +8889,8 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <Property Name="Cr_Date" Type="DateTime" Precision="3" />
           <Property Name="Cr_UserId" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="LEAVE_PROCESS" Relationship="saudicor_HRModel.FK_LEAVE_PROCESS_LEAVE_TYPE" FromRole="LEAVE_TYPE" ToRole="LEAVE_PROCESS" />
+          <Property Name="VacationTypeId" Type="Int32" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="LEVEL_PRIVILEGES">
           <Key>
@@ -11403,6 +11428,81 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <Property Type="DateTime" Name="S_Date" Nullable="true" Precision="23" />
           <Property Type="Int32" Name="Request_Level_Id" Nullable="true" />
         </ComplexType>
+        <ComplexType Name="PrAllRequest_Result">
+          <Property Type="Int32" Name="Request_ID" Nullable="true" />
+          <Property Type="String" Name="Request_Status_Eng" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Application_Name_Eng" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Application_Id" Nullable="true" />
+          <Property Type="String" Name="Application_Level_Name" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Application_Level_Index" Nullable="true" />
+          <Property Type="Int32" Name="Assigned_From_Emp_Id" Nullable="true" />
+          <Property Type="Int32" Name="Request_Status_Id" Nullable="true" />
+          <Property Type="DateTime" Name="Request_Date" Nullable="true" Precision="23" />
+          <Property Type="String" Name="End_Date" Nullable="true" MaxLength="10" />
+          <Property Type="Boolean" Name="Is_End" Nullable="true" />
+          <Property Type="Boolean" Name="Is_Complate" Nullable="true" />
+          <Property Type="String" Name="Complate_Date" Nullable="true" MaxLength="10" />
+          <Property Type="String" Name="FullName" Nullable="true" MaxLength="152" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" />
+          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" />
+          <Property Type="String" Name="JOB_TITLE" Nullable="true" />
+          <Property Type="Int32" Name="Request_Level_Id" Nullable="true" />
+          <Property Type="Int32" Name="Application_Level_Id" Nullable="true" />
+          <Property Type="String" Name="AssignFrom" Nullable="true" />
+          <Property Type="Int32" Name="Assigned_To_Emp_Id" Nullable="true" />
+          <Property Type="DateTime" Name="Assigned_Date" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="Request_Details_Status_Id" Nullable="true" />
+          <Property Type="Int32" Name="Conversion_To_Emp_Id" Nullable="true" />
+          <Property Type="DateTime" Name="Action_Date" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="In_Use" Nullable="true" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Request_Details_Status_Ar" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Request_Details_Status_Eng" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <ComplexType Name="PrRequestArchive_Result">
+          <Property Type="Int32" Name="Request_ID" Nullable="true" />
+          <Property Type="String" Name="Request_Status_Eng" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Application_Name_Eng" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Application_Id" Nullable="true" />
+          <Property Type="String" Name="Application_Level_Name" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="Application_Level_Index" Nullable="true" />
+          <Property Type="Int32" Name="Assigned_From_Emp_Id" Nullable="true" />
+          <Property Type="Int32" Name="Request_Status_Id" Nullable="true" />
+          <Property Type="DateTime" Name="Request_Date" Nullable="true" Precision="23" />
+          <Property Type="String" Name="End_Date" Nullable="true" MaxLength="10" />
+          <Property Type="Boolean" Name="Is_End" Nullable="true" />
+          <Property Type="Boolean" Name="Is_Complate" Nullable="true" />
+          <Property Type="String" Name="Complate_Date" Nullable="true" MaxLength="10" />
+          <Property Type="String" Name="FullName" Nullable="true" MaxLength="152" />
+          <Property Type="String" Name="EMPLOYEE_NO" Nullable="true" />
+          <Property Type="String" Name="MINISTRYCARDNO" Nullable="true" />
+          <Property Type="String" Name="JOB_TITLE" Nullable="true" />
+          <Property Type="Int32" Name="Request_Level_Id" Nullable="true" />
+          <Property Type="Int32" Name="Application_Level_Id" Nullable="true" />
+          <Property Type="String" Name="AssignFrom" Nullable="true" />
+          <Property Type="Int32" Name="Assigned_To_Emp_Id" Nullable="true" />
+          <Property Type="DateTime" Name="Assigned_Date" Nullable="true" Precision="23" />
+          <Property Type="Int32" Name="Request_Details_Status_Id" Nullable="true" />
+          <Property Type="Int32" Name="Conversion_To_Emp_Id" Nullable="true" />
+          <Property Type="DateTime" Name="Action_Date" Nullable="true" Precision="23" />
+          <Property Type="Boolean" Name="In_Use" Nullable="true" />
+          <Property Type="String" Name="FIRSTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="MIDDLENAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="LASTNAME" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="AssignedToEmpName" Nullable="true" MaxLength="152" />
+          <Property Type="String" Name="Request_Details_Status_Ar" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="Request_Details_Status_Eng" Nullable="true" MaxLength="50" />
+        </ComplexType>
+        <EntityType Name="VacationType">
+          <Key>
+            <PropertyRef Name="VacationTypeId" />
+          </Key>
+          <Property Name="VacationTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VacationTypeName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="VacationTypeInUse" Type="Boolean" Nullable="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -12825,43 +12925,6 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
             </ResultMapping>
           </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="PrConfirmRequirementOrder" FunctionName="saudicor_HRModel.Store.PrConfirmRequirementOrder" />
-          <FunctionImportMapping FunctionImportName="PrAllRequest" FunctionName="saudicor_HRModel.Store.PrAllRequest">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="saudicor_HRModel.PrAllRequest_Result">
-                <ScalarProperty Name="Request_ID" ColumnName="Request_ID" />
-                <ScalarProperty Name="Request_Status_Eng" ColumnName="Request_Status_Eng" />
-                <ScalarProperty Name="Application_Name_Eng" ColumnName="Application_Name_Eng" />
-                <ScalarProperty Name="Application_Id" ColumnName="Application_Id" />
-                <ScalarProperty Name="Application_Level_Name" ColumnName="Application_Level_Name" />
-                <ScalarProperty Name="Application_Level_Index" ColumnName="Application_Level_Index" />
-                <ScalarProperty Name="Assigned_From_Emp_Id" ColumnName="Assigned_From_Emp_Id" />
-                <ScalarProperty Name="Request_Status_Id" ColumnName="Request_Status_Id" />
-                <ScalarProperty Name="Request_Date" ColumnName="Request_Date" />
-                <ScalarProperty Name="End_Date" ColumnName="End_Date" />
-                <ScalarProperty Name="Is_End" ColumnName="Is_End" />
-                <ScalarProperty Name="Is_Complate" ColumnName="Is_Complate" />
-                <ScalarProperty Name="Complate_Date" ColumnName="Complate_Date" />
-                <ScalarProperty Name="FullName" ColumnName="FullName" />
-                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
-                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
-                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
-                <ScalarProperty Name="Request_Level_Id" ColumnName="Request_Level_Id" />
-                <ScalarProperty Name="Application_Level_Id" ColumnName="Application_Level_Id" />
-                <ScalarProperty Name="AssignFrom" ColumnName="AssignFrom" />
-                <ScalarProperty Name="Assigned_To_Emp_Id" ColumnName="Assigned_To_Emp_Id" />
-                <ScalarProperty Name="Assigned_Date" ColumnName="Assigned_Date" />
-                <ScalarProperty Name="Request_Details_Status_Id" ColumnName="Request_Details_Status_Id" />
-                <ScalarProperty Name="Conversion_To_Emp_Id" ColumnName="Conversion_To_Emp_Id" />
-                <ScalarProperty Name="Action_Date" ColumnName="Action_Date" />
-                <ScalarProperty Name="In_Use" ColumnName="In_Use" />
-                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
-                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
-                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
-                <ScalarProperty Name="Request_Details_Status_Ar" ColumnName="Request_Details_Status_Ar" />
-                <ScalarProperty Name="Request_Details_Status_Eng" ColumnName="Request_Details_Status_Eng" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
           <EntitySetMapping Name="LeaveOpenBalances">
             <EntityTypeMapping TypeName="saudicor_HRModel.LeaveOpenBalance">
               <MappingFragment StoreEntitySet="LeaveOpenBalance">
@@ -12910,6 +12973,8 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <EntitySetMapping Name="Application_Levels">
             <EntityTypeMapping TypeName="saudicor_HRModel.Application_Levels">
               <MappingFragment StoreEntitySet="Application_Levels">
+                <ScalarProperty Name="HiddenLevel" ColumnName="HiddenLevel" />
+                <ScalarProperty Name="Notification" ColumnName="Notification" />
                 <ScalarProperty Name="TBName" ColumnName="TBName" />
                 <ScalarProperty Name="ProcuderName" ColumnName="ProcuderName" />
                 <ScalarProperty Name="Application_Level_Up_EmpId" ColumnName="Application_Level_Up_EmpId" />
@@ -13832,6 +13897,8 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <EntitySetMapping Name="LEAVE_TYPE">
             <EntityTypeMapping TypeName="saudicor_HRModel.LEAVE_TYPE">
               <MappingFragment StoreEntitySet="LEAVE_TYPE">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="VacationTypeId" ColumnName="VacationTypeId" />
                 <ScalarProperty Name="Cr_UserId" ColumnName="Cr_UserId" />
                 <ScalarProperty Name="Cr_Date" ColumnName="Cr_Date" />
                 <ScalarProperty Name="LEAVE_DURATION_DAYS" ColumnName="LEAVE_DURATION_DAYS" />
@@ -14302,6 +14369,90 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrAllRequest" FunctionName="saudicor_HRModel.Store.PrAllRequest">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.PrAllRequest_Result">
+                <ScalarProperty Name="Request_ID" ColumnName="Request_ID" />
+                <ScalarProperty Name="Request_Status_Eng" ColumnName="Request_Status_Eng" />
+                <ScalarProperty Name="Application_Name_Eng" ColumnName="Application_Name_Eng" />
+                <ScalarProperty Name="Application_Id" ColumnName="Application_Id" />
+                <ScalarProperty Name="Application_Level_Name" ColumnName="Application_Level_Name" />
+                <ScalarProperty Name="Application_Level_Index" ColumnName="Application_Level_Index" />
+                <ScalarProperty Name="Assigned_From_Emp_Id" ColumnName="Assigned_From_Emp_Id" />
+                <ScalarProperty Name="Request_Status_Id" ColumnName="Request_Status_Id" />
+                <ScalarProperty Name="Request_Date" ColumnName="Request_Date" />
+                <ScalarProperty Name="End_Date" ColumnName="End_Date" />
+                <ScalarProperty Name="Is_End" ColumnName="Is_End" />
+                <ScalarProperty Name="Is_Complate" ColumnName="Is_Complate" />
+                <ScalarProperty Name="Complate_Date" ColumnName="Complate_Date" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
+                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
+                <ScalarProperty Name="Request_Level_Id" ColumnName="Request_Level_Id" />
+                <ScalarProperty Name="Application_Level_Id" ColumnName="Application_Level_Id" />
+                <ScalarProperty Name="AssignFrom" ColumnName="AssignFrom" />
+                <ScalarProperty Name="Assigned_To_Emp_Id" ColumnName="Assigned_To_Emp_Id" />
+                <ScalarProperty Name="Assigned_Date" ColumnName="Assigned_Date" />
+                <ScalarProperty Name="Request_Details_Status_Id" ColumnName="Request_Details_Status_Id" />
+                <ScalarProperty Name="Conversion_To_Emp_Id" ColumnName="Conversion_To_Emp_Id" />
+                <ScalarProperty Name="Action_Date" ColumnName="Action_Date" />
+                <ScalarProperty Name="In_Use" ColumnName="In_Use" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="Request_Details_Status_Ar" ColumnName="Request_Details_Status_Ar" />
+                <ScalarProperty Name="Request_Details_Status_Eng" ColumnName="Request_Details_Status_Eng" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="PrRequestArchive" FunctionName="saudicor_HRModel.Store.PrRequestArchive">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.PrRequestArchive_Result">
+                <ScalarProperty Name="Request_ID" ColumnName="Request_ID" />
+                <ScalarProperty Name="Request_Status_Eng" ColumnName="Request_Status_Eng" />
+                <ScalarProperty Name="Application_Name_Eng" ColumnName="Application_Name_Eng" />
+                <ScalarProperty Name="Application_Id" ColumnName="Application_Id" />
+                <ScalarProperty Name="Application_Level_Name" ColumnName="Application_Level_Name" />
+                <ScalarProperty Name="Application_Level_Index" ColumnName="Application_Level_Index" />
+                <ScalarProperty Name="Assigned_From_Emp_Id" ColumnName="Assigned_From_Emp_Id" />
+                <ScalarProperty Name="Request_Status_Id" ColumnName="Request_Status_Id" />
+                <ScalarProperty Name="Request_Date" ColumnName="Request_Date" />
+                <ScalarProperty Name="End_Date" ColumnName="End_Date" />
+                <ScalarProperty Name="Is_End" ColumnName="Is_End" />
+                <ScalarProperty Name="Is_Complate" ColumnName="Is_Complate" />
+                <ScalarProperty Name="Complate_Date" ColumnName="Complate_Date" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="EMPLOYEE_NO" ColumnName="EMPLOYEE_NO" />
+                <ScalarProperty Name="MINISTRYCARDNO" ColumnName="MINISTRYCARDNO" />
+                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
+                <ScalarProperty Name="Request_Level_Id" ColumnName="Request_Level_Id" />
+                <ScalarProperty Name="Application_Level_Id" ColumnName="Application_Level_Id" />
+                <ScalarProperty Name="AssignFrom" ColumnName="AssignFrom" />
+                <ScalarProperty Name="Assigned_To_Emp_Id" ColumnName="Assigned_To_Emp_Id" />
+                <ScalarProperty Name="Assigned_Date" ColumnName="Assigned_Date" />
+                <ScalarProperty Name="Request_Details_Status_Id" ColumnName="Request_Details_Status_Id" />
+                <ScalarProperty Name="Conversion_To_Emp_Id" ColumnName="Conversion_To_Emp_Id" />
+                <ScalarProperty Name="Action_Date" ColumnName="Action_Date" />
+                <ScalarProperty Name="In_Use" ColumnName="In_Use" />
+                <ScalarProperty Name="FIRSTNAME" ColumnName="FIRSTNAME" />
+                <ScalarProperty Name="MIDDLENAME" ColumnName="MIDDLENAME" />
+                <ScalarProperty Name="LASTNAME" ColumnName="LASTNAME" />
+                <ScalarProperty Name="AssignedToEmpName" ColumnName="AssignedToEmpName" />
+                <ScalarProperty Name="Request_Details_Status_Ar" ColumnName="Request_Details_Status_Ar" />
+                <ScalarProperty Name="Request_Details_Status_Eng" ColumnName="Request_Details_Status_Eng" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="VacationTypes">
+            <EntityTypeMapping TypeName="saudicor_HRModel.VacationType">
+              <MappingFragment StoreEntitySet="VacationType">
+                <ScalarProperty Name="VacationTypeInUse" ColumnName="VacationTypeInUse" />
+                <ScalarProperty Name="VacationTypeName" ColumnName="VacationTypeName" />
+                <ScalarProperty Name="VacationTypeId" ColumnName="VacationTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

@@ -159,7 +159,7 @@ namespace HRSys.Controllers
             db.SaveChanges();
             ViewBag.Application_Level_Assigned_Id = new SelectList(db.Application_Level_Assigned, "Application_Level_Assigned_Id", "Cr_Emp_Id");
 
-            ViewBag.Application_Level_Id = new SelectList(db.Application_Levels, "Application_Level_Id", "Application_Level_Name");
+            ViewBag.Application_Level_Id = new SelectList(db.Application_Levels.Where(x=>x.Application_Level_InUse==true), "Application_Level_Id", "Application_Level_Name");
             ViewBag.Cr_Emp_Id = new SelectList(db.AspNetUsers, "Id", "Email");
             ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes, "Employe_Id", "FIRSTNAME");
             ViewBag.LevelInfo = db.Application_Levels.Where(x => x.Application_Level_Id == application_Level_Assigned.Application_Level_Id).FirstOrDefault();

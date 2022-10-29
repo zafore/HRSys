@@ -41,7 +41,7 @@
         </table>
 
 
-        @foreach (var Req in Model)
+        @foreach (var Req in Model.Where(x=>x.Application_Levels.HiddenLevel !=true))
         {
            
             <div class="box box-title">
@@ -180,11 +180,11 @@
 
                                 }
                                
-                                @if (Detail.Application_Requirement.Tools_Id == 8)
+                                @if (Detail.Application_Requirement.Tools_Id == 8 || Detail.Application_Requirement.Tools_Id == 11)
                                 {///Upload
-                             
-                                        if(Detail.Request_Details_Attach.Count > 0)
-                                        {
+
+                                    if(Detail.Request_Details_Attach.Count > 0)
+                                    {
                                         var attachinfo = Detail.Request_Details_Attach.ToList();
                                         foreach (var item in attachinfo)
                                         {

@@ -278,6 +278,7 @@
         <AssociationConnector Association="saudicor_HRModel.FK_TbExpenseDetails_Vat" />
         <AssociationConnector Association="saudicor_HRModel.FK_TRAINERS_USERACCOUNT" />
         <AssociationConnector Association="saudicor_HRModel.FK_TRAINERS_USERACCOUNT1" />
+        <EntityTypeShape EntityType="saudicor_HRModel.VacationType" Width="1.5" PointX="0.75" PointY="10.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

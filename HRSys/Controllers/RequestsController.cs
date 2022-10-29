@@ -186,6 +186,21 @@ namespace HRSys.Controllers
             return View(requests.ToList());
 
         }
+        
+        public ActionResult RequestArchive()
+        {
+
+
+            return View();
+
+        }
+        public JsonResult SearchRequestArchive(int? Request_ID, string Name, string MINISTRYCARDNO, string Employe_NO, int? DEPT_ID, int? JOB_DESCRIPTION_ID, int? Nationality_Id, DateTime? FMINISTRYCARDNO_Expire, DateTime? TMINISTRYCARDNO_Expire, int? MINISTRYCARDTYPE_Id, string UserId, DateTime? FEMPLOYMENT_DATE, DateTime? TEMPLOYMENT_DATE, int? EMPID, int? GENDER_ID, int? COMPID, int? DIVISIONID, int? EMPSTATUSID, int? Request_Status_Id)
+        {
+            var EmpId = int.Parse(User.GetEmpId());
+            var model = db.PrRequestArchive(Request_ID, Name, MINISTRYCARDNO, Employe_NO, DEPT_ID, JOB_DESCRIPTION_ID, Nationality_Id, FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id, UserId, FEMPLOYMENT_DATE, TEMPLOYMENT_DATE, EmpId, GENDER_ID, COMPID, DIVISIONID, EMPSTATUSID).Where(x => Request_Status_Id == null || Request_Status_Id == x.Request_Status_Id).OrderByDescending(x => x.Request_ID).ToList();
+            return Json(model, JsonRequestBehavior.AllowGet);
+
+        }
         [HttpGet]
 
         public ActionResult New_Request()
@@ -334,18 +349,62 @@ namespace HRSys.Controllers
             ViewBag.DIVISIONID = new SelectList(db.DIVISIONs, "DIVISIONID", "DIVISION_NAME");
             ViewBag.EMPLOYMENT_STATUS_ID = new SelectList(db.EMPSTATUS, "EMPSTATUSID", "EMPSTATUSNAME");
             ViewBag.Employeslist = db.Employes.Include(e => e.GENDER).Include(e => e.MINISTRYCARDTYPE).ToList();
+            ViewBag.Request_Status_Id= new SelectList(db.Request_Status, "Request_Status_Id", "Request_Status_Eng"); 
             return View();
 
          
 
         }
-        public JsonResult SearchWorkFlowReport(int? Request_ID, string Name, string MINISTRYCARDNO, string Employe_NO, int? DEPT_ID, int? JOB_DESCRIPTION_ID, int? Nationality_Id, DateTime? FMINISTRYCARDNO_Expire, DateTime? TMINISTRYCARDNO_Expire, int? MINISTRYCARDTYPE_Id, string UserId, DateTime? FEMPLOYMENT_DATE, DateTime? TEMPLOYMENT_DATE, int? EMPID, int? GENDER_ID, int? COMPID, int? DIVISIONID, int? EMPSTATUSID)
+        public JsonResult SearchWorkFlowReport(int? Request_ID, string Name, string MINISTRYCARDNO, string Employe_NO, int? DEPT_ID, int? JOB_DESCRIPTION_ID, int? Nationality_Id, DateTime? FMINISTRYCARDNO_Expire, DateTime? TMINISTRYCARDNO_Expire, int? MINISTRYCARDTYPE_Id, string UserId, DateTime? FEMPLOYMENT_DATE, DateTime? TEMPLOYMENT_DATE, int? EMPID, int? GENDER_ID, int? COMPID, int? DIVISIONID, int? EMPSTATUSID,int? Request_Status_Id)
         {
    
-            var model = db.PrAllRequest(Request_ID, Name, MINISTRYCARDNO, Employe_NO, DEPT_ID, JOB_DESCRIPTION_ID, Nationality_Id, FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id, UserId, FEMPLOYMENT_DATE, TEMPLOYMENT_DATE, EMPID, GENDER_ID, COMPID, DIVISIONID, EMPSTATUSID).OrderBy(x => x.FullName).ToList();
+            var model = db.PrAllRequest(Request_ID, Name, MINISTRYCARDNO, Employe_NO, DEPT_ID, JOB_DESCRIPTION_ID, Nationality_Id, FMINISTRYCARDNO_Expire, TMINISTRYCARDNO_Expire, MINISTRYCARDTYPE_Id, UserId, FEMPLOYMENT_DATE, TEMPLOYMENT_DATE, EMPID, GENDER_ID, COMPID, DIVISIONID, EMPSTATUSID).Where(x=> Request_Status_Id ==null || Request_Status_Id== x.Request_Status_Id).OrderByDescending(x => x.Request_ID).ToList();
             return Json(model, JsonRequestBehavior.AllowGet);
 
         }
+        public PartialViewResult RedirectRequest(int Request_ID, string Name, string MINISTRYCARDNO, string Employe_NO, int? DEPT_ID, int? JOB_DESCRIPTION_ID, int? Nationality_Id, DateTime? FMINISTRYCARDNO_Expire, DateTime? TMINISTRYCARDNO_Expire, int? MINISTRYCARDTYPE_Id, string UserId, DateTime? FEMPLOYMENT_DATE, DateTime? TEMPLOYMENT_DATE, int? EMPID, int? GENDER_ID, int? COMPID, int? DIVISIONID, int? EMPSTATUSID)
+        {
+
+            var model = db.PrAllRequest(Request_ID, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null).OrderByDescending(x => x.Request_ID).First();
+            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes.Select(x => new { x.Employe_Id, FIRSTNAME = x.FIRSTNAME + " " + x.MIDDLENAME + " " + x.LASTNAME }).ToList(), "Employe_Id", "FIRSTNAME");
+            ViewBag.Application_Level_Id = new SelectList(db.Application_Levels.Where(x => x.Application_Level_InUse == true && x.Application_Id== model.Application_Id), "Application_Level_Id", "Application_Level_Name");
+            return PartialView(model);
+
+        }
+        [HttpPost]
+        public JsonResult RedirectRequest(int Request_ID, int? Request_Level_Id,int Application_Level_Id,int Assigned_To_Emp_Id)
+        {
+            var Request = db.Requests.Where(x => x.Request_ID == Request_ID).First();
+            Request.Is_End = false;
+            Request.IsDeleted = null;
+            Request.Request_Status_Id = 4;
+            db.SaveChanges();
+            if(Request_Level_Id !=null)
+            {
+                var RequestLevel = db.Request_Level.Where(x => x.Request_Level_Id == Request_Level_Id).First();
+                RequestLevel.In_Use = false;
+                RequestLevel.Action_Date = System.DateTime.Now.AddHours(9);
+                RequestLevel.Request_Details_Status_Id = 3;
+            }
+            Request_Level NewRequestLevel = new Request_Level();
+            NewRequestLevel.Request_ID = Request_ID;
+            NewRequestLevel.Application_Level_Id = Application_Level_Id;
+            NewRequestLevel.Assigned_To_Emp_Id = Assigned_To_Emp_Id;
+            NewRequestLevel.Assigned_Date = System.DateTime.Now.AddHours(9);
+            NewRequestLevel.Request_Details_Status_Id = 8;
+            NewRequestLevel.In_Use = true;
+            db.Request_Level.Add(NewRequestLevel);
+            db.SaveChanges();
+
+
+            var model = db.PrAllRequest(Request_ID, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null).OrderBy(x => x.FullName).OrderByDescending(x => x.Request_ID).ToList();
+            ViewBag.Assigned_To_Emp_Id = new SelectList(db.Employes.Select(x => new { x.Employe_Id, FIRSTNAME = x.FIRSTNAME + " " + x.MIDDLENAME + " " + x.LASTNAME }).ToList(), "Employe_Id", "FIRSTNAME");
+            ViewBag.Application_Level_Id = new SelectList(db.Application_Levels.Where(x => x.Application_Level_InUse == true && x.Application_Id == Request.Application_Id), "Application_Level_Id", "Application_Level_Name");
+            return Json(model,JsonRequestBehavior.AllowGet);
+
+
+        }
+
         [HttpPost]
         public ActionResult RequestForm(List<FormPost> collection, int Application_Id, int Assigned_To_Emp_Id, List<ExpenseDetail> TbExpenseDetails)
         {
@@ -742,7 +801,7 @@ namespace HRSys.Controllers
         {
            
                 int EmpId = int.Parse(User.GetEmpId());
-               var  requests = db.Pr_User_Inbox(EmpId);
+               var  requests = db.Pr_User_Inbox(EmpId).ToList();
                 return View(requests);
             
           
@@ -842,7 +901,7 @@ namespace HRSys.Controllers
                         foreach (var file in x.files)
                         {
 
-                            if (file.ContentLength > 0)
+                            if (file !=null)
                             {
                                 var fileName = Path.GetFileName(file.FileName);
                                 string time = DateTime.Now.Day.ToString() + DateTime.Now.Month.ToString() + DateTime.Now.Year.ToString() + DateTime.Now.Hour.ToString() + DateTime.Now.Minute.ToString() + DateTime.Now.Millisecond.ToString();
@@ -850,7 +909,7 @@ namespace HRSys.Controllers
                                 FileInfo fileInfo = new FileInfo(file.FileName);
                                 var FileName = time + fileInfo;
 
-                                var path = Path.Combine(Server.MapPath("~/Files"), FileName);
+                                var path = Path.Combine(Server.MapPath("~/Files/Request"), FileName);
                                 file.SaveAs(path);
                                 db.Pr_Add_Request_Details_Attach(Request_Details.Request_Details_Id, x.RequestID, Application_Requirement_Id, FileName, file.FileName, System.DateTime.Now.AddHours(9), x.EmployeId, x.Request_Level_Id);
 
@@ -867,6 +926,12 @@ namespace HRSys.Controllers
             modelData.Action_Date = System.DateTime.Now.AddHours(9);
             modelData.Request_Details_Status_Id = ActionStatus;
             db.SaveChanges();
+            var Application_Level_Id = modelData.Application_Level_Id.Value;
+            var Request_ID = modelData.Request_ID.Value;
+            var Assigned_From_Emp_Id = modelData.Request.Assigned_From_Emp_Id.Value;
+            var Applicationlevel = db.Application_Levels.Where(x => x.Application_Level_Id == Application_Level_Id).FirstOrDefault();
+            if (Applicationlevel.ProcuderName != null && ActionStatus == 5)
+              Runprocedure(Assigned_From_Emp_Id, Request_ID, Application_Level_Id);
             if (ActionStatus == 5)
             {
                 var LevelData = db.Application_Levels.Where(x => x.Application_Level_Id == modelData.Application_Level_Id).FirstOrDefault();
@@ -895,10 +960,12 @@ namespace HRSys.Controllers
                     var subject = "New Request waiting for you from " + RequesterName;
                     AddWorkFlowNotification(subject, body,  Request.Assigned_From_Emp_Id.Value, Assigned_To_Emp_Id.Value);
 
-
-                    body = "Your Request No. " + AddNextLevel.Request.Request_ID + " Request for " + LevelName.Application.Application_Name_Eng + " is " + modelData.Request_Details_Status.Request_Details_Status_Eng;
-                    subject = "Your Request No. " + AddNextLevel.Request.Request_ID + " is " + modelData.Request_Details_Status.Request_Details_Status_Eng;
-                    AddWorkFlowNotification(subject, body, null, Request.Assigned_From_Emp_Id.Value);
+                    if (LevelName.HiddenLevel != true)
+                    {
+                        body = "Your Request No. " + AddNextLevel.Request.Request_ID + " Request for " + LevelName.Application.Application_Name_Eng + " is " + modelData.Request_Details_Status.Request_Details_Status_Eng;
+                        subject = "Your Request No. " + AddNextLevel.Request.Request_ID + " is " + modelData.Request_Details_Status.Request_Details_Status_Eng;
+                        AddWorkFlowNotification(subject, body, null, Request.Assigned_From_Emp_Id.Value);
+                    }
                     //AddWorkFlowNotification(LevelName, Request.Assigned_From_Emp_Id.Value, Assigned_To_Emp_Id.Value);
                 }
                 else
@@ -923,12 +990,7 @@ namespace HRSys.Controllers
                 AddWorkFlowNotification(subject, body, null, Request.Assigned_From_Emp_Id.Value);
 
             }
-            var Application_Level_Id = modelData.Application_Level_Id.Value;
-            var Request_ID = modelData.Request_ID.Value;
-            var Assigned_From_Emp_Id = modelData.Request.Assigned_From_Emp_Id.Value;
-            var Applicationlevel = db.Application_Levels.Where(x => x.Application_Level_Id == Application_Level_Id).FirstOrDefault();
-            if (Applicationlevel.ProcuderName != null && ActionStatus==5)
-                Runprocedure(Assigned_From_Emp_Id, Request_ID, Application_Level_Id);
+      
          
             return RedirectToAction("My_Inbox");
 
@@ -938,7 +1000,7 @@ namespace HRSys.Controllers
             DataTable dt = new DataTable();
             var Level = db.Application_Levels.Where(x => x.Application_Level_Id == Application_Level_Id).FirstOrDefault();
             var LevelDetail = db.ApplicationProcuderDetails.Where(x => x.Application_Level_Id == Application_Level_Id).ToList();
-            var Details = db.FnRequest_Details(Request_ID).ToList();
+            var Details = db.FnRequest_Details(Request_ID).Where(x=>x.S_Value !=null).ToList();
             foreach (var item in LevelDetail)
             {
                 dt.Columns.Add(item.ColumnName, typeof(string));
@@ -948,8 +1010,9 @@ namespace HRSys.Controllers
             {
                 string Value = Details.Where(x => x.Application_Requirement_Id == item.Application_Requirement_Id).Select(m => m.S_Value.ToString()).FirstOrDefault().ToString();
                 row[item.ColumnName] = Value;
-                dt.Rows.Add(row);
+                
             }
+            dt.Rows.Add(row);
             var parameter = new SqlParameter("@InsertTable", SqlDbType.Structured);
             if (dt.Rows.Count > 0)
             {
