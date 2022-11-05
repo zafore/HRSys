@@ -1873,5 +1873,10 @@ namespace HRSys.Models
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrRequestArchive_Result>("PrRequestArchive", request_IDParameter, nameParameter, mINISTRYCARDNOParameter, eMPLOYEE_NOParameter, dEPT_IDParameter, jOB_DESCRIPTION_IDParameter, nationality_IdParameter, fMINISTRYCARDNO_ExpireParameter, tMINISTRYCARDNO_ExpireParameter, mINISTRYCARDTYPE_IdParameter, userIdParameter, fEMPLOYMENT_DATEParameter, tEMPLOYMENT_DATEParameter, eMPIDParameter, gENDER_IDParameter, cOMPIDParameter, dIVISIONIDParameter, eMPSTATUSIDParameter);
         }
+    
+        public virtual ObjectResult<PrGetEmpNumber_Result> PrGetEmpNumber()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<PrGetEmpNumber_Result>("PrGetEmpNumber");
+        }
     }
 }

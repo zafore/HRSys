@@ -221,7 +221,7 @@
 
                             @Html.LabelFor(model => model.EMPLOYEE_NO, htmlAttributes: new { @class = "" })
 
-                            @Html.EditorFor(model => model.EMPLOYEE_NO, new { htmlAttributes = new { @class = "form-control", @required = "required" } })
+                            @Html.EditorFor(model => model.EMPLOYEE_NO, new { htmlAttributes = new { @class = "form-control", @required = "required", @onchange = "CheckEmpNumber()" } })
                             @Html.ValidationMessageFor(model => model.EMPLOYEE_NO, "", new { @class = "text-danger" })
 
 
@@ -514,7 +514,30 @@
 }
 
 <script src="~/Scripts/jquery-1.10.2.js"></script>
+<script>
+    function CheckEmpNumber()
+    {
+        try
+        {
+            var EMPLOYEE_NO = $("#EMPLOYEE_NO").val();
+            var url = "@Url.Action("CheckEmpNumber")";
+            $.getJSON(url, { EMPLOYEE_NO: EMPLOYEE_NO }, function (data) {
 
+                if (data.check) {
+                    var Details = data.data;
+                    var msg = "the Employee number used before for " + Details.Name;
+                    ErrorMsg(msg)
+                    $("#EMPLOYEE_NO").val("");
+                }
+
+            })
+        }
+        catch(e)
+        {
+            console.log(e);
+        }
+    }
+</script>
 @*<script src="~/assets/js/pages/crud/forms/widgets/bootstrap-select.js"></script>
 <script>
 

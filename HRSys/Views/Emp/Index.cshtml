@@ -18,7 +18,7 @@
 
     }
 
-    @using (Ajax.BeginForm("create", "Emp", new AjaxOptions { HttpMethod = "POST", UpdateTargetId = "DivCreate", OnBegin = " StartLoader();", OnSuccess = "EndLoader();Done();",OnComplete= "reset();Done();", OnFailure = "EndLoader();" }, new { enctype = "multipart/form-data", id = "FormName" }))
+    @using (Ajax.BeginForm("create", "Emp", new AjaxOptions { HttpMethod = "POST", OnBegin = " StartLoader();", OnSuccess = " EndLoader();Done();   location.reload();", OnComplete= "reset();Done();", OnFailure = "EndLoader();" }, new { enctype = "multipart/form-data", id = "FormName" }))
 
     {
         @Html.AntiForgeryToken()
@@ -216,8 +216,8 @@
 
 
                                 @Html.LabelFor(model => model.EMPLOYEE_NO, htmlAttributes: new { @class = "" })
-
-                                @Html.EditorFor(model => model.EMPLOYEE_NO, new { htmlAttributes = new { @class = "form-control Req", @required = "required" } })
+                                <input type="text" name="EMPLOYEE_NO" id="EMPLOYEE_NO"  class="form-control" value="@ViewBag.EMPLOYEE_NO" readonly />
+                                @*@Html.EditorFor(model => model.EMPLOYEE_NO, new { htmlAttributes = new { @class = "form-control Req", @readonly ="readonly" ,@value="@ViewBag.EMPLOYEE_NO"} })*@
                                 @Html.ValidationMessageFor(model => model.EMPLOYEE_NO, "", new { @class = "text-danger" })
 
 
@@ -644,8 +644,6 @@
                     });
 
                 });
-
-
 
 
 

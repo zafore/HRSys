@@ -5,103 +5,6 @@
     <!-- SSDL content -->
     <edmx:StorageModels>
     <Schema Namespace="saudicor_HRModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.Active_List_of_Members_18_10_2021' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="Active_List_of_Members_18_10_2021">
-          <Property Name="Bupa_ID" Type="int" />
-          <Property Name="ID_No" Type="bigint" />
-          <Property Name="Title" Type="nvarchar" MaxLength="4" />
-          <Property Name="Member_Name" Type="nvarchar" MaxLength="38" />
-          <Property Name="Member_Effective_Date" Type="datetime" />
-          <Property Name="Contract_No" Type="int" />
-          <Property Name="POLICY_NO" Type="int" />
-          <Property Name="Customer_Name" Type="nvarchar" MaxLength="52" />
-          <Property Name="Birth_Date" Type="datetime" />
-          <Property Name="Gender" Type="nvarchar" MaxLength="1" />
-          <Property Name="Relationship" Type="nvarchar" MaxLength="8" />
-          <Property Name="Relationship_Code" Type="nvarchar" MaxLength="1" />
-          <Property Name="Member_Type" Type="nvarchar" MaxLength="1" />
-          <Property Name="Main_Membership_No" Type="int" />
-          <Property Name="Marital_Status" Type="nvarchar" MaxLength="7" />
-          <Property Name="Scheme" Type="nvarchar" MaxLength="40" />
-          <Property Name="Job_Name" Type="nvarchar" MaxLength="39" />
-          <Property Name="Job_Code" Type="int" />
-          <Property Name="ID_Type" Type="int" />
-          <Property Name="ID_Expiry_Date" Type="datetime" />
-          <Property Name="District_Name" Type="nvarchar" MaxLength="9" />
-          <Property Name="District_Code" Type="int" />
-          <Property Name="Sponsor_ID" Type="bigint" />
-          <Property Name="Main_Member_National_Iqama_ID" Type="bigint" />
-          <Property Name="Nationality_Name" Type="nvarchar" MaxLength="31" />
-          <Property Name="Nationality_Code" Type="int" />
-          <Property Name="Mobile_No" Type="int" />
-          <Property Name="Email" Type="nvarchar" MaxLength="36" />
-          <Property Name="Phone" Type="int" />
-          <Property Name="Address" Type="nvarchar" MaxLength="49" />
-          <Property Name="Region" Type="int" />
-          <Property Name="Class_ID" Type="int" />
-          <Property Name="Class_Description" Type="nvarchar" MaxLength="16" />
-          <Property Name="Staff_Number" Type="int" />
-          <Property Name="Department" Type="int" />
-          <Property Name="Branch_Code" Type="int" />
-          <Property Name="Branch_Description" Type="nvarchar" MaxLength="11" />
-          <Property Name="Bank_Name" Type="nvarchar" MaxLength="26" />
-          <Property Name="Bank_Account" Type="bigint" />
-          <Property Name="IBAN" Type="nvarchar" MaxLength="24" />
-          <Property Name="CCHI_Policy_Status" Type="nvarchar" MaxLength="1" />
-          <Property Name="Policy_Upload_Date" Type="int" />
-          <Property Name="Member_CCHI_Status" Type="nvarchar" MaxLength="1" />
-          <Property Name="Member_CCHI_Upload_Date" Type="datetime" />
-          <Property Name="Member_Reject_Reason" Type="int" />
-          <Property Name="Additional_Number" Type="int" />
-          <Property Name="Building_Number" Type="int" />
-          <Property Name="District" Type="int" />
-          <Property Name="Post_Code" Type="int" />
-          <Property Name="Street_Name" Type="int" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.Boba' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="Boba">
-          <Property Name="IDNO" Type="nvarchar(max)" />
-          <Property Name="Name" Type="nvarchar(max)" />
-          <Property Name="effectDate" Type="nvarchar(max)" />
-          <Property Name="ContraclNo" Type="nvarchar(max)" />
-          <Property Name="PlicyNo" Type="nvarchar(max)" />
-          <Property Name="gender" Type="nvarchar(max)" />
-          <Property Name="Relationship" Type="nvarchar(max)" />
-          <Property Name="Mainmemberboba" Type="nvarchar(max)" />
-          <Property Name="maritStatus" Type="nvarchar(max)" />
-          <Property Name="MainMemberId" Type="nvarchar(max)" />
-          <Property Name="Mobile" Type="nvarchar(max)" />
-          <Property Name="Email" Type="nvarchar(max)" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.DepFac' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="DepFac">
-          <Property Name="Name" Type="nvarchar" MaxLength="28" />
-          <Property Name="EMPLOYEMENT_ID" Type="int" />
-          <Property Name="EMPID" Type="int" />
-          <Property Name="DEPT_ID" Type="int" />
-          <Property Name="Manager" Type="nvarchar" MaxLength="13" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.Emp_Dep_1_2' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="Emp_Dep_1_2">
-          <Property Name="Emp_No" Type="int" />
-          <Property Name="Employee_Name" Type="nvarchar" MaxLength="42" />
-          <Property Name="Company" Type="nvarchar" MaxLength="3" />
-          <Property Name="Department" Type="nvarchar" MaxLength="20" />
-          <Property Name="Manager_L1" Type="nvarchar" MaxLength="31" />
-          <Property Name="Manager_L2" Type="nvarchar" MaxLength="31" />
-          <Property Name="Manager_L3" Type="nvarchar" MaxLength="25" />
-          <Property Name="Division" Type="nvarchar" MaxLength="20" />
-          <Property Name="Department_1" Type="nvarchar" MaxLength="10" />
-          <Property Name="Section" Type="nvarchar" MaxLength="5" />
-          <Property Name="Company_Head" Type="nvarchar" MaxLength="5" />
-          <Property Name="Division_Head" Type="nvarchar" MaxLength="4" />
-          <Property Name="Department_Head" Type="nvarchar" MaxLength="5" />
-          <Property Name="Section_Head" Type="nvarchar" MaxLength="4" />
-        </EntityType>-->
         <EntityType Name="LeaveOpenBalance">
           <Key>
             <PropertyRef Name="LeaveOpenBalanceId" />
@@ -110,67 +13,6 @@ warning 6013: The table/view 'dtappsc1_HR.db_owner.Emp_Dep_1_2' does not have a 
           <Property Name="Employe_Id" Type="int" />
           <Property Name="Balance" Type="decimal" Precision="18" Scale="1" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.LeaveTemp' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="LeaveTemp">
-          <Property Name="Emp_No" Type="int" />
-          <Property Name="Employees_Name" Type="nvarchar" MaxLength="29" />
-          <Property Name="D1" Type="nvarchar" MaxLength="50" />
-          <Property Name="D2" Type="nvarchar" MaxLength="50" />
-          <Property Name="b" Type="nvarchar" MaxLength="50" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.TempBanks' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="TempBanks">
-          <Property Name="EmpNo" Type="nvarchar" MaxLength="50" />
-          <Property Name="Banks" Type="nvarchar" MaxLength="50" />
-          <Property Name="Iban" Type="nvarchar" MaxLength="50" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.TempEmpInfo' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="TempEmpInfo">
-          <Property Name="EmpNo" Type="nvarchar" MaxLength="50" />
-          <Property Name="EmpNameAr" Type="nvarchar" MaxLength="50" />
-          <Property Name="EmpNameEng" Type="nvarchar" MaxLength="50" />
-          <Property Name="Department" Type="nvarchar" MaxLength="50" />
-          <Property Name="Nationaltiy" Type="nvarchar" MaxLength="50" />
-          <Property Name="ProffInEqama" Type="nvarchar" MaxLength="50" />
-          <Property Name="JobTitle" Type="nvarchar" MaxLength="50" />
-          <Property Name="Grade" Type="nvarchar" MaxLength="50" />
-          <Property Name="IDNo" Type="nvarchar" MaxLength="50" />
-          <Property Name="IDExpDate" Type="date" />
-          <Property Name="Gender" Type="nvarchar" MaxLength="50" />
-          <Property Name="Passport" Type="nvarchar" MaxLength="50" />
-          <Property Name="GosNo" Type="nvarchar" MaxLength="50" />
-          <Property Name="GosSalary" Type="nvarchar" MaxLength="50" />
-          <Property Name="JoinDate" Type="date" />
-          <Property Name="DateBirth" Type="date" />
-          <Property Name="status" Type="nvarchar" MaxLength="50" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.tempSalary' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="tempSalary">
-          <Property Name="id" Type="int" />
-          <Property Name="EmpNo" Type="int" />
-          <Property Name="EmployeeNameAr" Type="nvarchar" MaxLength="50" />
-          <Property Name="EmployeeNameEng" Type="nvarchar" MaxLength="50" />
-          <Property Name="Basic Salary" Type="money" />
-          <Property Name="Housing Allowance" Type="money" />
-          <Property Name="Transportation Allowance" Type="money" />
-          <Property Name="Other Allowance" Type="money" />
-          <Property Name="BasicSalaryId" Type="int" />
-          <Property Name="HousingAllowanceId" Type="int" />
-          <Property Name="TransportationAllowanceId" Type="int" />
-          <Property Name="OtherAllowanceId" Type="int" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.db_owner.tmp' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="tmp">
-          <Property Name="c1" Type="nvarchar" MaxLength="255" />
-          <Property Name="c2" Type="nvarchar" MaxLength="255" />
-          <Property Name="c3" Type="int" />
-          <Property Name="c4" Type="int" />
-        </EntityType>-->
         <EntityType Name="UserLog">
           <Key>
             <PropertyRef Name="UserLogId" />
@@ -1424,20 +1266,6 @@ warning 6013: The table/view 'dtappsc1_HR.db_owner.tmp' does not have a primary 
           <Property Name="InvoiceNo" Type="varchar" MaxLength="50" />
           <Property Name="VatID" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.dbo.Temp' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="Temp">
-          <Property Name="AttendNo" Type="int" />
-          <Property Name="EmpNo" Type="int" />
-        </EntityType>-->
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="TempStartDate">
-          <Property Name="id" Type="nvarchar" MaxLength="50" />
-          <Property Name="EmpNumber" Type="nvarchar" MaxLength="50" />
-          <Property Name="Name" Type="nvarchar" MaxLength="50" />
-          <Property Name="StartDate" Type="date" />
-        </EntityType>-->
         <EntityType Name="Tools">
           <Key>
             <PropertyRef Name="Tools_Id" />
@@ -3641,6 +3469,7 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <Parameter Name="Nationality_Id" Type="int" Mode="In" />
         </Function>
         <Function Name="PrGetEmpNationalities" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
+        <Function Name="PrGetEmpNumber" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
         <Function Name="PrGetIdAlert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner" />
         <Function Name="PrGetNotification" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="db_owner">
           <Parameter Name="EmpId" Type="int" Mode="In" />
@@ -6546,6 +6375,7 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
             <Parameter Name="EMPSTATUSID" Mode="In" Type="Int32" />
           </FunctionImport>
           <EntitySet Name="VacationTypes" EntityType="saudicor_HRModel.VacationType" />
+          <FunctionImport Name="PrGetEmpNumber" ReturnType="Collection(saudicor_HRModel.PrGetEmpNumber_Result)" />
           </EntityContainer>
         <ComplexType Name="Fn_Emp_Info_Result">
           <Property Type="Int32" Name="EMPID" Nullable="true" />
@@ -11503,6 +11333,11 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
           <Property Name="VacationTypeName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="VacationTypeInUse" Type="Boolean" Nullable="false" />
         </EntityType>
+        <ComplexType Name="PrGetEmpNumber_Result">
+          <Property Type="Int32" Name="id" Nullable="false" />
+          <Property Type="Int32" Name="LastNumber" Nullable="true" />
+          <Property Type="Int32" Name="NewNember" Nullable="true" />
+        </ComplexType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -14453,6 +14288,15 @@ warning 6013: The table/view 'dtappsc1_HR.dbo.TempStartDate' does not have a pri
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="PrGetEmpNumber" FunctionName="saudicor_HRModel.Store.PrGetEmpNumber">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="saudicor_HRModel.PrGetEmpNumber_Result">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="LastNumber" ColumnName="LastNumber" />
+                <ScalarProperty Name="NewNember" ColumnName="NewNember" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

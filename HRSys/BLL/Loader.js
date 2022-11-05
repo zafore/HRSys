@@ -37,6 +37,16 @@ function DoneMsg(msg) {
         timer: 2500
     });
 }
+
+function ErrorMsg(msg) {
+    Swal.fire({
+        position: 'center',
+        icon: 'warning',
+        title: msg,
+        showConfirmButton: false,
+        timer: 3000
+    });
+}
 function disableScroll() {
   if (window.addEventListener) // older FF
       window.addEventListener('DOMMouseScroll', preventDefault, false);
