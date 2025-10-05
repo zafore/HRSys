@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="33040cbc79f74b8eba66d6ef700a4f73" Name="Diagram1" ZoomLevel="93">
+      <Diagram DiagramId="33040cbc79f74b8eba66d6ef700a4f73" Name="Diagram1" ZoomLevel="100">
         <EntityTypeShape EntityType="saudicor_HRModel.LeaveOpenBalance" Width="1.5" PointX="0.75" PointY="0.75" />
         <EntityTypeShape EntityType="saudicor_HRModel.UserLog" Width="1.5" PointX="2.75" PointY="0.75" />
         <EntityTypeShape EntityType="saudicor_HRModel.C__MigrationHistory" Width="1.5" PointX="0.75" PointY="3.75" />

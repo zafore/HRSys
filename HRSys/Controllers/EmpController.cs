@@ -681,6 +681,15 @@ namespace HRSys.Controllers
                 db.SaveChanges();
 
             }
+            var EmployeId = EmpData.Employe_Id;
+            var UserInfo = db.AspNetUsers.Where(x => x.EMPID == EmployeId).FirstOrDefault();
+            if(UserInfo.UserName != EmpData.EMPLOYEE_NO)
+            {
+                UserInfo.UserName = EmpData.EMPLOYEE_NO;
+                db.SaveChanges();
+                ForgetPassword(EmpData.EMPLOYEE_NO, EmpData.EMPLOYEE_NO);
+
+            }
             var Divition = db.Departments.Where(x => x.Department_Id == Deparment.DEPT_ID).FirstOrDefault();
             var Copany = db.DIVISIONs.Where(x => x.DIVISIONID == Divition.DIVISIONID).FirstOrDefault();
             ViewBag.GENDER_ID = new SelectList(db.GENDERs, "GENDER_ID", "GENDER_Name_ar", Employe.GENDER_ID);
@@ -698,6 +707,15 @@ namespace HRSys.Controllers
             ViewBag.GradeId = new SelectList(db.Grades, "GradeId", "GradeName", Employe.GradeId);
             Employe Model = db.Employes.Find(Employe.Employe_Id);
             return PartialView("Edit", Model);
+        }
+        public void ForgetPassword(string UserName, string password)
+        {
+            ApplicationUser user = UserManager.FindByName(UserName);
+            user.PasswordHash = UserManager.PasswordHasher.HashPassword(password);
+            var model = db.AspNetUsers.Where(x => x.UserName == UserName).First();
+            model.PasswordHash = user.PasswordHash;
+            db.SaveChanges();
+           
         }
         public JsonResult CheckEmpNumber(string EMPLOYEE_NO)
         {
