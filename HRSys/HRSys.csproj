@@ -25,6 +25,7 @@
     <UseGlobalApplicationHostFile />
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
+    <Use64BitIISExpress />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -1464,6 +1465,7 @@
     <Content Include="css\gijgo.min.css" />
     <Content Include="css\Payslip.css" />
     <Content Include="css\style.css" />
+    <Content Include="DB\HR18-10-2025.sql" />
     <Content Include="favicon.ico" />
     <Content Include="Files\127202121153711512212_10151844582076016_1019561435_o.jpg" />
     <Content Include="Files\127202121159771512212_10151844582076016_1019561435_o.jpg" />
